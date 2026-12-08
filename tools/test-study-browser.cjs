@@ -45,9 +45,9 @@ async function main(){
   assert.equal(await ev("document.querySelectorAll('.day-card').length"),0);
   await ev("document.getElementById('track').value='frontend';document.getElementById('track').dispatchEvent(new Event('change'))");await until(()=>ev("document.querySelectorAll('.day-card').length===3"));
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
-  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"46.8%");
-  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/192 \/ 410/);
-  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/384/);
+  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"48.8%");
+  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/200 \/ 410/);
+  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/400/);
   assert.match(await ev("document.getElementById('curriculumPython').textContent"),/19 \/ 19/);
   await call("Page.navigate",{url:base+"/roadmap.html?r=python"});await until(()=>ev("document.querySelectorAll('.node').length===19"));
   assert(await ev("document.getElementById('trackLab').href.endsWith('/python-lab.html')"));
@@ -74,7 +74,7 @@ async function main(){
   assert(await ev("fetch('./labs/sql/sql_practice.py').then(r=>r.ok)"));assert(await ev("fetch('./labs/sql/sql_reference.py').then(r=>r.ok)"));
   console.log("V8 browser checks passed: curriculum, capacity math, invalid input, bilingual RTL, downloads and mobile layout.");
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.getElementById('curriculumDevops')?.textContent.includes('17 / 86')"));
-  assert.match(await ev("document.getElementById('curriculumProfessional').textContent"),/13 \/ 45/);
+  assert.match(await ev("document.getElementById('curriculumProfessional').textContent"),/21 \/ 45/);
   await call("Page.navigate",{url:base+"/roadmap.html?r=devops"});await until(()=>ev("document.querySelectorAll('.node').length===86"));
   assert(await ev("!document.getElementById('trackReliability').hidden&&document.getElementById('trackReliability').href.endsWith('reliability.html#slo')"));
   await call("Page.navigate",{url:base+"/reliability.html"});await until(()=>ev("document.querySelectorAll('.scenario-card').length===3"));
@@ -111,7 +111,7 @@ async function main(){
   console.log("V9 browser checks passed: SLO boundaries, incident choices, permissions, RTL and mobile layout.");
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
   assert.equal(await ev("document.querySelectorAll('.coverage-track').length"),10);assert.equal(await ev("document.querySelectorAll('.studio-destination').length"),4);
-  assert.equal(await ev("document.getElementById('completeTracks').textContent"),"6 / 10");assert.equal(await ev("document.getElementById('heroQuestions').textContent"),"384");assert.equal(await ev("document.getElementById('coverageBarData').value"),18);assert.equal(await ev("document.getElementById('coverageBarAndroid').value"),9);
+  assert.equal(await ev("document.getElementById('completeTracks').textContent"),"6 / 10");assert.equal(await ev("document.getElementById('heroQuestions').textContent"),"400");assert.equal(await ev("document.getElementById('coverageBarData').value"),18);assert.equal(await ev("document.getElementById('coverageBarAndroid').value"),9);
   assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"V10 home mobile overflow");
   await call("Page.navigate",{url:base+"/roadmap.html?r=android"});await until(()=>ev("document.querySelectorAll('.node').length===68"));assert(await ev("!document.getElementById('trackVisualStudio').hidden&&document.getElementById('trackVisualStudio').href.endsWith('studio.html#sync')"));
   await call("Page.navigate",{url:base+"/studio.html"});await until(()=>ev("document.querySelectorAll('#rowList tr').length===9"));await ev("if(document.documentElement.lang==='ar')document.getElementById('lang').click()");
@@ -135,6 +135,27 @@ async function main(){
   await ev("document.getElementById('langBtn').click();document.getElementById('themeBtn').click()");assert.equal(await ev("document.documentElement.dir"),"ltr");assert.equal(await ev("document.documentElement.dataset.theme"),"light");await capture("home-desktop-en-light","window.scrollTo(0,0)");
   await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});await capture("home-mobile-en-light","window.scrollTo(0,0)");assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Home English mobile overflow");
   console.log("V10 visual studio checks passed: coverage, pipeline, idempotency, RTL, themes, responsive layout and screenshots.");
+  await ev("for(const slug of ['professional','frontend','backend','ai-engineer','python','devops','fullstack','mobile','data','android'])for(const prefix of ['rm_progress_','rm_quiz_','rm_study_attempts_'])localStorage.removeItem(prefix+slug);localStorage.setItem('rm_progress_frontend',JSON.stringify({http:'done','html-basics':'learning',obsolete:'done'}));localStorage.setItem('rm_progress_python',JSON.stringify({syntax:'done'}));localStorage.setItem('rm_quiz_frontend',JSON.stringify({http:{bestScore:100}}));localStorage.setItem('rm_study_attempts_frontend',JSON.stringify({http:{score:50,at:new Date().toISOString()}}));localStorage.setItem('rm_lang','en');localStorage.setItem('rm_theme','light')");
+  await call("Page.navigate",{url:base+"/workspace.html?path=web"});await until(()=>ev("document.getElementById('content')?.hidden===false&&document.querySelectorAll('.skill-node').length===6"));
+  assert.equal(await ev("document.getElementById('loadStatus').dataset.state"),"loaded");assert.equal(await ev("document.getElementById('doneCount').textContent"),"2 / 410");assert.equal(await ev("document.getElementById('attemptedCount').textContent"),"1 / 200");assert.equal(await ev("document.getElementById('passingCount').textContent"),"0 / 1");assert.equal(await ev("document.getElementById('reviewTotal').textContent"),"2");
+  assert.match(await ev("document.querySelector('#priorityList .review-item').textContent"),/50%/);assert.equal(await ev("document.querySelectorAll('.topic-item').length"),24);assert.equal(await ev("document.querySelectorAll('.project-card').length"),6);
+  await ev("document.getElementById('more').click()");assert.equal(await ev("document.querySelectorAll('.topic-item').length"),48);
+  await ev("document.getElementById('query').value='HTTP';document.getElementById('query').dispatchEvent(new Event('input'));document.getElementById('trackFilter').value='frontend';document.getElementById('trackFilter').dispatchEvent(new Event('change'))");
+  assert(await ev("Array.from(document.querySelectorAll('.topic-item')).some(n=>n.href.includes('topic=http'))"));
+  await ev("document.getElementById('query').value='';document.getElementById('statusFilter').value='review';document.getElementById('statusFilter').dispatchEvent(new Event('change'))");assert.equal(await ev("document.querySelectorAll('.topic-item').length"),1);
+  await ev("document.querySelector('[data-path=mobile]').click();document.querySelector('[data-node=\"3\"]').click()");assert.match(await ev("document.getElementById('openTopic').href"),/r=android&topic=android-room/);assert.match(await ev("document.getElementById('selectedTitle').textContent"),/Room/);
+  await ev("document.querySelector('[data-level=advanced]').click()");assert.equal(await ev("document.querySelectorAll('.project-card').length"),2);
+  await ev("document.getElementById('pathProject').click()");assert.equal(await ev("document.querySelectorAll('.project-card').length"),6);
+  await ev("localStorage.setItem('rm_progress_python','{broken');window.dispatchEvent(new Event('storage'))");assert.equal(await ev("document.getElementById('doneCount').textContent"),"1 / 391");assert.match(await ev("document.getElementById('evidenceNote').textContent"),/could not be read/);
+  await ev("localStorage.setItem('rm_progress_python',JSON.stringify({syntax:'done'}));window.dispatchEvent(new Event('storage'))");assert.equal(await ev("document.getElementById('doneCount').textContent"),"2 / 410");
+  await ev("document.getElementById('lang').click()");assert.equal(await ev("document.documentElement.dir"),"rtl");assert.match(await ev("document.getElementById('openTopic').href"),/r=android&topic=android-room/);assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Workspace mobile overflow");
+  await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:true});await delay(200);assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Workspace narrow overflow");
+  await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});await capture("workspace-mobile-ar","window.scrollTo(0,0)");
+  await call("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await ev("document.getElementById('theme').click()");assert.equal(await ev("document.documentElement.dataset.theme"),"dark");await capture("workspace-map-desktop-ar","document.getElementById('map').scrollIntoView({behavior:'instant'})");
+  assert.equal(await ev("document.querySelectorAll('#edges > path').length"),7);assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Workspace desktop overflow");
+  await ev("document.getElementById('lang').click()");await capture("workspace-overview-desktop-en","document.querySelector('.ws-panel').scrollIntoView({behavior:'instant'})");
+  assert.equal(await ev("JSON.parse(localStorage.getItem('rm_progress_frontend')).obsolete"),"done");assert.equal(await ev("JSON.parse(localStorage.getItem('rm_study_attempts_frontend')).http.score"),50);
+  console.log("V11 workspace checks passed: real topics, evidence boundaries, graph, filters, projects, locale, themes, screenshots and preserved local data.");
   console.log("Study browser smoke passed: priority review, stable per-track plan, real quiz attempt, topic deep link, mobile width and persistence.");
  }finally{if(ws)ws.close();child.kill();await delay(300);}
 }

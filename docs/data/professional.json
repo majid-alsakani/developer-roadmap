@@ -82,9 +82,14 @@
           "en": "Clean Code & Naming",
           "ar": "الكود النظيف والتسمية",
           "type": "primary",
-          "note_en": "Clear names are free documentation.",
-          "note_ar": "الأسماء الواضحة توثيق مجاني؛ الكود يُقرأ أكثر مما يُكتب.",
-          "resources": []
+          "note_en": "Clear names are free documentation.\n\nPrefer names that describe intent, small cohesive functions and explicit contracts. Improve readability without silently changing behavior.\n\nPractice: Refactor a pricing function with unclear names and duplicated conditions; retain boundary tests and verify equivalent outputs.",
+          "note_ar": "الأسماء الواضحة توثيق مجاني؛ الكود يُقرأ أكثر مما يُكتب.\n\nفضّل أسماء تعبر عن القصد ودوال متماسكة صغيرة وعقودًا صريحة. حسّن القراءة دون تغيير السلوك بصمت.\n\nتطبيق: أعد هيكلة دالة تسعير بأسماء مبهمة وشروط مكررة مع الحفاظ على اختبارات الحدود والتحقق من تكافؤ المخرجات.",
+          "resources": [
+            {
+              "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "solid",
@@ -123,9 +128,14 @@
           "en": "Code Review Etiquette",
           "ar": "آداب مراجعة الكود",
           "type": "primary",
-          "note_en": "Review the code, not the person; explain the why.",
-          "note_ar": "راجع الكود لا الشخص، واشرح السبب لا الأمر فقط.",
-          "resources": []
+          "note_en": "Review the code, not the person; explain the why.\n\nReview changes against requirements, correctness, risks, tests and maintainability. Separate blocking findings from optional suggestions and give reproducible evidence.\n\nPractice: Review a synthetic change that adds an endpoint and omits a cross-account denial test; write a specific blocking comment and an optional naming suggestion.",
+          "note_ar": "راجع الكود لا الشخص، واشرح السبب لا الأمر فقط.\n\nراجع التغييرات مقابل المتطلبات والصحة والمخاطر والاختبارات وقابلية الصيانة. افصل الملاحظات المانعة عن الاقتراحات الاختيارية وقدم دليلًا قابلًا للتكرار.\n\nتطبيق: راجع تغييرًا اصطناعيًا يضيف نقطة واجهة دون اختبار رفض بين الحسابات واكتب تعليقًا مانعًا محددًا واقتراح تسمية اختياريًا.",
+          "resources": [
+            {
+              "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "tech-debt",
@@ -147,21 +157,30 @@
           "en": "Unit Testing",
           "ar": "اختبارات الوحدة",
           "type": "primary",
-          "note_en": "Fast isolated tests for each meaningful behaviour.",
-          "note_ar": "اختبار سريع ومعزول لكل سلوك مهم.",
-          "resources": []
+          "note_en": "Fast isolated tests for each meaningful behaviour.\n\nUnit tests exercise small behavior boundaries with deterministic inputs, expected outputs and failure cases. Avoid asserting implementation details that are not part of the contract.\n\nPractice: Test integer-cent discounts at zero, maximum allowed discount, invalid quantity and rounding boundaries.",
+          "note_ar": "اختبار سريع ومعزول لكل سلوك مهم.\n\nتختبر اختبارات الوحدة حدود سلوك صغيرة بمدخلات حتمية ومخرجات متوقعة وحالات فشل. تجنب تأكيد تفاصيل تنفيذ ليست جزءًا من العقد.\n\nتطبيق: اختبر خصومات بالسنت الصحيح عند الصفر والحد المسموح والكمية الخاطئة وحدود التقريب.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/library/unittest.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "integration",
           "en": "Integration & E2E",
           "ar": "اختبارات التكامل والشاملة",
           "type": "primary",
-          "note_en": "Cover critical user journeys first.",
-          "note_ar": "غطِّ المسارات الحرجة للمستخدم أولًا.",
+          "note_en": "Cover critical user journeys first.\n\nIntegration tests verify actual interactions between components; end-to-end tests cover critical user flows. Use isolated test state and check negative cases and side effects.\n\nPractice: Test a mock checkout against a disposable database; force a failed write and verify no partial order remains.",
+          "note_ar": "غطِّ المسارات الحرجة للمستخدم أولًا.\n\nتتحقق اختبارات التكامل من تفاعلات المكونات الفعلية وتغطي اختبارات الطرف للطرف تدفقات المستخدم الحرجة. استخدم حالة اختبار معزولة وافحص الحالات السلبية والآثار.\n\nتطبيق: اختبر شراءً صوريًا مع قاعدة مؤقتة وافرض كتابة فاشلة وتحقق من عدم بقاء طلب جزئي.",
           "resources": [
             {
               "url": "https://playwright.dev/",
               "title": "Playwright"
+            },
+            {
+              "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -239,12 +258,16 @@
           "en": "API Design (REST / GraphQL)",
           "ar": "تصميم الواجهات البرمجية",
           "type": "primary",
-          "note_en": "Contract first: design and document before coding.",
-          "note_ar": "العقد قبل الكود: صمّم الواجهة ووثّقها أولًا.",
+          "note_en": "Contract first: design and document before coding.\n\nDefine stable request and response contracts, error semantics, authorization and pagination limits. Document idempotency and compatibility for clients.\n\nPractice: Draft an OpenAPI contract for a task service including invalid input, denied access, pagination and a duplicate request case.",
+          "note_ar": "العقد قبل الكود: صمّم الواجهة ووثّقها أولًا.\n\nحدد عقود طلب واستجابة مستقرة ودلالات خطأ وتفويض وحدود صفحات. وثق عدم تكرار الأثر والتوافق للعملاء.\n\nتطبيق: صغ عقد OpenAPI لخدمة مهام يشمل المدخل الخاطئ ورفض الوصول وتقسيم الصفحات وحالة طلب مكرر.",
           "resources": [
             {
               "url": "https://swagger.io/specification/",
               "title": "OpenAPI Spec"
+            },
+            {
+              "url": "https://spec.openapis.org/oas/latest.html",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -253,27 +276,42 @@
           "en": "Data Modeling & Indexing",
           "ar": "نمذجة البيانات والفهارس",
           "type": "primary",
-          "note_en": "Most performance issues start in the schema.",
-          "note_ar": "٩٠٪ من مشاكل الأداء تبدأ من تصميم قاعدة البيانات.",
-          "resources": []
+          "note_en": "Most performance issues start in the schema.\n\nModel entities, relationships and invariants with appropriate constraints. Add indexes for measured query patterns; indexes consume storage and write work.\n\nPractice: Design an order and line-item schema with foreign keys, nonnegative amounts and a stable order identity; inspect a representative query plan.",
+          "note_ar": "٩٠٪ من مشاكل الأداء تبدأ من تصميم قاعدة البيانات.\n\nنمذج الكيانات والعلاقات والثوابت بقيود مناسبة. أضف فهارس لأنماط الاستعلام المقاسة؛ تستهلك الفهارس تخزينًا وعمل كتابة.\n\nتطبيق: صمم مخطط طلب وبنود بمفاتيح خارجية ومبالغ غير سالبة وهوية طلب ثابتة وافحص خطة استعلام ممثلة.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "caching",
           "en": "Caching Strategies",
           "ar": "استراتيجيات التخزين المؤقت",
           "type": "secondary",
-          "note_en": "Know your invalidation before you cache.",
-          "note_ar": "اعرف متى تُبطل الكاش قبل أن تستخدمه.",
-          "resources": []
+          "note_en": "Know your invalidation before you cache.\n\nDefine cache keys, freshness, invalidation and privacy boundaries. Distinguish shared and private caches; never let cached values bypass authorization.\n\nPractice: Model product-price caching with a TTL and explicit invalidation; test price updates and account-private responses separately.",
+          "note_ar": "اعرف متى تُبطل الكاش قبل أن تستخدمه.\n\nحدد مفاتيح الكاش والحداثة والإبطال وحدود الخصوصية. ميّز المشترك والخاص ولا تسمح للقيم المخزنة بتجاوز التفويض.\n\nتطبيق: نمذج كاش سعر منتج بمدة صلاحية وإبطال صريح واختبر تحديث السعر واستجابات الحساب الخاصة منفصلة.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "queues",
           "en": "Queues & Event-Driven",
           "ar": "الطوابير والأنظمة الحدثية",
           "type": "secondary",
-          "note_en": "Move long work out of the request cycle.",
-          "note_ar": "افصل العمليات الطويلة عن دورة الطلب.",
-          "resources": []
+          "note_en": "Move long work out of the request cycle.\n\nQueues decouple work and buffer bursts, but consumers need bounded retries, acknowledgment semantics and idempotent side effects. Monitor age, backlog and failure handling.\n\nPractice: Simulate a worker receiving the same order event twice and failing before acknowledgment; verify one logical effect and a visible retry outcome.",
+          "note_ar": "افصل العمليات الطويلة عن دورة الطلب.\n\nتفصل الطوابير العمل وتمتص الذروات، لكن المستهلكين يحتاجون إعادات محدودة ودلالات تأكيد وآثارًا بلا تكرار. راقب العمر والتراكم ومعالجة الفشل.\n\nتطبيق: حاك عاملًا يستلم حدث طلب مرتين ويفشل قبل التأكيد وتحقق من أثر منطقي واحد ونتيجة إعادة مرئية.",
+          "resources": [
+            {
+              "url": "https://www.rabbitmq.com/docs/reliability",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "microservices",

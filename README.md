@@ -360,4 +360,11 @@ V9 adds 60 questions covering 30 previously unassessed topics: DevOps 17/86, Pro
 
 [Visual Engineering Studio](https://majid-alsakani.github.io/developer-roadmap/studio.html) adds interactive bilingual data validation and offline mobile simulations. The data lab uses fixed synthetic datasets, integer-cent currency subtotals (no mixed-currency sum), exact duplicate exclusion, conflict quarantine, and a modeled publication gate. The mobile lab models stable operation IDs, offline queueing, a lost server acknowledgment and idempotent retry. Both run in browser memory without a real database, server, or native mobile runtime; the model does not resolve general editing conflicts or persist simulator state. The redesigned homepage exposes all ten topic coverage bars and visual studio links, with personal learning progress kept separate.
 
-V10 adds 66 questions across 33 previously unassessed topics. Data (18/18) and Mobile (15/15) are now fully covered; Android has 9/68 assessed topics. **192/410 topics (46.8%) · 384 questions · six fully covered tracks**. Coverage means the presence of topic quizzes, not a credential or measured mastery.
+V10 adds 66 questions across 33 previously unassessed topics. Data (18/18) and Mobile (15/15) are now fully covered; Android has 9/68 assessed topics. V10 totals: 192/410 topics (46.8%) · 384 questions · six fully covered tracks. Coverage means the presence of topic quizzes, not a credential or measured mastery.
+
+
+### Learning Workspace V11 / مساحة التعلّم المترابطة
+
+[Learning Workspace](https://majid-alsakani.github.io/developer-roadmap/workspace.html) reads existing browser-local progress and quiz evidence across the ten tracks. It excludes unknown topic IDs, separates self-completion from assessment evidence, shows priority reviews using the existing study rules, and exposes unavailable datasets rather than counting them as zero. It includes six curated skill pathways (36 topic placements with suggested, not mandatory, learning relationships), a bilingual searchable explorer of the 410 topics, and six project briefs with proposed acceptance criteria and links to existing labs and career tools. No backend account, synchronization, automated project grading or mastery certification is added. Only language and theme preferences are written by this page.
+
+V11 adds 16 questions across eight previously unassessed professional engineering topics (21/45). **200/410 topics (48.8%) · 400 questions · six fully covered tracks.** Coverage describes the presence of assessments, not proficiency.

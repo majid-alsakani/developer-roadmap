@@ -796,6 +796,494 @@
           "explanation_ar": "اتفاق نماذج قابلة للخطأ ليس حدًا أمنيًا."
         }
       ]
+    },
+    "clean-code": {
+      "topic_id": "clean-code",
+      "questions": [
+        {
+          "id": "v11-pro-clean-code-1",
+          "type": "single",
+          "question_en": "Which refactoring evidence is strongest when requirements are unchanged?",
+          "question_ar": "أي دليل إعادة هيكلة أقوى حين لا تتغير المتطلبات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Existing and new behavior-preserving tests pass against representative inputs",
+              "ar": "نجاح الاختبارات الحافظة للسلوك القديمة والجديدة بمدخلات ممثلة"
+            },
+            {
+              "id": "b",
+              "en": "The file has fewer lines regardless of behavior",
+              "ar": "الملف أقل سطورًا بغض النظر عن السلوك"
+            },
+            {
+              "id": "c",
+              "en": "All comments were deleted",
+              "ar": "حذفت كل التعليقات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Readability changes should preserve intended behavior; line count is not a correctness metric.",
+          "explanation_ar": "ينبغي لتغييرات القراءة حفظ السلوك المقصود؛ عدد السطور ليس مقياس صحة."
+        },
+        {
+          "id": "v11-pro-clean-code-2",
+          "type": "single",
+          "question_en": "A variable named total actually excludes refunds. What is a better name?",
+          "question_ar": "متغير اسمه total يستبعد المرتجعات فعليًا. ما الاسم الأفضل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A name that implies net revenue",
+              "ar": "اسم يوحي بصافي الإيراد"
+            },
+            {
+              "id": "b",
+              "en": "A name expressing its actual metric, such as grossSalesBeforeRefunds",
+              "ar": "اسم يعبر عن المؤشر الفعلي مثل grossSalesBeforeRefunds"
+            },
+            {
+              "id": "c",
+              "en": "A shorter arbitrary letter",
+              "ar": "حرف اعتباطي أقصر"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Names should reflect domain meaning and avoid misleading consumers.",
+          "explanation_ar": "ينبغي أن تعكس الأسماء معنى المجال وألا تضلل المستهلكين."
+        }
+      ]
+    },
+    "code-review": {
+      "topic_id": "code-review",
+      "questions": [
+        {
+          "id": "v11-pro-code-review-1",
+          "type": "single",
+          "question_en": "A patch permits access to another account's private record. How should the review classify it?",
+          "question_ar": "يسمح تعديل بالوصول لسجل حساب آخر الخاص. كيف تصنفه المراجعة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An optional visual preference",
+              "ar": "تفضيل بصري اختياري"
+            },
+            {
+              "id": "b",
+              "en": "Not relevant if the build passes",
+              "ar": "غير مهم إذا نجح البناء"
+            },
+            {
+              "id": "c",
+              "en": "A blocking authorization defect with a reproducible case",
+              "ar": "عيب تفويض مانع بحالة قابلة للتكرار"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A security boundary violation must be addressed before approving the affected behavior.",
+          "explanation_ar": "يجب معالجة انتهاك الحد الأمني قبل اعتماد السلوك المتأثر."
+        },
+        {
+          "id": "v11-pro-code-review-2",
+          "type": "single",
+          "question_en": "What makes a review comment actionable?",
+          "question_ar": "ما الذي يجعل تعليق المراجعة قابلًا للتنفيذ؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Identify the behavior, consequence, evidence and expected correction",
+              "ar": "حدد السلوك والنتيجة والدليل والتصحيح المتوقع"
+            },
+            {
+              "id": "b",
+              "en": "Only say the code is bad",
+              "ar": "قل فقط إن الكود سيئ"
+            },
+            {
+              "id": "c",
+              "en": "Rewrite unrelated modules without explanation",
+              "ar": "أعد كتابة وحدات غير مرتبطة بلا شرح"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Specific evidence supports a shared understanding and verifiable resolution.",
+          "explanation_ar": "يدعم الدليل المحدد فهمًا مشتركًا وحلًا قابلًا للتحقق."
+        }
+      ]
+    },
+    "unit-tests": {
+      "topic_id": "unit-tests",
+      "questions": [
+        {
+          "id": "v11-pro-unit-tests-1",
+          "type": "single",
+          "question_en": "Which test best checks a validator's contract?",
+          "question_ar": "أي اختبار يفحص عقد المدقق بصورة أفضل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only inspect the color of a passing badge",
+              "ar": "افحص لون شارة النجاح فقط"
+            },
+            {
+              "id": "b",
+              "en": "Assert accepted boundary values and rejected out-of-range values",
+              "ar": "أكد القيم الحدية المقبولة والقيم الخارجة المرفوضة"
+            },
+            {
+              "id": "c",
+              "en": "Assert the exact local variable names",
+              "ar": "أكد أسماء المتغيرات المحلية حرفيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Contract-focused tests remain useful when internal implementation changes.",
+          "explanation_ar": "تبقى اختبارات العقد مفيدة عند تغيير التنفيذ الداخلي."
+        },
+        {
+          "id": "v11-pro-unit-tests-2",
+          "type": "single",
+          "question_en": "Why avoid relying on the actual current clock in a deterministic unit test?",
+          "question_ar": "لماذا نتجنب الاعتماد على الساعة الفعلية في اختبار وحدة حتمي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Because time never affects program behavior",
+              "ar": "لأن الزمن لا يؤثر في البرامج"
+            },
+            {
+              "id": "b",
+              "en": "Because every test must use production traffic",
+              "ar": "لأن كل اختبار يحتاج حركة إنتاج"
+            },
+            {
+              "id": "c",
+              "en": "Inject a fixed clock so expected behavior does not drift with time",
+              "ar": "احقن ساعة ثابتة كي لا يتغير السلوك المتوقع مع الزمن"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Controlled dependencies make boundary conditions reproducible.",
+          "explanation_ar": "تجعل الاعتماديات المضبوطة الحالات الحدية قابلة للتكرار."
+        }
+      ]
+    },
+    "integration": {
+      "topic_id": "integration",
+      "questions": [
+        {
+          "id": "v11-pro-integration-1",
+          "type": "single",
+          "question_en": "Which test can verify the real database rejects a duplicate unique key?",
+          "question_ar": "أي اختبار يتحقق أن قاعدة البيانات الفعلية ترفض مفتاحًا فريدًا مكررًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An integration test against an isolated database with the schema applied",
+              "ar": "اختبار تكامل بقاعدة معزولة طبق عليها المخطط"
+            },
+            {
+              "id": "b",
+              "en": "A unit test mocking every database response as success",
+              "ar": "اختبار وحدة يحاكي كل الاستجابات كنجاح"
+            },
+            {
+              "id": "c",
+              "en": "Only a UI screenshot",
+              "ar": "لقطة واجهة فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Real integration checks exercise constraints and adapters that mocks can miss.",
+          "explanation_ar": "تختبر فحوص التكامل الفعلية القيود والموائمات التي قد تخفيها المحاكاة."
+        },
+        {
+          "id": "v11-pro-integration-2",
+          "type": "single",
+          "question_en": "Why use isolated test records instead of production customer data?",
+          "question_ar": "لماذا نستخدم سجلات اختبار معزولة بدل بيانات العملاء في الإنتاج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To avoid testing data constraints",
+              "ar": "لتجنب اختبار قيود البيانات"
+            },
+            {
+              "id": "b",
+              "en": "To make tests repeatable and avoid privacy and destructive side effects",
+              "ar": "لجعل الاختبارات متكررة وتجنب مخاطر الخصوصية والآثار المدمرة"
+            },
+            {
+              "id": "c",
+              "en": "To ensure no test ever fails",
+              "ar": "لضمان ألا يفشل اختبار"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Synthetic controlled fixtures support reliable and safer verification.",
+          "explanation_ar": "تدعم بيانات الاختبار الاصطناعية المضبوطة تحققًا أكثر موثوقية وأمانًا."
+        }
+      ]
+    },
+    "api-design": {
+      "topic_id": "api-design",
+      "questions": [
+        {
+          "id": "v11-pro-api-design-1",
+          "type": "single",
+          "question_en": "An API update removes a response field that clients depend on. What should happen?",
+          "question_ar": "يحذف تحديث API حقل استجابة يعتمد عليه العملاء. ماذا يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Assume all clients update instantly",
+              "ar": "افترض تحديث كل العملاء فورًا"
+            },
+            {
+              "id": "b",
+              "en": "Return HTTP 200 for every failure",
+              "ar": "أعد HTTP 200 لكل فشل"
+            },
+            {
+              "id": "c",
+              "en": "Plan a compatible migration or explicitly version the breaking contract",
+              "ar": "خطط لترحيل متوافق أو إصدار صريح للعقد الكاسر"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Compatibility matters for independently deployed clients.",
+          "explanation_ar": "يهم التوافق للعملاء الذين ينشرون بصورة مستقلة."
+        },
+        {
+          "id": "v11-pro-api-design-2",
+          "type": "single",
+          "question_en": "What should a documented create operation specify if retries are expected?",
+          "question_ar": "ماذا توثق عملية إنشاء إذا توقعت إعادات المحاولة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "How repeated logical requests are identified and handled",
+              "ar": "كيفية تحديد الطلبات المنطقية المكررة ومعالجتها"
+            },
+            {
+              "id": "b",
+              "en": "Only the background color of the client",
+              "ar": "لون خلفية العميل فقط"
+            },
+            {
+              "id": "c",
+              "en": "That every retry creates another record",
+              "ar": "أن كل إعادة تنشئ سجلًا آخر"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Retry semantics protect clients from uncertain outcomes and duplicate effects.",
+          "explanation_ar": "تحمي دلالات الإعادة العملاء من النتائج غير المؤكدة والآثار المكررة."
+        }
+      ]
+    },
+    "data-modeling": {
+      "topic_id": "data-modeling",
+      "questions": [
+        {
+          "id": "v11-pro-data-modeling-1",
+          "type": "single",
+          "question_en": "Which mechanism can enforce that an order line refers to an existing order?",
+          "question_ar": "أي آلية تفرض إحالة بند الطلب لطلب موجود؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An unrelated index on display name",
+              "ar": "فهرس غير مرتبط باسم العرض"
+            },
+            {
+              "id": "b",
+              "en": "A database foreign-key constraint",
+              "ar": "قيد مفتاح خارجي في القاعدة"
+            },
+            {
+              "id": "c",
+              "en": "Only a comment in frontend code",
+              "ar": "تعليق في كود الواجهة فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Foreign keys enforce referential integrity at the database boundary.",
+          "explanation_ar": "تفرض المفاتيح الخارجية سلامة المراجع عند حد القاعدة."
+        },
+        {
+          "id": "v11-pro-data-modeling-2",
+          "type": "single",
+          "question_en": "Why not create indexes on every field automatically?",
+          "question_ar": "لماذا لا ننشئ فهارس لكل حقل تلقائيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Indexes make every query slower by definition",
+              "ar": "تبطئ الفهارس كل استعلام بالتعريف"
+            },
+            {
+              "id": "b",
+              "en": "Indexes replace all integrity constraints",
+              "ar": "تستبدل الفهارس كل قيود السلامة"
+            },
+            {
+              "id": "c",
+              "en": "Indexes have storage and write costs; choose using workload evidence",
+              "ar": "للفهارس كلفة تخزين وكتابة؛ اختر وفق دليل الحمل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Index selection balances read benefits against maintenance costs.",
+          "explanation_ar": "يوازن اختيار الفهرس منافع القراءة مقابل كلفة الصيانة."
+        }
+      ]
+    },
+    "caching": {
+      "topic_id": "caching",
+      "questions": [
+        {
+          "id": "v11-pro-caching-1",
+          "type": "single",
+          "question_en": "A shared cache key omits tenant identity for tenant-specific records. What is the risk?",
+          "question_ar": "يحذف مفتاح كاش مشترك هوية المستأجر لسجلات خاصة به. ما الخطر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Data from one tenant may be served to another",
+              "ar": "قد تقدم بيانات مستأجر لآخر"
+            },
+            {
+              "id": "b",
+              "en": "The data becomes automatically encrypted",
+              "ar": "تصبح البيانات مشفرة تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "Every response is guaranteed fresher",
+              "ar": "تضمن حداثة كل استجابة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Cache isolation must preserve the same authorization boundaries as the origin.",
+          "explanation_ar": "يجب لعزل الكاش حفظ حدود التفويض نفسها للمصدر."
+        },
+        {
+          "id": "v11-pro-caching-2",
+          "type": "single",
+          "question_en": "A product price changes. What should a cache policy define?",
+          "question_ar": "يتغير سعر منتج. ماذا تحدد سياسة الكاش؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "That all clients ignore the change",
+              "ar": "أن كل العملاء يتجاهلون التغيير"
+            },
+            {
+              "id": "b",
+              "en": "How freshness and invalidation are handled",
+              "ar": "كيفية معالجة الحداثة والإبطال"
+            },
+            {
+              "id": "c",
+              "en": "That cached prices never expire",
+              "ar": "أن الأسعار المخزنة لا تنتهي"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Freshness requirements guide TTL and invalidation choices.",
+          "explanation_ar": "توجه متطلبات الحداثة خيارات مدة الصلاحية والإبطال."
+        }
+      ]
+    },
+    "queues": {
+      "topic_id": "queues",
+      "questions": [
+        {
+          "id": "v11-pro-queues-1",
+          "type": "single",
+          "question_en": "A worker commits a result and then loses its acknowledgment. What can happen?",
+          "question_ar": "يثبت عامل نتيجة ثم يفقد تأكيده. ماذا قد يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The broker necessarily rolls back the external database",
+              "ar": "يتراجع الوسيط حتمًا عن القاعدة الخارجية"
+            },
+            {
+              "id": "b",
+              "en": "The result is always deleted",
+              "ar": "تحذف النتيجة دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "The message may be delivered again; processing must handle replay",
+              "ar": "قد تسلم الرسالة ثانية؛ يجب أن تعالج المعالجة الإعادة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Broker acknowledgment and external side effects are distinct unless explicitly coordinated.",
+          "explanation_ar": "تأكيد الوسيط والآثار الخارجية منفصلان ما لم ينسقا صراحة."
+        },
+        {
+          "id": "v11-pro-queues-2",
+          "type": "single",
+          "question_en": "Why monitor oldest-message age as well as queue length?",
+          "question_ar": "لماذا نراقب عمر أقدم رسالة إضافة لطول الطابور؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A small backlog can still contain work delayed beyond its service objective",
+              "ar": "قد يحتوي تراكم صغير عملًا متأخرًا عن هدف الخدمة"
+            },
+            {
+              "id": "b",
+              "en": "Age proves every message is valid",
+              "ar": "يثبت العمر صلاحية كل رسالة"
+            },
+            {
+              "id": "c",
+              "en": "Queue length alone guarantees timely processing",
+              "ar": "يضمن الطول وحده المعالجة في الوقت"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Age indicates waiting time while length measures quantity.",
+          "explanation_ar": "يشير العمر لزمن الانتظار بينما يقيس الطول الكمية."
+        }
+      ]
     }
   }
 }
