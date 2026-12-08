@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "mobile",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "rn": {
       "topic_id": "rn",
@@ -184,6 +184,738 @@
           ],
           "explanation_en": "Diagnostic value does not justify collecting secrets.",
           "explanation_ar": "القيمة التشخيصية لا تبرر جمع الأسرار."
+        }
+      ]
+    },
+    "js-mob": {
+      "topic_id": "js-mob",
+      "questions": [
+        {
+          "id": "v10-mob-js-mob-1",
+          "type": "single",
+          "question_en": "Can a TypeScript assertion guarantee the shape of a remote JSON response?",
+          "question_ar": "هل يضمن تأكيد TypeScript بنية استجابة JSON بعيدة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, validate actual data at runtime",
+              "ar": "لا، تحقق من البيانات الفعلية وقت التشغيل"
+            },
+            {
+              "id": "b",
+              "en": "Yes, assertions transform all input data",
+              "ar": "نعم تحول التأكيدات كل المدخلات"
+            },
+            {
+              "id": "c",
+              "en": "Yes, in a release build",
+              "ar": "نعم في بناء الإصدار"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Static type assertions do not validate external payloads.",
+          "explanation_ar": "لا تتحقق تأكيدات الأنواع الساكنة من الحمولات الخارجية."
+        },
+        {
+          "id": "v10-mob-js-mob-2",
+          "type": "single",
+          "question_en": "Why avoid expensive synchronous calculations on the UI-related JavaScript thread?",
+          "question_ar": "لماذا نتجنب الحسابات المتزامنة المكلفة على خيط JavaScript المرتبط بالواجهة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "They remove all memory limits",
+              "ar": "تزيل كل حدود الذاكرة"
+            },
+            {
+              "id": "b",
+              "en": "They can delay interaction and updates",
+              "ar": "قد تؤخر التفاعل والتحديثات"
+            },
+            {
+              "id": "c",
+              "en": "They guarantee better frame rates",
+              "ar": "تضمن معدلات إطارات أفضل"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Long work competes with responsive UI updates.",
+          "explanation_ar": "ينافس العمل الطويل تحديثات الواجهة المستجيبة."
+        }
+      ]
+    },
+    "mobile-ux": {
+      "topic_id": "mobile-ux",
+      "questions": [
+        {
+          "id": "v10-mob-mobile-ux-1",
+          "type": "single",
+          "question_en": "Which feedback is best after an interrupted form submission?",
+          "question_ar": "أي تغذية راجعة أفضل بعد انقطاع إرسال نموذج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Clear the input silently",
+              "ar": "امسح المدخل بصمت"
+            },
+            {
+              "id": "b",
+              "en": "Always display confirmed success",
+              "ar": "اعرض نجاحًا مؤكدًا دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Preserve input and explain retry or pending state",
+              "ar": "احفظ المدخل واشرح إعادة المحاولة أو الانتظار"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Visible state and preserved input reduce user frustration and false confirmation.",
+          "explanation_ar": "تقلل الحالة المرئية وحفظ المدخل الإحباط والتأكيد الخاطئ."
+        },
+        {
+          "id": "v10-mob-mobile-ux-2",
+          "type": "single",
+          "question_en": "Why test with larger system font settings?",
+          "question_ar": "لماذا نختبر بإعدادات خط نظام أكبر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To detect clipping and inaccessible layouts",
+              "ar": "لكشف القص والتخطيطات غير الميسرة"
+            },
+            {
+              "id": "b",
+              "en": "To prove the API is secure",
+              "ar": "لإثبات أمان API"
+            },
+            {
+              "id": "c",
+              "en": "To disable screen readers",
+              "ar": "لتعطيل قارئات الشاشة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Responsive layouts must accommodate user text preferences.",
+          "explanation_ar": "يجب أن تستوعب التخطيطات تفضيلات النص."
+        }
+      ]
+    },
+    "platform": {
+      "topic_id": "platform",
+      "questions": [
+        {
+          "id": "v10-mob-platform-1",
+          "type": "single",
+          "question_en": "Does sharing a cross-platform codebase eliminate the need to test both platforms?",
+          "question_ar": "هل يلغي اشتراك الكود بين المنصات اختبار كلتيهما؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the icons match",
+              "ar": "نعم إذا تطابقت الأيقونات"
+            },
+            {
+              "id": "b",
+              "en": "No, platform APIs and lifecycle behavior can differ",
+              "ar": "لا، قد تختلف الواجهات ودورة الحياة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, rendering is identical on every device",
+              "ar": "نعم العرض متطابق بكل جهاز"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Native integration and platform conventions require representative testing.",
+          "explanation_ar": "يتطلب التكامل الأصلي وأعراف المنصات اختبارًا ممثلًا."
+        },
+        {
+          "id": "v10-mob-platform-2",
+          "type": "single",
+          "question_en": "A user denies a device permission. What should an app do?",
+          "question_ar": "يرفض مستخدم إذن جهاز. ماذا يفعل التطبيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Crash without explanation",
+              "ar": "انهَر بلا تفسير"
+            },
+            {
+              "id": "b",
+              "en": "Assume permission was granted",
+              "ar": "افترض منح الإذن"
+            },
+            {
+              "id": "c",
+              "en": "Explain affected functionality and provide a usable alternative when possible",
+              "ar": "اشرح الوظيفة المتأثرة وقدم بديلًا قابلًا للاستخدام إن أمكن"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Permission denial is a normal state that should be handled deliberately.",
+          "explanation_ar": "رفض الإذن حالة طبيعية ينبغي معالجتها عمدًا."
+        }
+      ]
+    },
+    "nav": {
+      "topic_id": "nav",
+      "questions": [
+        {
+          "id": "v10-mob-nav-1",
+          "type": "single",
+          "question_en": "Why test a deep link after a cold app start?",
+          "question_ar": "لماذا نختبر رابطًا عميقًا بعد بدء بارد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To ensure it does not depend on prior screen state",
+              "ar": "لضمان عدم اعتماده على حالة شاشة سابقة"
+            },
+            {
+              "id": "b",
+              "en": "To bypass authentication",
+              "ar": "لتجاوز المصادقة"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee all links are trusted",
+              "ar": "لضمان الثقة بكل الروابط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A cold start reveals missing initialization and navigation assumptions.",
+          "explanation_ar": "يكشف البدء البارد افتراضات التهيئة والتنقل الناقصة."
+        },
+        {
+          "id": "v10-mob-nav-2",
+          "type": "single",
+          "question_en": "Does hiding a screen from navigation protect its backend data?",
+          "question_ar": "هل يحمي إخفاء شاشة من التنقل بيانات الخلفية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the screen name is secret",
+              "ar": "نعم إذا كان اسم الشاشة سرًا"
+            },
+            {
+              "id": "b",
+              "en": "No, protected APIs still need authorization",
+              "ar": "لا، تظل الواجهات المحمية بحاجة لتفويض"
+            },
+            {
+              "id": "c",
+              "en": "Yes, clients cannot call hidden APIs",
+              "ar": "نعم لا يمكن للعملاء طلب الواجهات المخفية"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "UI navigation is not the trusted access-control boundary.",
+          "explanation_ar": "تنقل الواجهة ليس حد الصلاحيات الموثوق."
+        }
+      ]
+    },
+    "state-mob": {
+      "topic_id": "state-mob",
+      "questions": [
+        {
+          "id": "v10-mob-state-mob-1",
+          "type": "single",
+          "question_en": "Should a pending offline change appear as confirmed on all devices?",
+          "question_ar": "هل يظهر تعديل معلق دون اتصال كمؤكد على كل الأجهزة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, local state guarantees server state",
+              "ar": "نعم تضمن الحالة المحلية حالة الخادم"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if a spinner disappears",
+              "ar": "نعم إذا اختفى مؤشر التحميل"
+            },
+            {
+              "id": "c",
+              "en": "No, display its pending synchronization status",
+              "ar": "لا، اعرض حالة انتظار المزامنة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Local state and remote acknowledgment are distinct.",
+          "explanation_ar": "الحالة المحلية والتأكيد البعيد منفصلان."
+        },
+        {
+          "id": "v10-mob-state-mob-2",
+          "type": "single",
+          "question_en": "How can an older fetch result overwrite a newer screen incorrectly?",
+          "question_ar": "كيف قد تستبدل نتيجة جلب أقدم شاشة أحدث بصورة خاطئة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Responses may complete out of order without identity or cancellation checks",
+              "ar": "قد تكتمل الاستجابات خارج الترتيب دون فحص الهوية أو الإلغاء"
+            },
+            {
+              "id": "b",
+              "en": "Every request is completed in start order",
+              "ar": "يكتمل كل طلب بترتيب البدء"
+            },
+            {
+              "id": "c",
+              "en": "Server data never changes",
+              "ar": "لا تتغير بيانات الخادم"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Track current request identity and ignore obsolete responses.",
+          "explanation_ar": "تتبع هوية الطلب الحالي وتجاهل الاستجابات القديمة."
+        }
+      ]
+    },
+    "flutter": {
+      "topic_id": "flutter",
+      "questions": [
+        {
+          "id": "v10-mob-flutter-1",
+          "type": "single",
+          "question_en": "Why separate domain calculations from Flutter widget rendering?",
+          "question_ar": "لماذا نفصل حسابات المجال عن عرض widgets؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To eliminate all widget tests",
+              "ar": "لإلغاء كل اختبارات الواجهة"
+            },
+            {
+              "id": "b",
+              "en": "To test and reuse behavior without a UI",
+              "ar": "لاختبار السلوك وإعادة استخدامه دون واجهة"
+            },
+            {
+              "id": "c",
+              "en": "To make all state global",
+              "ar": "لجعل كل الحالة عامة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Pure domain logic supports focused deterministic tests.",
+          "explanation_ar": "يدعم منطق المجال الصرف اختبارات مركزة حتمية."
+        },
+        {
+          "id": "v10-mob-flutter-2",
+          "type": "single",
+          "question_en": "Does smooth animation in a desktop emulator prove smoothness on low-end phones?",
+          "question_ar": "هل تثبت الحركة السلسة بمحاكي مكتبي السلاسة بالهواتف الضعيفة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, all devices share identical GPU capacity",
+              "ar": "نعم كل الأجهزة لها سعة رسومية مطابقة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the emulator window is small",
+              "ar": "نعم إذا كانت نافذة المحاكي صغيرة"
+            },
+            {
+              "id": "c",
+              "en": "No, profile representative real devices and release builds",
+              "ar": "لا، قس أجهزة فعلية ممثلة وبناء إصدار"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Performance depends on device, build mode and workload.",
+          "explanation_ar": "يعتمد الأداء على الجهاز ووضع البناء والحمل."
+        }
+      ]
+    },
+    "push": {
+      "topic_id": "push",
+      "questions": [
+        {
+          "id": "v10-mob-push-1",
+          "type": "single",
+          "question_en": "Does receipt of a push notification prove an order has been paid?",
+          "question_ar": "هل يثبت استلام إشعار دفع طلب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, retrieve and verify authoritative payment state",
+              "ar": "لا، اجلب وتحقق من حالة الدفع المرجعية"
+            },
+            {
+              "id": "b",
+              "en": "Yes, all pushes are proof of payment",
+              "ar": "نعم كل الإشعارات دليل دفع"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the title says success",
+              "ar": "نعم إذا قال العنوان نجاح"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Notifications are hints and may be stale or duplicated.",
+          "explanation_ar": "الإشعارات إشارات وقد تكون قديمة أو مكررة."
+        },
+        {
+          "id": "v10-mob-push-2",
+          "type": "single",
+          "question_en": "What is a safer default for notification content on a locked device?",
+          "question_ar": "ما الافتراض الأكثر أمانًا لمحتوى إشعار على جهاز مقفل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Include reusable access credentials",
+              "ar": "أدرج بيانات اعتماد قابلة لإعادة الاستخدام"
+            },
+            {
+              "id": "b",
+              "en": "Minimize sensitive information and respect user preferences",
+              "ar": "قلل المعلومات الحساسة واحترم التفضيلات"
+            },
+            {
+              "id": "c",
+              "en": "Include full private records by default",
+              "ar": "أدرج السجلات الخاصة كاملة افتراضيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Notifications can be visible outside the authenticated app context.",
+          "explanation_ar": "قد تظهر الإشعارات خارج سياق التطبيق المصادق."
+        }
+      ]
+    },
+    "camera": {
+      "topic_id": "camera",
+      "questions": [
+        {
+          "id": "v10-mob-camera-1",
+          "type": "single",
+          "question_en": "When is requesting precise location appropriate?",
+          "question_ar": "متى يناسب طلب الموقع الدقيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "On every app launch regardless of function",
+              "ar": "عند كل تشغيل بغض النظر عن الوظيفة"
+            },
+            {
+              "id": "b",
+              "en": "Whenever analytics wants extra data",
+              "ar": "كلما أرادت التحليلات بيانات إضافية"
+            },
+            {
+              "id": "c",
+              "en": "When a disclosed feature genuinely requires it",
+              "ar": "عندما تحتاجه ميزة موضحة فعلًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Request scope should match the feature's actual need.",
+          "explanation_ar": "ينبغي أن يطابق نطاق الطلب حاجة الميزة الفعلية."
+        },
+        {
+          "id": "v10-mob-camera-2",
+          "type": "single",
+          "question_en": "Can client-side file extension validation alone protect an upload endpoint?",
+          "question_ar": "هل يحمي تحقق امتداد الملف في العميل نقطة الرفع وحده؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, validate authorization, size and allowed content on the server",
+              "ar": "لا، تحقق من التفويض والحجم والمحتوى بالخادم"
+            },
+            {
+              "id": "b",
+              "en": "Yes, extensions are always trustworthy",
+              "ar": "نعم الامتدادات موثوقة دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, when upload progress reaches 100%",
+              "ar": "نعم عند وصول تقدم الرفع إلى 100%"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Clients and file metadata are untrusted at the server boundary.",
+          "explanation_ar": "العملاء وبيانات الملفات غير موثوقين عند حد الخادم."
+        }
+      ]
+    },
+    "biometric": {
+      "topic_id": "biometric",
+      "questions": [
+        {
+          "id": "v10-mob-biometric-1",
+          "type": "single",
+          "question_en": "Should an app collect raw fingerprint images to implement ordinary biometric sign-in?",
+          "question_ar": "هل يجمع التطبيق صور بصمات خام لتنفيذ دخول حيوي اعتيادي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, send raw biometric data to analytics",
+              "ar": "نعم أرسل البيانات الحيوية الخام للتحليلات"
+            },
+            {
+              "id": "b",
+              "en": "No, use platform-managed biometric authentication",
+              "ar": "لا، استخدم المصادقة الحيوية التي تديرها المنصة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, store every fingerprint in logs",
+              "ar": "نعم خزّن كل بصمة بالسجلات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Platform APIs avoid unnecessary handling of raw biometric templates.",
+          "explanation_ar": "تجنب واجهات المنصة التعامل غير اللازم مع القوالب الحيوية الخام."
+        },
+        {
+          "id": "v10-mob-biometric-2",
+          "type": "single",
+          "question_en": "After local biometric confirmation, what still protects a server resource?",
+          "question_ar": "بعد تأكيد حيوي محلي ما الذي يحمي مورد الخادم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only a local animation",
+              "ar": "حركة محلية فقط"
+            },
+            {
+              "id": "b",
+              "en": "A hardcoded UI flag trusted by the API",
+              "ar": "علامة واجهة ثابتة تثق بها API"
+            },
+            {
+              "id": "c",
+              "en": "Server authentication and resource authorization",
+              "ar": "مصادقة الخادم وتفويض المورد"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Local user presence and server permissions are distinct controls.",
+          "explanation_ar": "حضور المستخدم المحلي وصلاحيات الخادم ضابطان منفصلان."
+        }
+      ]
+    },
+    "build-mob": {
+      "topic_id": "build-mob",
+      "questions": [
+        {
+          "id": "v10-mob-build-mob-1",
+          "type": "single",
+          "question_en": "Where should private app-signing keys be stored?",
+          "question_ar": "أين تحفظ مفاتيح توقيع التطبيق الخاصة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "In appropriately protected signing or secret storage",
+              "ar": "في تخزين توقيع أو أسرار محمي مناسب"
+            },
+            {
+              "id": "b",
+              "en": "In the public source repository",
+              "ar": "في المستودع العام"
+            },
+            {
+              "id": "c",
+              "en": "In screenshots shared with users",
+              "ar": "في لقطات شاشة للمستخدمين"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Signing credentials require restricted access and recovery planning.",
+          "explanation_ar": "تتطلب بيانات التوقيع وصولًا مقيدًا وخطة استعادة."
+        },
+        {
+          "id": "v10-mob-build-mob-2",
+          "type": "single",
+          "question_en": "Why test a release artifact separately from a development build?",
+          "question_ar": "لماذا نختبر حزمة الإصدار منفصلة عن بناء التطوير؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A release build cannot contain bugs",
+              "ar": "لا يمكن لبناء الإصدار احتواء أخطاء"
+            },
+            {
+              "id": "b",
+              "en": "Configuration, optimization and native integrations may differ",
+              "ar": "قد تختلف الإعدادات والتحسين والتكاملات الأصلية"
+            },
+            {
+              "id": "c",
+              "en": "Development and release are always identical",
+              "ar": "التطوير والإصدار متطابقان دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Release-specific defects may not appear in development mode.",
+          "explanation_ar": "قد لا تظهر عيوب الإصدار في وضع التطوير."
+        }
+      ]
+    },
+    "store": {
+      "topic_id": "store",
+      "questions": [
+        {
+          "id": "v10-mob-store-1",
+          "type": "single",
+          "question_en": "Does submitting an app for review guarantee acceptance?",
+          "question_ar": "هل يضمن إرسال تطبيق للمراجعة قبوله؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the screenshot looks polished",
+              "ar": "نعم إذا كانت اللقطة جميلة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, when the source is on GitHub",
+              "ar": "نعم عندما يكون المصدر في GitHub"
+            },
+            {
+              "id": "c",
+              "en": "No, review outcome depends on current requirements and the submitted app",
+              "ar": "لا، يعتمد على المتطلبات الحالية والتطبيق المرسل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Submission and acceptance are separate events.",
+          "explanation_ar": "الإرسال والقبول حدثان منفصلان."
+        },
+        {
+          "id": "v10-mob-store-2",
+          "type": "single",
+          "question_en": "What should privacy disclosures reflect?",
+          "question_ar": "ماذا تعكس إفصاحات الخصوصية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Actual app and SDK data collection and use",
+              "ar": "جمع البيانات واستخدامها الفعلي في التطبيق وحزم SDK"
+            },
+            {
+              "id": "b",
+              "en": "Only the visible screens",
+              "ar": "الشاشات الظاهرة فقط"
+            },
+            {
+              "id": "c",
+              "en": "A competitor's copied declaration",
+              "ar": "إقرارًا منسوخًا من منافس"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Disclosures must match actual behavior, including integrated SDKs.",
+          "explanation_ar": "يجب أن تطابق الإفصاحات السلوك الفعلي بما فيه حزم SDK."
+        }
+      ]
+    },
+    "ota": {
+      "topic_id": "ota",
+      "questions": [
+        {
+          "id": "v10-mob-ota-1",
+          "type": "single",
+          "question_en": "Can an OTA JavaScript update reliably add an absent native module to an installed binary?",
+          "question_ar": "هل يضيف تحديث OTA لـJavaScript وحدة أصلية غائبة للحزمة المثبتة بصورة موثوقة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the update is small",
+              "ar": "نعم إذا كان التحديث صغيرًا"
+            },
+            {
+              "id": "b",
+              "en": "No, compatible native code must already exist or a new binary is needed",
+              "ar": "لا، يجب وجود كود أصلي متوافق أو حزمة جديدة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, every native library is downloaded automatically",
+              "ar": "نعم تنزل كل مكتبة أصلية تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Runtime compatibility is a release constraint.",
+          "explanation_ar": "توافق التشغيل قيد إصدار."
+        },
+        {
+          "id": "v10-mob-ota-2",
+          "type": "single",
+          "question_en": "Why monitor errors by runtime and app version during staged updates?",
+          "question_ar": "لماذا نراقب الأخطاء حسب بيئة التشغيل وإصدار التطبيق في التحديث المرحلي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee every update succeeds",
+              "ar": "لضمان نجاح كل تحديث"
+            },
+            {
+              "id": "b",
+              "en": "To hide compatibility failures",
+              "ar": "لإخفاء إخفاقات التوافق"
+            },
+            {
+              "id": "c",
+              "en": "To detect affected cohorts and decide whether to halt rollout",
+              "ar": "لكشف الشرائح المتأثرة وتحديد إيقاف النشر"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Version-specific telemetry helps limit impact and investigate regressions.",
+          "explanation_ar": "تساعد قياسات الإصدار على الحد من الأثر وتحقيق الانحدارات."
         }
       ]
     }
