@@ -92,9 +92,9 @@ async function main(){
   await ev("document.querySelector('[data-preset=healthy]').click();document.getElementById('recentBad').value='501';document.getElementById('recentBad').dispatchEvent(new Event('input'))");
   assert.equal(await ev("document.getElementById('availability').textContent"),"—");
   assert.match(await ev("document.getElementById('validation').textContent"),/whole counts/);
-  await ev("document.querySelector('[data-preset=healthy]').click();document.querySelector('input[name=case-release][value=1]').click()");
+  await ev("document.querySelector('[data-preset=healthy]').click();document.querySelector('input[name=case-release][value=\"1\"]').click()");
   assert.equal(await ev("document.getElementById('feedback-release').dataset.result"),"correct");
-  await ev("document.querySelector('input[name=case-telemetry][value=0]').click()");
+  await ev("document.querySelector('input[name=case-telemetry][value=\"0\"]').click()");
   assert.equal(await ev("document.getElementById('feedback-telemetry').dataset.result"),"review");
   await ev("document.getElementById('checkAccess').click()");
   assert.match(await ev("document.getElementById('accessResult').textContent"),/Missing permissions/);
