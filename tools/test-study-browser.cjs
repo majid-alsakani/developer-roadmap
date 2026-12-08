@@ -45,9 +45,9 @@ async function main(){
   assert.equal(await ev("document.querySelectorAll('.day-card').length"),0);
   await ev("document.getElementById('track').value='frontend';document.getElementById('track').dispatchEvent(new Event('change'))");await until(()=>ev("document.querySelectorAll('.day-card').length===3"));
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
-  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"16.8%");
-  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/69 \/ 410/);
-  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/138/);
+  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"31.5%");
+  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/129 \/ 410/);
+  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/258/);
   assert.match(await ev("document.getElementById('curriculumPython').textContent"),/19 \/ 19/);
   await call("Page.navigate",{url:base+"/roadmap.html?r=python"});await until(()=>ev("document.querySelectorAll('.node').length===19"));
   assert(await ev("document.getElementById('trackLab').href.endsWith('/python-lab.html')"));
@@ -57,6 +57,22 @@ async function main(){
   assert(await ev("fetch('./labs/python/python_practice.py').then(r=>r.ok)"));
   assert(await ev("fetch('./labs/python/python_reference.py').then(r=>r.ok)"));
   console.log("V7 browser checks passed: curriculum coverage, Python roadmap, download links, mobile layout.");
+  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.getElementById('curriculumFrontend')?.textContent.includes('34 / 34')"));
+  assert.match(await ev("document.getElementById('curriculumFullstack').textContent"),/17 \/ 17/);
+  await call("Page.navigate",{url:base+"/roadmap.html?r=backend"});await until(()=>ev("document.querySelectorAll('.node').length===82"));
+  assert(await ev("!document.getElementById('trackAcademy').hidden&&document.getElementById('trackAcademy').href.endsWith('academy.html#sql')"));
+  await call("Page.navigate",{url:base+"/academy.html"});await until(()=>ev("document.querySelectorAll('#caseList article').length===3"));
+  assert.equal(await ev("document.getElementById('avg').textContent"),"10");assert.equal(await ev("document.getElementById('peakResult').textContent"),"50");
+  assert.equal(await ev("document.getElementById('instances').textContent"),"1");
+  await ev("document.getElementById('catalog').click()");assert.equal(await ev("document.getElementById('peakResult').textContent"),"400");
+  assert.equal(await ev("document.getElementById('instances').textContent"),"3");
+  await ev("document.getElementById('requests').value='0';document.getElementById('requests').dispatchEvent(new Event('input'))");
+  assert.equal(await ev("document.getElementById('instances').textContent"),"—");assert.match(await ev("document.getElementById('error').textContent"),/whole numbers/);
+  await ev("document.getElementById('orders').click();document.getElementById('lang').click()");
+  assert.equal(await ev("document.documentElement.dir"),"rtl");assert.match(await ev("document.getElementById('sqlTitle').textContent"),/المعاملات/);
+  assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Academy mobile overflow");
+  assert(await ev("fetch('./labs/sql/sql_practice.py').then(r=>r.ok)"));assert(await ev("fetch('./labs/sql/sql_reference.py').then(r=>r.ok)"));
+  console.log("V8 browser checks passed: curriculum, capacity math, invalid input, bilingual RTL, downloads and mobile layout.");
   console.log("Study browser smoke passed: priority review, stable per-track plan, real quiz attempt, topic deep link, mobile width and persistence.");
  }finally{if(ws)ws.close();child.kill();await delay(300);}
 }
