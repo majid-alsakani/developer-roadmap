@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "frontend",
-  "updated_at": "2026-08-25",
+  "updated_at": "2026-12-08",
   "topics": {
     "http": {
       "topic_id": "http",
@@ -62,6 +62,128 @@
           ],
           "explanation_en": "404 indicates that the requested resource could not be found.",
           "explanation_ar": "تشير 404 إلى عدم العثور على المورد المطلوب."
+        }
+      ]
+    },
+    "async": {
+      "topic_id": "async",
+      "questions": [
+        {
+          "id": "frontend-async-v3-1",
+          "type": "single",
+          "question_en": "After synchronous code ends, which normally runs first?",
+          "question_ar": "بعد انتهاء الكود المتزامن، أيهما يعمل عادة أولًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Queued zero-delay timer",
+              "ar": "مؤقت صفري في الطابور"
+            },
+            {
+              "id": "b",
+              "en": "Both simultaneously",
+              "ar": "كلاهما في الوقت نفسه"
+            },
+            {
+              "id": "c",
+              "en": "Resolved promise callback",
+              "ar": "رد نداء وعد محقق"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Microtasks drain before the next task.",
+          "explanation_ar": "تُفرغ المهام الدقيقة قبل المهمة التالية."
+        },
+        {
+          "id": "frontend-async-v3-2",
+          "type": "single",
+          "question_en": "One input rejects in Promise.all. What happens?",
+          "question_ar": "رُفض أحد مدخلات Promise.all. ماذا يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The combined promise rejects",
+              "ar": "يُرفض الوعد المجمع"
+            },
+            {
+              "id": "b",
+              "en": "All other operations abort",
+              "ar": "تُلغى باقي العمليات"
+            },
+            {
+              "id": "c",
+              "en": "Partial results always return",
+              "ar": "تعاد نتائج جزئية دائمًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Promise.all rejects but does not cancel other operations.",
+          "explanation_ar": "يرفض Promise.all لكنه لا يلغي العمليات الأخرى."
+        }
+      ]
+    },
+    "a11y": {
+      "topic_id": "a11y",
+      "questions": [
+        {
+          "id": "frontend-a11y-v3-1",
+          "type": "single",
+          "question_en": "What is a good default for an ordinary clickable action?",
+          "question_ar": "ما الخيار الافتراضي الجيد لإجراء عادي قابل للنقر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Styled span only",
+              "ar": "عنصر span منسق فقط"
+            },
+            {
+              "id": "b",
+              "en": "Native button with accessible name",
+              "ar": "زر أصلي باسم ميسر"
+            },
+            {
+              "id": "c",
+              "en": "Unlabeled clickable image",
+              "ar": "صورة قابلة للنقر بلا تسمية"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Native buttons provide keyboard and semantic behavior.",
+          "explanation_ar": "توفر الأزرار الأصلية سلوك لوحة المفاتيح والدلالة."
+        },
+        {
+          "id": "frontend-a11y-v3-2",
+          "type": "single",
+          "question_en": "Why not replace a form label with placeholder text?",
+          "question_ar": "لماذا لا نستبدل تسمية الحقل بالنص النائب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It always exposes passwords",
+              "ar": "يكشف كلمات المرور دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "It prevents submission",
+              "ar": "يمنع الإرسال"
+            },
+            {
+              "id": "c",
+              "en": "It can disappear and may not give a reliable accessible name",
+              "ar": "قد يختفي ولا يعطي اسمًا ميسرًا موثوقًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Persistent associated labels aid understanding and assistive technology.",
+          "explanation_ar": "تدعم التسميات المرتبطة الدائمة الفهم والتقنيات المساعدة."
         }
       ]
     }
