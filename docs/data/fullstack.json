@@ -67,9 +67,14 @@
           "en": "PostgreSQL & RLS",
           "ar": "قواعد البيانات والصلاحيات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Row-level security constrains access per row; test policies with different identities and operations.\n\nPractice: Use two test users and verify each reads only their own records.",
+          "note_ar": "يقيّد أمان مستوى الصف الوصول لكل صف؛ اختبر السياسات بهويات وعمليات مختلفة.\n\nتطبيق: استخدم مستخدمين للاختبار وتحقق أن كلًا يقرأ سجلاته فقط.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "auth-fs",
@@ -151,9 +156,14 @@
           "en": "Testing pyramid",
           "ar": "هرم الاختبارات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Combine fast focused tests with targeted integration and critical end-to-end journeys.\n\nPractice: Test validation in isolation, persistence with a test database and one user journey end to end.",
+          "note_ar": "اجمع اختبارات مركزة سريعة مع اختبارات تكامل ورحلات شاملة حرجة.\n\nتطبيق: اختبر التحقق منفصلًا والحفظ بقاعدة اختبار ورحلة مستخدم شاملة.",
+          "resources": [
+            {
+              "url": "https://playwright.dev/docs/intro",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "ci-fs",
