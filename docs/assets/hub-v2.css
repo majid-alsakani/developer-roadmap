@@ -78,3 +78,6 @@ html[dir="rtl"] .hub-v2 .card-link span{transform:scaleX(-1)}
 /* Five learning destinations: avoid cramped cards on smaller laptops. */
 @media(min-width:901px) and (max-width:1199px){.hub-v2 .hub-modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1200px){.hub-v2 .hub-modules{grid-template-columns:repeat(5,minmax(0,1fr))}.hub-v2 .hub-module{padding:12px;gap:7px}.hub-v2 .hub-module .module-icon{display:none}}
+
+/* Six learning destinations: balanced three-column grid. */
+@media(min-width:901px){.hub-v2 .hub-modules{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-v2 .hub-module{padding:19px;gap:12px}.hub-v2 .hub-module .module-icon{display:grid}}
