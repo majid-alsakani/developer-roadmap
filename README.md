@@ -321,3 +321,8 @@ docs/
 [Open the browser coding lab](https://majid-alsakani.github.io/developer-roadmap/lab.html) — 8 JavaScript exercises with 42 public test cases, bilingual instructions, local draft storage and practice record export. The runner uses a worker in an opaque-origin sandboxed iframe, a deadline, and network restrictions. No backend is required. Run only code you wrote yourself; local results are practice evidence, not a verified credential. Python and other language runtimes are not included.
 
 Run `node --test tools/test-lab.cjs` for catalog and evaluator regression tests.
+
+
+### Career Center v5 / مركز التطوير المهني
+
+[Open Career Center](https://majid-alsakani.github.io/developer-roadmap/career.html). Explore 20 existing applied projects (80 shared milestones) across ten tracks, 20 bilingual interview scenarios with 60 self-review criteria, and local portfolio evidence. The dashboard reads actual local progress, available topic quizzes and coding-lab results; it never estimates employability or certifies skills. Project milestone state is shared with roadmap pages. Public HTTPS evidence links and descriptions are saved locally and exported only on request. No evidence URL is automatically visited or verified. Review exports before sharing and do not store secrets or customer data. No dedicated account or server is required for this local workflow.
