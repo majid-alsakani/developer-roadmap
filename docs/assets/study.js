@@ -16,8 +16,9 @@ const progress=()=>read("rm_progress_"+track),results=()=>C.quizEvidence(read("r
 const roadmapUrl=id=>"./roadmap.html?r="+encodeURIComponent(track)+(id?"&topic="+encodeURIComponent(id):"");
 const taskUrl=t=>t.kind==="lab"?"./lab.html?lab="+encodeURIComponent(t.id):roadmapUrl(t.id);
 function buttonLink(text,href){const a=el("a",text,"button");a.href=href;return a}
+Object.assign(T.ar,{workspaceLink:"مساحة التعلّم"});Object.assign(T.en,{workspaceLink:"Learning workspace"});
 function shell(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.documentElement.dataset.theme=theme;
-for(const id of ["skip","brand","home","lab","career","eyebrow","title","intro","trackLabel","roadmap","retry","configKicker","configTitle","configDesc","daysLabel","minutesLabel","budgetLabel","generate","reviewKicker","reviewTitle","scheduleNav","reviewNote","scheduleKicker","scheduleTitle","methodTitle","method"])$(id).textContent=t(id);
+for(const id of ["workspaceLink","skip","brand","home","lab","career","eyebrow","title","intro","trackLabel","roadmap","retry","configKicker","configTitle","configDesc","daysLabel","minutesLabel","budgetLabel","generate","reviewKicker","reviewTitle","scheduleNav","reviewNote","scheduleKicker","scheduleTitle","methodTitle","method"])$(id).textContent=t(id);
 $("lang").textContent=lang==="ar"?"English":"العربية";$("theme").textContent=theme==="dark"?"☀":"☾";$("theme").setAttribute("aria-label",t(theme==="dark"?"themeLight":"themeDark"));
 if(catalog.length){$("track").replaceChildren(...catalog.map(i=>{const o=el("option",i[lang]);o.value=i.slug;return o}));$("track").value=track;$("track").disabled=false;}
 $("roadmap").href=track?roadmapUrl():"./index.html";$("loadStatus").textContent=mode==="ready"?"":t(mode);$("retry").hidden=mode!=="error";$("content").hidden=mode!=="ready";$("saveStatus").textContent=saveMessage?t(saveMessage):"";budget();}
