@@ -674,6 +674,433 @@
           "explanation_ar": "تعرف GET كطريقة استرجاع آمنة."
         }
       ]
+    },
+    "backend-openapi": {
+      "topic_id": "backend-openapi",
+      "questions": [
+        {
+          "id": "v8-be-backend-openapi-1",
+          "type": "single",
+          "question_en": "What makes a machine-readable API contract useful?",
+          "question_ar": "ما فائدة عقد API قابل للقراءة آليًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Generating documentation and validating agreed request and response shapes",
+              "ar": "توليد التوثيق والتحقق من أشكال الطلب والاستجابة المتفق عليها"
+            },
+            {
+              "id": "b",
+              "en": "Automatically securing every endpoint without code",
+              "ar": "تأمين كل نقطة نهاية تلقائيًا دون كود"
+            },
+            {
+              "id": "c",
+              "en": "Guaranteeing every server has zero downtime",
+              "ar": "ضمان عدم توقف أي خادم"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A contract supports integration but requires implementation and enforcement.",
+          "explanation_ar": "يدعم العقد التكامل لكنه يتطلب تنفيذًا وفرضًا."
+        },
+        {
+          "id": "v8-be-backend-openapi-2",
+          "type": "single",
+          "question_en": "A response removes a field documented as required. What risk arises?",
+          "question_ar": "حذفت استجابة حقلًا موثقًا كمطلوب. ما الخطر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Removing any field is always backward compatible",
+              "ar": "إزالة أي حقل متوافقة دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "Existing clients may break due to a contract change",
+              "ar": "قد تتعطل الجهات المستهلكة بسبب تغير العقد"
+            },
+            {
+              "id": "c",
+              "en": "All existing clients automatically infer the replacement",
+              "ar": "تستنتج كل الجهات البديل تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Required fields are part of the interface relied upon by clients.",
+          "explanation_ar": "الحقول المطلوبة جزء من الواجهة التي تعتمد عليها الجهات المستهلكة."
+        }
+      ]
+    },
+    "backend-authn": {
+      "topic_id": "backend-authn",
+      "questions": [
+        {
+          "id": "v8-be-backend-authn-1",
+          "type": "single",
+          "question_en": "What distinguishes authentication from authorization?",
+          "question_ar": "ما الفرق بين المصادقة والتفويض؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Both only check password length",
+              "ar": "كلاهما يفحص طول كلمة المرور فقط"
+            },
+            {
+              "id": "b",
+              "en": "Authentication always grants administrator privileges",
+              "ar": "تمنح المصادقة صلاحيات المدير دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Authentication establishes identity; authorization checks permissions",
+              "ar": "تحدد المصادقة الهوية ويتحقق التفويض من الصلاحيات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A valid identity is a prerequisite, not blanket permission.",
+          "explanation_ar": "الهوية الصالحة شرط مسبق لا إذن شامل."
+        },
+        {
+          "id": "v8-be-backend-authn-2",
+          "type": "single",
+          "question_en": "Why rate-limit failed login attempts?",
+          "question_ar": "لماذا نحد معدل محاولات الدخول الفاشلة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To reduce automated guessing while managing legitimate-user impact",
+              "ar": "للحد من التخمين الآلي مع إدارة الأثر على المستخدمين"
+            },
+            {
+              "id": "b",
+              "en": "To store passwords in plaintext",
+              "ar": "لتخزين كلمات المرور كنص صريح"
+            },
+            {
+              "id": "c",
+              "en": "To eliminate all account recovery needs",
+              "ar": "لإلغاء استعادة الحساب"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Rate limits reduce abuse opportunities but require thoughtful recovery and monitoring.",
+          "explanation_ar": "تقلل الحدود فرص الإساءة وتتطلب تعافيًا ومراقبة مدروسين."
+        }
+      ]
+    },
+    "backend-oauth": {
+      "topic_id": "backend-oauth",
+      "questions": [
+        {
+          "id": "v8-be-backend-oauth-1",
+          "type": "single",
+          "question_en": "What does OpenID Connect add on top of OAuth 2.0?",
+          "question_ar": "ماذا يضيف OpenID Connect فوق OAuth 2.0؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Unlimited access to every API resource",
+              "ar": "وصول غير محدود لكل مورد API"
+            },
+            {
+              "id": "b",
+              "en": "A standardized identity layer for authentication",
+              "ar": "طبقة هوية معيارية للمصادقة"
+            },
+            {
+              "id": "c",
+              "en": "A relational database engine",
+              "ar": "محرك قاعدة بيانات علائقية"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "OAuth focuses on delegated authorization; OIDC standardizes identity information.",
+          "explanation_ar": "يركز OAuth على التفويض المفوض ويعيّر OIDC معلومات الهوية."
+        },
+        {
+          "id": "v8-be-backend-oauth-2",
+          "type": "single",
+          "question_en": "Should an API accept a token issued for an unrelated audience merely because its signature is valid?",
+          "question_ar": "هل تقبل API رمزًا صادرًا لجمهور غير مرتبط لمجرد صحة توقيعه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, a valid signature grants universal access",
+              "ar": "نعم التوقيع الصالح يمنح وصولًا عالميًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the token is short",
+              "ar": "نعم إذا كان الرمز قصيرًا"
+            },
+            {
+              "id": "c",
+              "en": "No, verify the token is intended for that API",
+              "ar": "لا، تحقق أن الرمز مخصص لتلك API"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Audience validation helps prevent token reuse across unintended services.",
+          "explanation_ar": "يساعد فحص الجمهور على منع إعادة استخدام الرمز لخدمات غير مقصودة."
+        }
+      ]
+    },
+    "backend-hashing": {
+      "topic_id": "backend-hashing",
+      "questions": [
+        {
+          "id": "v8-be-backend-hashing-1",
+          "type": "single",
+          "question_en": "Why is unsalted SHA-256 alone a poor default for password storage?",
+          "question_ar": "لماذا لا تعد SHA-256 وحدها دون ملح افتراضًا مناسبًا لتخزين كلمات المرور؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It is fast and permits efficient repeated guessing and precomputation",
+              "ar": "هي سريعة وتتيح التخمين المتكرر والحساب المسبق بكفاءة"
+            },
+            {
+              "id": "b",
+              "en": "It cannot represent any password",
+              "ar": "لا تستطيع تمثيل أي كلمة مرور"
+            },
+            {
+              "id": "c",
+              "en": "It always encrypts with a reversible key",
+              "ar": "تشفر دائمًا بمفتاح قابل للعكس"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Dedicated password hashing adds salts and a configurable computational cost.",
+          "explanation_ar": "تضيف تجزئة كلمات المرور المخصصة أملاحًا وكلفة حسابية قابلة للضبط."
+        },
+        {
+          "id": "v8-be-backend-hashing-2",
+          "type": "single",
+          "question_en": "What does using a unique salt per password hash achieve?",
+          "question_ar": "ماذا يحقق استخدام ملح فريد لكل تجزئة كلمة مرور؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It makes the password recoverable from the hash",
+              "ar": "يجعل كلمة المرور قابلة للاستعادة من التجزئة"
+            },
+            {
+              "id": "b",
+              "en": "Identical passwords need not produce identical stored hashes",
+              "ar": "لا يلزم أن تنتج الكلمات المتطابقة تجزئات مخزنة متطابقة"
+            },
+            {
+              "id": "c",
+              "en": "It removes all need for a work factor",
+              "ar": "يلغي الحاجة لمعامل كلفة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A salt diversifies hashes and reduces usefulness of shared precomputed tables.",
+          "explanation_ar": "ينوع الملح التجزئات ويقلل فائدة الجداول المحسوبة مسبقًا."
+        }
+      ]
+    },
+    "backend-kafka": {
+      "topic_id": "backend-kafka",
+      "questions": [
+        {
+          "id": "v8-be-backend-kafka-1",
+          "type": "single",
+          "question_en": "What must a consumer expect with at-least-once delivery?",
+          "question_ar": "ماذا يتوقع المستهلك مع التسليم مرة واحدة على الأقل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Exactly one physical delivery in all failures",
+              "ar": "تسليم مادي واحد في كل الإخفاقات"
+            },
+            {
+              "id": "b",
+              "en": "Guaranteed ordering across every partition",
+              "ar": "ترتيب مضمون عبر كل الأقسام"
+            },
+            {
+              "id": "c",
+              "en": "Possible repeated delivery of a logical message",
+              "ar": "احتمال تسليم الرسالة المنطقية مرارًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A retry after uncertain acknowledgment can repeat a message.",
+          "explanation_ar": "قد تكرر المحاولة بعد تأكيد غير مؤكد الرسالة."
+        },
+        {
+          "id": "v8-be-backend-kafka-2",
+          "type": "single",
+          "question_en": "Why store an event ID with a business effect in a durable transaction?",
+          "question_ar": "لماذا نخزن معرف الحدث مع أثر العمل بمعاملة دائمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To detect replay and avoid duplicate effects consistently",
+              "ar": "لكشف الإعادة وتجنب الآثار المكررة باتساق"
+            },
+            {
+              "id": "b",
+              "en": "To disable all consumer restarts",
+              "ar": "لتعطيل إعادة تشغيل المستهلك"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee no messages ever arrive late",
+              "ar": "لضمان عدم تأخر أي رسالة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Durably coupling processing evidence and effects reduces replay-related duplication.",
+          "explanation_ar": "يقلل الربط الدائم بين دليل المعالجة والأثر التكرار المرتبط بالإعادة."
+        }
+      ]
+    },
+    "backend-circuit": {
+      "topic_id": "backend-circuit",
+      "questions": [
+        {
+          "id": "v8-be-backend-circuit-1",
+          "type": "single",
+          "question_en": "What should an open circuit typically do?",
+          "question_ar": "ماذا يفعل قاطع مفتوح عادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Mark every request as successful",
+              "ar": "يعتبر كل طلب ناجحًا"
+            },
+            {
+              "id": "b",
+              "en": "Fail fast or use a safe fallback without normal dependency calls",
+              "ar": "يفشل سريعًا أو يستخدم بديلًا آمنًا دون الاستدعاءات المعتادة"
+            },
+            {
+              "id": "c",
+              "en": "Send unlimited retries to the failing dependency",
+              "ar": "يرسل محاولات بلا حد للاعتماد الفاشل"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "An open circuit reduces pressure on a failing downstream service.",
+          "explanation_ar": "يقلل القاطع المفتوح الضغط على الخدمة اللاحقة الفاشلة."
+        },
+        {
+          "id": "v8-be-backend-circuit-2",
+          "type": "single",
+          "question_en": "Why bound a work queue when arrivals exceed processing capacity?",
+          "question_ar": "لماذا نحد طابور العمل عندما تتجاوز الطلبات سعة المعالجة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee every request can be served immediately",
+              "ar": "لضمان خدمة كل طلب فورًا"
+            },
+            {
+              "id": "b",
+              "en": "To make processing capacity infinite",
+              "ar": "لجعل سعة المعالجة لا نهائية"
+            },
+            {
+              "id": "c",
+              "en": "To prevent unbounded memory and latency growth",
+              "ar": "لمنع نمو الذاكرة والزمن بلا حدود"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Backpressure makes overload explicit rather than hiding it in a growing backlog.",
+          "explanation_ar": "يجعل ضغط الرجوع الحمل الزائد صريحًا بدل إخفائه بطابور متنامٍ."
+        }
+      ]
+    },
+    "backend-system-design": {
+      "topic_id": "backend-system-design",
+      "questions": [
+        {
+          "id": "v8-be-backend-system-design-1",
+          "type": "single",
+          "question_en": "At 864,000 requests per day evenly averaged, what is average requests per second?",
+          "question_ar": "مع 864000 طلب يوميًا كمعدل متساوٍ، كم متوسط الطلبات في الثانية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "10",
+              "ar": "10"
+            },
+            {
+              "id": "b",
+              "en": "100",
+              "ar": "100"
+            },
+            {
+              "id": "c",
+              "en": "864",
+              "ar": "864"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "There are 86,400 seconds in a day; 864,000 / 86,400 = 10.",
+          "explanation_ar": "يوجد 86400 ثانية في اليوم؛ 864000 ÷ 86400 = 10."
+        },
+        {
+          "id": "v8-be-backend-system-design-2",
+          "type": "single",
+          "question_en": "If each service instance safely handles 100 requests per second and peak is 250, what is the minimum number before redundancy headroom?",
+          "question_ar": "إذا عالجت كل نسخة 100 طلب في الثانية بأمان والذروة 250، ما الحد الأدنى قبل هامش التكرار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "1 instance",
+              "ar": "نسخة واحدة"
+            },
+            {
+              "id": "b",
+              "en": "3 instances",
+              "ar": "3 نسخ"
+            },
+            {
+              "id": "c",
+              "en": "2 instances",
+              "ar": "نسختان"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Round 250 / 100 up to 3; real deployment must account for failures and overhead.",
+          "explanation_ar": "قرّب 250 ÷ 100 للأعلى إلى 3؛ ويراعي النشر الحقيقي الفشل والكلفة."
+        }
+      ]
     }
   }
 }
