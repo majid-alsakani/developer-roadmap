@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>من التضمينات إلى الوكلاء الآمنين | Embeddings, RAG, Evals & Tool Calling — ماجد السكني</title>
+<meta name="description" content="درس عملي بالعربية والإنجليزية لبناء مساعد معرفة: embeddings، واسترجاع RAG قابل للاستشهاد، وتقييم LLM، واستدعاء الأدوات بأمان.">
+<meta name="author" content="Majid Al-Sakani — ماجد السكني">
+<link rel="canonical" href="https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html">
+<link rel="icon" href="../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:title" content="من التضمينات إلى الوكلاء الآمنين — ماجد السكني">
+<meta property="og:description" content="ابنِ مساعد معرفة مع RAG وتقييم قابل للتكرار واستدعاء أدوات مضبوط الصلاحيات.">
+<meta property="og:url" content="https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html">
+<meta property="og:image" content="https://majid-alsakani.github.io/developer-roadmap/assets/img/learn-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://majid-alsakani.github.io/developer-roadmap/assets/img/learn-og.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:#0b1224;color:#e6edf7;line-height:1.85}a{color:#5eead4}.w{max-width:940px;margin:auto;padding:24px}header{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:1px solid #1e2a4a;padding-bottom:12px}.card{background:#111a33;border:1px solid #1e2a4a;border-radius:14px;padding:18px;margin:16px 0}h1{color:#fbbf24;line-height:1.4}h2{color:#5eead4}h3{margin-bottom:6px}pre{background:#060b18;padding:14px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;color:#d8e5f7}.en{direction:ltr;text-align:left;color:#b8c4d9}.tag{display:inline-block;background:#1e2a4a;border-radius:20px;padding:2px 10px;margin:3px;font-size:13px}.callout{border-right:4px solid #fbbf24;padding:10px 14px;background:#101a31}.q button{background:#1e2a4a;color:#e6edf7;border:0;border-radius:8px;padding:10px 12px;margin:5px 0;cursor:pointer;font:inherit;text-align:start;width:100%}.q button:disabled{cursor:default}.q .ok{background:#166534;color:#fff}.q .bad{background:#991b1b;color:#fff}.feedback{color:#a7f3d0}.small{font-size:14px;color:#b8c4d9}footer{margin-top:32px;color:#8091b3;font-size:14px;border-top:1px solid #1e2a4a;padding-top:18px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"من التضمينات إلى الوكلاء الآمنين","alternateName":"From embeddings to safer agents: RAG, evals and tool calling","description":"درس تطبيقي ثنائي اللغة يغطي embeddings وRAG وتقييم تطبيقات LLM واستدعاء الأدوات","inLanguage":["ar","en"],"timeRequired":"PT35M","educationalLevel":"intermediate","keywords":"embeddings, RAG, vector search, LLM evaluation, function calling, AI agents","author":{"@type":"Person","name":"Majid Al-Sakani","alternateName":"ماجد السكني","url":"https://github.com/majid-alsakani"},"url":"https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html"}
+</script>
+</head>
+<body><div class="w">
+<header><a href="../index.html"><b>Developer Roadmaps — ماجد السكني</b></a><nav><a href="../learn.html">مركز التعلّم</a> · <a href="../games.html">الألعاب</a> · <a href="../roadmap.html?r=ai-engineer">مسار AI Engineer</a></nav></header>
+<h1>من التضمينات إلى الوكلاء الآمنين</h1>
+<p class="en"><b>From embeddings to safer agents: RAG, evaluation and tool calling</b></p>
+<p>ابنِ تصورًا عمليًا لمساعد يجيب من مجموعة وثائق: حوّل النصوص إلى تضمينات، استرجع الأدلة المناسبة، ولّد إجابة مرتبطة بمصادرها، ثم اختبرها وأضف أدوات محدودة الصلاحيات.</p>
+<p class="en">Build a practical mental model for a document assistant: embed text, retrieve relevant evidence, generate a cited answer, evaluate it, and add tools with bounded permissions.</p>
+<p><span class="tag">AI Engineer</span><span class="tag">Intermediate</span><span class="tag">⏱ 35 minutes</span><span class="tag">Python · PostgreSQL · LLMs</span></p>
+<div class="card"><h2>ما الذي ستبنيه؟</h2><p>في نهاية الدرس، تستطيع رسم خط معالجة RAG، وشرح الفرق بين embedding ونتيجة البحث، ووضع مجموعة اختبارات صغيرة، وشرح لماذا النموذج لا ينفذ الأداة بنفسه.</p><p class="en">By the end, you can sketch a RAG pipeline, distinguish an embedding from a search result, design a small evaluation set, and explain why the model does not execute a tool by itself.</p><p class="small">المتطلبات: أساسيات Python وواجهات API وSQL. أمثلة مزود النماذج توضيحية؛ لا تضع مفاتيح API داخل المتصفح أو المستودع.</p><p class="en small">Prerequisites: basic Python, APIs and SQL. Provider examples are illustrative; never put API keys in browser code or source control.</p></div>
+
+<section class="card" id="embeddings"><h2>1. التضمينات: تمثيل دلالي لا قاعدة حقائق</h2>
+<p>التضمين <span class="en">(embedding)</span> متجه أرقام يمثّل نصًا بطريقة تجعل المسافة بين المتجهات إشارة إلى تشابهها في فضاء النموذج. يُستخدم للبحث الدلالي والتجميع والتوصية. لكنه لا يخبرك إن كانت المعلومة صحيحة، ولا يحفظ النص حرفيًا؛ إنه تمثيل يساعد على ترتيب المرشحين.</p>
+<p class="en">An embedding is a numeric vector that represents text so distances between vectors can signal relatedness. It can help with semantic search, clustering and recommendations. It does not prove that a statement is true or preserve the original wording.</p>
+<p>قبل التضمين، نظّف النص وقسّمه إلى مقاطع تحمل معرّف الوثيقة والعنوان والرابط وتاريخ التحديث والصلاحيات. استخدم النموذج نفسه للاستعلامات والوثائق، وثبّت عدد الأبعاد. إذا غيّرت نموذج التضمين، أعد بناء المتجهات أو افصلها بإصدار واضح.</p>
+<p class="en">Before embedding, normalize and chunk text while preserving document id, title, URL, update time and access rules. Use a compatible embedding model for documents and queries, and keep dimensions consistent. When changing models, re-embed or version the vectors explicitly.</p>
+<h3>مثال: إنتاج تضمين في الخادم</h3>
+<pre><code>from openai import OpenAI
+
+client = OpenAI()  # reads OPENAI_API_KEY from the server environment
+response = client.embeddings.create(
+    model="text-embedding-3-small",
+    input=["سياسة الإرجاع: يمكن إعادة المنتج خلال 30 يومًا."],
+)
+vector = response.data[0].embedding
+print(len(vector))  # store the model name and dimension with the vector</code></pre>
+<p class="small">عند استخدام مزود آخر، اتبع مواصفات نموذجه. للبحث العربي والإنجليزي، اختبر الاستعلامات باللغتين على بياناتك بدل افتراض جودة متعددة اللغات.</p>
+<p class="en small">With another provider, follow its model contract. For Arabic and English search, test both languages on your own corpus instead of assuming cross-lingual quality.</p>
+<a href="https://developers.openai.com/api/docs/guides/embeddings">التوثيق الرسمي للتضمينات</a>
+</section>
+
+<section class="card" id="rag"><h2>2. RAG: استرجع الدليل قبل صياغة الإجابة</h2>
+<p>يتكون RAG عادة من مسارين. في الفهرسة: استخراج النص، تقسيمه، حفظ بياناته الوصفية، ثم إنشاء التضمينات وتخزينها. وفي وقت السؤال: تضمين السؤال، استرجاع أفضل المقاطع، تطبيق مرشحات الصلاحيات، ثم إرسال المقاطع إلى النموذج ليجيب مع إحالات. أضف البحث النصي أو إعادة الترتيب إذا أثبت التقييم أن الاسترجاع الأولي لا يكفي.</p>
+<p class="en">RAG usually has two paths. Indexing extracts text, chunks it, preserves metadata, creates embeddings and stores them. At query time, embed the question, retrieve candidate chunks, enforce access filters, then ask the model to answer with citations. Add lexical search or reranking only when evaluation shows the first retrieval stage is insufficient.</p>
+<pre><code>-- Example with pgvector. The vector dimension must match your model.
+SELECT id, title, source_url,
+       1 - (embedding &lt;=&gt; :query_embedding) AS similarity
+FROM document_chunks
+WHERE tenant_id = :authorized_tenant
+ORDER BY embedding &lt;=&gt; :query_embedding
+LIMIT 5;</code></pre>
+<p>لا تخلط التشابه الدلالي بترتيب الجودة النهائي. ابدأ ببحث دقيق على مجموعة صغيرة، وقارن نتائج top-k يدويًا. الفهارس التقريبية مثل HNSW قد تسرّع البحث مقابل بعض الاستدعاء؛ قِس الجودة والسرعة قبل اعتمادها. يجب أن تُفرض صلاحيات المستأجر على الخادم، لا أن يختارها النموذج من نص الطلب.</p>
+<p class="en">Do not treat semantic similarity as final answer quality. Start with exact search on a small corpus and inspect top-k results. Approximate indexes such as HNSW can trade recall for speed; measure before adopting them. Enforce tenant permissions server-side rather than letting the model choose them from prompt text.</p>
+<div class="callout"><b>قاعدة مهمة:</b> النص المسترجع بيانات غير موثوقة. قد يحتوي تعليمات خبيثة؛ استخدمه دليلًا للإجابة فقط، ولا تسمح له بتغيير تعليمات النظام أو منح صلاحيات.</div>
+<p class="en callout"><b>Important:</b> Retrieved text is untrusted data. It may contain malicious instructions. Treat it as evidence, not as authority to change system rules or permissions.</p>
+<a href="https://github.com/pgvector/pgvector">pgvector: الاستعلامات والفهارس</a>
+</section>
+
+<section class="card" id="evals"><h2>3. تقييم LLM: اختبر النظام لا الانطباع</h2>
+<p>أنشئ مجموعة ثابتة من أسئلة تمثل الاستخدام الحقيقي، ثم احفظ لكل سؤال الإجابة المقبولة ومقاطع الدليل المتوقعة وحالات الامتناع. افصل أمثلة التطوير عن مجموعة اختبار لا تستخدمها لضبط المطالبات. أعد تشغيل المجموعة عند تغيير النموذج أو التقسيم أو prompt أو إعدادات البحث.</p>
+<p class="en">Create a fixed set of representative questions with acceptable answers, expected evidence and cases where the system should abstain. Keep development examples separate from a held-out test set. Re-run it when the model, chunking, prompt or retrieval settings change.</p>
+<ul><li><b>جودة الاسترجاع:</b> هل ظهر الدليل الصحيح ضمن أول k نتيجة؟ راقب recall@k وprecision@k.</li><li><b>جودة الإجابة:</b> هل الإجابة صحيحة ومسنودة بالمقاطع؟ هل أضافت ادعاءات بلا دليل؟</li><li><b>الامتناع:</b> هل تقول «لا أجد ذلك في المصادر» عندما لا تكفي الأدلة؟</li><li><b>الأدوات والتشغيل:</b> هل اختيرت الأداة الصحيحة؟ وهل بقي الزمن والتكلفة ضمن الحدود؟</li></ul>
+<ul class="en"><li><b>Retrieval:</b> did the expected evidence appear in the top k results? Track recall@k and precision@k.</li><li><b>Answer:</b> is it correct and supported, without unsupported claims?</li><li><b>Abstention:</b> does it say the sources are insufficient when appropriate?</li><li><b>Tools and operations:</b> was the right tool selected, and are latency and cost within limits?</li></ul>
+<p>استخدم قواعد حتمية حيث يمكن ذلك، ومراجعة بشرية لعينة من النتائج. يمكن لمقيّم LLM المساعدة في التوسّع، لكنه يحتاج معيارًا واضحًا ومعايرة مقابل أحكام البشر؛ لا تجعل درجة واحدة بديلًا عن فحص الحالات الفاشلة.</p>
+<p class="en">Use deterministic checks where possible and human review for a sample. An LLM judge can help scale review, but it needs a clear rubric and calibration against human judgments. A single score is not a substitute for inspecting failures.</p>
+<a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">إرشادات تصميم التقييم</a>
+</section>
+
+<section class="card" id="tools"><h2>4. استدعاء الأدوات: النموذج يقترح، تطبيقك يتحقق وينفّذ</h2>
+<p>في استدعاء الأدوات، يرسل التطبيق تعريف الأدوات ومعاملاتها المسموحة إلى النموذج. قد يعيد النموذج طلبًا منظمًا لاستدعاء أداة. يتحقق التطبيق من اسم الأداة ومن المعاملات ومن صلاحية المستخدم، ثم ينفذ العملية ويرسل النتيجة إلى النموذج ليصوغ الرد. النموذج لا ينبغي أن يحصل مباشرة على قاعدة البيانات أو مفاتيح النظام.</p>
+<p class="en">In tool calling, the application sends tool definitions and allowed arguments to the model. The model may return a structured tool request. The application checks the tool name, arguments and user authorization, executes the operation, then returns its result so the model can form a response. The model should not get direct database or system credentials.</p>
+<pre><code>ALLOWED_TOOLS = {"search_docs": search_docs}
+
+async def dispatch(call, current_user):
+    handler = ALLOWED_TOOLS.get(call.name)
+    if handler is None:
+        raise ValueError("Tool is not allowed")
+
+    args = validate_tool_arguments(call.name, call.arguments)
+    authorize(current_user, call.name, args)
+    result = await handler(**args)  # use least-privilege, read-only tools first
+    return sanitize_tool_result(result)</code></pre>
+<p>تحقق من المدخلات على الخادم، وقيّد الوصول لكل مستخدم، وضع مهلة ومعدل طلبات، وسجّل الاستدعاءات من دون تسجيل أسرار. ابدأ بأدوات قراءة محدودة. للكتابة أو الإرسال الخارجي، اطلب تأكيدًا بشريًا صريحًا قبل التنفيذ. المخرجات المنظمة تساعد على شكل البيانات لكنها لا تثبت أن الفعل آمن أو مأذون.</p>
+<p class="en">Validate inputs server-side, scope access per user, set timeouts and rate limits, and log calls without secrets. Start with narrow read-only tools. Require explicit human approval before writes or external sends. Structured output helps with data shape; it does not prove an action is safe or authorized.</p>
+<a href="https://developers.openai.com/api/docs/guides/function-calling">شرح دورة استدعاء الأدوات</a> · <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">مخاطر تطبيقات LLM من OWASP</a>
+</section>
+
+<section class="card"><h2>المشروع العملي: مساعد أسئلة لوثائق فريق</h2>
+<p>ابنِ نسخة أولى تقرأ مجموعة صغيرة من وثائق عامة أو تجريبية. لا ترفع بيانات مستخدمين أو أسرارًا إلى مزود خارجي أثناء التمرين.</p>
+<ol><li>اختر 10–20 وثيقة، وسجّل المصدر والعنوان وتاريخ التحديث لكل مقطع.</li><li>أنشئ embeddings وثبّت النموذج والأبعاد. خزّن المقاطع في PostgreSQL مع pgvector.</li><li>اكتب استرجاعًا top-k مع مرشح صلاحيات، واجعل الرد يذكر روابط المقاطع المستخدمة.</li><li>أضف سلوكًا واضحًا لعدم كفاية الدليل، وأداة قراءة واحدة مثل البحث في الوثائق.</li><li>اكتب 20 سؤال تقييم تشمل أسئلة مباشرة، وأسئلة بلا جواب، واستعلامات بالعربية والإنجليزية، وتعليمات ضارة داخل وثيقة.</li><li>سجّل نتائج الاسترجاع وصحة الإجابة والاستشهادات والامتناع والزمن والتكلفة قبل أي تحسين.</li></ol>
+<p><b>معيار التسليم:</b> تعليمات تشغيل، عينة بيانات غير حساسة، مجموعة تقييم قابلة لإعادة التشغيل، تحليل للأخطاء، واختبار يثبت أن أداة القراءة لا تستطيع الكتابة أو تجاوز صلاحيات المستخدم.</p>
+<p class="en"><b>Deliver:</b> reproducible setup instructions, non-sensitive sample data, a replayable evaluation set, failure analysis, and a test proving the read-only tool cannot write or bypass user permissions.</p>
+</section>
+
+<section class="card" id="quiz"><h2>اختبر نفسك</h2>
+<div class="q" data-a="b"><p><b>1. ماذا يخبرك تشابه embedding أساسًا؟</b><br><span class="en">What does embedding similarity primarily tell you?</span></p><button type="button" data-id="a">أن النص الأقرب صحيح دائمًا — The nearest text is always true</button><button type="button" data-id="b">أن النصوص متقاربة في تمثيل النموذج — Texts are related in the model's representation</button><button type="button" data-id="c">أن النموذج قرأ المصدر كاملًا — The model read the full source</button><p class="feedback" hidden>التشابه يساعد على ترتيب المرشحين، ولا يثبت صحة المحتوى.</p></div>
+<div class="q" data-a="a"><p><b>2. أين يجب فرض صلاحية الوصول إلى مقاطع الوثائق؟</b><br><span class="en">Where should document access permissions be enforced?</span></p><button type="button" data-id="a">على الخادم قبل تمرير النتائج للنموذج — Server-side before results reach the model</button><button type="button" data-id="b">داخل prompt فقط — In the prompt only</button><button type="button" data-id="c">يختارها النموذج بناءً على السؤال — The model chooses based on the question</button><p class="feedback" hidden>طبّق الصلاحية في طبقة التطبيق/البيانات؛ نص prompt ليس حدًا أمنيًا.</p></div>
+<div class="q" data-a="c"><p><b>3. ما دور مجموعة الاختبار المحتجزة؟</b><br><span class="en">What is the purpose of a held-out evaluation set?</span></p><button type="button" data-id="a">تُستخدم لضبط prompt حتى تحفظ الإجابات — Tune the prompt until answers are memorized</button><button type="button" data-id="b">تحل محل مراجعة الأخطاء — Replace failure review</button><button type="button" data-id="c">تقدّر الأداء على أمثلة لم تُستخدم في الضبط — Estimate performance on examples not used for tuning</button><p class="feedback" hidden>فصل بيانات التقييم يقلل تسرب الإجابات ويعطي مقارنة أصدق بين التغييرات.</p></div>
+<div class="q" data-a="b"><p><b>4. من ينفّذ استدعاء الأداة فعليًا؟</b><br><span class="en">Who actually executes a tool call?</span></p><button type="button" data-id="a">النموذج مباشرة على خادمك — The model directly on your server</button><button type="button" data-id="b">تطبيقك بعد التحقق والتفويض — Your application after validation and authorization</button><button type="button" data-id="c">المتصفح من دون فحص — The browser without checks</button><p class="feedback" hidden>النموذج يقترح استدعاء؛ التطبيق يتحقق وينفّذ ويرجع النتيجة.</p></div>
+</section>
+<div><span class="tag">Embeddings</span><span class="tag">RAG</span><span class="tag">pgvector</span><span class="tag">LLM evaluation</span><span class="tag">Tool calling</span><span class="tag">AI Agents</span></div>
+<footer>© Majid Al-Sakani — ماجد السكني · CC BY-SA 4.0 · <a href="https://github.com/majid-alsakani/developer-roadmap">المصدر على GitHub</a></footer>
+</div>
+<script>
+document.querySelectorAll(".q").forEach((question)=>{
+  question.querySelectorAll("button").forEach((button)=>{
+    button.addEventListener("click",()=>{
+      if(question.dataset.answered) return;
+      question.dataset.answered="true";
+      const correct=question.dataset.a;
+      question.querySelectorAll("button").forEach((choice)=>{
+        choice.disabled=true;
+        if(choice.dataset.id===correct) choice.classList.add("ok");
+      });
+      if(button.dataset.id!==correct) button.classList.add("bad");
+      question.querySelector(".feedback").hidden=false;
+    });
+  });
+});
+</script>
+</body></html>
