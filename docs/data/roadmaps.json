@@ -10,9 +10,9 @@
   "stats": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 159,
-    "quiz_question_count": 318,
-    "quiz_coverage_percent": 38.8
+    "quiz_topic_count": 192,
+    "quiz_question_count": 384,
+    "quiz_coverage_percent": 46.8
   },
   "roadmaps": [
     {
@@ -131,9 +131,9 @@
       "schema_version": "1.0.0",
       "topic_count": 15,
       "stage_count": 4,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 20
+      "quiz_topic_count": 15,
+      "quiz_question_count": 30,
+      "quiz_coverage_percent": 100
     },
     {
       "slug": "data",
@@ -146,9 +146,9 @@
       "schema_version": "1.0.0",
       "topic_count": 18,
       "stage_count": 4,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 16.7
+      "quiz_topic_count": 18,
+      "quiz_question_count": 36,
+      "quiz_coverage_percent": 100
     },
     {
       "slug": "android",
@@ -161,9 +161,9 @@
       "schema_version": "1.0.0",
       "topic_count": 68,
       "stage_count": 11,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 4.4
+      "quiz_topic_count": 9,
+      "quiz_question_count": 18,
+      "quiz_coverage_percent": 13.2
     }
   ]
 }
