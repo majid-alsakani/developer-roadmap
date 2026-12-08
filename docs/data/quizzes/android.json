@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "android",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "android-kotlin": {
       "topic_id": "android-kotlin",
@@ -184,6 +184,372 @@
           ],
           "explanation_en": "Lifecycle-aware scopes bound associated work.",
           "explanation_ar": "تحد النطاقات الواعية بدورة الحياة عمر الأعمال المرتبطة."
+        }
+      ]
+    },
+    "android-compose": {
+      "topic_id": "android-compose",
+      "questions": [
+        {
+          "id": "v10-android-compose-1",
+          "type": "single",
+          "question_en": "Why give reorderable Compose list items stable keys?",
+          "question_ar": "لماذا نعطي عناصر قوائم Compose القابلة للترتيب مفاتيح مستقرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To associate item state with identity rather than position",
+              "ar": "لربط حالة العنصر بالهوية لا الموضع"
+            },
+            {
+              "id": "b",
+              "en": "To automatically encrypt the list",
+              "ar": "لتشفير القائمة تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "To bypass recomposition entirely",
+              "ar": "لتجاوز إعادة التركيب كليًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Stable keys allow item identity to survive changes in position.",
+          "explanation_ar": "تتيح المفاتيح المستقرة بقاء الهوية عبر تغييرات الموضع."
+        },
+        {
+          "id": "v10-android-compose-2",
+          "type": "single",
+          "question_en": "Should every recomposition directly launch a new network request?",
+          "question_ar": "هل تطلق كل إعادة تركيب طلب شبكة جديدًا مباشرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, UI rendering guarantees authorization",
+              "ar": "نعم يضمن العرض التفويض"
+            },
+            {
+              "id": "b",
+              "en": "No, manage effects with deliberate lifecycle and keys",
+              "ar": "لا، أدر التأثيرات بدورة حياة ومفاتيح مقصودة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, duplicate requests are always harmless",
+              "ar": "نعم الطلبات المكررة غير ضارة دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Composition may rerun; effect management avoids unintended repeated work.",
+          "explanation_ar": "قد تتكرر عملية التركيب؛ تمنع إدارة التأثيرات العمل المتكرر غير المقصود."
+        }
+      ]
+    },
+    "android-state": {
+      "topic_id": "android-state",
+      "questions": [
+        {
+          "id": "v10-android-state-1",
+          "type": "single",
+          "question_en": "Does an ordinary ViewModel guarantee data survival after process death?",
+          "question_ar": "هل يضمن ViewModel العادي بقاء البيانات بعد موت العملية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, all ViewModels are durable databases",
+              "ar": "نعم كل ViewModel قاعدة دائمة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the screen is Compose",
+              "ar": "نعم إذا كانت الشاشة Compose"
+            },
+            {
+              "id": "c",
+              "en": "No, persist required data or use appropriate saved-state mechanisms",
+              "ar": "لا، احفظ البيانات المطلوبة أو استخدم آليات حفظ حالة مناسبة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Configuration survival and process-death persistence are distinct guarantees.",
+          "explanation_ar": "البقاء عبر تغير الإعدادات والحفظ بعد موت العملية ضمانان مختلفان."
+        },
+        {
+          "id": "v10-android-state-2",
+          "type": "single",
+          "question_en": "What is safer than two independent mutable copies of the same selection?",
+          "question_ar": "ما الأكثر أمانًا من نسختين متغيرتين مستقلتين للاختيار نفسه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "One authoritative state owner and derived UI",
+              "ar": "مالك حالة مرجعي واحد وواجهة مشتقة"
+            },
+            {
+              "id": "b",
+              "en": "Two copies without synchronization",
+              "ar": "نسختان دون مزامنة"
+            },
+            {
+              "id": "c",
+              "en": "Only a color flag",
+              "ar": "علامة لون فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A single source of truth reduces inconsistent state.",
+          "explanation_ar": "يقلل مصدر حقيقة واحد تناقض الحالة."
+        }
+      ]
+    },
+    "android-room": {
+      "topic_id": "android-room",
+      "questions": [
+        {
+          "id": "v10-android-room-1",
+          "type": "single",
+          "question_en": "Why commit a local edit and its outbox entry together?",
+          "question_ar": "لماذا نثبت تعديلًا محليًا وسجل إرساله معًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To remove database constraints",
+              "ar": "لإزالة قيود القاعدة"
+            },
+            {
+              "id": "b",
+              "en": "To prevent a local edit without the corresponding pending operation",
+              "ar": "لمنع تعديل محلي دون العملية المعلقة المقابلة"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee immediate remote delivery",
+              "ar": "لضمان التسليم البعيد الفوري"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Atomic local writes maintain the relationship between saved data and queued work.",
+          "explanation_ar": "تحفظ الكتابات المحلية الذرية العلاقة بين البيانات والعمل المعلق."
+        },
+        {
+          "id": "v10-android-room-2",
+          "type": "single",
+          "question_en": "A Room write succeeds offline. What can the app truthfully report?",
+          "question_ar": "نجحت كتابة Room دون اتصال. ماذا يبلغ التطبيق بصدق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Confirmed on every server",
+              "ar": "مؤكد على كل خادم"
+            },
+            {
+              "id": "b",
+              "en": "All devices now have the edit",
+              "ar": "التعديل على كل الأجهزة"
+            },
+            {
+              "id": "c",
+              "en": "Saved locally; remote synchronization may still be pending",
+              "ar": "محفوظ محليًا؛ قد تظل المزامنة البعيدة معلقة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Local persistence is not remote confirmation.",
+          "explanation_ar": "الحفظ المحلي ليس تأكيدًا بعيدًا."
+        }
+      ]
+    },
+    "android-workmanager": {
+      "topic_id": "android-workmanager",
+      "questions": [
+        {
+          "id": "v10-android-workmanager-1",
+          "type": "single",
+          "question_en": "Does WorkManager guarantee a background job starts at an exact wall-clock instant?",
+          "question_ar": "هل يضمن WorkManager بدء مهمة خلفية في لحظة زمنية دقيقة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, scheduling is subject to constraints and system policy",
+              "ar": "لا، تخضع الجدولة للقيود وسياسة النظام"
+            },
+            {
+              "id": "b",
+              "en": "Yes, all jobs start instantly",
+              "ar": "نعم تبدأ كل المهام فورًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, even with unmet constraints",
+              "ar": "نعم حتى مع عدم تحقق القيود"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Persistent deferrable work is not exact alarm scheduling.",
+          "explanation_ar": "العمل المستمر القابل للتأجيل ليس جدولة منبه دقيق."
+        },
+        {
+          "id": "v10-android-workmanager-2",
+          "type": "single",
+          "question_en": "A worker retries after losing a response. What prevents duplicate business effects?",
+          "question_ar": "يعيد عامل المحاولة بعد فقد استجابة. ما الذي يمنع آثار العمل المكررة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only disabling the retry button",
+              "ar": "تعطيل زر الإعادة فقط"
+            },
+            {
+              "id": "b",
+              "en": "A stable operation identity and server-enforced idempotency",
+              "ar": "هوية عملية ثابتة وعدم تكرار أثر مفروض بالخادم"
+            },
+            {
+              "id": "c",
+              "en": "A new identity for every retry",
+              "ar": "هوية جديدة لكل إعادة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "The server must recognize repeated logical operations.",
+          "explanation_ar": "يجب أن يعرف الخادم تكرار العملية المنطقية."
+        }
+      ]
+    },
+    "android-security": {
+      "topic_id": "android-security",
+      "questions": [
+        {
+          "id": "v10-android-security-1",
+          "type": "single",
+          "question_en": "Can obfuscating a privileged API key embedded in an APK make it a safe server secret?",
+          "question_ar": "هل تجعل تعمية مفتاح API ذي صلاحية مضمّن في APK سر خادم آمنًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, obfuscation makes extraction impossible",
+              "ar": "نعم تجعل التعمية الاستخراج مستحيلًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the APK is signed",
+              "ar": "نعم إذا كانت الحزمة موقعة"
+            },
+            {
+              "id": "c",
+              "en": "No, a distributed client can be inspected",
+              "ar": "لا، يمكن فحص العميل الموزع"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Keep privileged secrets on a trusted server; obfuscation is defense in depth.",
+          "explanation_ar": "احفظ الأسرار ذات الصلاحية بخادم موثوق؛ التعمية دفاع متعدد الطبقات."
+        },
+        {
+          "id": "v10-android-security-2",
+          "type": "single",
+          "question_en": "What should happen if an optional device permission is denied?",
+          "question_ar": "ماذا يحدث إذا رُفض إذن جهاز اختياري؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Handle denial and keep unrelated functionality usable",
+              "ar": "عالج الرفض وأبق الوظائف غير المرتبطة قابلة للاستخدام"
+            },
+            {
+              "id": "b",
+              "en": "Crash or demand every permission",
+              "ar": "انهَر أو اطلب كل الأذونات"
+            },
+            {
+              "id": "c",
+              "en": "Treat denial as authorization",
+              "ar": "عامل الرفض كتفويض"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Permission minimization and recovery improve privacy and usability.",
+          "explanation_ar": "يحسن تقليل الأذونات والتعافي الخصوصية وسهولة الاستخدام."
+        }
+      ]
+    },
+    "android-junit": {
+      "topic_id": "android-junit",
+      "questions": [
+        {
+          "id": "v10-android-junit-1",
+          "type": "single",
+          "question_en": "Which test is most appropriate for a pure integer price calculation?",
+          "question_ar": "أي اختبار أنسب لحساب سعر صحيح صرف؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A manual store review",
+              "ar": "مراجعة متجر يدوية"
+            },
+            {
+              "id": "b",
+              "en": "A focused local unit test",
+              "ar": "اختبار وحدة محلي مركز"
+            },
+            {
+              "id": "c",
+              "en": "Only a screenshot of the main screen",
+              "ar": "لقطة الشاشة الرئيسية فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Pure calculations can be tested quickly without an Android runtime.",
+          "explanation_ar": "يمكن اختبار الحسابات الصرفة سريعًا دون بيئة Android."
+        },
+        {
+          "id": "v10-android-junit-2",
+          "type": "single",
+          "question_en": "Does a passing local unit test prove permission prompts work on every Android device?",
+          "question_ar": "هل يثبت نجاح اختبار وحدة محلي عمل طلبات الأذونات بكل جهاز Android؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, local tests cover all platform behavior",
+              "ar": "نعم تغطي كل سلوك المنصة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the test is named permissionTest",
+              "ar": "نعم إذا سمي permissionTest"
+            },
+            {
+              "id": "c",
+              "en": "No, platform behavior requires appropriate device or emulator tests",
+              "ar": "لا، يتطلب سلوك المنصة اختبارات جهاز أو محاكي مناسبة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Host and device tests provide different evidence.",
+          "explanation_ar": "توفر اختبارات المضيف والجهاز أدلة مختلفة."
         }
       ]
     }
