@@ -1,0 +1,10 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const C=require("../docs/assets/hub-core.js");
+const cat=require("../docs/data/roadmaps.json").roadmaps;
+const item=s=>cat.find(i=>i.slug===s);
+test("catalog: 10 paths, 410 topics, 70 stages",()=>{assert.equal(cat.length,10);assert.equal(cat.reduce((n,i)=>n+C.count(i),0),410);assert.equal(cat.reduce((n,i)=>n+C.stages(i),0),70)});
+test("Arabic search normalization and combined filters",()=>{assert(C.match(item("frontend"),"مطور","frontend","beginner"));assert(!C.match(item("frontend"),"مطور","frontend","advanced"));assert(C.match(item("fullstack"),"","frontend",""));assert(C.match(item("android"),"","mobile","beginner"))});
+test("progress: skipped is not done; malformed state and overcount",()=>{assert.deepEqual(C.progress({topic_count:4},{a:"done",b:"learning",c:"skip"}),{total:4,done:1,learning:1,skipped:1,pct:25});assert.equal(C.progress({topic_count:2},null).done,0);assert.equal(C.progress({topic_count:2},{a:"done",b:"done",c:"done"}).pct,100)});
+test("resume prefers latest recorded progress",()=>{const a={item:{slug:"a"},p:{done:8,learning:0,skipped:0}},b={item:{slug:"b"},p:{done:1,learning:0,skipped:0}};assert.equal(C.resume([a,b],[{slug:"a",type:"progress",at:"2026-12-01"},{slug:"b",type:"progress",at:"2026-12-08"}]).item.slug,"b");assert.equal(C.resume([],[]),null)});
+test("planner recommends foundations only for beginners",()=>{assert.deepEqual(C.recommend("ai-engineer","beginner"),["python","ai-engineer"]);assert.deepEqual(C.recommend("ai-engineer","advanced"),["ai-engineer"]);assert.deepEqual(C.recommend("invalid","beginner"),["python"])});

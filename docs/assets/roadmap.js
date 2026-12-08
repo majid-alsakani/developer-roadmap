@@ -10,16 +10,19 @@ const T = {
         of:"من", topics:"موضوعًا", markAs:"حدّد حالة الموضوع", share:"نسخ الرابط", quiz:"اختبار قصير", testYourself:"اختبر نفسك", quizIntro:"تحقق من فهمك في سؤالين سريعين.", startQuiz:"ابدأ الاختبار", question:"السؤال", checkAnswer:"تحقق من الإجابة", nextQuestion:"السؤال التالي", finishQuiz:"إنهاء الاختبار", correct:"إجابة صحيحة", incorrect:"ليست الإجابة الصحيحة", chooseAnswer:"اختر إجابة أولًا.", score:"نتيجتك", bestScore:"أفضل نتيجة", attempts:"محاولات", passed:"اجتاز الاختبار", tryAgain:"أعد المحاولة", noQuiz:"سيُضاف اختبار لهذا الموضوع قريبًا.", pathQuiz:"اختبار المسار", pathQuizIntro:"اختبار مركز مبني على اختبارات موضوعات هذا المسار.", pathQuizStart:"ابدأ اختبار المسار", pathQuizEmpty:"سيظهر اختبار المسار عند إضافة اختبارات إلى مزيد من موضوعاته.", pathQuizResult:"اكتمل اختبار المسار", pathQuizPassed:"أساس قوي", pathQuizRetry:"أعد اختبار المسار", pathQuizNext:"السؤال التالي", topicLabel:"الموضوع", mediaTitle:"تعلّم من مصادر موثوقة", video:"فيديو", course:"دورة", interactive:"دورة تفاعلية", openResource:"فتح المصدر", educationKicker:"نظام التعلم", educationTitle:"تعلّم، طبّق، راجع، ابنِ", educationProject:"مشروع تطبيقي", milestones:"مراحل التسليم", beginner:"مبتدئ", intermediate:"متوسط", advanced:"متقدم" }
 };
 const q = new URLSearchParams(location.search);
-const slug = q.get("r") || "frontend";
-let lang = localStorage.getItem("rm_lang") || "ar";
-let theme = localStorage.getItem("rm_theme") || "dark";
+const knownSlugs = ["professional","frontend","backend","ai-engineer","python","devops","fullstack","mobile","data","android"];
+const requestedSlug = q.get("r") || "frontend";
+const slug = knownSlugs.includes(requestedSlug) ? requestedSlug : "frontend";
+let lang = localStorage.getItem("rm_lang") === "en" ? "en" : "ar";
+let theme = localStorage.getItem("rm_theme") === "light" ? "light" : "dark";
+function safeStoredObject(key){try{const v=JSON.parse(localStorage.getItem(key)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch(_){return {}}}
 const KEY = "rm_progress_" + slug;
-let progress = JSON.parse(localStorage.getItem(KEY) || "{}");
+let progress = safeStoredObject(KEY);
 const QUIZ_KEY = "rm_quiz_" + slug;
 const ACTIVITY_KEY = "rm_activity";
-let quizResults = JSON.parse(localStorage.getItem(QUIZ_KEY) || "{}");
+let quizResults = safeStoredObject(QUIZ_KEY);
 function recordActivity(type, nodeId, metadata = {}) {
-  const items = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || "[]");
+  let items; try { items=JSON.parse(localStorage.getItem(ACTIVITY_KEY)||"[]"); } catch (_) { items=[]; } if(!Array.isArray(items))items=[];
   items.push({ slug, type, nodeId: nodeId || null, metadata, at: new Date().toISOString() });
   localStorage.setItem(ACTIVITY_KEY, JSON.stringify(items.slice(-160)));
 }
@@ -76,10 +79,10 @@ function renderSeo(){
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Course", name: `${name} — ${alt}`, description: desc, inLanguage: ["ar","en"], url,
-        isAccessibleForFree: true, numberOfCredits: total,
+        isAccessibleForFree: true,
         provider: { "@type": "Person", name: AUTHOR.name, alternateName: AUTHOR.nameAr, url: AUTHOR.url },
         author:   { "@type": "Person", name: AUTHOR.name, alternateName: AUTHOR.nameAr, url: AUTHOR.url },
-        hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${total * 3}H` } },
+        hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: lang === "ar" ? "كل الخرائط" : "All roadmaps", item: `${SITE}/` },
         { "@type": "ListItem", position: 2, name, item: url } ] }
