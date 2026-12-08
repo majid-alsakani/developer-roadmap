@@ -16,36 +16,56 @@
           "en": "Advanced SQL",
           "ar": "SQL متقدم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Window functions compute values across related rows without collapsing them; joins can multiply rows. Define grain and inspect cardinality before aggregating.\n\nPractice: Rank paid orders by customer and compare totals before and after a one-to-many join.",
+          "note_ar": "تحسب دوال النوافذ قيمًا عبر صفوف مرتبطة دون دمجها؛ وقد يضاعف الربط الصفوف. حدد مستوى السجل وافحص تعدد الصفوف قبل التجميع.\n\nتطبيق: رتب الطلبات المدفوعة لكل عميل وقارن الإجماليات قبل وبعد ربط واحد لمتعدد.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "py-de",
           "en": "Python for data",
           "ar": "بايثون للبيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Validate data types and missing values before transformations. Process bounded chunks when workloads exceed memory, and test deterministic transformations against known fixtures.\n\nPractice: Parse synthetic sales records with invalid dates and amounts; produce valid rows and a separate rejection report.",
+          "note_ar": "تحقق من الأنواع والقيم المفقودة قبل التحويل. عالج دفعات محدودة عندما يتجاوز الحمل الذاكرة واختبر التحويلات الحتمية ببيانات معروفة.\n\nتطبيق: حلل سجلات مبيعات اصطناعية بتواريخ ومبالغ خاطئة وأنتج صفوفًا صالحة وتقرير رفض مستقلًا.",
+          "resources": [
+            {
+              "url": "https://pandas.pydata.org/docs/user_guide/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "stats",
           "en": "Statistics basics",
           "ar": "أساسيات الإحصاء",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Describe distributions with appropriate measures of center and spread. Distinguish samples from populations, correlation from causation, and missing observations from zero values.\n\nPractice: Compare mean and median delivery time in a sample with an extreme outlier; document how the sample was selected.",
+          "note_ar": "صف التوزيعات بمقاييس مركز وتشتت مناسبة. ميّز العينة عن المجتمع والارتباط عن السببية والفقد عن الصفر.\n\nتطبيق: قارن متوسط ووسيط زمن توصيل بعينة فيها قيمة متطرفة ووثق طريقة اختيار العينة.",
+          "resources": [
+            {
+              "url": "https://www.itl.nist.gov/div898/handbook/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "linux-de",
           "en": "Linux & scripting",
           "ar": "لينكس والسكربتات",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Repeatable pipeline scripts need explicit paths, checked failures, bounded disk use and safe temporary files. Preserve original input and avoid silent partial output.\n\nPractice: Build a local script that validates input, writes a temporary output and publishes only after success.",
+          "note_ar": "تحتاج نصوص الخطوط القابلة للتكرار مسارات صريحة وفحص الفشل واستخدام قرص محدود وملفات مؤقتة آمنة. احفظ المدخل الأصلي وتجنب المخرجات الجزئية الصامتة.\n\nتطبيق: ابنِ نصًا محليًا يتحقق من المدخل ويكتب مخرجًا مؤقتًا وينشر بعد النجاح فقط.",
+          "resources": [
+            {
+              "url": "https://www.gnu.org/software/coreutils/manual/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -58,36 +78,56 @@
           "en": "Data warehouses",
           "ar": "مستودعات البيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Analytical warehouses optimize scans and aggregations. Choose fact-table grain, dimensions and partitioning based on query needs; account for cost and freshness.\n\nPractice: Design a sales fact table at order-line grain with product and date dimensions; reconcile totals to source records.",
+          "note_ar": "تحسن مستودعات التحليل المسح والتجميع. اختر مستوى جدول الحقائق والأبعاد والتقسيم حسب الاستعلام وراع الكلفة والحداثة.\n\nتطبيق: صمم جدول حقائق مبيعات على مستوى بند الطلب بأبعاد المنتج والتاريخ وطابق الإجماليات مع المصدر.",
+          "resources": [
+            {
+              "url": "https://cloud.google.com/bigquery/docs/introduction",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "lake",
           "en": "Data lake & Parquet",
           "ar": "بحيرات البيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Data lakes store files or objects; columnar Parquet supports selective column reads. Schema evolution, catalog metadata, file sizing and access control remain necessary.\n\nPractice: Compare the columns read by a projection over a synthetic Parquet dataset and document schema changes and permissions.",
+          "note_ar": "تخزن البحيرات ملفات أو كائنات؛ يدعم Parquet العمودي قراءة أعمدة مختارة. يظل تطور المخطط والفهرس وأحجام الملفات والصلاحيات ضروريًا.\n\nتطبيق: قارن الأعمدة المقروءة بإسقاط على بيانات Parquet اصطناعية ووثق تغيرات المخطط والصلاحيات.",
+          "resources": [
+            {
+              "url": "https://parquet.apache.org/docs/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "olap",
           "en": "OLTP vs OLAP",
           "ar": "الفرق بين الأنظمة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "OLTP supports transactional operational workloads; OLAP supports analytical scans and aggregates. Separate workload concerns when heavy analytics would harm operational latency.\n\nPractice: Compare a single order update with a year-long sales aggregation; identify indexes, freshness and isolation needs.",
+          "note_ar": "يدعم OLTP المعاملات التشغيلية وOLAP المسح والتجميع التحليلي. افصل الأحمال عندما يضر التحليل الثقيل زمن التشغيل.\n\nتطبيق: قارن تحديث طلب واحد بتجميع مبيعات سنة وحدد الفهارس والحداثة والعزل.",
+          "resources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "duckdb",
           "en": "DuckDB",
           "ar": "دك دي بي",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "DuckDB is an embedded analytical database useful for local SQL over tabular files. Use typed schemas and measured query plans; do not assume embedded execution replaces a multi-user transactional server.\n\nPractice: Run a local aggregation over synthetic CSV or Parquet, inspect its plan and verify totals against a small fixture.",
+          "note_ar": "DuckDB قاعدة تحليلية مدمجة مفيدة لاستعلام SQL محلي فوق ملفات جدولية. استخدم مخططات أنواع وخطط استعلام مقاسة ولا تفترض أنها بديل خادم معاملات متعدد المستخدمين.\n\nتطبيق: شغل تجميعًا محليًا على CSV أو Parquet اصطناعي وافحص الخطة وطابق الإجمالي ببيانات صغيرة.",
+          "resources": [
+            {
+              "url": "https://duckdb.org/docs/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -100,35 +140,50 @@
           "en": "ETL vs ELT",
           "ar": "ETL مقابل ELT",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "ETL transforms before loading into a target; ELT loads first and transforms in the target environment. Plan idempotent retries, source checkpoints, validation and quarantine in either approach.\n\nPractice: Replay a batch of synthetic order events twice; ensure accepted IDs and published totals are unchanged on the second run.",
+          "note_ar": "يحوّل ETL قبل التحميل؛ ويحمل ELT أولًا ثم يحول في البيئة المستهدفة. خطط لتكرار بلا أثر مزدوج ونقاط تقدم وتحقق وعزل في كلا النهجين.\n\nتطبيق: أعد دفعة أحداث طلبات اصطناعية مرتين وتحقق من ثبات المعرفات المقبولة والإجماليات في التشغيل الثاني.",
+          "resources": [
+            {
+              "url": "https://cloud.google.com/learn/what-is-etl",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "airflow",
           "en": "Orchestration (Airflow / Dagster)",
           "ar": "تنسيق المهام",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Orchestrators express dependencies and schedule tasks. A successful task must reflect committed outputs, not just process exit; bound retries and ensure backfills are safe.\n\nPractice: Sketch ingest, validate, transform and publish tasks; simulate validation failure and verify publication is blocked.",
+          "note_ar": "تعبر أدوات التنسيق عن الاعتماديات وتجدول المهام. يجب أن يعكس النجاح مخرجات مثبتة لا مجرد خروج العملية؛ حد التكرار وأمّن إعادة تعبئة التاريخ.\n\nتطبيق: ارسم مهام جلب وتحقق وتحويل ونشر وحاك فشل التحقق وتأكد من حجب النشر.",
+          "resources": [
+            {
+              "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "dbt",
           "en": "dbt & transformations",
           "ar": "التحويلات",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "SQL transformation models form a dependency graph. Test uniqueness, non-null fields, relationships and business invariants; document models and control incremental behavior.\n\nPractice: Build staging and fact models for synthetic orders; add uniqueness and accepted-state tests and compare a full refresh with incremental output.",
+          "note_ar": "تشكل نماذج تحويل SQL رسم اعتماديات. اختبر التفرد وعدم الفراغ والعلاقات وثوابت العمل ووثق النماذج واضبط السلوك التزايدي.\n\nتطبيق: ابنِ نماذج تجهيز وحقائق لطلبات اصطناعية وأضف اختبارات التفرد والحالات وقارن تحديثًا كاملًا بالمخرج التزايدي.",
+          "resources": [
+            {
+              "url": "https://docs.getdbt.com/docs/introduction",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "stream-de",
           "en": "Streaming (Kafka)",
           "ar": "المعالجة اللحظية",
           "type": "secondary",
-          "note_en": "Streaming consumers handle replay, ordering scope and duplicate delivery; guarantees depend on the full pipeline.\n\nPractice: Process duplicate event IDs against a test sink; demonstrate no double counting.",
-          "note_ar": "يتعامل مستهلكو التدفق مع الإعادة ونطاق الترتيب والتكرار؛ تعتمد الضمانات على الخط الكامل.\n\nتطبيق: عالج أحداثًا مكررة في وجهة اختبار وأثبت عدم العد المزدوج.",
+          "note_en": "Streaming consumers handle replay, ordering scope and duplicate delivery; guarantees depend on the full pipeline.\n\nPractice: Process duplicate event IDs against a test sink; demonstrate no double counting.\n\nStreaming pipelines consume events continuously. Partitioning affects ordering; replays and retries require stable event IDs and careful treatment of late events.\n\nPractice: Simulate duplicate and out-of-order events; compute a result using a defined window and replay policy.",
+          "note_ar": "يتعامل مستهلكو التدفق مع الإعادة ونطاق الترتيب والتكرار؛ تعتمد الضمانات على الخط الكامل.\n\nتطبيق: عالج أحداثًا مكررة في وجهة اختبار وأثبت عدم العد المزدوج.\n\nتستهلك خطوط التدفق الأحداث باستمرار. يؤثر التقسيم في الترتيب؛ وتتطلب الإعادة والتكرار معرفات ثابتة ومعالجة للأحداث المتأخرة.\n\nتطبيق: حاك أحداثًا مكررة وخارج الترتيب واحسب نتيجة بنافذة وسياسة إعادة محددتين.",
           "resources": [
             {
               "url": "https://kafka.apache.org/documentation/",
@@ -141,9 +196,14 @@
           "en": "Change data capture",
           "ar": "التقاط التغييرات",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Change data capture conveys changes from a source database to downstream systems. Plan initial snapshots, checkpoints, schema evolution and replay semantics; lag can make downstream views stale.\n\nPractice: Model an initial snapshot followed by updates and deletes; replay one event and verify convergence of a derived table.",
+          "note_ar": "ينقل CDC تغييرات قاعدة المصدر للأنظمة اللاحقة. خطط للقطات أولية ونقاط تقدم وتطور مخطط وإعادة؛ قد يجعل التأخر العروض قديمة.\n\nتطبيق: نمذج لقطة أولية ثم تحديثات وحذف وأعد حدثًا وتحقق من تقارب جدول مشتق.",
+          "resources": [
+            {
+              "url": "https://debezium.io/documentation/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -156,11 +216,15 @@
           "en": "Data quality & contracts",
           "ar": "جودة البيانات",
           "type": "primary",
-          "note_en": "Data contracts specify schema, validity, freshness and ownership; failures should be visible and actionable.\n\nPractice: Create uniqueness, non-null and freshness checks for daily orders.",
-          "note_ar": "تحدد عقود البيانات المخطط والصلاحية والحداثة والملكية؛ يجب أن تكون الإخفاقات ظاهرة وقابلة للمعالجة.\n\nتطبيق: أنشئ فحوص التفرد وعدم الفراغ والحداثة للطلبات اليومية.",
+          "note_en": "Data contracts specify schema, validity, freshness and ownership; failures should be visible and actionable.\n\nPractice: Create uniqueness, non-null and freshness checks for daily orders.\n\nData quality requires explicit contracts for schema, validity, uniqueness, freshness and completeness. Quarantine failures with reasons; never treat rejected or missing records as valid zeroes.\n\nPractice: Create a validation report that reconciles total, accepted and rejected rows and blocks misleading aggregates.",
+          "note_ar": "تحدد عقود البيانات المخطط والصلاحية والحداثة والملكية؛ يجب أن تكون الإخفاقات ظاهرة وقابلة للمعالجة.\n\nتطبيق: أنشئ فحوص التفرد وعدم الفراغ والحداثة للطلبات اليومية.\n\nتتطلب الجودة عقودًا صريحة للمخطط والصحة والتفرد والحداثة والاكتمال. اعزل الإخفاقات مع أسبابها ولا تعامل المرفوض أو المفقود كصفر صالح.\n\nتطبيق: أنشئ تقرير تحقق يطابق إجمالي الصفوف والمقبول والمرفوض ويحجب التجميع المضلل.",
           "resources": [
             {
               "url": "https://docs.getdbt.com/docs/build/data-tests",
+              "title": "Technical reference / مرجع تقني"
+            },
+            {
+              "url": "https://docs.greatexpectations.io/",
               "title": "Technical reference / مرجع تقني"
             }
           ]
@@ -170,36 +234,56 @@
           "en": "Lineage & catalog",
           "ar": "تتبّع المصدر",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Lineage records how datasets, jobs and runs relate. Capture source versions, transformations and ownership without exposing sensitive payloads; use it to assess downstream impact.\n\nPractice: Trace a revenue metric from raw orders through staging and a fact model; identify dependent dashboards before a schema change.",
+          "note_ar": "يسجل النسب علاقات مجموعات البيانات والمهام والتشغيلات. سجل إصدارات المصدر والتحويل والملكية دون كشف الحمولات الحساسة واستخدمه لتقييم الأثر اللاحق.\n\nتطبيق: تتبع مؤشر إيراد من الطلبات الخام عبر التجهيز والحقائق وحدد اللوحات التابعة قبل تغيير مخطط.",
+          "resources": [
+            {
+              "url": "https://openlineage.io/docs/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "bi",
           "en": "BI & dashboards",
           "ar": "لوحات التحليل",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Define dashboard metrics, units, denominators, time windows and freshness. Separate unknown values from zero and provide context for comparisons.\n\nPractice: Build a synthetic orders dashboard with conversion, valid revenue and rejected-row count; document filters and missing-data behavior.",
+          "note_ar": "حدد مؤشرات اللوحة ووحداتها ومقاماتها ونوافذها الزمنية وحداثتها. افصل المجهول عن الصفر وقدم سياق المقارنات.\n\nتطبيق: ابنِ لوحة طلبات اصطناعية بتحويل وإيراد صالح وعدد مرفوض ووثق المرشحات وسلوك الفقد.",
+          "resources": [
+            {
+              "url": "https://www.microsoft.com/en-us/power-platform/products/power-bi",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "ml-serve",
           "en": "Feature stores for ML",
           "ar": "مخازن الخصائص",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Feature stores manage feature definitions and retrieval for training or serving. Prevent future-data leakage with point-in-time correct joins and monitor training-serving consistency.\n\nPractice: Build a toy training set with purchase counts available at prediction time; exclude future events and test the cutoff.",
+          "note_ar": "تدير مخازن الخصائص التعريفات والاسترجاع للتدريب أو الخدمة. امنع تسرب بيانات المستقبل بربط صحيح زمنيًا وراقب اتساق التدريب والخدمة.\n\nتطبيق: ابنِ مجموعة تدريب مصغرة بأعداد شراء متاحة وقت التنبؤ واستبعد المستقبل واختبر الحد الزمني.",
+          "resources": [
+            {
+              "url": "https://docs.feast.dev/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "gov",
           "en": "Governance & privacy",
           "ar": "الحوكمة والخصوصية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Data governance defines ownership, classification, access, retention and permitted purposes. Apply minimization, deletion workflows and auditable access; avoid assuming pseudonymized data is anonymous.\n\nPractice: Classify a synthetic event schema, remove unnecessary personal fields, and document retention and role-based access.",
+          "note_ar": "تحدد الحوكمة الملكية والتصنيف والوصول والاحتفاظ والأغراض المسموحة. طبق التقليل والحذف والوصول المدقق ولا تفترض أن الترميز المستعار يخفي الهوية.\n\nتطبيق: صنف مخطط أحداث اصطناعيًا وأزل الحقول الشخصية غير اللازمة ووثق الاحتفاظ والوصول حسب الدور.",
+          "resources": [
+            {
+              "url": "https://www.nist.gov/privacy-framework",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     }
