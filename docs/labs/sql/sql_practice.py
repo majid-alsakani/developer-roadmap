@@ -31,8 +31,8 @@ SELECT NULL, NULL WHERE 0 AND ? IS NOT NULL
 
 def transfer_stock(conn, source, target, quantity):
     """Transfer stock between two existing, distinct location IDs.
-    Reject invalid/nonpositive quantity (bool is not an int), missing IDs,
-    same location, or insufficient source stock with ValueError.
+    Reject invalid/nonpositive quantity or amounts outside signed 64-bit integer range (bool is not an int), missing IDs,
+    same location, insufficient source stock or destination overflow with ValueError.
     Use a single transaction: on ANY error, neither balance changes.
     The caller supplies a connection with no active transaction.
     """
@@ -126,6 +126,13 @@ class SQLTests(unittest.TestCase):
             self.impl.transfer_stock(self.db,"north","south",11)
         self.assertEqual(self.balances(),before)
         self.assertFalse(self.db.in_transaction)
+        self.db.execute("UPDATE stock SET quantity=? WHERE location=?", (2**63-1,"south"))
+        self.db.commit()
+        before=self.balances()
+        with self.assertRaises(ValueError):
+            self.impl.transfer_stock(self.db,"north","south",1)
+        self.assertEqual(self.balances(),before)
+        self.assertFalse(self.db.in_transaction)
 
     def test_missing_location(self):
         before=self.balances()
@@ -137,7 +144,7 @@ class SQLTests(unittest.TestCase):
 
     def test_invalid_quantity(self):
         before=self.balances()
-        for quantity in (0,-1,True,1.5,"1",None):
+        for quantity in (0,-1,True,1.5,"1",None,2**63):
             with self.subTest(quantity=quantity):
                 with self.assertRaises(ValueError):
                     self.impl.transfer_stock(self.db,"north","south",quantity)
