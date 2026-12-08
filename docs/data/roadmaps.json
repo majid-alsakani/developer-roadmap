@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "kind": "roadmap_catalog",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "author": {
     "name_en": "Majid Al-Sakani",
     "name_ar": "ماجد السكني",
@@ -10,9 +10,9 @@
   "stats": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 30,
-    "quiz_question_count": 60,
-    "quiz_coverage_percent": 7.3
+    "quiz_topic_count": 69,
+    "quiz_question_count": 138,
+    "quiz_coverage_percent": 16.8
   },
   "roadmaps": [
     {
@@ -71,9 +71,9 @@
       "schema_version": "1.0.0",
       "topic_count": 26,
       "stage_count": 5,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 11.5
+      "quiz_topic_count": 26,
+      "quiz_question_count": 52,
+      "quiz_coverage_percent": 100
     },
     {
       "slug": "python",
@@ -86,9 +86,9 @@
       "schema_version": "1.0.0",
       "topic_count": 19,
       "stage_count": 4,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 15.8
+      "quiz_topic_count": 19,
+      "quiz_question_count": 38,
+      "quiz_coverage_percent": 100
     },
     {
       "slug": "devops",

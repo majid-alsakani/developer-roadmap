@@ -168,7 +168,7 @@ function renderTrackMap(){
   const study=document.getElementById("trackStudy");study.href="./study.html?r="+encodeURIComponent(slug);study.textContent=lang==="ar"?"خطتي التعليمية":"Study plan";
   const career=document.getElementById("trackCareer");career.href="./career.html?r="+encodeURIComponent(slug);career.textContent=lang==="ar"?"مركز التطوير المهني":"Career center";
   const labByTrack={frontend:"search",backend:"access","ai-engineer":"grounding",devops:"retry",fullstack:"orders",mobile:"offline",data:"dedupe",professional:"latency"};
-  const lab=document.getElementById("trackLab");lab.href="./lab.html"+(labByTrack[slug]?"?lab="+encodeURIComponent(labByTrack[slug]):"");lab.textContent=lang==="ar"?"مختبر JavaScript":"JavaScript lab";
+  const lab=document.getElementById("trackLab");lab.href=slug==="python"?"./python-lab.html":"./lab.html"+(labByTrack[slug]?"?lab="+encodeURIComponent(labByTrack[slug]):"");lab.textContent=slug==="python"?(lang==="ar"?"مختبر Python المحلي":"Local Python practice"):(lang==="ar"?"مختبر JavaScript":"JavaScript lab");
   const next=TC.next(nodes,progress),nextBtn=document.getElementById("trackNext");nextBtn.hidden=!next;
   if(next){nextBtn.textContent=t("nextTopic")+": "+next[lang];nextBtn.onclick=()=>openNode(next.id);}
   let shown=0;

@@ -312,13 +312,13 @@ docs/
 
 - Search and filter topics, view per-stage progress and find the next unfinished core topic.
 - Track project milestones locally; progress is self-reported, not certified.
-- 60 bilingual questions across 30 of 410 topics (7.3% coverage); path checks are partial practice, not certification.
+- At V3: 60 bilingual questions across 30 of 410 topics (7.3% coverage). See V7 below for current totals. Path checks are practice, not certification.
 - Run `node --test tools/test-hub.cjs tools/test-track.cjs` for logic and dataset consistency tests.
 
 
 ### Coding Lab v4 / مختبر البرمجة التفاعلي
 
-[Open the browser coding lab](https://majid-alsakani.github.io/developer-roadmap/lab.html) — 8 JavaScript exercises with 42 public test cases, bilingual instructions, local draft storage and practice record export. The runner uses a worker in an opaque-origin sandboxed iframe, a deadline, and network restrictions. No backend is required. Run only code you wrote yourself; local results are practice evidence, not a verified credential. Python and other language runtimes are not included.
+[Open the browser coding lab](https://majid-alsakani.github.io/developer-roadmap/lab.html) — 8 JavaScript exercises with 42 public test cases, bilingual instructions, local draft storage and practice record export. The runner uses a worker in an opaque-origin sandboxed iframe, a deadline, and network restrictions. No backend is required. Run only code you wrote yourself; local results are practice evidence, not a verified credential. Other languages are not executed in this browser runner; V7 adds a separate local Python practice kit.
 
 Run `node --test tools/test-lab.cjs` for catalog and evaluator regression tests.
 
@@ -331,3 +331,10 @@ Run `node --test tools/test-lab.cjs` for catalog and evaluator regression tests.
 ### Adaptive Study Planner v6 / خطتي التعليمية
 
 [Open the study planner](https://majid-alsakani.github.io/developer-roadmap/study.html). Choose 3, 5 or 7 study days in a rolling seven-day window and 15, 30, 45 or 60 estimated minutes per session. Explainable local rules prioritize weak and due quizzes, unfinished topics and coding practice. The plan stays fixed until explicitly replaced; quiz-review completion means a new local attempt, not necessarily a passing score. Local attempt evidence is separate from cloud-merged best scores so synchronization cannot count as a review. Historical scores without local attempt evidence have unknown review timing. These are heuristic recommendations, not generative AI, measured mastery or validated spaced-repetition intervals. Plans and latest-attempt evidence are local only.
+
+
+### Curriculum v7 / تطوير المحتوى
+
+All 26 AI engineering and 19 Python topics now have bilingual explanations, exercises, references and at least two public quiz questions. Platform totals: **69 of 410 topics assessed (16.8%), 138 questions**. Coverage means presence of questions, not comprehensive mastery assessment. The remaining eight tracks retain partial coverage.
+
+[Local Python practice](https://majid-alsakani.github.io/developer-roadmap/python-lab.html): three executable exercises (CSV data quality, lazy deduplication, bounded async execution) with 18 public tests. Python 3.10+ and standard library only. Download the starter and run `python python_practice.py`; initial failures are intentional. Optional reference solution: `python python_reference.py` in the same directory. No browser Python runtime or synced lab results. The reference suite runs in CI.

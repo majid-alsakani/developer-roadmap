@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "kind": "quiz_coverage",
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-09",
   "policy": {
     "target_questions_per_topic": 2,
     "coverage_claim_allowed_at_percent": 100
@@ -9,17 +9,17 @@
   "totals": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 30,
-    "quiz_question_count": 60,
-    "coverage_percent": 7.3
+    "quiz_topic_count": 69,
+    "quiz_question_count": 138,
+    "coverage_percent": 16.8
   },
   "roadmaps": [
     {
       "slug": "ai-engineer",
       "topic_count": 26,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "coverage_percent": 11.5,
+      "quiz_topic_count": 26,
+      "quiz_question_count": 52,
+      "coverage_percent": 100,
       "invalid_or_empty_entries": []
     },
     {
@@ -89,9 +89,9 @@
     {
       "slug": "python",
       "topic_count": 19,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "coverage_percent": 15.8,
+      "quiz_topic_count": 19,
+      "quiz_question_count": 38,
+      "coverage_percent": 100,
       "invalid_or_empty_entries": []
     }
   ]

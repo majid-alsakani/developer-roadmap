@@ -16,36 +16,56 @@
           "en": "Python proficiency",
           "ar": "إتقان بايثون",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use Python modules, typed interfaces and isolated environments to build reproducible services. Handle I/O errors at integration boundaries.\n\nPractice: Build a JSON loader that validates required fields and tests malformed input.",
+          "note_ar": "استخدم وحدات بايثون وواجهات موصوفة بالأنواع وبيئات معزولة لبناء خدمات قابلة للتكرار. عالج أخطاء الإدخال والإخراج عند حدود التكامل.\n\nتطبيق: ابنِ قارئ JSON يتحقق من الحقول المطلوبة واختبر المدخلات التالفة.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/tutorial/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "math",
           "en": "Linear algebra & probability",
           "ar": "الجبر الخطي والاحتمالات",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Vectors encode numeric features. Dot products, cosine similarity and probability support retrieval and uncertainty reasoning; similarity is not a probability of truth.\n\nPractice: Compute cosine similarity for [1,0] and [0,1], then compare with [2,0]. Handle zero vectors explicitly.",
+          "note_ar": "تمثل المتجهات خصائص رقمية. يدعم الضرب النقطي وتشابه جيب التمام والاحتمال الاسترجاع والاستدلال تحت عدم اليقين؛ التشابه ليس احتمال صحة.\n\nتطبيق: احسب تشابه جيب التمام بين [1,0] و[0,1] ثم قارن بـ[2,0] وعالج المتجه الصفري صراحة.",
+          "resources": [
+            {
+              "url": "https://www.3blue1brown.com/topics/linear-algebra",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "ml",
           "en": "ML basics",
           "ar": "أساسيات تعلم الآلة",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Separate training, validation and held-out testing. Choose metrics based on error costs and monitor shifts in the data distribution.\n\nPractice: Compare precision and recall for a classifier with 8 true positives, 2 false positives and 4 false negatives.",
+          "note_ar": "افصل التدريب والتحقق والاختبار المستقل. اختر المقاييس وفق تكلفة الأخطاء وراقب تغيّر توزيع البيانات.\n\nتطبيق: قارن الدقة والاستدعاء لمصنف له 8 إيجابيات صحيحة و2 خاطئة و4 سلبيات خاطئة.",
+          "resources": [
+            {
+              "url": "https://developers.google.com/machine-learning/crash-course",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "api-basics",
           "en": "Working with APIs",
           "ar": "التعامل مع الواجهات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use explicit HTTP timeouts, validate responses and distinguish transient failures from permanent request errors. Retry only operations that are safe to repeat.\n\nPractice: Mock a 429, a 400 and a timeout; define a bounded retry policy and log sanitized errors.",
+          "note_ar": "استخدم مهل HTTP صريحة وتحقق من الاستجابات وميز الأخطاء العابرة عن أخطاء الطلب الدائمة. أعد فقط العمليات الآمنة للتكرار.\n\nتطبيق: حاكِ 429 و400 وانتهاء المهلة؛ حدد سياسة تكرار محدودة وسجل أخطاء منقحة.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -58,17 +78,22 @@
           "en": "Tokens, context, cost",
           "ar": "الرموز والسياق والتكلفة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Token counts affect context capacity and often cost. Budget input, retrieved documents and generated output together; use the tokenizer for the target model.\n\nPractice: Given an illustrative 8,000-token context and a 2,000-token output reserve, allocate the remaining 6,000 tokens to instructions, query and sources.",
+          "note_ar": "يؤثر عدد الرموز في سعة السياق والتكلفة غالبًا. ضع ميزانية للمدخلات والمستندات والمخرجات معًا واستخدم مجزئ النموذج المستهدف.\n\nتطبيق: مع سياق افتراضي 8000 رمز وحجز 2000 للمخرجات، وزع 6000 المتبقية للتعليمات والسؤال والمصادر.",
+          "resources": [
+            {
+              "url": "https://platform.openai.com/docs/guides/text",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "prompt",
           "en": "Prompt engineering",
           "ar": "هندسة التوجيه",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "State the task, context, constraints and expected output separately. Use examples and evaluate prompt changes against held-out cases rather than relying on a single impressive output.\n\nPractice: Write two prompts for extracting invoice fields; compare exact field accuracy and abstention on missing values.",
+          "note_ar": "افصل المهمة والسياق والقيود والمخرجات المطلوبة. استخدم أمثلة وقيّم التغييرات بحالات منفصلة بدل الاعتماد على نتيجة مبهرة واحدة.\n\nتطبيق: اكتب توجيهين لاستخراج حقول فاتورة وقارن صحة الحقول والامتناع عند فقد القيم.",
           "resources": [
             {
               "url": "https://www.promptingguide.ai/",
@@ -81,21 +106,30 @@
           "en": "Structured output & JSON mode",
           "ar": "المخرجات المهيكلة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A JSON object can be syntactically valid yet violate business rules. Validate schema, allowed values and domain invariants before any downstream action; handle refusals and incomplete output.\n\nPractice: Define a schema for a nonnegative invoice amount and test missing fields, strings instead of numbers and invalid totals.",
+          "note_ar": "قد يكون JSON صحيح الصياغة لكنه يخالف قواعد العمل. تحقق من المخطط والقيم المسموحة وثوابت المجال قبل أي إجراء وعالج الرفض والنقص.\n\nتطبيق: حدد مخططًا لمبلغ فاتورة غير سالب واختبر الحقول الناقصة والنصوص بدل الأرقام والإجماليات الخاطئة.",
+          "resources": [
+            {
+              "url": "https://json-schema.org/learn/getting-started-step-by-step",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "tools-call",
           "en": "Function / tool calling",
           "ar": "استدعاء الأدوات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "A tool call proposes an operation with arguments. Application code validates arguments, checks identity and permissions, executes the operation, then returns a bounded result.\n\nPractice: Create a mock read-only search tool; reject unknown arguments and unauthorized resource identifiers.",
+          "note_ar": "يقترح استدعاء الأداة عملية بمعاملات. يتحقق التطبيق من المعاملات والهوية والصلاحيات وينفذ العملية ثم يعيد نتيجة محدودة.\n\nتطبيق: أنشئ أداة بحث صورية للقراءة فقط وارفض المعاملات غير المعروفة والمعرفات غير المصرح بها.",
           "resources": [
             {
               "url": "https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html",
               "title": "RAG, embeddings, evaluation and tool calling — ماجد السكني"
+            },
+            {
+              "url": "https://platform.openai.com/docs/guides/function-calling",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -104,9 +138,14 @@
           "en": "Streaming responses (SSE)",
           "ar": "البث اللحظي",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Streaming exposes incremental output before completion, but partial output may not be valid structured data. Handle cancellation, disconnects, backpressure and final completion separately.\n\nPractice: Simulate three text chunks followed by a disconnect; show partial status without marking the response complete.",
+          "note_ar": "يعرض البث مخرجات تدريجية قبل الاكتمال، وقد لا تكون المخرجات الجزئية صالحة بنيويًا. عالج الإلغاء والانقطاع وضغط التدفق والاكتمال منفصلة.\n\nتطبيق: حاكِ ثلاث دفعات نصية ثم انقطاعًا واعرض حالة جزئية دون اعتبار الاستجابة مكتملة.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "eval",
@@ -137,12 +176,16 @@
           "en": "Embeddings",
           "ar": "التضمينات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Embeddings map text into numeric vectors for similarity search. Use compatible embedding spaces for indexing and queries; evaluate retrieval quality on representative examples.\n\nPractice: Index ten short documents, retrieve top three for five queries and record whether the expected source appears.",
+          "note_ar": "تحول التضمينات النص إلى متجهات رقمية للبحث بالتشابه. استخدم فضاءات تضمين متوافقة للفهرسة والاستعلام وقيّم الاسترجاع على أمثلة ممثلة.\n\nتطبيق: فهرس عشرة مستندات قصيرة واسترجع أفضل ثلاثة لخمسة استعلامات وسجل ظهور المصدر المتوقع.",
           "resources": [
             {
               "url": "https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html",
               "title": "RAG, embeddings, evaluation and tool calling — ماجد السكني"
+            },
+            {
+              "url": "https://platform.openai.com/docs/guides/embeddings",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -151,12 +194,16 @@
           "en": "Chunking strategies",
           "ar": "تقسيم النصوص",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Chunk documents at meaningful boundaries, preserve source metadata and tune size and overlap against retrieval performance. Overlap increases index size and may produce duplicate context.\n\nPractice: Compare paragraph-based chunks with fixed windows on ten questions whose answers cross section boundaries.",
+          "note_ar": "قسّم المستندات عند حدود ذات معنى واحفظ بيانات المصدر واضبط الحجم والتداخل حسب أداء الاسترجاع. يزيد التداخل حجم الفهرس وقد يكرر السياق.\n\nتطبيق: قارن تقسيم الفقرات بالنوافذ الثابتة على عشرة أسئلة تعبر إجاباتها حدود الأقسام.",
           "resources": [
             {
               "url": "https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html",
               "title": "RAG, embeddings, evaluation and tool calling — ماجد السكني"
+            },
+            {
+              "url": "https://www.pinecone.io/learn/chunking-strategies/",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -165,12 +212,16 @@
           "en": "Vector databases (pgvector)",
           "ar": "قواعد البيانات الشعاعية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Vector search trades exact retrieval for speed when using approximate indexes. Tune index settings with a measured recall/latency budget and enforce tenant filters at the data boundary.\n\nPractice: Compare exact top-k results against approximate retrieval for a synthetic corpus and measure recall and latency.",
+          "note_ar": "يقايض البحث الشعاعي الدقة بالسرعة عند استخدام الفهارس التقريبية. اضبط الإعدادات بميزانية استدعاء وزمن مقاسة وطبق عزل المستأجر عند حدود البيانات.\n\nتطبيق: قارن أفضل k بالبحث الدقيق والتقريبي على مجموعة اصطناعية وقس الاستدعاء والزمن.",
           "resources": [
             {
               "url": "https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html",
               "title": "RAG, embeddings, evaluation and tool calling — ماجد السكني"
+            },
+            {
+              "url": "https://github.com/pgvector/pgvector",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -179,12 +230,16 @@
           "en": "Hybrid search & re-ranking",
           "ar": "البحث الهجين وإعادة الترتيب",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Combine lexical and semantic retrieval when useful, merge candidate lists and rerank with a relevance model. Measure whether the additional latency improves ranking and answer grounding.\n\nPractice: Create queries containing exact product IDs and paraphrased descriptions; compare lexical, semantic and combined retrieval.",
+          "note_ar": "ادمج البحث اللفظي والدلالي عند الحاجة واجمع المرشحين ثم أعد ترتيبهم بنموذج ملاءمة. قس ما إذا كان الزمن الإضافي يحسن الترتيب واستناد الإجابات.\n\nتطبيق: أنشئ استعلامات بمعرفات منتجات دقيقة وأوصاف معاد صياغتها وقارن البحث اللفظي والدلالي والمدمج.",
           "resources": [
             {
               "url": "https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html",
               "title": "RAG, embeddings, evaluation and tool calling — ماجد السكني"
+            },
+            {
+              "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/semantic-search.html",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -193,12 +248,16 @@
           "en": "Citations & grounding",
           "ar": "الاستشهاد والتوثيق",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "A citation must refer to an accessible source that supports the specific claim. Validate source IDs and separately evaluate whether the quoted evidence entails the claim; abstain when support is absent.\n\nPractice: Create five supported and five unsupported claims from a small document set; evaluate source-ID validity and actual evidence support independently.",
+          "note_ar": "يجب أن يشير الاستشهاد إلى مصدر متاح يدعم الادعاء المحدد. تحقق من المعرفات وقيّم منفصلًا دلالة الدليل على الادعاء وامتنع عند غياب الدعم.\n\nتطبيق: أنشئ خمسة ادعاءات مدعومة وخمسة غير مدعومة من مستندات قليلة وقيّم صلاحية المعرف والدعم الفعلي مستقلين.",
           "resources": [
             {
               "url": "https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html",
               "title": "RAG, embeddings, evaluation and tool calling — ماجد السكني"
+            },
+            {
+              "url": "https://platform.openai.com/docs/guides/evals",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         }
@@ -213,21 +272,30 @@
           "en": "Planner → Executor → Critic loop",
           "ar": "حلقة التخطيط والتنفيذ والنقد",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "An agent can plan, call tools, observe results and decide whether to continue. Bound iterations, cost and time; stop when evidence is sufficient or human input is required.\n\nPractice: Implement a simulated loop with a maximum of five iterations and explicit success, failure and needs-review states.",
+          "note_ar": "يمكن للوكيل التخطيط واستدعاء الأدوات وملاحظة النتائج وتقرير المتابعة. حدّد التكرارات والتكلفة والزمن وتوقف عند كفاية الأدلة أو الحاجة لبشر.\n\nتطبيق: نفذ حلقة صورية بحد خمس دورات وحالات صريحة للنجاح والفشل والحاجة للمراجعة.",
+          "resources": [
+            {
+              "url": "https://platform.openai.com/docs/guides/agents",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "registry",
           "en": "Tool registry & schemas",
           "ar": "سجل الأدوات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "A tool registry documents names, schemas, capabilities, permissions and versions. Expose only relevant authorized tools and validate inputs before execution.\n\nPractice: Define read and write tool entries with distinct permissions; test an unauthorized write and unknown tool name.",
+          "note_ar": "يوثق سجل الأدوات الأسماء والمخططات والقدرات والصلاحيات والإصدارات. اعرض فقط الأدوات المناسبة المصرح بها وتحقق من المدخلات.\n\nتطبيق: عرّف أداتي قراءة وكتابة بصلاحيات مختلفة واختبر كتابة غير مصرح بها واسم أداة مجهول.",
           "resources": [
             {
               "url": "https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html",
               "title": "RAG, embeddings, evaluation and tool calling — ماجد السكني"
+            },
+            {
+              "url": "https://json-schema.org/",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -236,27 +304,42 @@
           "en": "Short & long-term memory",
           "ar": "الذاكرة القصيرة والطويلة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Short-term context supports the current session; durable memory stores selected information for later retrieval. Scope memory by user, validate relevance and honor retention and deletion policies.\n\nPractice: Design a memory record with owner, source, timestamp and expiry; test that another user cannot retrieve it.",
+          "note_ar": "يدعم السياق القصير الجلسة الحالية؛ وتحفظ الذاكرة الدائمة معلومات مختارة للاسترجاع لاحقًا. اعزل الذاكرة لكل مستخدم وتحقق من الملاءمة واحترم سياسات الاحتفاظ والحذف.\n\nتطبيق: صمم سجل ذاكرة بمالك ومصدر وتاريخ وانتهاء واختبر عدم وصول مستخدم آخر إليه.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "multi",
           "en": "Multi-agent orchestration",
           "ar": "تنسيق الوكلاء المتعددين",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Split work among agents only when coordination benefits justify overhead. Define handoff schemas, ownership, concurrency limits and a clear final decision policy.\n\nPractice: Simulate two agents producing conflicting summaries; require evidence and resolve the conflict without duplicate writes.",
+          "note_ar": "قسّم العمل بين الوكلاء عندما تبرر فائدة التنسيق كلفته. حدد مخططات التسليم والملكية وحدود التزامن وسياسة القرار النهائي.\n\nتطبيق: حاكِ وكيلين ينتجان ملخصين متعارضين واشترط الدليل وحل التعارض دون كتابات مكررة.",
+          "resources": [
+            {
+              "url": "https://platform.openai.com/docs/guides/agents",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "mcp",
           "en": "MCP & interoperability",
           "ar": "بروتوكول MCP",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "MCP defines interoperable interfaces for clients and servers exposing tools, resources and prompts. A protocol connection does not itself grant permission; validate trust, capabilities and authorization separately.\n\nPractice: Sketch a client connected to a read-only document server and specify what each boundary validates.",
+          "note_ar": "يحدد MCP واجهات للتشغيل البيني بين العملاء والخوادم التي تعرض أدوات وموارد وتوجيهات. الاتصال بالبروتوكول لا يمنح إذنًا بذاته؛ تحقق من الثقة والقدرات والتفويض منفصلة.\n\nتطبيق: ارسم عميلًا متصلًا بخادم مستندات للقراءة فقط وحدد ما يتحقق منه كل حد.",
+          "resources": [
+            {
+              "url": "https://modelcontextprotocol.io/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "safety",
@@ -287,45 +370,70 @@
           "en": "Tracing & observability",
           "ar": "التتبّع والمراقبة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Trace request IDs, retrieval, model calls and tool outcomes to diagnose failures. Record latency and cost with redaction and sampling; avoid logging raw secrets or personal data unnecessarily.\n\nPractice: Design a trace for one RAG request with three spans and verify no API key appears in logs.",
+          "note_ar": "تتبّع معرفات الطلب والاسترجاع واستدعاءات النموذج ونتائج الأدوات لتشخيص الفشل. سجل الزمن والتكلفة مع التنقيح وأخذ العينات وتجنب تسجيل الأسرار والبيانات الشخصية بلا حاجة.\n\nتطبيق: صمم أثرًا لطلب RAG بثلاث مراحل وتحقق من عدم ظهور مفتاح API في السجلات.",
+          "resources": [
+            {
+              "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "cost",
           "en": "Cost & latency optimization",
           "ar": "تحسين التكلفة والزمن",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Measure cost per useful completed task, first-output latency and total latency. Optimize model routing, context length and tool calls using quality thresholds, not cost alone.\n\nPractice: Compare two configurations on 20 tasks; report accuracy, cost per successful task and p95 latency.",
+          "note_ar": "قس التكلفة لكل مهمة مفيدة مكتملة وزمن أول مخرج والزمن الكلي. حسّن توجيه النماذج وطول السياق واستدعاءات الأدوات وفق حدود الجودة لا التكلفة وحدها.\n\nتطبيق: قارن إعدادين على 20 مهمة واعرض الدقة وتكلفة المهمة الناجحة وزمن p95.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "cache-ai",
           "en": "Prompt & semantic caching",
           "ar": "التخزين المؤقت الدلالي",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Caching can reuse exact or similar requests, but correctness depends on cache keys, model and prompt versions, permissions, freshness and sensitivity. Semantic reuse needs a quality threshold.\n\nPractice: Design a cache key including tenant scope and knowledge-base version; test invalidation and cross-tenant isolation.",
+          "note_ar": "يمكن للكاش إعادة استخدام طلبات متطابقة أو متشابهة لكن صحته تعتمد على المفاتيح وإصدارات النموذج والتوجيه والصلاحيات والحداثة والحساسية. تتطلب الإعادة الدلالية حد جودة.\n\nتطبيق: صمم مفتاح كاش يتضمن نطاق المستأجر وإصدار قاعدة المعرفة واختبر الإبطال والعزل.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "deploy-ai",
           "en": "Serving & scaling",
           "ar": "النشر والتوسّع",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Deploy with request limits, versioned configuration, timeouts, health checks and gradual rollout. Define rollback criteria from quality, latency and error metrics.\n\nPractice: Design a canary rollout for a prompt update; define acceptance and rollback thresholds before release.",
+          "note_ar": "انشر بحدود طلبات وإعدادات ذات إصدارات ومهل وفحوص صحة ونشر تدريجي. حدد معايير التراجع من الجودة والزمن والأخطاء.\n\nتطبيق: صمم نشرًا تجريبيًا محدودًا لتغيير توجيه وحدد حدود القبول والتراجع قبل الإصدار.",
+          "resources": [
+            {
+              "url": "https://sre.google/workbook/canarying-releases/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "privacy",
           "en": "Data privacy & PII",
           "ar": "الخصوصية والبيانات الحساسة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Minimize collected data, classify sensitive fields, redact before logging and enforce retention and access policies. Understand provider data flows before sending personal information.\n\nPractice: Build a synthetic redaction test for emails and credentials, and document residual risks and deletion behavior.",
+          "note_ar": "قلل جمع البيانات وصنف الحقول الحساسة ونقحها قبل التسجيل وطبق سياسات الاحتفاظ والوصول. افهم تدفقات بيانات المزود قبل إرسال المعلومات الشخصية.\n\nتطبيق: ابنِ اختبار تنقيح اصطناعي للبريد وبيانات الاعتماد ووثق المخاطر المتبقية وسلوك الحذف.",
+          "resources": [
+            {
+              "url": "https://www.nist.gov/privacy-framework",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     }

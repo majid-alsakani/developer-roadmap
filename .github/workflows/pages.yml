@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -27,7 +28,30 @@ jobs:
         run: cp roadmaps/index.json docs/index.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+        id: upload
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: docs
+      - name: Verify uploaded artifact is visible before deploying
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          EXPECTED_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          test -n "$EXPECTED_ID"
+          for attempt in $(seq 1 12); do
+            if ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false) | .id"); then
+              if [ "$ids" = "$EXPECTED_ID" ]; then
+                echo "Artifact $EXPECTED_ID is visible."
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          echo "::error::Expected Pages artifact did not become visible."
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}

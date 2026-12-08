@@ -44,6 +44,19 @@ async function main(){
   await ev("document.getElementById('track').value='python';document.getElementById('track').dispatchEvent(new Event('change'))");await until(()=>ev("document.getElementById('content').hidden===false&&new URL(location.href).searchParams.get('r')==='python'"));
   assert.equal(await ev("document.querySelectorAll('.day-card').length"),0);
   await ev("document.getElementById('track').value='frontend';document.getElementById('track').dispatchEvent(new Event('change'))");await until(()=>ev("document.querySelectorAll('.day-card').length===3"));
+  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
+  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"16.8%");
+  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/69 \/ 410/);
+  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/138/);
+  assert.match(await ev("document.getElementById('curriculumPython').textContent"),/19 \/ 19/);
+  await call("Page.navigate",{url:base+"/roadmap.html?r=python"});await until(()=>ev("document.querySelectorAll('.node').length===19"));
+  assert(await ev("document.getElementById('trackLab').href.endsWith('/python-lab.html')"));
+  await call("Page.navigate",{url:base+"/python-lab.html"});await until(()=>ev("document.querySelectorAll('.py-card').length===3"));
+  assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Python lab mobile overflow");
+  assert(await ev("document.querySelector('a[download]').href.endsWith('/python_practice.py')"));
+  assert(await ev("fetch('./labs/python/python_practice.py').then(r=>r.ok)"));
+  assert(await ev("fetch('./labs/python/python_reference.py').then(r=>r.ok)"));
+  console.log("V7 browser checks passed: curriculum coverage, Python roadmap, download links, mobile layout.");
   console.log("Study browser smoke passed: priority review, stable per-track plan, real quiz attempt, topic deep link, mobile width and persistence.");
  }finally{if(ws)ws.close();child.kill();await delay(300);}
 }

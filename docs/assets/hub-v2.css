@@ -81,3 +81,6 @@ html[dir="rtl"] .hub-v2 .card-link span{transform:scaleX(-1)}
 
 /* Six learning destinations: balanced three-column grid. */
 @media(min-width:901px){.hub-v2 .hub-modules{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-v2 .hub-module{padding:19px;gap:12px}.hub-v2 .hub-module .module-icon{display:grid}}
+
+/* Transparent curriculum coverage; never conflated with personal progress. */
+.hub-v2 .hub-curriculum .section-head{margin:0 0 15px}.hub-v2 #curriculumPct{color:var(--hub-accent);font-size:clamp(24px,3vw,38px);font-variant-numeric:tabular-nums}.hub-v2 .curriculum-metrics{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px;margin-bottom:9px}.hub-v2 .curriculum-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.hub-v2 .curriculum-links .hub-module{padding:13px}.hub-v2 .curriculum-links h2{font-size:15px;margin:0 0 4px}@media(max-width:700px){.hub-v2 .curriculum-links{grid-template-columns:1fr}}

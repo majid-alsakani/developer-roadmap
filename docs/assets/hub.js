@@ -60,7 +60,9 @@ Object.assign(L.ar,{careerTitle:"مركز التطوير المهني",careerDes
 Object.assign(L.en,{careerTitle:"Career center",careerDesc:"Projects, interviews and portfolio evidence."});
 Object.assign(L.ar,{studyTitle:"خطتي التعليمية",studyDesc:"خطط أسبوعية ومراجعات حسب تقدّمك."});
 Object.assign(L.en,{studyTitle:"Study planner",studyDesc:"Weekly plans and personalized reviews."});
-const keys=["studyTitle","studyDesc","careerTitle","careerDesc","labTitle","labDesc","navPaths","navAbout","navLearn","navGames","skipLink","learnTitle","learnDesc","gamesTitle","gamesDesc","dashLink","dashLinkDesc","dashKicker","dashTitle","dashDesc","dashAction","doneLabel","learningLabel","startedLabel","overallLabel","planKicker","planTitle","planDesc","goalLabel","levelLabel","searchLabel","difficultyLabel","sortLabel","howEyebrow","howTitle","howText","aboutEyebrow","aboutTitle","aboutText"];
+Object.assign(L.ar,{curriculumKicker:"جودة المحتوى · CURRICULUM",curriculumTitle:"تعلّم بعمق، واختبر فهمك",curriculumDesc:"نسبة تغطية الاختبارات من محتوى المنصة، وليست درجة إتقان للمتعلم.",curriculumTopicsLabel:"موضوعًا تتضمن اختبارات",curriculumQuestionsLabel:"سؤالًا",curriculumCoverageLabel:"تغطية الاختبارات",pythonLabTitle:"مختبر Python المحلي",pythonLabDesc:"3 تمارين و18 اختبارًا للتنفيذ على جهازك."});
+Object.assign(L.en,{curriculumKicker:"Curriculum quality · CURRICULUM",curriculumTitle:"Learn deeply. Test your understanding.",curriculumDesc:"Quiz coverage across the curriculum, not a learner mastery score.",curriculumTopicsLabel:"topics with quizzes",curriculumQuestionsLabel:"questions",curriculumCoverageLabel:"Quiz coverage",pythonLabTitle:"Local Python practice",pythonLabDesc:"3 exercises and 18 tests to run on your device."});
+const keys=["curriculumKicker","curriculumTitle","curriculumDesc","pythonLabTitle","pythonLabDesc","studyTitle","studyDesc","careerTitle","careerDesc","labTitle","labDesc","navPaths","navAbout","navLearn","navGames","skipLink","learnTitle","learnDesc","gamesTitle","gamesDesc","dashLink","dashLinkDesc","dashKicker","dashTitle","dashDesc","dashAction","doneLabel","learningLabel","startedLabel","overallLabel","planKicker","planTitle","planDesc","goalLabel","levelLabel","searchLabel","difficultyLabel","sortLabel","howEyebrow","howTitle","howText","aboutEyebrow","aboutTitle","aboutText"];
 const t=k=>L[lang][k],title=i=>i[lang],url=i=>"./roadmap.html?r="+encodeURIComponent(i.slug);
 const pr=i=>C.progress(i,json("rm_progress_"+i.slug,{}));
 function optionLabels(el,labels){Array.from(el.options).forEach((o,i)=>o.textContent=labels[i])}
@@ -87,6 +89,10 @@ function renderProgress(){
  const candidates=items.map(item=>({item,p:pr(item)}));
  const total=items.reduce((s,i)=>s+C.count(i),0),done=candidates.reduce((s,x)=>s+x.p.done,0),learning=candidates.reduce((s,x)=>s+x.p.learning,0);
  const started=candidates.filter(x=>x.p.done+x.p.learning+x.p.skipped>0).length,pct=total?Math.round(done/total*100):0;
+ const covered=i=>Math.min(C.count(i),Math.max(0,Number(i.quiz_topic_count)||0)),qCount=i=>Math.max(0,Number(i.quiz_question_count)||0);
+ const coveredTotal=items.reduce((s,i)=>s+covered(i),0),questionTotal=items.reduce((s,i)=>s+qCount(i),0);
+ $("curriculumPct").textContent=(total?Math.round(coveredTotal/total*1000)/10:0)+"%";$("curriculumTopics").textContent=coveredTotal+" / "+total+" "+t("curriculumTopicsLabel");$("curriculumQuestions").textContent=questionTotal+" "+t("curriculumQuestionsLabel");$("curriculumBar").max=Math.max(1,total);$("curriculumBar").value=coveredTotal;$("curriculumBar").setAttribute("aria-label",t("curriculumCoverageLabel"));
+ for(const [id,slug] of [["curriculumAI","ai-engineer"],["curriculumPython","python"]]){const i=items.find(x=>x.slug===slug);$(id).textContent=i?covered(i)+" / "+C.count(i)+" "+t("curriculumTopicsLabel"):"—";}
  $("statRoadmaps").textContent=items.length;$("pillCount").textContent=items.length;$("statTopics").textContent=total;
  $("doneCount").textContent=done;$("learningCount").textContent=learning;$("startedCount").textContent=started+" / "+items.length;$("overallPct").textContent=pct+"%";$("overallBar").value=pct;
  const recent=C.resume(candidates,json("rm_activity",[])), hero=recent||candidates.find(x=>x.item.slug==="ai-engineer")||candidates[0];
