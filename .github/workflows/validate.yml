@@ -36,6 +36,14 @@ jobs:
           sys.exit(1 if errors else 0)
           EOF
 
+      - name: Check learning engine syntax and regression tests
+        run: |
+          node --check docs/assets/hub.js
+          node --check docs/assets/roadmap.js
+          node --check docs/assets/hub-core.js
+          node --check docs/assets/track-core.js
+          node --test tools/test-hub.cjs tools/test-track.cjs
+
   links:
     runs-on: ubuntu-latest
     steps:

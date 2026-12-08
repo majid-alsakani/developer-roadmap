@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "backend",
-  "updated_at": "2026-08-25",
+  "updated_at": "2026-12-08",
   "topics": {
     "backend-http": {
       "topic_id": "backend-http",
@@ -62,6 +62,128 @@
           ],
           "explanation_en": "2xx status codes indicate successful processing.",
           "explanation_ar": "تشير رموز 2xx إلى معالجة ناجحة."
+        }
+      ]
+    },
+    "backend-indexes": {
+      "topic_id": "backend-indexes",
+      "questions": [
+        {
+          "id": "backend-backend-indexes-v3-1",
+          "type": "single",
+          "question_en": "Which index fits WHERE user_id = ? ORDER BY created_at?",
+          "question_ar": "أي فهرس يناسب WHERE user_id = ? ORDER BY created_at؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "B-tree (user_id, created_at)",
+              "ar": "فهرس B-tree على (user_id, created_at)"
+            },
+            {
+              "id": "b",
+              "en": "Hash on an unrelated column",
+              "ar": "تجزئة على عمود غير مرتبط"
+            },
+            {
+              "id": "c",
+              "en": "Random index",
+              "ar": "فهرس عشوائي"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Equality prefix and subsequent ordering fit this key; confirm with EXPLAIN.",
+          "explanation_ar": "توافق بادئة المساواة والترتيب اللاحق المفتاح؛ تحقق بـEXPLAIN."
+        },
+        {
+          "id": "backend-backend-indexes-v3-2",
+          "type": "single",
+          "question_en": "Why avoid indexing every possible column?",
+          "question_ar": "لماذا نتجنب فهرسة كل عمود محتمل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Indexes prevent backups",
+              "ar": "الفهارس تمنع النسخ الاحتياطي"
+            },
+            {
+              "id": "b",
+              "en": "Storage and write maintenance costs",
+              "ar": "تكلفة التخزين وصيانة الكتابة"
+            },
+            {
+              "id": "c",
+              "en": "Indexes disable transactions",
+              "ar": "الفهارس تعطل المعاملات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Indexes must be maintained on writes; measure the workload.",
+          "explanation_ar": "تُصان الفهارس عند الكتابة؛ قس عبء العمل."
+        }
+      ]
+    },
+    "backend-jwt": {
+      "topic_id": "backend-jwt",
+      "questions": [
+        {
+          "id": "backend-backend-jwt-v3-1",
+          "type": "single",
+          "question_en": "Can a holder read the claims of a signed, unencrypted JWT?",
+          "question_ar": "هل يستطيع حامل JWT موقّع غير مشفر قراءة المطالبات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, signatures encrypt payloads",
+              "ar": "لا، التوقيع يشفر الحمولة"
+            },
+            {
+              "id": "b",
+              "en": "Only a database can",
+              "ar": "قاعدة البيانات فقط"
+            },
+            {
+              "id": "c",
+              "en": "Yes",
+              "ar": "نعم"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Signatures provide integrity, not confidentiality.",
+          "explanation_ar": "يوفر التوقيع سلامة المحتوى لا سريته."
+        },
+        {
+          "id": "backend-backend-jwt-v3-2",
+          "type": "single",
+          "question_en": "A valid signature but wrong audience: what should an API do?",
+          "question_ar": "توقيع صحيح لكن الجمهور خاطئ: ماذا تفعل API؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Reject the token",
+              "ar": "ترفض التوكن"
+            },
+            {
+              "id": "b",
+              "en": "Accept any signed token",
+              "ar": "تقبل كل توكن موقّع"
+            },
+            {
+              "id": "c",
+              "en": "Modify the audience locally",
+              "ar": "تغيّر الجمهور محليًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A valid signature alone does not establish the intended recipient.",
+          "explanation_ar": "التوقيع الصحيح وحده لا يثبت الجهة المقصودة."
         }
       ]
     }

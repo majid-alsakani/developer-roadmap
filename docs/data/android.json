@@ -142,9 +142,14 @@
           "en": "Activity lifecycle & state changes",
           "ar": "دورة حياة النشاط وتغيّر الحالة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Activities can be recreated during configuration changes and processes can be killed; persist state at an appropriate layer.\n\nPractice: Rotate a device and simulate process death; verify saved form state.",
+          "note_ar": "قد يعاد إنشاء Activity عند تغير الإعدادات وقد تنتهي العملية؛ احفظ الحالة في الطبقة المناسبة.\n\nتطبيق: دوّر الجهاز وحاكِ انتهاء العملية وتحقق من حالة النموذج المحفوظة.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/guide/components/activities/activity-lifecycle",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "android-intent",
@@ -463,9 +468,14 @@
           "en": "Coroutines",
           "ar": "الكوروتينات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Structured concurrency ties work to a scope; cancellation is cooperative and blocking work should not run on the main thread.\n\nPractice: Cancel a scoped load; verify stale results are not rendered.",
+          "note_ar": "يربط التزامن المهيكل العمل بنطاقه؛ الإلغاء تعاوني والعمل الحاجب لا يعمل على الخيط الرئيسي.\n\nتطبيق: ألغِ تحميلًا مرتبطًا بنطاق وتحقق من عدم عرض النتائج القديمة.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/kotlin/coroutines",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "android-threads",

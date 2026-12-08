@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "python",
-  "updated_at": "2026-08-25",
+  "updated_at": "2026-12-08",
   "topics": {
     "syntax": {
       "topic_id": "syntax",
@@ -62,6 +62,128 @@
           ],
           "explanation_en": "Conditionals choose execution paths based on boolean expressions.",
           "explanation_ar": "تختار الجمل الشرطية مسار التنفيذ بناءً على تعبيرات منطقية."
+        }
+      ]
+    },
+    "errors": {
+      "topic_id": "errors",
+      "questions": [
+        {
+          "id": "python-errors-v3-1",
+          "type": "single",
+          "question_en": "An exception leaves a with open(...) block. What happens to the file?",
+          "question_ar": "استثناء ينهي كتلة with open(...). ماذا يحدث للملف؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The context manager closes it",
+              "ar": "يغلقه مدير السياق"
+            },
+            {
+              "id": "b",
+              "en": "It stays open forever",
+              "ar": "يبقى مفتوحًا للأبد"
+            },
+            {
+              "id": "c",
+              "en": "The exception is always suppressed",
+              "ar": "يُخفى الاستثناء دائمًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "The file context manager closes the file even on failure.",
+          "explanation_ar": "يغلق مدير سياق الملف الملف حتى عند الإخفاق."
+        },
+        {
+          "id": "python-errors-v3-2",
+          "type": "single",
+          "question_en": "Why avoid a bare except around the whole application?",
+          "question_ar": "لماذا نتجنب except دون تحديد حول التطبيق كله؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It prevents exceptions",
+              "ar": "يمنع الاستثناءات"
+            },
+            {
+              "id": "b",
+              "en": "It can swallow unexpected failures and shutdown signals",
+              "ar": "قد يخفي إخفاقات غير متوقعة وإشارات الإنهاء"
+            },
+            {
+              "id": "c",
+              "en": "It makes Python statically typed",
+              "ar": "يجعل بايثون ثابتة الأنواع"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Catch errors you can meaningfully handle.",
+          "explanation_ar": "التقط الأخطاء التي يمكنك معالجتها بجدوى."
+        }
+      ]
+    },
+    "pytest": {
+      "topic_id": "pytest",
+      "questions": [
+        {
+          "id": "python-pytest-v3-1",
+          "type": "single",
+          "question_en": "A unit test calls a live payment API. What is a better default?",
+          "question_ar": "اختبار وحدة يستدعي API دفع حقيقيًا. ما الخيار الأفضل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Charge a customer on every run",
+              "ar": "خصم مبلغ من عميل كل مرة"
+            },
+            {
+              "id": "b",
+              "en": "Remove assertions",
+              "ar": "احذف التحققات"
+            },
+            {
+              "id": "c",
+              "en": "Use a controlled test double",
+              "ar": "استخدم بديلًا اختباريًا مضبوطًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Unit tests should be reproducible without external side effects.",
+          "explanation_ar": "يجب أن تكون اختبارات الوحدة قابلة للتكرار دون آثار خارجية."
+        },
+        {
+          "id": "python-pytest-v3-2",
+          "type": "single",
+          "question_en": "Does 100% line coverage prove correct behavior?",
+          "question_ar": "هل تثبت تغطية الأسطر 100% صحة السلوك؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; assertions and edge cases matter",
+              "ar": "لا؛ التحققات والحالات الحدية مهمة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, always",
+              "ar": "نعم دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if tests are fast",
+              "ar": "نعم إذا كانت سريعة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Coverage measures execution, not the adequacy of assertions.",
+          "explanation_ar": "تقيس التغطية التنفيذ لا كفاية التحققات."
         }
       ]
     }

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "professional",
-  "updated_at": "2026-08-25",
+  "updated_at": "2026-12-08",
   "topics": {
     "problem-solving": {
       "topic_id": "problem-solving",
@@ -62,6 +62,128 @@
           ],
           "explanation_en": "Clear goals prevent solving the wrong problem.",
           "explanation_ar": "وضوح الهدف يمنع حل المشكلة الخطأ."
+        }
+      ]
+    },
+    "system-design": {
+      "topic_id": "system-design",
+      "questions": [
+        {
+          "id": "professional-system-design-v3-1",
+          "type": "single",
+          "question_en": "Traffic must grow tenfold. What should be established first?",
+          "question_ar": "يجب أن يتضاعف الحمل عشر مرات. ماذا تحدد أولًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Database brand",
+              "ar": "علامة قاعدة البيانات"
+            },
+            {
+              "id": "b",
+              "en": "Expected load and latency requirements",
+              "ar": "الحمل ومتطلبات زمن الاستجابة"
+            },
+            {
+              "id": "c",
+              "en": "Mandatory microservice count",
+              "ar": "عدد إلزامي للخدمات المصغرة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Requirements inform the architecture and trade-offs.",
+          "explanation_ar": "توجه المتطلبات اختيار المعمارية والمفاضلات."
+        },
+        {
+          "id": "professional-system-design-v3-2",
+          "type": "single",
+          "question_en": "A cache fails. Which fallback is safer?",
+          "question_ar": "تعطل الكاش. أي بديل أكثر أمانًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Unlimited database retries",
+              "ar": "إعادة محاولات لقاعدة البيانات بلا حد"
+            },
+            {
+              "id": "b",
+              "en": "Disable monitoring",
+              "ar": "إيقاف المراقبة"
+            },
+            {
+              "id": "c",
+              "en": "Bounded fallback with load limits",
+              "ar": "بديل محدود مع ضبط الحمل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Bounded fallback avoids overwhelming the origin.",
+          "explanation_ar": "يمنع البديل المحدود إغراق المصدر بالطلبات."
+        }
+      ]
+    },
+    "authn-authz": {
+      "topic_id": "authn-authz",
+      "questions": [
+        {
+          "id": "professional-authn-authz-v3-1",
+          "type": "single",
+          "question_en": "A signed-in user requests another user's invoice. What must the server verify?",
+          "question_ar": "مستخدم مصادق يطلب فاتورة غيره. ماذا يتحقق الخادم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Permission for that invoice",
+              "ar": "الإذن لهذه الفاتورة"
+            },
+            {
+              "id": "b",
+              "en": "Only session existence",
+              "ar": "وجود الجلسة فقط"
+            },
+            {
+              "id": "c",
+              "en": "Whether a button is hidden",
+              "ar": "هل الزر مخفي"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A valid identity does not grant access to all objects.",
+          "explanation_ar": "الهوية الصالحة لا تمنح الوصول إلى كل الكائنات."
+        },
+        {
+          "id": "professional-authn-authz-v3-2",
+          "type": "single",
+          "question_en": "Where should access control be enforced?",
+          "question_ar": "أين يجب فرض التحكم في الوصول؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only in a client route guard",
+              "ar": "في حارس مسار العميل فقط"
+            },
+            {
+              "id": "b",
+              "en": "On the server at the protected operation",
+              "ar": "في الخادم عند العملية المحمية"
+            },
+            {
+              "id": "c",
+              "en": "Only in CSS",
+              "ar": "في CSS فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Client-side restrictions can be bypassed.",
+          "explanation_ar": "يمكن تجاوز قيود العميل."
         }
       ]
     }

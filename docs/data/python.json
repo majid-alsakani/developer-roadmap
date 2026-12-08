@@ -57,9 +57,14 @@
           "en": "Exceptions & context managers",
           "ar": "الاستثناءات ومديري السياق",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Catch specific exceptions; use context managers for reliable resource cleanup.\n\nPractice: Read a temporary file with with; test a missing file.",
+          "note_ar": "التقط الاستثناءات المحددة واستخدم مدير السياق لتحرير الموارد بصورة موثوقة.\n\nتطبيق: اقرأ ملفًا مؤقتًا باستخدام with واختبر عدم وجود الملف.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/tutorial/errors.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "typing",
@@ -132,9 +137,14 @@
           "en": "pytest & coverage",
           "ar": "الاختبارات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Test observable behavior and boundaries with deterministic inputs and isolated dependencies.\n\nPractice: Test a calculation for zero, rounding and invalid negative quantity.",
+          "note_ar": "اختبر السلوك الملحوظ والحدود بمدخلات حتمية واعتماديات معزولة.\n\nتطبيق: اختبر حسابًا لحالات الصفر والتقريب والكمية السالبة غير الصالحة.",
+          "resources": [
+            {
+              "url": "https://docs.pytest.org/en/stable/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "ruff",

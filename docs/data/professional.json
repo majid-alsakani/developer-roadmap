@@ -213,12 +213,16 @@
           "en": "System Design",
           "ar": "تصميم الأنظمة",
           "type": "primary",
-          "note_en": "Start from non-functional needs: load, latency, availability.",
-          "note_ar": "ابدأ من المتطلبات غير الوظيفية: الحمل، التأخير، التوافر.",
+          "note_en": "Start from non-functional needs: load, latency, availability.\n\nDefine load, latency, consistency and failure assumptions before choosing components.\n\nPractice: Sketch a read-heavy service, estimate peak traffic and document a trade-off.",
+          "note_ar": "ابدأ من المتطلبات غير الوظيفية: الحمل، التأخير، التوافر.\n\nحدّد الحمل والزمن والاتساق وافتراضات الفشل قبل اختيار المكونات.\n\nتطبيق: ارسم خدمة كثيفة القراءة وقدّر ذروة الطلبات ووثّق مفاضلة.",
           "resources": [
             {
               "url": "https://github.com/donnemartin/system-design-primer",
               "title": "System Design Primer"
+            },
+            {
+              "url": "https://sre.google/sre-book/table-of-contents/",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -311,9 +315,14 @@
           "en": "AuthN vs AuthZ",
           "ar": "المصادقة مقابل الصلاحيات",
           "type": "primary",
-          "note_en": "Identity and permission are two different problems.",
-          "note_ar": "من أنت شيء، وماذا تملك حق فعله شيء آخر.",
-          "resources": []
+          "note_en": "Identity and permission are two different problems.\n\nAuthentication identifies a principal; authorization checks the specific action against policy.\n\nPractice: Test a signed-in user attempting to read another user's private record.",
+          "note_ar": "من أنت شيء، وماذا تملك حق فعله شيء آخر.\n\nالمصادقة تحدد الهوية؛ والتفويض يتحقق من الإجراء المحدد وفق السياسة.\n\nتطبيق: اختبر محاولة مستخدم مصادق قراءة سجل خاص بمستخدم آخر.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "secrets",

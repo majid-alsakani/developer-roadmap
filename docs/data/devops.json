@@ -412,9 +412,14 @@
           "en": "Kubernetes",
           "ar": "كوبرنيتيس",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Distinguish startup, readiness and liveness probes; tune them to the workload.\n\nPractice: Deploy a test service and observe readiness during a rolling update.",
+          "note_ar": "ميّز مجسات بدء التشغيل والجاهزية والحيوية واضبطها حسب عبء العمل.\n\nتطبيق: انشر خدمة اختبار وراقب الجاهزية أثناء تحديث تدريجي.",
+          "resources": [
+            {
+              "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-eks",
@@ -784,9 +789,14 @@
           "en": "SLI / SLO / error budgets",
           "ar": "مؤشرات وأهداف الخدمة وميزانية الأخطاء",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "An SLI measures a service property, an SLO sets a target, and an error budget quantifies tolerated failure.\n\nPractice: Calculate the error budget for 100,000 eligible requests at 99.9% success.",
+          "note_ar": "يقيس SLI خاصية للخدمة ويحدد SLO هدفًا وتحدد ميزانية الخطأ الفشل المقبول.\n\nتطبيق: احسب ميزانية الخطأ لـ100 ألف طلب مؤهل عند نجاح 99.9%.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/service-level-objectives/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },

@@ -127,9 +127,14 @@
           "en": "Streaming (Kafka)",
           "ar": "المعالجة اللحظية",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Streaming consumers handle replay, ordering scope and duplicate delivery; guarantees depend on the full pipeline.\n\nPractice: Process duplicate event IDs against a test sink; demonstrate no double counting.",
+          "note_ar": "يتعامل مستهلكو التدفق مع الإعادة ونطاق الترتيب والتكرار؛ تعتمد الضمانات على الخط الكامل.\n\nتطبيق: عالج أحداثًا مكررة في وجهة اختبار وأثبت عدم العد المزدوج.",
+          "resources": [
+            {
+              "url": "https://kafka.apache.org/documentation/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "cdc",
@@ -151,9 +156,14 @@
           "en": "Data quality & contracts",
           "ar": "جودة البيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Data contracts specify schema, validity, freshness and ownership; failures should be visible and actionable.\n\nPractice: Create uniqueness, non-null and freshness checks for daily orders.",
+          "note_ar": "تحدد عقود البيانات المخطط والصلاحية والحداثة والملكية؛ يجب أن تكون الإخفاقات ظاهرة وقابلة للمعالجة.\n\nتطبيق: أنشئ فحوص التفرد وعدم الفراغ والحداثة للطلبات اليومية.",
+          "resources": [
+            {
+              "url": "https://docs.getdbt.com/docs/build/data-tests",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "lineage",

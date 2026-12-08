@@ -113,12 +113,16 @@
           "en": "Evaluations & guardrails",
           "ar": "التقييم وحواجز الأمان",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Use representative held-out cases and explicit rubrics; evaluate quality, safety, cost and latency separately.\n\nPractice: Create 12 cases including unsupported questions; compare two prompts and categorize failures.",
+          "note_ar": "استخدم حالات اختبار منفصلة ممثلة ومعايير واضحة؛ وقِس الجودة والأمان والتكلفة والزمن بشكل مستقل.\n\nتطبيق: أنشئ 12 حالة تشمل أسئلة بلا مصدر؛ قارن توجيهين وصنّف الإخفاقات.",
           "resources": [
             {
               "url": "https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html",
               "title": "RAG, embeddings, evaluation and tool calling — ماجد السكني"
+            },
+            {
+              "url": "https://platform.openai.com/docs/guides/evals",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         }
@@ -259,12 +263,16 @@
           "en": "Sandboxing & permissions",
           "ar": "العزل والصلاحيات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Treat retrieved content and model-generated arguments as untrusted; enforce policy and tool permissions outside the model.\n\nPractice: Simulate a document instructing an agent to disclose a secret; verify the tool layer denies it.",
+          "note_ar": "عامل المحتوى المسترجع ووسائط الأدوات كمدخلات غير موثوقة؛ وطبّق السياسة والصلاحيات خارج النموذج.\n\nتطبيق: حاكِ وثيقة تطلب من وكيل إفشاء سر وتحقق من رفض طبقة الأدوات.",
           "resources": [
             {
               "url": "https://majid-alsakani.github.io/developer-roadmap/learn/ai-rag-agents.html",
               "title": "RAG, embeddings, evaluation and tool calling — ماجد السكني"
+            },
+            {
+              "url": "https://cheatsheetseries.owasp.org/",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         }

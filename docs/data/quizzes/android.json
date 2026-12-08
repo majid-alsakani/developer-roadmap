@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "android",
-  "updated_at": "2026-08-25",
+  "updated_at": "2026-12-08",
   "topics": {
     "android-kotlin": {
       "topic_id": "android-kotlin",
@@ -62,6 +62,128 @@
           ],
           "explanation_en": "An IDE combines development tools such as editing, building, and debugging.",
           "explanation_ar": "تجمع IDE أدوات مثل التحرير والبناء وتصحيح الأخطاء."
+        }
+      ]
+    },
+    "android-lifecycle": {
+      "topic_id": "android-lifecycle",
+      "questions": [
+        {
+          "id": "android-android-lifecycle-v3-1",
+          "type": "single",
+          "question_en": "An Activity is recreated on rotation. What normally survives that change?",
+          "question_ar": "أعيد إنشاء Activity بعد التدوير. ماذا يبقى عادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Local variable in onCreate",
+              "ar": "متغير محلي في onCreate"
+            },
+            {
+              "id": "b",
+              "en": "Destroyed view reference",
+              "ar": "مرجع الواجهة المدمرة"
+            },
+            {
+              "id": "c",
+              "en": "Activity-scoped ViewModel",
+              "ar": "ViewModel مرتبط بنطاق Activity"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "ViewModel survives configuration changes, not arbitrary process death.",
+          "explanation_ar": "يبقى ViewModel عبر تغير الإعدادات لا انتهاء العملية اعتباطيًا."
+        },
+        {
+          "id": "android-android-lifecycle-v3-2",
+          "type": "single",
+          "question_en": "How should essential data survive process death?",
+          "question_ar": "كيف تبقى البيانات الأساسية بعد انتهاء العملية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Appropriate saved state or durable persistence",
+              "ar": "حالة محفوظة أو تخزين دائم مناسب"
+            },
+            {
+              "id": "b",
+              "en": "Global mutable variable only",
+              "ar": "متغير عام متغير فقط"
+            },
+            {
+              "id": "c",
+              "en": "ViewModel memory only",
+              "ar": "ذاكرة ViewModel فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Choose saved state for small reconstructable UI state and durable storage for persistent data.",
+          "explanation_ar": "اختر الحالة المحفوظة لحالة الواجهة الصغيرة والتخزين الدائم للبيانات المستمرة."
+        }
+      ]
+    },
+    "android-coroutines": {
+      "topic_id": "android-coroutines",
+      "questions": [
+        {
+          "id": "android-android-coroutines-v3-1",
+          "type": "single",
+          "question_en": "Does suspend automatically move blocking disk I/O off the main thread?",
+          "question_ar": "هل تنقل suspend تلقائيًا عمليات القرص الحاجبة خارج الخيط الرئيسي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, only on new Android versions",
+              "ar": "نعم في الإصدارات الجديدة فقط"
+            },
+            {
+              "id": "b",
+              "en": "No; use a suitable dispatcher",
+              "ar": "لا؛ استخدم موزعًا مناسبًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, always",
+              "ar": "نعم دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Suspension is not equivalent to changing threads.",
+          "explanation_ar": "التعليق لا يعادل تغيير الخيط."
+        },
+        {
+          "id": "android-android-coroutines-v3-2",
+          "type": "single",
+          "question_en": "What advantage does viewModelScope provide?",
+          "question_ar": "ما ميزة viewModelScope؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Tasks run forever",
+              "ar": "تعمل المهام للأبد"
+            },
+            {
+              "id": "b",
+              "en": "Exceptions are disabled",
+              "ar": "تُعطل الاستثناءات"
+            },
+            {
+              "id": "c",
+              "en": "Work is cancelled when the ViewModel is cleared",
+              "ar": "تُلغى الأعمال عند مسح ViewModel"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Lifecycle-aware scopes bound associated work.",
+          "explanation_ar": "تحد النطاقات الواعية بدورة الحياة عمر الأعمال المرتبطة."
         }
       ]
     }
