@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "fullstack",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "react-fs": {
       "topic_id": "react-fs",
@@ -184,6 +184,860 @@
           ],
           "explanation_en": "A balanced suite provides useful feedback with manageable maintenance.",
           "explanation_ar": "توفر المجموعة المتوازنة تغذية راجعة مع صيانة قابلة للإدارة."
+        }
+      ]
+    },
+    "html-fs": {
+      "topic_id": "html-fs",
+      "questions": [
+        {
+          "id": "v8-fs-html-fs-1",
+          "type": "single",
+          "question_en": "Which element best represents an action rather than navigation?",
+          "question_ar": "أي عنصر يمثل إجراءً بدل التنقل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "button",
+              "ar": "button"
+            },
+            {
+              "id": "b",
+              "en": "a with no href",
+              "ar": "رابط بلا href"
+            },
+            {
+              "id": "c",
+              "en": "div with cursor:pointer",
+              "ar": "عنصر div بتنسيق المؤشر"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A native button provides action semantics and keyboard behavior.",
+          "explanation_ar": "يوفر الزر الأصلي دلالة الإجراء وسلوك لوحة المفاتيح."
+        },
+        {
+          "id": "v8-fs-html-fs-2",
+          "type": "single",
+          "question_en": "A required field is checked in the browser. What must the API do?",
+          "question_ar": "يُفحص حقل مطلوب في المتصفح. ماذا تفعل API؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Rely on CSS to reject invalid data",
+              "ar": "تعتمد على CSS لرفض البيانات"
+            },
+            {
+              "id": "b",
+              "en": "Validate it again independently",
+              "ar": "تتحقق منه مجددًا باستقلال"
+            },
+            {
+              "id": "c",
+              "en": "Trust all submitted values",
+              "ar": "تثق بكل القيم المرسلة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Requests can bypass browser validation; the server enforces its data contract.",
+          "explanation_ar": "يمكن تجاوز تحقق المتصفح؛ يفرض الخادم عقد البيانات."
+        }
+      ]
+    },
+    "design-sys": {
+      "topic_id": "design-sys",
+      "questions": [
+        {
+          "id": "v8-fs-design-sys-1",
+          "type": "single",
+          "question_en": "Why use a semantic token such as text-danger instead of a raw red hex value?",
+          "question_ar": "لماذا نستخدم رمزًا دلاليًا مثل text-danger بدل قيمة لون حمراء خام؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It automatically guarantees WCAG compliance",
+              "ar": "يضمن توافق WCAG تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "It eliminates the need for a component API",
+              "ar": "يلغي الحاجة لواجهة المكون"
+            },
+            {
+              "id": "c",
+              "en": "It expresses intent and can adapt across themes",
+              "ar": "يعبر عن الغرض ويمكن تكييفه عبر السمات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Semantic tokens decouple meaning from a particular color; contrast still needs testing.",
+          "explanation_ar": "تفصل الرموز الدلالية المعنى عن اللون المحدد؛ ويظل التباين بحاجة لاختبار."
+        },
+        {
+          "id": "v8-fs-design-sys-2",
+          "type": "single",
+          "question_en": "What belongs in a reusable button contract besides visual styling?",
+          "question_ar": "ماذا يتضمن عقد زر قابل لإعادة الاستخدام بجانب الشكل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Keyboard behavior, accessible name and state semantics",
+              "ar": "سلوك لوحة المفاتيح والاسم الميسر ودلالة الحالات"
+            },
+            {
+              "id": "b",
+              "en": "Only a screenshot of the default state",
+              "ar": "لقطة الحالة الافتراضية فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only the brand logo",
+              "ar": "الشعار فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Reusable components must preserve interaction and semantics across products.",
+          "explanation_ar": "يجب أن تحافظ المكونات على التفاعل والدلالة عبر المنتجات."
+        }
+      ]
+    },
+    "a11y-fs": {
+      "topic_id": "a11y-fs",
+      "questions": [
+        {
+          "id": "v8-fs-a11y-fs-1",
+          "type": "single",
+          "question_en": "A modal opens and keyboard focus remains behind it. What is needed?",
+          "question_ar": "تفتح نافذة حوار ويبقى تركيز لوحة المفاتيح خلفها. ما المطلوب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only increase modal width",
+              "ar": "زد عرض الحوار فقط"
+            },
+            {
+              "id": "b",
+              "en": "Move focus into the modal, constrain it appropriately, and restore it on close",
+              "ar": "انقل التركيز للحوار واضبطه ثم أعده عند الإغلاق"
+            },
+            {
+              "id": "c",
+              "en": "Remove keyboard focus entirely",
+              "ar": "أزل التركيز تمامًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Focus management makes modal interaction predictable and usable.",
+          "explanation_ar": "تجعل إدارة التركيز التفاعل مع الحوار متوقعًا وقابلًا للاستخدام."
+        },
+        {
+          "id": "v8-fs-a11y-fs-2",
+          "type": "single",
+          "question_en": "How should a validation error be communicated?",
+          "question_ar": "كيف تُبلّغ رسالة خطأ التحقق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Use red color alone",
+              "ar": "استخدم الأحمر وحده"
+            },
+            {
+              "id": "b",
+              "en": "Hide the message until page reload",
+              "ar": "أخفِ الرسالة حتى إعادة التحميل"
+            },
+            {
+              "id": "c",
+              "en": "Use readable text associated with the relevant input",
+              "ar": "استخدم نصًا مقروءًا مرتبطًا بالحقل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Color alone is insufficient; labels and associations help assistive technology.",
+          "explanation_ar": "اللون وحده غير كافٍ؛ تساعد التسميات والارتباطات التقنيات المساعدة."
+        }
+      ]
+    },
+    "api-fs": {
+      "topic_id": "api-fs",
+      "questions": [
+        {
+          "id": "v8-fs-api-fs-1",
+          "type": "single",
+          "question_en": "A create request has invalid input. What makes the API easier to consume?",
+          "question_ar": "طلب إنشاء بمدخلات غير صالحة. ما الذي يسهل استخدام API؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A consistent 4xx status and structured field errors",
+              "ar": "حالة 4xx متسقة وأخطاء حقول مهيكلة"
+            },
+            {
+              "id": "b",
+              "en": "An HTTP 200 with a random string",
+              "ar": "حالة 200 ونص عشوائي"
+            },
+            {
+              "id": "c",
+              "en": "A stack trace with environment variables",
+              "ar": "أثر استثناء بمتغيرات البيئة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Predictable safe errors allow clients to handle invalid input without exposing internal data.",
+          "explanation_ar": "تتيح الأخطاء الآمنة المتوقعة معالجة المدخلات دون كشف بيانات داخلية."
+        },
+        {
+          "id": "v8-fs-api-fs-2",
+          "type": "single",
+          "question_en": "What protects repeated creation requests from duplicate effects?",
+          "question_ar": "ما الذي يحمي طلبات الإنشاء المتكررة من آثار مكررة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Disabling server-side constraints",
+              "ar": "تعطيل قيود الخادم"
+            },
+            {
+              "id": "b",
+              "en": "Stable idempotency keys enforced by the server",
+              "ar": "مفاتيح عدم تكرار ثابتة يفرضها الخادم"
+            },
+            {
+              "id": "c",
+              "en": "A unique new key per retry",
+              "ar": "مفتاح جديد لكل محاولة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A stable key allows the server to recognize a repeated logical operation.",
+          "explanation_ar": "يتيح المفتاح الثابت للخادم معرفة تكرار العملية المنطقية."
+        }
+      ]
+    },
+    "auth-fs": {
+      "topic_id": "auth-fs",
+      "questions": [
+        {
+          "id": "v8-fs-auth-fs-1",
+          "type": "single",
+          "question_en": "What does an HttpOnly session cookie primarily prevent?",
+          "question_ar": "ماذا يمنع كوكي جلسة HttpOnly أساسًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "All cross-site requests",
+              "ar": "كل الطلبات عبر المواقع"
+            },
+            {
+              "id": "b",
+              "en": "All actions from injected scripts",
+              "ar": "كل إجراءات النصوص المحقونة"
+            },
+            {
+              "id": "c",
+              "en": "Direct reading by client-side JavaScript",
+              "ar": "القراءة المباشرة من JavaScript العميل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "HttpOnly restricts script access to cookie contents; other XSS and CSRF defenses remain necessary.",
+          "explanation_ar": "يقيد HttpOnly وصول النص للكوكي؛ وتظل دفاعات XSS وCSRF الأخرى لازمة."
+        },
+        {
+          "id": "v8-fs-auth-fs-2",
+          "type": "single",
+          "question_en": "A user is signed in and changes a record ID. What must the server verify?",
+          "question_ar": "مستخدم مصادق يغير معرف سجل. ماذا يتحقق الخادم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Permission to access that specific record",
+              "ar": "الإذن للوصول للسجل المحدد"
+            },
+            {
+              "id": "b",
+              "en": "Only that the session is valid",
+              "ar": "صلاحية الجلسة فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only the record ID format",
+              "ar": "صيغة المعرف فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Identity is not proof of authorization for every resource.",
+          "explanation_ar": "الهوية ليست دليلًا على التفويض لكل مورد."
+        }
+      ]
+    },
+    "files": {
+      "topic_id": "files",
+      "questions": [
+        {
+          "id": "v8-fs-files-1",
+          "type": "single",
+          "question_en": "Is checking a filename extension sufficient for accepting an upload?",
+          "question_ar": "هل يكفي فحص امتداد اسم الملف لقبول الرفع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, when the file is small",
+              "ar": "نعم إذا كان الملف صغيرًا"
+            },
+            {
+              "id": "b",
+              "en": "No; validate actual permitted content and other constraints",
+              "ar": "لا؛ تحقق من المحتوى المسموح الفعلي والقيود الأخرى"
+            },
+            {
+              "id": "c",
+              "en": "Yes, extensions cannot be falsified",
+              "ar": "نعم لا يمكن تزوير الامتداد"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Extensions and client headers are untrusted hints, not reliable content validation.",
+          "explanation_ar": "الامتدادات وترويسات العميل إشارات غير موثوقة لا تحقق مضمونًا."
+        },
+        {
+          "id": "v8-fs-files-2",
+          "type": "single",
+          "question_en": "How should a private object's download be authorized?",
+          "question_ar": "كيف يفوض تنزيل كائن خاص؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Expose its permanent public URL",
+              "ar": "اكشف رابطه العام الدائم"
+            },
+            {
+              "id": "b",
+              "en": "Rely on a hidden UI button",
+              "ar": "اعتمد على زر مخفي"
+            },
+            {
+              "id": "c",
+              "en": "Check access before serving or issuing a scoped expiring link",
+              "ar": "تحقق من الوصول قبل الإرسال أو إصدار رابط محدود منتهٍ"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Object storage access must not bypass resource authorization.",
+          "explanation_ar": "يجب ألا يتجاوز الوصول للتخزين تفويض المورد."
+        }
+      ]
+    },
+    "ux": {
+      "topic_id": "ux",
+      "questions": [
+        {
+          "id": "v8-fs-ux-1",
+          "type": "single",
+          "question_en": "What is a useful response to a recoverable network error during form submission?",
+          "question_ar": "ما الاستجابة المفيدة لخطأ شبكة قابل للتعافي عند إرسال نموذج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Preserve input, explain the failure and offer a safe retry",
+              "ar": "احفظ المدخلات واشرح الفشل واعرض إعادة آمنة"
+            },
+            {
+              "id": "b",
+              "en": "Clear the form and show no explanation",
+              "ar": "امسح النموذج دون تفسير"
+            },
+            {
+              "id": "c",
+              "en": "Display a success state despite failure",
+              "ar": "اعرض نجاحًا رغم الفشل"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Preserving user work and communicating state improves recovery.",
+          "explanation_ar": "يحسن حفظ عمل المستخدم وتوضيح الحالة التعافي."
+        },
+        {
+          "id": "v8-fs-ux-2",
+          "type": "single",
+          "question_en": "Which evidence is strongest for a proposed UX improvement?",
+          "question_ar": "أي دليل أقوى لتحسين تجربة مستخدم مقترح؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Number of decorative animations",
+              "ar": "عدد الحركات الزخرفية"
+            },
+            {
+              "id": "b",
+              "en": "Representative task observations and measurable outcomes",
+              "ar": "ملاحظات مهام ممثلة ونتائج قابلة للقياس"
+            },
+            {
+              "id": "c",
+              "en": "Only the designer's preference",
+              "ar": "تفضيل المصمم فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Usability claims should be tied to task completion and actual user friction.",
+          "explanation_ar": "ينبغي ربط ادعاءات سهولة الاستخدام بإتمام المهام والصعوبات الفعلية."
+        }
+      ]
+    },
+    "payments": {
+      "topic_id": "payments",
+      "questions": [
+        {
+          "id": "v8-fs-payments-1",
+          "type": "single",
+          "question_en": "A browser redirects to a payment success page. Is that enough to fulfill an order?",
+          "question_ar": "يعاد توجيه المتصفح لصفحة نجاح الدفع. هل يكفي لتنفيذ الطلب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, every redirect proves settlement",
+              "ar": "نعم كل إعادة توجيه تثبت التسوية"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the browser shows a green check",
+              "ar": "نعم إذا عرض المتصفح علامة خضراء"
+            },
+            {
+              "id": "c",
+              "en": "No; confirm the payment with trusted provider evidence on the server",
+              "ar": "لا؛ أكد الدفع بدليل موثوق من المزود في الخادم"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Client navigation is not proof of payment; verify authoritative payment state.",
+          "explanation_ar": "تنقل العميل ليس دليل دفع؛ تحقق من حالة الدفع الموثوقة."
+        },
+        {
+          "id": "v8-fs-payments-2",
+          "type": "single",
+          "question_en": "A valid payment webhook is delivered twice. What should processing ensure?",
+          "question_ar": "وصل إشعار دفع صالح مرتين. ماذا تضمن المعالجة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Idempotent state changes and fulfillment",
+              "ar": "تغييرات حالة وتنفيذ لا يكرران الأثر"
+            },
+            {
+              "id": "b",
+              "en": "A second shipment for the same order",
+              "ar": "شحنة ثانية للطلب"
+            },
+            {
+              "id": "c",
+              "en": "Ignoring signature verification on retries",
+              "ar": "تجاهل التوقيع عند التكرار"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Providers may retry events; deduplication prevents duplicate business effects.",
+          "explanation_ar": "قد يعيد المزود الأحداث؛ يمنع إزالة التكرار آثار العمل المزدوجة."
+        }
+      ]
+    },
+    "email": {
+      "topic_id": "email",
+      "questions": [
+        {
+          "id": "v8-fs-email-1",
+          "type": "single",
+          "question_en": "What does an email provider accepting a message prove?",
+          "question_ar": "ماذا يثبت قبول مزود البريد للرسالة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "That the address definitely exists",
+              "ar": "أن العنوان موجود قطعًا"
+            },
+            {
+              "id": "b",
+              "en": "Acceptance for processing, not guaranteed inbox delivery",
+              "ar": "القبول للمعالجة لا ضمان وصولها للصندوق"
+            },
+            {
+              "id": "c",
+              "en": "That the recipient read it",
+              "ar": "أن المستلم قرأها"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Delivery and reading are separate from acceptance and need separate evidence.",
+          "explanation_ar": "التسليم والقراءة منفصلان عن القبول ويحتاجان دليلًا مستقلًا."
+        },
+        {
+          "id": "v8-fs-email-2",
+          "type": "single",
+          "question_en": "Why enqueue a receipt after the order transaction commits?",
+          "question_ar": "لماذا نضع الإيصال في الطابور بعد تثبيت معاملة الطلب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To remove all delivery failures",
+              "ar": "لإلغاء كل فشل تسليم"
+            },
+            {
+              "id": "b",
+              "en": "To bypass customer consent rules",
+              "ar": "لتجاوز قواعد موافقة العميل"
+            },
+            {
+              "id": "c",
+              "en": "To avoid sending confirmation for an uncommitted order",
+              "ar": "لتجنب إرسال تأكيد لطلب غير مثبت"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Durable event handling ties communication to committed business state.",
+          "explanation_ar": "تربط معالجة الأحداث الدائمة التواصل بحالة عمل مثبتة."
+        }
+      ]
+    },
+    "analytics": {
+      "topic_id": "analytics",
+      "questions": [
+        {
+          "id": "v8-fs-analytics-1",
+          "type": "single",
+          "question_en": "Of 200 eligible visitors, 40 unique users complete signup. What is conversion?",
+          "question_ar": "من 200 زائر مؤهل أكمل 40 مستخدمًا فريدًا التسجيل. ما التحويل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "20%",
+              "ar": "20%"
+            },
+            {
+              "id": "b",
+              "en": "40%",
+              "ar": "40%"
+            },
+            {
+              "id": "c",
+              "en": "5%",
+              "ar": "5%"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Conversion = 40 divided by 200 = 0.2.",
+          "explanation_ar": "التحويل = 40 ÷ 200 = 0.2."
+        },
+        {
+          "id": "v8-fs-analytics-2",
+          "type": "single",
+          "question_en": "A user fires the signup event twice. What avoids inflated user conversion?",
+          "question_ar": "أرسل مستخدم حدث التسجيل مرتين. ما الذي يمنع تضخم تحويل المستخدمين؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Remove the denominator",
+              "ar": "احذف المقام"
+            },
+            {
+              "id": "b",
+              "en": "Deduplicate according to the metric's defined identity and window",
+              "ar": "أزل التكرار حسب الهوية والنافذة المحددتين"
+            },
+            {
+              "id": "c",
+              "en": "Count every raw event as a new user",
+              "ar": "عدّ كل حدث مستخدمًا جديدًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A user-level metric must count unique eligible users, not raw event volume.",
+          "explanation_ar": "يقيس مؤشر المستخدم المستخدمين المؤهلين الفريدين لا حجم الأحداث الخام."
+        }
+      ]
+    },
+    "seo-fs": {
+      "topic_id": "seo-fs",
+      "questions": [
+        {
+          "id": "v8-fs-seo-fs-1",
+          "type": "single",
+          "question_en": "Can robots.txt protect private customer records from unauthorized access?",
+          "question_ar": "هل يحمي robots.txt سجلات العملاء الخاصة من الوصول غير المصرح؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, it is an authentication mechanism",
+              "ar": "نعم هو آلية مصادقة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the URL is not linked",
+              "ar": "نعم إذا لم يوجد رابط للعنوان"
+            },
+            {
+              "id": "c",
+              "en": "No; enforce access control independently",
+              "ar": "لا؛ افرض التحكم بالوصول مستقلًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Crawler directives are not security boundaries.",
+          "explanation_ar": "توجيهات الزاحف ليست حدودًا أمنية."
+        },
+        {
+          "id": "v8-fs-seo-fs-2",
+          "type": "single",
+          "question_en": "Why use a consistent canonical URL for duplicate public page variants?",
+          "question_ar": "لماذا نستخدم عنوان canonical متسقًا لنسخ صفحة عامة مكررة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To signal a preferred representative URL to search engines",
+              "ar": "للإشارة لمحركات البحث إلى العنوان التمثيلي المفضل"
+            },
+            {
+              "id": "b",
+              "en": "To guarantee first position in every search",
+              "ar": "لضمان المركز الأول في كل بحث"
+            },
+            {
+              "id": "c",
+              "en": "To remove the need for content quality",
+              "ar": "لإلغاء الحاجة لجودة المحتوى"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Canonical signals help consolidation, but ranking is not guaranteed.",
+          "explanation_ar": "تساعد إشارة canonical على التجميع لكن الترتيب غير مضمون."
+        }
+      ]
+    },
+    "ci-fs": {
+      "topic_id": "ci-fs",
+      "questions": [
+        {
+          "id": "v8-fs-ci-fs-1",
+          "type": "single",
+          "question_en": "Why deploy the same tested artifact instead of rebuilding it with unrelated dependencies?",
+          "question_ar": "لماذا ننشر الحزمة المختبرة نفسها بدل إعادة بنائها باعتماديات مختلفة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To remove the need for rollback",
+              "ar": "لإلغاء الحاجة للتراجع"
+            },
+            {
+              "id": "b",
+              "en": "To reduce differences between tested and released code",
+              "ar": "لتقليل الفرق بين الكود المختبر والمنشور"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee zero outages",
+              "ar": "لضمان عدم الانقطاع"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Promoting a tested artifact improves reproducibility and traceability.",
+          "explanation_ar": "يحسن ترقية الحزمة المختبرة قابلية التكرار والتتبع."
+        },
+        {
+          "id": "v8-fs-ci-fs-2",
+          "type": "single",
+          "question_en": "A critical integration test fails. What is a sensible release gate?",
+          "question_ar": "فشل اختبار تكامل حرج. ما بوابة الإصدار المناسبة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Automatically ignore every failing test",
+              "ar": "تجاهل كل اختبار فاشل تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "Deploy and delete the test logs",
+              "ar": "انشر واحذف السجلات"
+            },
+            {
+              "id": "c",
+              "en": "Block release until failure is resolved or explicitly risk-reviewed",
+              "ar": "احجب الإصدار حتى الحل أو مراجعة المخاطر صراحة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Release gates prevent known regressions from proceeding unnoticed.",
+          "explanation_ar": "تمنع بوابات الإصدار مرور الانحدارات المعروفة دون ملاحظة."
+        }
+      ]
+    },
+    "monitor-fs": {
+      "topic_id": "monitor-fs",
+      "questions": [
+        {
+          "id": "v8-fs-monitor-fs-1",
+          "type": "single",
+          "question_en": "Why correlate frontend errors with backend request IDs?",
+          "question_ar": "لماذا نربط أخطاء الواجهة بمعرفات طلبات الخلفية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To diagnose a shared failed transaction across components",
+              "ar": "لتشخيص معاملة فاشلة مشتركة عبر المكونات"
+            },
+            {
+              "id": "b",
+              "en": "To expose every customer secret in logs",
+              "ar": "لكشف كل أسرار العملاء في السجلات"
+            },
+            {
+              "id": "c",
+              "en": "To replace all tests",
+              "ar": "لاستبدال الاختبارات كلها"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Correlation connects observations without requiring raw private payloads.",
+          "explanation_ar": "يربط الارتباط الملاحظات دون الحاجة للحمولات الخاصة الخام."
+        },
+        {
+          "id": "v8-fs-monitor-fs-2",
+          "type": "single",
+          "question_en": "Which alert is generally more actionable?",
+          "question_ar": "أي تنبيه أكثر قابلية للتصرف عادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A cosmetic change to a dashboard color",
+              "ar": "تغير شكلي للون اللوحة"
+            },
+            {
+              "id": "b",
+              "en": "A sustained user-facing error rate above a defined threshold",
+              "ar": "معدل أخطاء مستمر يؤثر على المستخدم فوق حد محدد"
+            },
+            {
+              "id": "c",
+              "en": "Every isolated debug message",
+              "ar": "كل رسالة تصحيح منفردة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Alerts should identify meaningful impact and support a defined response.",
+          "explanation_ar": "ينبغي أن تحدد التنبيهات أثرًا ذا معنى وتدعم استجابة محددة."
+        }
+      ]
+    },
+    "scale-fs": {
+      "topic_id": "scale-fs",
+      "questions": [
+        {
+          "id": "v8-fs-scale-fs-1",
+          "type": "single",
+          "question_en": "What belongs in the cache key for a personalized response?",
+          "question_ar": "ماذا يتضمن مفتاح كاش استجابة شخصية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the URL if private users share it",
+              "ar": "العنوان فقط إذا تشارك المستخدمون الخاصون فيه"
+            },
+            {
+              "id": "b",
+              "en": "A constant key for all requests",
+              "ar": "مفتاح ثابت لكل الطلبات"
+            },
+            {
+              "id": "c",
+              "en": "The authorized user or tenant scope and relevant data version",
+              "ar": "نطاق المستخدم أو المستأجر المصرح وإصدار البيانات المعني"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A shared cache must not expose private responses across identities.",
+          "explanation_ar": "يجب ألا يكشف الكاش المشترك استجابات خاصة بين الهويات."
+        },
+        {
+          "id": "v8-fs-scale-fs-2",
+          "type": "single",
+          "question_en": "What is the benefit of cursor or page-based pagination for a large list?",
+          "question_ar": "ما فائدة التقسيم بالمؤشر أو الصفحات لقائمة كبيرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Bounded response size and work per request",
+              "ar": "حجم استجابة وعمل محدودان لكل طلب"
+            },
+            {
+              "id": "b",
+              "en": "Guaranteed constant total workload for every query",
+              "ar": "حمل كلي ثابت مضمون لكل استعلام"
+            },
+            {
+              "id": "c",
+              "en": "Removal of access checks",
+              "ar": "إزالة فحوص الوصول"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Pagination bounds transferred records, though query design still matters.",
+          "explanation_ar": "يحد التقسيم السجلات المنقولة مع بقاء تصميم الاستعلام مهمًا."
         }
       ]
     }
