@@ -25,9 +25,14 @@
           "en": "What is HTTP?",
           "ar": "ما هو HTTP؟",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "HTTP defines request methods, headers, responses and status codes. Design safe read operations and explicit retry semantics; TLS protects transport, not resource authorization.\n\nPractice: Inspect GET and POST requests and record response status, cache policy and failure handling.",
+          "note_ar": "يحدد HTTP طرق الطلب والترويسات والاستجابات ورموز الحالة. صمم قراءات آمنة وسلوك تكرار صريحًا؛ يحمي TLS النقل لا تفويض المورد.\n\nتطبيق: افحص طلبي GET وPOST وسجل الحالة وسياسة الكاش ومعالجة الفشل.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-domain",
@@ -214,9 +219,14 @@
           "en": "PostgreSQL",
           "ar": "بوستجريس",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "PostgreSQL is a relational database with SQL, constraints and transactional operations. Enforce domain invariants in the database and use parameterized queries for external values.\n\nPractice: Create customers and orders tables with a foreign key, unique order ID and nonnegative amount constraint; test invalid and duplicate inserts.",
+          "note_ar": "PostgreSQL قاعدة علائقية تدعم SQL والقيود والمعاملات. افرض ثوابت المجال في القاعدة واستخدم استعلامات ذات معاملات للقيم الخارجية.\n\nتطبيق: أنشئ جدولي العملاء والطلبات بمفتاح أجنبي ومعرف طلب فريد وقيد مبلغ غير سالب واختبر الإدراج غير الصالح والمكرر.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/tutorial.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-mysql",
@@ -295,18 +305,28 @@
           "en": "Normalization & data modeling",
           "ar": "التطبيع ونمذجة البيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Normalization separates facts by their dependencies to reduce duplication and update anomalies. Use keys and constraints to preserve relationships; denormalize only for measured access needs.\n\nPractice: Model customers, products and order lines; change a customer address without rewriting all order rows. Distinguish current address from historical shipping snapshots.",
+          "note_ar": "يفصل التطبيع الحقائق وفق اعتمادياتها لتقليل التكرار وشذوذ التحديث. استخدم المفاتيح والقيود لحفظ العلاقات ولا تتراجع عن التطبيع إلا لحاجة وصول مقاسة.\n\nتطبيق: نمذج العملاء والمنتجات وبنود الطلب وغيّر عنوان العميل دون إعادة كتابة كل صفوف الطلب. ميّز العنوان الحالي عن لقطة الشحن التاريخية.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-acid",
           "en": "ACID & transactions",
           "ar": "ACID والمعاملات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "ACID describes atomicity, consistency, isolation and durability. A transaction groups related writes; isolation and concurrency controls protect invariants from concurrent changes.\n\nPractice: Simulate transferring inventory between two locations. Force failure after the first update and verify the transaction rolls back both changes.",
+          "note_ar": "تصف ACID الذرية والاتساق والعزل والمتانة. تجمع المعاملة الكتابات المرتبطة وتحمي ضوابط العزل والتزامن الثوابت من التغييرات المتزامنة.\n\nتطبيق: حاكِ نقل مخزون بين موقعين وافرض فشلًا بعد التحديث الأول وتحقق أن المعاملة تتراجع عن التغييرين.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-indexes",
@@ -327,36 +347,56 @@
           "en": "N+1 problem & profiling",
           "ar": "مشكلة N+1 وتحليل الأداء",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "N+1 occurs when one query retrieves parent rows and additional queries run for each parent. Measure query counts and use suitable joins, batching or prefetching without unintentionally multiplying results.\n\nPractice: Load 100 orders with customer names; compare individual lookups with a joined or batched query and validate identical output.",
+          "note_ar": "تحدث N+1 عندما يجلب استعلام الصفوف الأصلية وتعمل استعلامات إضافية لكل أصل. قس العدد واستخدم الربط أو التجميع أو الجلب المسبق دون مضاعفة غير مقصودة للنتائج.\n\nتطبيق: حمّل 100 طلب بأسماء العملاء وقارن البحث المنفرد باستعلام ربط أو دفعات وتحقق من تطابق المخرجات.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/using-explain.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-migrations",
           "en": "Migrations",
           "ar": "الترحيلات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Migrations track schema evolution. Plan compatibility between old and new application versions; use staged changes and backfills when a destructive change cannot be applied safely in one release.\n\nPractice: Plan adding a required column to a populated table: add nullable, backfill and validate, switch consumers, then enforce the constraint after compatibility checks.",
+          "note_ar": "تتبع الترحيلات تطور المخطط. خطط للتوافق بين إصدارات التطبيق القديمة والجديدة واستخدم تغييرات مرحلية وإعادة تعبئة عندما لا يكون التغيير المدمر آمنًا بإصدار واحد.\n\nتطبيق: خطط لإضافة عمود مطلوب لجدول ممتلئ: أضفه اختياريًا وأعد التعبئة وتحقق وبدل المستهلكين ثم افرض القيد بعد فحوص التوافق.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/ddl-alter.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-replication",
           "en": "Replication & sharding",
           "ar": "النسخ والتقسيم",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Replication copies changes across database instances for resilience or reads; asynchronous replicas can lag. Sharding partitions data and changes routing, balancing and cross-shard consistency concerns.\n\nPractice: Sketch a primary with two asynchronous replicas; explain how a just-created record is read consistently and test a simulated lag.",
+          "note_ar": "ينسخ التكرار التغييرات عبر نسخ القاعدة للمرونة أو القراءة؛ وقد تتأخر النسخ غير المتزامنة. يقسم sharding البيانات ويغير التوجيه والتوازن والاتساق بين الأقسام.\n\nتطبيق: ارسم قاعدة أساسية ونسختين غير متزامنتين واشرح قراءة سجل منشأ حديثًا باتساق واختبر تأخرًا صوريًا.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-cap",
           "en": "CAP theorem & failure modes",
           "ar": "نظرية CAP وأنماط الفشل",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "CAP concerns distributed systems during a network partition: linearizable consistency and availability for every request cannot both be guaranteed. Define which operations may reject or return stale data during partitions.\n\nPractice: Compare a strict stock-reservation operation with a public catalog read under an isolated network partition; document each availability and consistency policy.",
+          "note_ar": "تتناول CAP الأنظمة الموزعة أثناء انقسام الشبكة: لا يمكن ضمان الاتساق الخطي والتوفر لكل طلب معًا. حدد العمليات التي قد ترفض أو تعيد بيانات قديمة أثناء الانقسام.\n\nتطبيق: قارن حجز مخزون صارمًا بقراءة كتالوج عام أثناء انقسام شبكة معزول ووثق سياسة التوفر والاتساق لكل منهما.",
+          "resources": [
+            {
+              "url": "https://www.cs.princeton.edu/courses/archive/spr22/cos418/papers/cap.pdf",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -369,9 +409,14 @@
           "en": "REST",
           "ar": "REST",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "REST-style HTTP APIs expose resources through representations and consistent method semantics. Define status codes, pagination, safe reads and idempotent retry behavior.\n\nPractice: Design list, detail, create and delete endpoints for tasks; specify error formats and repeat DELETE in tests.",
+          "note_ar": "تعرض واجهات HTTP بأسلوب REST الموارد بتمثيلات ودلالة طرق متسقة. حدد الحالات والتقسيم والقراءات الآمنة وسلوك التكرار دون أثر مزدوج.\n\nتطبيق: صمم نقاط قائمة وتفاصيل وإنشاء وحذف للمهام وحدد صيغ الأخطاء وكرر DELETE في الاختبارات.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-json-api",
