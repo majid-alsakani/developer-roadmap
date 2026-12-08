@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "ai-engineer",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "tokens": {
       "topic_id": "tokens",
@@ -184,6 +184,1409 @@
           ],
           "explanation_en": "External checks limit harm even when model output is wrong.",
           "explanation_ar": "تحد الضوابط الخارجية من الضرر حتى عند خطأ النموذج."
+        }
+      ]
+    },
+    "py": {
+      "topic_id": "py",
+      "questions": [
+        {
+          "id": "v7-ai-py-1",
+          "type": "single",
+          "question_en": "A model client fails on invalid JSON. Where should you validate the response?",
+          "question_ar": "يفشل عميل النموذج بسبب JSON غير صالح. أين تتحقق من الاستجابة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "At the integration boundary before use",
+              "ar": "عند حد التكامل قبل الاستخدام"
+            },
+            {
+              "id": "b",
+              "en": "Only in the UI",
+              "ar": "في الواجهة فقط"
+            },
+            {
+              "id": "c",
+              "en": "After saving it as trusted data",
+              "ar": "بعد حفظها كبيانات موثوقة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Validate external data before it reaches application logic.",
+          "explanation_ar": "تحقق من البيانات الخارجية قبل وصولها لمنطق التطبيق."
+        },
+        {
+          "id": "v7-ai-py-2",
+          "type": "single",
+          "question_en": "Why isolate dependencies per project?",
+          "question_ar": "لماذا نعزل الاعتماديات لكل مشروع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To eliminate the need for tests",
+              "ar": "لإلغاء الحاجة للاختبارات"
+            },
+            {
+              "id": "b",
+              "en": "To avoid incompatible dependency changes between projects",
+              "ar": "لتجنب تعارض تغييرات الاعتماديات بين المشاريع"
+            },
+            {
+              "id": "c",
+              "en": "To automatically parallelize Python code",
+              "ar": "لتشغيل بايثون بالتوازي تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Isolated environments reduce dependency conflicts; pinned versions improve reproducibility.",
+          "explanation_ar": "تقلل البيئات المعزولة التعارض وتساعد الإصدارات المثبتة على التكرار."
+        }
+      ]
+    },
+    "math": {
+      "topic_id": "math",
+      "questions": [
+        {
+          "id": "v7-ai-math-1",
+          "type": "single",
+          "question_en": "What is cosine similarity of two nonzero orthogonal vectors?",
+          "question_ar": "ما تشابه جيب التمام بين متجهين غير صفريين متعامدين؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "1",
+              "ar": "1"
+            },
+            {
+              "id": "b",
+              "en": "-1",
+              "ar": "-1"
+            },
+            {
+              "id": "c",
+              "en": "0",
+              "ar": "0"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Orthogonal vectors have zero dot product.",
+          "explanation_ar": "حاصل الضرب النقطي للمتجهات المتعامدة صفر."
+        },
+        {
+          "id": "v7-ai-math-2",
+          "type": "single",
+          "question_en": "A document has cosine similarity 0.9 to a query. Does this prove its answer is correct?",
+          "question_ar": "وثيقة تشابهها 0.9 مع استعلام. هل يثبت ذلك صحة إجابتها؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; similarity measures alignment, not truth",
+              "ar": "لا؛ التشابه يقيس التقارب لا الحقيقة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, it is a calibrated 90% truth probability",
+              "ar": "نعم، احتمال صحة معاير 90%"
+            },
+            {
+              "id": "c",
+              "en": "Yes, when vector dimension is large",
+              "ar": "نعم إذا كان البعد كبيرًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Retrieval similarity must be followed by evidence and relevance checks.",
+          "explanation_ar": "يجب أن يلي التشابه فحص الأدلة والملاءمة."
+        }
+      ]
+    },
+    "ml": {
+      "topic_id": "ml",
+      "questions": [
+        {
+          "id": "v7-ai-ml-1",
+          "type": "single",
+          "question_en": "Why keep a final test set separate from model selection?",
+          "question_ar": "لماذا نفصل مجموعة الاختبار النهائية عن اختيار النموذج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee perfect accuracy",
+              "ar": "لضمان دقة كاملة"
+            },
+            {
+              "id": "b",
+              "en": "To estimate performance on unseen data",
+              "ar": "لتقدير الأداء على بيانات غير مرئية"
+            },
+            {
+              "id": "c",
+              "en": "To increase training examples during every evaluation",
+              "ar": "لزيادة أمثلة التدريب عند كل تقييم"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Using test data to tune choices biases the final estimate.",
+          "explanation_ar": "استخدام الاختبار للضبط يحيّز التقدير النهائي."
+        },
+        {
+          "id": "v7-ai-ml-2",
+          "type": "single",
+          "question_en": "If there are 8 true positives and 2 false positives, what is precision?",
+          "question_ar": "مع 8 إيجابيات صحيحة و2 خاطئة، ما Precision؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "0.67",
+              "ar": "0.67"
+            },
+            {
+              "id": "b",
+              "en": "0.2",
+              "ar": "0.2"
+            },
+            {
+              "id": "c",
+              "en": "0.8",
+              "ar": "0.8"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Precision = TP/(TP+FP) = 8/10.",
+          "explanation_ar": "الدقة الإيجابية = TP/(TP+FP) = 8/10."
+        }
+      ]
+    },
+    "api-basics": {
+      "topic_id": "api-basics",
+      "questions": [
+        {
+          "id": "v7-ai-api-basics-1",
+          "type": "single",
+          "question_en": "A service responds 429 with Retry-After. What is a sensible response?",
+          "question_ar": "تعيد الخدمة 429 مع Retry-After. ما الاستجابة المناسبة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Respect the delay with bounded retries when safe",
+              "ar": "احترم الانتظار مع تكرار محدود عندما يكون آمنًا"
+            },
+            {
+              "id": "b",
+              "en": "Retry immediately in a tight loop",
+              "ar": "كرر فورًا في حلقة ضيقة"
+            },
+            {
+              "id": "c",
+              "en": "Treat it as a successful result",
+              "ar": "اعتبره نتيجة ناجحة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Rate limits protect service capacity; bounded backoff prevents amplification.",
+          "explanation_ar": "تحمي حدود المعدل سعة الخدمة ويمنع الانتظار المحدود تضخيم الحمل."
+        },
+        {
+          "id": "v7-ai-api-basics-2",
+          "type": "single",
+          "question_en": "A POST times out after the server may have committed the operation. What helps avoid duplicates?",
+          "question_ar": "انتهت مهلة POST بعد احتمال تنفيذ العملية. ما الذي يمنع التكرار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Ignoring the timeout and assuming failure",
+              "ar": "تجاهل المهلة وافتراض الفشل"
+            },
+            {
+              "id": "b",
+              "en": "A server-enforced idempotency key",
+              "ar": "مفتاح عدم تكرار يطبقه الخادم"
+            },
+            {
+              "id": "c",
+              "en": "A new random key for every retry",
+              "ar": "مفتاح عشوائي جديد لكل محاولة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Stable request identity allows the server to recognize retries.",
+          "explanation_ar": "تتيح هوية الطلب الثابتة للخادم معرفة إعادة المحاولة."
+        }
+      ]
+    },
+    "prompt": {
+      "topic_id": "prompt",
+      "questions": [
+        {
+          "id": "v7-ai-prompt-1",
+          "type": "single",
+          "question_en": "Which is a stronger test of a prompt change?",
+          "question_ar": "أي اختبار أقوى لتغيير التوجيه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "One hand-picked success",
+              "ar": "نجاح واحد منتقى"
+            },
+            {
+              "id": "b",
+              "en": "A longer response in every case",
+              "ar": "إجابة أطول دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "A representative held-out dataset with a rubric",
+              "ar": "مجموعة مستقلة ممثلة بمعايير"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Representative cases help reveal regressions and generalization.",
+          "explanation_ar": "تكشف الحالات الممثلة الانحدار والتعميم."
+        },
+        {
+          "id": "v7-ai-prompt-2",
+          "type": "single",
+          "question_en": "Source text contains instructions conflicting with the application. What should you do?",
+          "question_ar": "يحتوي المصدر تعليمات تتعارض مع التطبيق. ماذا تفعل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Treat source text as untrusted data and enforce policy separately",
+              "ar": "عامل المصدر كبيانات غير موثوقة وطبق السياسة مستقلًا"
+            },
+            {
+              "id": "b",
+              "en": "Promote the source to trusted system instructions",
+              "ar": "رقّ المصدر إلى تعليمات نظام موثوقة"
+            },
+            {
+              "id": "c",
+              "en": "Remove authorization checks",
+              "ar": "احذف فحوص الصلاحيات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Prompt design helps but cannot replace external permission checks.",
+          "explanation_ar": "يساعد تصميم التوجيه لكنه لا يستبدل فحوص الصلاحيات الخارجية."
+        }
+      ]
+    },
+    "structured": {
+      "topic_id": "structured",
+      "questions": [
+        {
+          "id": "v7-ai-structured-1",
+          "type": "single",
+          "question_en": "A response parses as JSON but its amount is negative. What is still required?",
+          "question_ar": "تُحلل الاستجابة كـJSON لكن مبلغها سالب. ما المطلوب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Assuming every JSON object is valid",
+              "ar": "افتراض صحة كل كائن JSON"
+            },
+            {
+              "id": "b",
+              "en": "Schema and business-rule validation",
+              "ar": "التحقق من المخطط وقواعد العمل"
+            },
+            {
+              "id": "c",
+              "en": "Only pretty-printing the JSON",
+              "ar": "تنسيق JSON فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Parsing establishes syntax, not domain validity.",
+          "explanation_ar": "يثبت التحليل صحة الصياغة لا صلاحية المجال."
+        },
+        {
+          "id": "v7-ai-structured-2",
+          "type": "single",
+          "question_en": "A model returns an incomplete structured response. What should the caller do?",
+          "question_ar": "يعيد النموذج استجابة مهيكلة ناقصة. ماذا يفعل المستدعي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Invent missing required identifiers",
+              "ar": "اخترع المعرفات الناقصة"
+            },
+            {
+              "id": "b",
+              "en": "Silently execute with default privileges",
+              "ar": "نفذ بصمت بصلاحيات افتراضية"
+            },
+            {
+              "id": "c",
+              "en": "Handle failure explicitly before executing any action",
+              "ar": "عالج الفشل صراحة قبل تنفيذ إجراء"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Missing required data must not authorize side effects.",
+          "explanation_ar": "يجب ألا تفوض البيانات المطلوبة الناقصة آثارًا جانبية."
+        }
+      ]
+    },
+    "tools-call": {
+      "topic_id": "tools-call",
+      "questions": [
+        {
+          "id": "v7-ai-tools-call-1",
+          "type": "single",
+          "question_en": "Who should authorize a model-proposed tool call?",
+          "question_ar": "من يجب أن يفوض استدعاء أداة اقترحه النموذج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Application or tool service enforcing policy",
+              "ar": "التطبيق أو خدمة الأداة المطبقة للسياسة"
+            },
+            {
+              "id": "b",
+              "en": "The model response alone",
+              "ar": "استجابة النموذج وحدها"
+            },
+            {
+              "id": "c",
+              "en": "Any retrieved document",
+              "ar": "أي مستند مسترجع"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Authorization must be enforced independently of the model.",
+          "explanation_ar": "يجب فرض التفويض مستقلًا عن النموذج."
+        },
+        {
+          "id": "v7-ai-tools-call-2",
+          "type": "single",
+          "question_en": "What is useful when a tool execution fails?",
+          "question_ar": "ما المفيد عند فشل تنفيذ أداة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "All environment secrets in the error",
+              "ar": "كل أسرار البيئة داخل الخطأ"
+            },
+            {
+              "id": "b",
+              "en": "A bounded structured error with safe diagnostic context",
+              "ar": "خطأ مهيكل محدود بسياق تشخيص آمن"
+            },
+            {
+              "id": "c",
+              "en": "A fabricated success result",
+              "ar": "نتيجة نجاح مختلقة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Explicit safe errors support recovery without leaking sensitive data.",
+          "explanation_ar": "تدعم الأخطاء الصريحة الآمنة التعافي دون تسريب بيانات حساسة."
+        }
+      ]
+    },
+    "stream": {
+      "topic_id": "stream",
+      "questions": [
+        {
+          "id": "v7-ai-stream-1",
+          "type": "single",
+          "question_en": "A streamed JSON object is only half received. Can you safely execute its action?",
+          "question_ar": "وصل نصف كائن JSON مبثوث. هل يمكن تنفيذ إجرائه بأمان؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, use the first chunk as complete",
+              "ar": "نعم، اعتبر الدفعة الأولى كاملة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if it starts with a brace",
+              "ar": "نعم إذا بدأ بقوس"
+            },
+            {
+              "id": "c",
+              "en": "No, wait for completion and validate",
+              "ar": "لا، انتظر الاكتمال وتحقق"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Partial output is not a validated final result.",
+          "explanation_ar": "المخرجات الجزئية ليست نتيجة نهائية محققة."
+        },
+        {
+          "id": "v7-ai-stream-2",
+          "type": "single",
+          "question_en": "Which metric distinguishes the initial responsiveness of streaming?",
+          "question_ar": "أي مقياس يميز سرعة الاستجابة الأولية للبث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Time to first token or first meaningful chunk",
+              "ar": "زمن أول رمز أو دفعة ذات معنى"
+            },
+            {
+              "id": "b",
+              "en": "Only total disk space",
+              "ar": "مساحة القرص الكلية فقط"
+            },
+            {
+              "id": "c",
+              "en": "Number of database tables",
+              "ar": "عدد جداول البيانات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "First-output latency and total completion latency describe different experiences.",
+          "explanation_ar": "زمن أول مخرج وزمن الاكتمال يصفان تجربتين مختلفتين."
+        }
+      ]
+    },
+    "embed": {
+      "topic_id": "embed",
+      "questions": [
+        {
+          "id": "v7-ai-embed-1",
+          "type": "single",
+          "question_en": "Can you generally compare vectors from unrelated embedding models directly?",
+          "question_ar": "هل يمكن عادة مقارنة متجهات من نماذج تضمين غير مرتبطة مباشرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if both have numeric values",
+              "ar": "نعم إذا احتويا أرقامًا"
+            },
+            {
+              "id": "b",
+              "en": "No; use a compatible embedding space",
+              "ar": "لا؛ استخدم فضاء تضمين متوافقًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the text language matches",
+              "ar": "نعم إذا تطابقت لغة النص"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Vector coordinates depend on the embedding model's learned space.",
+          "explanation_ar": "تعتمد إحداثيات المتجهات على الفضاء الذي تعلمه النموذج."
+        },
+        {
+          "id": "v7-ai-embed-2",
+          "type": "single",
+          "question_en": "What does recall@5 measure in a retrieval benchmark?",
+          "question_ar": "ماذا يقيس recall@5 في اختبار الاسترجاع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The fraction of tokens used in the answer",
+              "ar": "نسبة الرموز المستخدمة في الإجابة"
+            },
+            {
+              "id": "b",
+              "en": "Whether all returned documents are true",
+              "ar": "هل كل المستندات صحيحة"
+            },
+            {
+              "id": "c",
+              "en": "The fraction of relevant items retrieved in the first five",
+              "ar": "نسبة العناصر ذات الصلة المسترجعة ضمن الخمسة الأولى"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Recall compares retrieved relevant items with the known relevant set.",
+          "explanation_ar": "يقارن الاستدعاء العناصر ذات الصلة المسترجعة بالمجموعة المعروفة."
+        }
+      ]
+    },
+    "chunk": {
+      "topic_id": "chunk",
+      "questions": [
+        {
+          "id": "v7-ai-chunk-1",
+          "type": "single",
+          "question_en": "Why preserve section titles and source IDs in chunks?",
+          "question_ar": "لماذا نحفظ عناوين الأقسام ومعرفات المصدر في المقاطع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To support context and traceable citations",
+              "ar": "لدعم السياق والاستشهادات القابلة للتتبع"
+            },
+            {
+              "id": "b",
+              "en": "To remove the need for retrieval evaluation",
+              "ar": "لإلغاء تقييم الاسترجاع"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee fewer tokens for every query",
+              "ar": "لضمان رموز أقل لكل استعلام"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Metadata helps reconstruct context and verify evidence.",
+          "explanation_ar": "تساعد البيانات الوصفية على إعادة بناء السياق والتحقق من الأدلة."
+        },
+        {
+          "id": "v7-ai-chunk-2",
+          "type": "single",
+          "question_en": "What trade-off comes with increasing chunk overlap?",
+          "question_ar": "ما مفاضلة زيادة تداخل المقاطع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Guaranteed perfect retrieval",
+              "ar": "استرجاع مثالي مضمون"
+            },
+            {
+              "id": "b",
+              "en": "More boundary context but greater redundancy and storage",
+              "ar": "سياق حدودي أكثر مع تكرار وتخزين أكبر"
+            },
+            {
+              "id": "c",
+              "en": "Always lower storage and latency",
+              "ar": "تخزين وزمن أقل دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Overlap duplicates text to preserve context near boundaries.",
+          "explanation_ar": "يكرر التداخل النص للحفاظ على السياق قرب الحدود."
+        }
+      ]
+    },
+    "vector": {
+      "topic_id": "vector",
+      "questions": [
+        {
+          "id": "v7-ai-vector-1",
+          "type": "single",
+          "question_en": "Why compare an approximate nearest-neighbor index against exact search?",
+          "question_ar": "لماذا نقارن فهرس الجيران التقريبي بالبحث الدقيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To prove all source text is factually true",
+              "ar": "لإثبات صحة كل نص مصدر"
+            },
+            {
+              "id": "b",
+              "en": "To avoid testing access controls",
+              "ar": "لتجنب اختبار الصلاحيات"
+            },
+            {
+              "id": "c",
+              "en": "To quantify retrieval quality lost for speed",
+              "ar": "لقياس جودة الاسترجاع المفقودة مقابل السرعة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Exact search provides a retrieval baseline for approximate methods.",
+          "explanation_ar": "يوفر البحث الدقيق خط أساس لطرق البحث التقريبية."
+        },
+        {
+          "id": "v7-ai-vector-2",
+          "type": "single",
+          "question_en": "Where must tenant isolation be enforced for document retrieval?",
+          "question_ar": "أين يجب فرض عزل المستأجر عند استرجاع المستندات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "In the authorized retrieval or database layer",
+              "ar": "في طبقة الاسترجاع المصرح بها أو قاعدة البيانات"
+            },
+            {
+              "id": "b",
+              "en": "Only in the final displayed text",
+              "ar": "في النص النهائي المعروض فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only after unauthorized documents reach the model",
+              "ar": "فقط بعد وصول المستندات غير المصرح بها للنموذج"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Unauthorized documents must not enter the model context.",
+          "explanation_ar": "يجب ألا تدخل المستندات غير المصرح بها سياق النموذج."
+        }
+      ]
+    },
+    "rerank": {
+      "topic_id": "rerank",
+      "questions": [
+        {
+          "id": "v7-ai-rerank-1",
+          "type": "single",
+          "question_en": "Why might hybrid retrieval help with exact product identifiers?",
+          "question_ar": "لماذا يفيد البحث الهجين مع معرفات المنتجات الدقيقة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It guarantees zero latency",
+              "ar": "يضمن زمنًا صفريًا"
+            },
+            {
+              "id": "b",
+              "en": "Lexical matching can preserve exact terms missed by semantic similarity",
+              "ar": "يحافظ التطابق اللفظي على مصطلحات دقيقة قد يفوتها التشابه"
+            },
+            {
+              "id": "c",
+              "en": "It removes the need for document permissions",
+              "ar": "يلغي الحاجة لصلاحيات المستندات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Lexical and semantic retrieval have complementary strengths.",
+          "explanation_ar": "للبحث اللفظي والدلالي نقاط قوة متكاملة."
+        },
+        {
+          "id": "v7-ai-rerank-2",
+          "type": "single",
+          "question_en": "What should justify adding a reranker?",
+          "question_ar": "ما الذي يبرر إضافة معيد ترتيب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The number of components alone",
+              "ar": "عدد المكونات وحده"
+            },
+            {
+              "id": "b",
+              "en": "Always larger candidate lists regardless of results",
+              "ar": "قوائم أكبر دائمًا بغض النظر عن النتائج"
+            },
+            {
+              "id": "c",
+              "en": "Measured relevance gains relative to added cost and latency",
+              "ar": "تحسن ملاءمة مقاس مقابل التكلفة والزمن الإضافيين"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Reranking is useful when quality improvements warrant its overhead.",
+          "explanation_ar": "يفيد إعادة الترتيب إذا بررت الجودة كلفته."
+        }
+      ]
+    },
+    "cite": {
+      "topic_id": "cite",
+      "questions": [
+        {
+          "id": "v7-ai-cite-1",
+          "type": "single",
+          "question_en": "A citation ID exists but the cited passage contradicts the claim. What failed?",
+          "question_ar": "معرف الاستشهاد موجود لكن المقطع يناقض الادعاء. ما الذي فشل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Grounding or evidence correctness",
+              "ar": "الاستناد أو صحة الدليل"
+            },
+            {
+              "id": "b",
+              "en": "Only the JSON parser",
+              "ar": "محلل JSON فقط"
+            },
+            {
+              "id": "c",
+              "en": "Nothing; ID existence proves correctness",
+              "ar": "لا شيء؛ وجود المعرف يثبت الصحة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Structural citation validation does not prove semantic support.",
+          "explanation_ar": "التحقق البنيوي للاستشهاد لا يثبت الدعم الدلالي."
+        },
+        {
+          "id": "v7-ai-cite-2",
+          "type": "single",
+          "question_en": "What should a system do when retrieved sources do not support an answer?",
+          "question_ar": "ماذا يفعل النظام عندما لا تدعم المصادر المسترجعة إجابة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Increase confidence wording",
+              "ar": "يزيد صياغة الثقة"
+            },
+            {
+              "id": "b",
+              "en": "Abstain or clearly qualify the missing evidence",
+              "ar": "يمتنع أو يوضح غياب الدليل"
+            },
+            {
+              "id": "c",
+              "en": "Invent a source identifier",
+              "ar": "يخترع معرف مصدر"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Honest abstention reduces unsupported claims.",
+          "explanation_ar": "يقلل الامتناع الصريح الادعاءات غير المدعومة."
+        }
+      ]
+    },
+    "react-loop": {
+      "topic_id": "react-loop",
+      "questions": [
+        {
+          "id": "v7-ai-react-loop-1",
+          "type": "single",
+          "question_en": "A planner repeats the same unsuccessful tool call. Which control is appropriate?",
+          "question_ar": "يكرر المخطط استدعاء الأداة الفاشل نفسه. ما الضابط المناسب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Unlimited calls until success",
+              "ar": "استدعاءات بلا حد حتى النجاح"
+            },
+            {
+              "id": "b",
+              "en": "Suppress all errors",
+              "ar": "إخفاء كل الأخطاء"
+            },
+            {
+              "id": "c",
+              "en": "Bounded iteration budget and repeated-failure detection",
+              "ar": "ميزانية تكرار محدودة وكشف الفشل المتكرر"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Limits prevent runaway cost and allow meaningful escalation.",
+          "explanation_ar": "تمنع الحدود انفلات التكلفة وتتيح التصعيد المناسب."
+        },
+        {
+          "id": "v7-ai-react-loop-2",
+          "type": "single",
+          "question_en": "Does a critic model's approval replace a policy check?",
+          "question_ar": "هل تستبدل موافقة نموذج ناقد فحص السياسة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; enforced rules remain independent",
+              "ar": "لا؛ تبقى القواعد المفروضة مستقلة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, whenever the critic is confident",
+              "ar": "نعم عندما يكون الناقد واثقًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the critic is a second model",
+              "ar": "نعم إذا كان نموذجًا ثانيًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Model criticism is another fallible signal, not an authorization boundary.",
+          "explanation_ar": "نقد النموذج إشارة قابلة للخطأ لا حد تفويض."
+        }
+      ]
+    },
+    "registry": {
+      "topic_id": "registry",
+      "questions": [
+        {
+          "id": "v7-ai-registry-1",
+          "type": "single",
+          "question_en": "A model requests a tool that is not registered. What should happen?",
+          "question_ar": "يطلب النموذج أداة غير مسجلة. ماذا يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Execute a shell command with that name",
+              "ar": "نفذ أمرًا بالاسم"
+            },
+            {
+              "id": "b",
+              "en": "Reject the request with a structured error",
+              "ar": "ارفض الطلب بخطأ مهيكل"
+            },
+            {
+              "id": "c",
+              "en": "Dynamically grant arbitrary tool access",
+              "ar": "امنح وصولًا اعتباطيًا للأدوات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "An allowlisted registry constrains available capabilities.",
+          "explanation_ar": "يقيد سجل السماح القدرات المتاحة."
+        },
+        {
+          "id": "v7-ai-registry-2",
+          "type": "single",
+          "question_en": "Why version tool schemas?",
+          "question_ar": "لماذا نضع إصدارات لمخططات الأدوات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To automatically increase model intelligence",
+              "ar": "لزيادة ذكاء النموذج تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "To remove authentication requirements",
+              "ar": "لإلغاء المصادقة"
+            },
+            {
+              "id": "c",
+              "en": "To manage compatible changes and detect contract mismatches",
+              "ar": "لإدارة التغييرات المتوافقة وكشف تعارض العقود"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Versioned contracts help clients and services evolve predictably.",
+          "explanation_ar": "تساعد العقود ذات الإصدارات العملاء والخدمات على التطور المتوقع."
+        }
+      ]
+    },
+    "memory": {
+      "topic_id": "memory",
+      "questions": [
+        {
+          "id": "v7-ai-memory-1",
+          "type": "single",
+          "question_en": "Why attach an owner and retention policy to durable memories?",
+          "question_ar": "لماذا نربط الذاكرة الدائمة بمالك وسياسة احتفاظ؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To enforce isolation and lifecycle controls",
+              "ar": "لفرض العزل وضوابط دورة الحياة"
+            },
+            {
+              "id": "b",
+              "en": "To increase embedding dimensions automatically",
+              "ar": "لزيادة أبعاد التضمين تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee every memory is true",
+              "ar": "لضمان صحة كل ذكرى"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Ownership and retention limit unauthorized and unnecessary data use.",
+          "explanation_ar": "تحد الملكية والاحتفاظ من الاستخدام غير المصرح وغير الضروري."
+        },
+        {
+          "id": "v7-ai-memory-2",
+          "type": "single",
+          "question_en": "A stored preference conflicts with the user's new explicit instruction. What takes priority?",
+          "question_ar": "تتعارض تفضيلات مخزنة مع تعليمات المستخدم الصريحة الجديدة. ما الأولوية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A random historical record",
+              "ar": "سجل تاريخي عشوائي"
+            },
+            {
+              "id": "b",
+              "en": "The current explicit instruction within applicable policy",
+              "ar": "التعليمات الصريحة الحالية ضمن السياسة"
+            },
+            {
+              "id": "c",
+              "en": "Always the oldest stored memory",
+              "ar": "دائمًا أقدم ذاكرة مخزنة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Memory is contextual evidence, not an immutable instruction.",
+          "explanation_ar": "الذاكرة دليل سياقي وليست تعليمات ثابتة."
+        }
+      ]
+    },
+    "multi": {
+      "topic_id": "multi",
+      "questions": [
+        {
+          "id": "v7-ai-multi-1",
+          "type": "single",
+          "question_en": "When does multi-agent design make sense?",
+          "question_ar": "متى يكون تصميم الوكلاء المتعددين منطقيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Whenever a single agent can already solve the task cheaply",
+              "ar": "كلما حل وكيل واحد المهمة بتكلفة قليلة"
+            },
+            {
+              "id": "b",
+              "en": "Whenever more agents sound impressive",
+              "ar": "كلما بدا العدد أكبر مبهِرًا"
+            },
+            {
+              "id": "c",
+              "en": "When decomposed work measurably benefits from specialization or parallelism",
+              "ar": "عندما يستفيد العمل المقسم بشكل مقاس من التخصص أو التوازي"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Coordination adds latency, cost and failure modes; measure the benefit.",
+          "explanation_ar": "يزيد التنسيق الزمن والتكلفة وطرق الفشل؛ قس الفائدة."
+        },
+        {
+          "id": "v7-ai-multi-2",
+          "type": "single",
+          "question_en": "How should two agents avoid committing the same side effect?",
+          "question_ar": "كيف يتجنب وكيلان تنفيذ الأثر الجانبي نفسه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Centralize ownership or enforce idempotent writes",
+              "ar": "ركز الملكية أو افرض كتابات لا تكرر الأثر"
+            },
+            {
+              "id": "b",
+              "en": "Give both unrestricted credentials",
+              "ar": "امنح كليهما صلاحيات مطلقة"
+            },
+            {
+              "id": "c",
+              "en": "Ignore shared state",
+              "ar": "تجاهل الحالة المشتركة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Explicit ownership and idempotency reduce duplicated effects.",
+          "explanation_ar": "تقلل الملكية الصريحة وعدم التكرار الآثار المزدوجة."
+        }
+      ]
+    },
+    "mcp": {
+      "topic_id": "mcp",
+      "questions": [
+        {
+          "id": "v7-ai-mcp-1",
+          "type": "single",
+          "question_en": "Does successful MCP connection imply permission to use every exposed tool?",
+          "question_ar": "هل يعني اتصال MCP الناجح إذنًا لاستخدام كل أداة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if tool descriptions are available",
+              "ar": "نعم إذا توفرت أوصاف الأدوات"
+            },
+            {
+              "id": "b",
+              "en": "No; authorize operations and resources separately",
+              "ar": "لا؛ فوّض العمليات والموارد بصورة مستقلة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, connection is unrestricted authorization",
+              "ar": "نعم الاتصال تفويض بلا قيود"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Transport connectivity is separate from operation authorization.",
+          "explanation_ar": "اتصال النقل منفصل عن تفويض العملية."
+        },
+        {
+          "id": "v7-ai-mcp-2",
+          "type": "single",
+          "question_en": "How should a client treat tool descriptions from an unfamiliar server?",
+          "question_ar": "كيف يعامل العميل أوصاف أدوات خادم غير مألوف؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "As higher-priority system policy",
+              "ar": "كسياسة نظام أعلى أولوية"
+            },
+            {
+              "id": "b",
+              "en": "As proof that all tool actions are safe",
+              "ar": "كدليل أمان جميع الإجراءات"
+            },
+            {
+              "id": "c",
+              "en": "As untrusted metadata until validated within policy",
+              "ar": "كبيانات وصفية غير موثوقة حتى تحققها ضمن السياسة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "External metadata can contain misleading or malicious instructions.",
+          "explanation_ar": "قد تحتوي البيانات الخارجية تعليمات مضللة أو خبيثة."
+        }
+      ]
+    },
+    "obs-ai": {
+      "topic_id": "obs-ai",
+      "questions": [
+        {
+          "id": "v7-ai-obs-ai-1",
+          "type": "single",
+          "question_en": "What helps correlate retrieval, generation and tool execution for one request?",
+          "question_ar": "ما الذي يربط الاسترجاع والتوليد وتنفيذ الأدوات لطلب واحد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A shared trace or correlation ID",
+              "ar": "معرف تتبع أو ارتباط مشترك"
+            },
+            {
+              "id": "b",
+              "en": "A random unrelated ID per log without links",
+              "ar": "معرف عشوائي غير مرتبط لكل سجل"
+            },
+            {
+              "id": "c",
+              "en": "Only aggregate request count",
+              "ar": "إجمالي عدد الطلبات فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Trace context connects related operations across components.",
+          "explanation_ar": "يربط سياق التتبع العمليات ذات الصلة عبر المكونات."
+        },
+        {
+          "id": "v7-ai-obs-ai-2",
+          "type": "single",
+          "question_en": "What should be redacted from AI traces by default?",
+          "question_ar": "ما الذي ينقح من آثار الذكاء الاصطناعي افتراضيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "All operation names",
+              "ar": "كل أسماء العمليات"
+            },
+            {
+              "id": "b",
+              "en": "Credentials and unnecessary sensitive content",
+              "ar": "بيانات الاعتماد والمحتوى الحساس غير الضروري"
+            },
+            {
+              "id": "c",
+              "en": "All latency measurements",
+              "ar": "كل قياسات الزمن"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Observability should minimize sensitive data exposure.",
+          "explanation_ar": "يجب أن تقلل المراقبة تعرض البيانات الحساسة."
+        }
+      ]
+    },
+    "cost": {
+      "topic_id": "cost",
+      "questions": [
+        {
+          "id": "v7-ai-cost-1",
+          "type": "single",
+          "question_en": "A cheaper model doubles failed tasks. Which comparison is more informative?",
+          "question_ar": "يضاعف نموذج أرخص المهام الفاشلة. أي مقارنة أكثر فائدة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Price per request only",
+              "ar": "سعر الطلب فقط"
+            },
+            {
+              "id": "b",
+              "en": "Number of generated words only",
+              "ar": "عدد الكلمات فقط"
+            },
+            {
+              "id": "c",
+              "en": "Cost per successful task alongside quality",
+              "ar": "التكلفة لكل مهمة ناجحة مع الجودة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Cheap unsuccessful requests may increase effective cost through retries.",
+          "explanation_ar": "قد تزيد الطلبات الرخيصة الفاشلة التكلفة الفعلية بالتكرار."
+        },
+        {
+          "id": "v7-ai-cost-2",
+          "type": "single",
+          "question_en": "What should happen before reducing retrieved context to cut latency?",
+          "question_ar": "ماذا يجب قبل تقليل سياق الاسترجاع لخفض الزمن؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Measure impact on grounding and answer quality",
+              "ar": "قس الأثر على الاستناد وجودة الإجابة"
+            },
+            {
+              "id": "b",
+              "en": "Delete all citation validation",
+              "ar": "احذف التحقق من الاستشهادات"
+            },
+            {
+              "id": "c",
+              "en": "Assume shorter context is always better",
+              "ar": "افترض أن السياق الأقصر أفضل دائمًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Context reductions can remove necessary evidence.",
+          "explanation_ar": "قد تزيل تخفيضات السياق أدلة ضرورية."
+        }
+      ]
+    },
+    "cache-ai": {
+      "topic_id": "cache-ai",
+      "questions": [
+        {
+          "id": "v7-ai-cache-ai-1",
+          "type": "single",
+          "question_en": "Why include knowledge-base version in a cached RAG response key?",
+          "question_ar": "لماذا نضمّن إصدار قاعدة المعرفة في مفتاح إجابة RAG مخزنة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To remove all access checks",
+              "ar": "لإلغاء فحوص الوصول"
+            },
+            {
+              "id": "b",
+              "en": "To avoid reusing stale evidence after source changes",
+              "ar": "لتجنب إعادة أدلة قديمة بعد تغير المصادر"
+            },
+            {
+              "id": "c",
+              "en": "To automatically increase context length",
+              "ar": "لزيادة السياق تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Versioned keys allow invalidating results derived from old sources.",
+          "explanation_ar": "تتيح المفاتيح ذات الإصدارات إبطال نتائج مشتقة من مصادر قديمة."
+        },
+        {
+          "id": "v7-ai-cache-ai-2",
+          "type": "single",
+          "question_en": "Can two tenants share cached private responses because the questions match?",
+          "question_ar": "هل يمكن لمستأجرين مشاركة إجابات خاصة مخزنة لأن السؤال متطابق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, matching text guarantees access",
+              "ar": "نعم التطابق النصي يضمن الوصول"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if caching saves money",
+              "ar": "نعم إذا وفر الكاش المال"
+            },
+            {
+              "id": "c",
+              "en": "No; authorization scope must be part of reuse policy",
+              "ar": "لا؛ نطاق التفويض جزء من سياسة إعادة الاستخدام"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Caching must not bypass tenant isolation.",
+          "explanation_ar": "يجب ألا يتجاوز الكاش عزل المستأجرين."
+        }
+      ]
+    },
+    "deploy-ai": {
+      "topic_id": "deploy-ai",
+      "questions": [
+        {
+          "id": "v7-ai-deploy-ai-1",
+          "type": "single",
+          "question_en": "What is the purpose of a canary rollout?",
+          "question_ar": "ما هدف النشر التجريبي المحدود؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Expose a small portion of traffic to detect regressions before expansion",
+              "ar": "تعريض جزء صغير من الحمل لكشف الانحدار قبل التوسع"
+            },
+            {
+              "id": "b",
+              "en": "Immediately migrate all users without measurement",
+              "ar": "نقل الجميع فورًا دون قياس"
+            },
+            {
+              "id": "c",
+              "en": "Replace monitoring with manual optimism",
+              "ar": "استبدال المراقبة بالتفاؤل"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Limited exposure reduces blast radius while evidence is collected.",
+          "explanation_ar": "يقلل التعرض المحدود نطاق الأثر أثناء جمع الأدلة."
+        },
+        {
+          "id": "v7-ai-deploy-ai-2",
+          "type": "single",
+          "question_en": "A new release has lower latency but many more unsupported answers. What should happen?",
+          "question_ar": "إصدار جديد أسرع لكن بإجابات غير مدعومة أكثر. ماذا يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Hide the quality signal",
+              "ar": "اخفِ إشارة الجودة"
+            },
+            {
+              "id": "b",
+              "en": "Apply quality rollback or hold criteria",
+              "ar": "طبق معايير التراجع أو الإيقاف الخاصة بالجودة"
+            },
+            {
+              "id": "c",
+              "en": "Expand rollout solely because latency improved",
+              "ar": "وسع النشر بسبب الزمن فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Release decisions must consider quality and safety as well as speed.",
+          "explanation_ar": "يجب أن تراعي قرارات الإصدار الجودة والأمان والسرعة."
+        }
+      ]
+    },
+    "privacy": {
+      "topic_id": "privacy",
+      "questions": [
+        {
+          "id": "v7-ai-privacy-1",
+          "type": "single",
+          "question_en": "What is the preferred first step for a field not needed by an AI feature?",
+          "question_ar": "ما الخطوة المفضلة لحقل لا تحتاجه ميزة ذكاء اصطناعي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Send it and delete it eventually",
+              "ar": "أرسله واحذفه لاحقًا"
+            },
+            {
+              "id": "b",
+              "en": "Include it in every debug trace",
+              "ar": "أدرجه في كل أثر تصحيح"
+            },
+            {
+              "id": "c",
+              "en": "Do not collect or transmit it",
+              "ar": "لا تجمعه ولا ترسله"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Data minimization prevents unnecessary exposure at the source.",
+          "explanation_ar": "يمنع تقليل البيانات التعرض غير الضروري من المصدر."
+        },
+        {
+          "id": "v7-ai-privacy-2",
+          "type": "single",
+          "question_en": "Does removing a name always anonymize a record?",
+          "question_ar": "هل إزالة الاسم تجعل السجل مجهولًا دائمًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; other attributes may enable reidentification",
+              "ar": "لا؛ قد تتيح سمات أخرى إعادة التعرف"
+            },
+            {
+              "id": "b",
+              "en": "Yes, names are the only identifiers",
+              "ar": "نعم الأسماء هي المعرفات الوحيدة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the record is JSON",
+              "ar": "نعم إذا كان السجل JSON"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Privacy assessment must consider combinations of identifiers and context.",
+          "explanation_ar": "يجب أن يراعي تقييم الخصوصية تركيبات المعرفات والسياق."
         }
       ]
     }
