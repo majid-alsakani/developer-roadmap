@@ -306,3 +306,11 @@ docs/
 ├── assets/             # roadmap.css · roadmap.js · hub.js
 └── data/*.json         # roadmap definitions / تعريفات الخرائط
 ```
+
+
+### Learning engine v3 / محرك التعلّم
+
+- Search and filter topics, view per-stage progress and find the next unfinished core topic.
+- Track project milestones locally; progress is self-reported, not certified.
+- 60 bilingual questions across 30 of 410 topics (7.3% coverage); path checks are partial practice, not certification.
+- Run `node --test tools/test-hub.cjs tools/test-track.cjs` for logic and dataset consistency tests.
