@@ -10,9 +10,9 @@
   "stats": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 69,
-    "quiz_question_count": 138,
-    "quiz_coverage_percent": 16.8
+    "quiz_topic_count": 129,
+    "quiz_question_count": 258,
+    "quiz_coverage_percent": 31.5
   },
   "roadmaps": [
     {
@@ -41,9 +41,9 @@
       "schema_version": "1.0.0",
       "topic_count": 34,
       "stage_count": 7,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 8.8
+      "quiz_topic_count": 34,
+      "quiz_question_count": 68,
+      "quiz_coverage_percent": 100
     },
     {
       "slug": "backend",
@@ -56,9 +56,9 @@
       "schema_version": "1.0.0",
       "topic_count": 82,
       "stage_count": 10,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 3.7
+      "quiz_topic_count": 18,
+      "quiz_question_count": 36,
+      "quiz_coverage_percent": 22
     },
     {
       "slug": "ai-engineer",
@@ -116,9 +116,9 @@
       "schema_version": "1.0.0",
       "topic_count": 17,
       "stage_count": 4,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 17.6
+      "quiz_topic_count": 17,
+      "quiz_question_count": 34,
+      "quiz_coverage_percent": 100
     },
     {
       "slug": "mobile",
