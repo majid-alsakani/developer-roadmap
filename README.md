@@ -326,3 +326,8 @@ Run `node --test tools/test-lab.cjs` for catalog and evaluator regression tests.
 ### Career Center v5 / مركز التطوير المهني
 
 [Open Career Center](https://majid-alsakani.github.io/developer-roadmap/career.html). Explore 20 existing applied projects (80 shared milestones) across ten tracks, 20 bilingual interview scenarios with 60 self-review criteria, and local portfolio evidence. The dashboard reads actual local progress, available topic quizzes and coding-lab results; it never estimates employability or certifies skills. Project milestone state is shared with roadmap pages. Public HTTPS evidence links and descriptions are saved locally and exported only on request. No evidence URL is automatically visited or verified. Review exports before sharing and do not store secrets or customer data. No dedicated account or server is required for this local workflow.
+
+
+### Adaptive Study Planner v6 / خطتي التعليمية
+
+[Open the study planner](https://majid-alsakani.github.io/developer-roadmap/study.html). Choose 3, 5 or 7 study days in a rolling seven-day window and 15, 30, 45 or 60 estimated minutes per session. Explainable local rules prioritize weak and due quizzes, unfinished topics and coding practice. The plan stays fixed until explicitly replaced; quiz-review completion means a new local attempt, not necessarily a passing score. Local attempt evidence is separate from cloud-merged best scores so synchronization cannot count as a review. Historical scores without local attempt evidence have unknown review timing. These are heuristic recommendations, not generative AI, measured mastery or validated spaced-repetition intervals. Plans and latest-attempt evidence are local only.
