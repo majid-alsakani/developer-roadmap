@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src 'none'; img-src 'none'; style-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Isolated coding runner</title></head><body>
+<script>
+/* EVALUATOR_START */
+function evaluate(code,cases){
+ const stringify=JSON.stringify,parse=JSON.parse, keys=Object.keys, isArray=Array.isArray, same=Object.is;
+ function equal(a,b,depth=0){if(depth>32)return false;if(same(a,b))return true;if(!a||!b||typeof a!=="object"||typeof b!=="object"||isArray(a)!==isArray(b))return false;const x=keys(a).sort(),y=keys(b).sort();return x.length===y.length&&x.every((k,i)=>k===y[i]&&equal(a[k],b[k],depth+1));}
+ function preview(v){try{const s=stringify(v);return (s===undefined?String(v):s).slice(0,240);}catch(_){return "[unserializable]";}}
+ let solve;try{solve=new Function('"use strict";\n'+code+'\n;return typeof solve === "function" ? solve : null;')();if(!solve)return {error:"missing-solve",rows:[]};}catch(e){return {error:String(e?.message||e).slice(0,240),rows:[]};}
+ return {rows:cases.map(c=>{try{const input=parse(stringify(c.input));const before=stringify(input);const actual=solve(...input);const mutated=before!==stringify(input);return {pass:!mutated&&equal(actual,c.expected),actual:preview(actual),mutated};}catch(e){return {pass:false,actual:String(e?.message||e).slice(0,240),mutated:false};}})};
+}
+/* EVALUATOR_END */
+(function(){
+ let active=false;
+ window.addEventListener("message",event=>{
+  if(event.source!==parent||active)return;
+  const d=event.data;
+  if(!d||d.kind!=="run"||typeof d.token!=="string"||typeof d.code!=="string"||d.code.length>8000||!Array.isArray(d.cases)||d.cases.length>20)return;
+  active=true;
+  let worker,url,timer,finished=false;
+  function finish(result){
+   if(finished)return;finished=true;clearTimeout(timer);
+   if(worker)worker.terminate();if(url)URL.revokeObjectURL(url);
+   parent.postMessage({kind:"lab-result",token:d.token,result},"*");
+  }
+  try{
+   const source="const evaluate = "+evaluate.toString()+";\nself.onmessage=function(e){ const send=self.postMessage.bind(self); try { self.Worker=undefined; self.SharedWorker=undefined; self.fetch=undefined; self.XMLHttpRequest=undefined; self.WebSocket=undefined; self.EventSource=undefined; self.importScripts=undefined; } catch(_){}; try{send(evaluate(e.data.code,e.data.cases));}catch(err){send({error:String(err).slice(0,240),rows:[]});} };";
+   url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));worker=new Worker(url);
+   worker.onmessage=e=>finish(e.data);worker.onerror=()=>finish({error:"runner-error",rows:[]});
+   timer=setTimeout(()=>finish({error:"timeout",rows:[]}),2000);
+   worker.postMessage({code:d.code,cases:d.cases});
+  }catch(e){finish({error:"runner-unavailable",rows:[]});}
+ });
+})();
+</script></body></html>
