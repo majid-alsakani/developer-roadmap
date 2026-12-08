@@ -16,12 +16,16 @@
           "en": "Syntax, types, control flow",
           "ar": "الصياغة والأنواع",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Python evaluates expressions into objects and uses indentation to group statements. Distinguish numeric, boolean, string and None values; use explicit conversions rather than assuming input types.\n\nPractice: Read a quantity from text, validate that it is a nonnegative integer, and test empty, negative and nonnumeric inputs.",
+          "note_ar": "تقيّم بايثون التعبيرات إلى كائنات وتستخدم المسافات البادئة لتجميع التعليمات. ميّز الأعداد والقيم المنطقية والنصوص وNone واستخدم تحويلات صريحة بدل افتراض نوع المدخل.\n\nتطبيق: اقرأ كمية من نص وتحقق أنها عدد صحيح غير سالب واختبر القيم الفارغة والسالبة وغير الرقمية.",
           "resources": [
             {
               "url": "https://docs.python.org/3/tutorial/",
               "title": "Python Tutorial"
+            },
+            {
+              "url": "https://docs.python.org/3/tutorial/introduction.html",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -30,27 +34,42 @@
           "en": "Collections & comprehensions",
           "ar": "المجموعات والاختصارات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Lists preserve order and allow duplicates; sets provide unique hashable members; dictionaries map hashable keys to values. Comprehensions are useful for clear transformations, not hidden side effects.\n\nPractice: Deduplicate event identifiers while preserving first occurrence using a set and a result list. Test duplicate and empty input.",
+          "note_ar": "تحافظ القوائم على الترتيب وتقبل التكرار؛ وتوفر المجموعات عناصر فريدة قابلة للتجزئة؛ وتربط القواميس مفاتيح قابلة للتجزئة بقيم. تفيد الاختصارات للتحويلات الواضحة لا الآثار الخفية.\n\nتطبيق: أزل تكرار معرفات الأحداث مع الحفاظ على أول ظهور باستخدام مجموعة وقائمة نتائج. اختبر التكرار والمدخل الفارغ.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/tutorial/datastructures.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "functions",
           "en": "Functions, args, closures",
           "ar": "الدوال والإغلاقات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use functions with explicit inputs, returns and narrow responsibilities. Default arguments are evaluated when a function is defined; closures capture variables from enclosing scopes.\n\nPractice: Implement a pure price calculation and a function with an optional collection initialized inside its body; test repeated calls.",
+          "note_ar": "استخدم دوال بمدخلات ومخرجات صريحة ومسؤوليات محددة. تُقيّم المعاملات الافتراضية عند تعريف الدالة؛ وتلتقط الإغلاقات متغيرات النطاق المحيط.\n\nتطبيق: نفذ دالة حساب سعر صرفة ودالة بمجموعة اختيارية تهيأ داخل جسمها واختبر الاستدعاءات المتكررة.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "oop",
           "en": "OOP & dataclasses",
           "ar": "البرمجة الكائنية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Classes encapsulate state and behavior. Dataclasses reduce boilerplate for data-oriented objects; type annotations do not automatically validate values. Prefer composition when inheritance adds no useful substitution relationship.\n\nPractice: Create an Order dataclass with an independent items list using a default factory; test that two orders do not share state.",
+          "note_ar": "تجمع الأصناف الحالة والسلوك. تقلل dataclasses الكود المتكرر لكائنات البيانات؛ ولا تتحقق تلميحات الأنواع تلقائيًا من القيم. فضّل التركيب عندما لا يحقق الوراثة علاقة استبدال مفيدة.\n\nتطبيق: أنشئ Order dataclass بقائمة مستقلة باستخدام مصنع افتراضي واختبر عدم مشاركة طلبين للحالة.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/library/dataclasses.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "errors",
@@ -71,9 +90,14 @@
           "en": "Type hints & mypy",
           "ar": "التلميحات النوعية",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Type hints document contracts and enable static analysis. Model optional values and narrow them before use; validate external data at runtime independently of annotations.\n\nPractice: Annotate a function returning a string or None; use a type checker and add a runtime test for missing values.",
+          "note_ar": "توثق تلميحات الأنواع العقود وتتيح التحليل الساكن. مثّل القيم الاختيارية وضيّق أنواعها قبل الاستخدام وتحقق من البيانات الخارجية وقت التشغيل مستقلًا عن التلميحات.\n\nتطبيق: صف دالة تعيد نصًا أو None واستخدم مدقق أنواع وأضف اختبارًا وقت التشغيل للقيم المفقودة.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/library/typing.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -86,36 +110,56 @@
           "en": "Iterators & generators",
           "ar": "المكرّرات والمولّدات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "An iterable supplies an iterator; an iterator yields values one at a time and may be exhausted. Generators implement lazy iteration using yield and can reduce peak memory when consumers process items incrementally.\n\nPractice: Read a large text file line by line and yield only valid records; compare peak memory with constructing a full list.",
+          "note_ar": "يوفر القابل للتكرار مكرّرًا؛ ويعيد المكرّر القيم واحدة تلو الأخرى وقد ينفد. تنفذ المولدات التكرار الكسول باستخدام yield وقد تقلل ذروة الذاكرة عند المعالجة التدريجية.\n\nتطبيق: اقرأ ملفًا كبيرًا سطرًا بسطر وأعد السجلات الصالحة فقط عبر yield وقارن ذروة الذاكرة ببناء قائمة كاملة.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/tutorial/classes.html#generators",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "deco",
           "en": "Decorators & metaprogramming",
           "ar": "المزخرفات",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A decorator transforms or wraps a function or class when it is defined. Use functools.wraps for function wrappers to retain metadata, and avoid hiding important control flow in complex decorators.\n\nPractice: Write a timing decorator that preserves the function return value and propagates exceptions; test the wrapped name and result.",
+          "note_ar": "يحوّل المزخرف دالة أو صنفًا أو يغلّفهما عند التعريف. استخدم functools.wraps لتغليف الدوال مع حفظ البيانات الوصفية وتجنب إخفاء التدفق المهم في مزخرفات معقدة.\n\nتطبيق: اكتب مزخرف قياس زمن يحفظ القيمة المعادة ويمرر الاستثناءات واختبر الاسم والنتيجة.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/library/functools.html#functools.wraps",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "asyncio",
           "en": "asyncio & concurrency",
           "ar": "التزامن غير المتزامن",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Asyncio provides cooperative concurrency on an event loop. Await nonblocking operations, move blocking I/O off the loop when needed, bound concurrent tasks and handle timeouts and cancellation.\n\nPractice: Simulate ten asynchronous requests with a semaphore limiting concurrency to three; test timeout and cancellation cleanup.",
+          "note_ar": "توفر asyncio تزامنًا تعاونيًا على حلقة أحداث. انتظر العمليات غير الحاجبة وانقل I/O الحاجب خارج الحلقة عند الحاجة وحد المهام المتزامنة وعالج المهل والإلغاء.\n\nتطبيق: حاكِ عشرة طلبات غير متزامنة مع محدد تزامن بثلاثة طلبات واختبر المهلة والتنظيف عند الإلغاء.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/library/asyncio.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "perf",
           "en": "Profiling & performance",
           "ar": "قياس الأداء",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Profile representative workloads before optimizing. Distinguish CPU hotspots, allocation pressure and I/O waits; preserve correctness tests and report the environment and workload for comparisons.\n\nPractice: Profile a slow data aggregation with cProfile and compare repeated measurements before and after an algorithmic change.",
+          "note_ar": "قس أداء أحمال ممثلة قبل التحسين. ميّز مواضع استهلاك المعالج وضغط التخصيص وانتظار I/O وحافظ على اختبارات الصحة واذكر البيئة والحمل للمقارنات.\n\nتطبيق: حلل تجميع بيانات بطيئًا باستخدام cProfile وقارن قياسات متكررة قبل وبعد تغيير الخوارزمية.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/library/profile.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -128,9 +172,14 @@
           "en": "venv / uv / poetry",
           "ar": "البيئات وإدارة الحزم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Virtual environments isolate installed Python packages. Record dependencies and appropriate resolved versions for reproducible applications; keep secrets and machine-specific environment directories out of source control.\n\nPractice: Create a virtual environment, install a declared dependency, rebuild it in a clean directory and run the same tests.",
+          "note_ar": "تعزل البيئات الافتراضية حزم بايثون المثبتة. سجل الاعتماديات والإصدارات المحلولة المناسبة لتكرار التطبيقات ولا تضع الأسرار أو مجلدات البيئة الخاصة بالجهاز في التحكم بالمصدر.\n\nتطبيق: أنشئ بيئة افتراضية وثبت اعتمادًا مصرحًا به وأعد بناء البيئة بمجلد نظيف وشغل الاختبارات نفسها.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/library/venv.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "pytest",
@@ -151,18 +200,28 @@
           "en": "ruff & black",
           "ar": "التدقيق والتنسيق",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Linting detects likely mistakes and style violations; formatting normalizes layout. Both complement but do not replace behavior tests and security review. Configure tools consistently and run them in CI.\n\nPractice: Run a linter and formatter on a small module with unused imports and inconsistent spacing; then run its tests.",
+          "note_ar": "يكشف التدقيق الأخطاء المحتملة ومخالفات الأسلوب؛ ويوحّد التنسيق شكل الكود. يكملان اختبارات السلوك والمراجعة الأمنية ولا يستبدلانها. وحّد الإعدادات وشغلهما في CI.\n\nتطبيق: شغل مدققًا ومنسقًا على وحدة فيها واردات غير مستخدمة ومسافات غير متسقة ثم شغل اختباراتها.",
+          "resources": [
+            {
+              "url": "https://docs.astral.sh/ruff/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "pydantic",
           "en": "pydantic",
           "ar": "تحقق البيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Pydantic models validate and may convert incoming data according to configured rules. Choose strictness deliberately, define domain constraints and handle validation errors without exposing sensitive input.\n\nPractice: Define an order model with positive quantity and nonnegative price; test missing fields, negative values and a string quantity under strict validation.",
+          "note_ar": "تتحقق نماذج Pydantic من البيانات الواردة وقد تحولها وفق القواعد المضبوطة. اختر الصرامة عمدًا وحدد قيود المجال وعالج أخطاء التحقق دون كشف مدخلات حساسة.\n\nتطبيق: عرّف نموذج طلب بكمية موجبة وسعر غير سالب واختبر الحقول المفقودة والسالب والكمية النصية مع تحقق صارم.",
+          "resources": [
+            {
+              "url": "https://docs.pydantic.dev/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -175,45 +234,70 @@
           "en": "FastAPI services",
           "ar": "خدمات FastAPI",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "FastAPI supports typed request parsing and response schemas for HTTP services. Separate routing, domain logic and persistence; check authorization on protected resources and test both successful and rejected requests.\n\nPractice: Build a small task endpoint with request validation and an ownership check; test valid creation, missing fields and cross-user access.",
+          "note_ar": "يدعم FastAPI تحليل الطلبات الموصوفة بالأنواع ومخططات الاستجابة لخدمات HTTP. افصل التوجيه ومنطق المجال والتخزين وافحص التفويض للموارد المحمية واختبر الطلبات الناجحة والمرفوضة.\n\nتطبيق: ابنِ نقطة نهاية مهام بتحقق الطلب والملكية واختبر الإنشاء الصحيح والحقول الناقصة والوصول بين المستخدمين.",
+          "resources": [
+            {
+              "url": "https://fastapi.tiangolo.com/tutorial/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "django",
           "en": "Django",
           "ar": "دجانغو",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Django provides models, migrations, views, templates and security mechanisms. Keep authorization checks explicit, use migrations for schema changes, and avoid exposing private data through broad queries.\n\nPractice: Build a simple notes application scoped to the signed-in owner; test cross-user access and a migration on a test database.",
+          "note_ar": "يوفر Django نماذج وترحيلات وعروضًا وقوالب وآليات أمن. اجعل فحوص التفويض صريحة واستخدم الترحيلات لتغييرات المخطط وتجنب كشف البيانات الخاصة عبر استعلامات واسعة.\n\nتطبيق: ابنِ تطبيق ملاحظات بسيطًا مقيدًا بالمالك المصادق واختبر الوصول بين المستخدمين وترحيلًا على قاعدة اختبار.",
+          "resources": [
+            {
+              "url": "https://docs.djangoproject.com/en/stable/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "data-py",
           "en": "pandas & numpy",
           "ar": "تحليل البيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "NumPy supports vectorized array operations; pandas adds labeled tabular data operations. Validate dtypes, missing values, duplicates and join cardinality before reporting metrics.\n\nPractice: Load synthetic sales data with missing and duplicated IDs; produce valid totals and a separate quality report.",
+          "note_ar": "يدعم NumPy عمليات المصفوفات الشعاعية؛ ويضيف pandas عمليات الجداول المسماة. تحقق من الأنواع والقيم المفقودة والتكرار وتعدد صفوف الربط قبل عرض المؤشرات.\n\nتطبيق: حمّل بيانات مبيعات اصطناعية بمعرفات ناقصة ومكررة وأنتج إجماليات صالحة وتقرير جودة منفصلًا.",
+          "resources": [
+            {
+              "url": "https://pandas.pydata.org/docs/user_guide/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "scrape",
           "en": "Scraping & automation",
           "ar": "الاستخلاص والأتمتة",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use documented APIs where possible. For permitted web automation, respect site rules and privacy, limit request rates, handle changes in page structure and validate extracted data.\n\nPractice: Parse a locally saved public sample HTML page; test missing fields and a changed selector without sending repeated network requests.",
+          "note_ar": "استخدم الواجهات الموثقة متى أمكن. وفي الأتمتة المسموحة احترم قواعد المواقع والخصوصية وحد معدل الطلبات وعالج تغير بنية الصفحات وتحقق من البيانات المستخرجة.\n\nتطبيق: حلل صفحة HTML عامة نموذجية محفوظة محليًا واختبر الحقول المفقودة وتغير المحدد دون إرسال طلبات متكررة.",
+          "resources": [
+            {
+              "url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "pkg",
           "en": "Packaging & publishing",
           "ar": "التغليف والنشر",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A Python distribution declares build metadata and dependencies, commonly in pyproject.toml. Build and test artifacts in clean environments; choose a license and versioning policy and protect publishing credentials.\n\nPractice: Create a tiny package with pyproject.toml, build a wheel locally and install it into a separate environment before running a smoke test.",
+          "note_ar": "تصرح حزمة بايثون ببيانات البناء والاعتماديات عادة في pyproject.toml. ابنِ واختبر الحزم في بيئات نظيفة واختر ترخيصًا وسياسة إصدارات واحمِ بيانات اعتماد النشر.\n\nتطبيق: أنشئ حزمة صغيرة بملف pyproject.toml وابنِ wheel محليًا وثبته في بيئة منفصلة قبل اختبار تشغيل.",
+          "resources": [
+            {
+              "url": "https://packaging.python.org/tutorials/packaging-projects/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     }
