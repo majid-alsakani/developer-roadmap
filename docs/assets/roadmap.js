@@ -165,6 +165,8 @@ function renderTrackMap(){
   Array.from(filter.options).forEach((o,i)=>o.textContent=t(["allTopics","pending","learning","done","skip","quizOnly"][i]));
   const nodes=data.groups.flatMap(g=>g.nodes),covered=nodes.filter(n=>quizFor(n).length>0).length;
   document.getElementById("trackCoverage").textContent=covered+" / "+nodes.length+" "+t("coverage");
+  const labByTrack={frontend:"search",backend:"access","ai-engineer":"grounding",devops:"retry",fullstack:"orders",mobile:"offline",data:"dedupe",professional:"latency"};
+  const lab=document.getElementById("trackLab");lab.href="./lab.html"+(labByTrack[slug]?"?lab="+encodeURIComponent(labByTrack[slug]):"");lab.textContent=lang==="ar"?"مختبر JavaScript":"JavaScript lab";
   const next=TC.next(nodes,progress),nextBtn=document.getElementById("trackNext");nextBtn.hidden=!next;
   if(next){nextBtn.textContent=t("nextTopic")+": "+next[lang];nextBtn.onclick=()=>openNode(next.id);}
   let shown=0;
