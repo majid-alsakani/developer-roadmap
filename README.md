@@ -353,4 +353,11 @@ SQL reference tests: download `sql_practice.py` and `sql_reference.py` into the 
 
 [Reliability Studio](https://majid-alsakani.github.io/developer-roadmap/reliability.html) provides a bilingual request-based SLO calculator with whole-request error budgets, evaluation-window and recent burn rates, strict validation of subset counts, and an explicit unknown state for zero eligible requests. Three incident-response scenarios and three fictional service-access exercises explain decision trade-offs and identify missing/excess permissions. Inputs and scenarios are synthetic, do not connect to production, and do not implement deployable IAM policy or alerting automation. Exercise answers are session-only; existing learning progress is unchanged.
 
-V9 adds 60 questions covering 30 previously unassessed topics: DevOps 17/86, Professional 13/45, Backend 24/82. Current platform total: **159/410 topics (38.8%) · 318 questions**. Four tracks retain complete question coverage; other tracks remain partial. Question coverage is not measured mastery or a certification.
+V9 adds 60 questions covering 30 previously unassessed topics: DevOps 17/86, Professional 13/45, Backend 24/82. V9 platform total: 159/410 topics (38.8%) and 318 questions. Four tracks retain complete question coverage; other tracks remain partial. Question coverage is not measured mastery or a certification.
+
+
+### Visual Engineering Studio V10 / أكاديمية البيانات والجوال
+
+[Visual Engineering Studio](https://majid-alsakani.github.io/developer-roadmap/studio.html) adds interactive bilingual data validation and offline mobile simulations. The data lab uses fixed synthetic datasets, integer-cent currency subtotals (no mixed-currency sum), exact duplicate exclusion, conflict quarantine, and a modeled publication gate. The mobile lab models stable operation IDs, offline queueing, a lost server acknowledgment and idempotent retry. Both run in browser memory without a real database, server, or native mobile runtime; the model does not resolve general editing conflicts or persist simulator state. The redesigned homepage exposes all ten topic coverage bars and visual studio links, with personal learning progress kept separate.
+
+V10 adds 66 questions across 33 previously unassessed topics. Data (18/18) and Mobile (15/15) are now fully covered; Android has 9/68 assessed topics. **192/410 topics (46.8%) · 384 questions · six fully covered tracks**. Coverage means the presence of topic quizzes, not a credential or measured mastery.
