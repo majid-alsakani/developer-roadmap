@@ -64,7 +64,7 @@ function exportRecord(){
 $("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";set("rm_lang",lang);shell()};$("theme").onclick=()=>{theme=theme==="dark"?"light":"dark";set("rm_theme",theme);shell()};
 $("run").onclick=run;$("cancel").onclick=()=>stop("cancelled");$("export").onclick=exportRecord;
 $("reset").onclick=()=>{if(confirm(t("resetConfirm"))){$("code").value=current.starter;last=null;message="ready";saveDraft();renderResults()}};
-$("code").addEventListener("input",saveDraft);$("code").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run()}});
+$("code").addEventListener("input",()=>{saveDraft();if(last||message!=="ready"){last=null;message="ready";renderResults()}});$("code").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run()}});
 window.addEventListener("pagehide",()=>{if(session)cleanup()});
 const r=validRecord(current);$("code").value=typeof r.code==="string"?r.code.slice(0,8000):current.starter;shell();
 })();
