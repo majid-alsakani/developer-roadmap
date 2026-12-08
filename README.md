@@ -314,3 +314,10 @@ docs/
 - Track project milestones locally; progress is self-reported, not certified.
 - 60 bilingual questions across 30 of 410 topics (7.3% coverage); path checks are partial practice, not certification.
 - Run `node --test tools/test-hub.cjs tools/test-track.cjs` for logic and dataset consistency tests.
+
+
+### Coding Lab v4 / مختبر البرمجة التفاعلي
+
+[Open the browser coding lab](https://majid-alsakani.github.io/developer-roadmap/lab.html) — 8 JavaScript exercises with 42 public test cases, bilingual instructions, local draft storage and practice record export. The runner uses a worker in an opaque-origin sandboxed iframe, a deadline, and network restrictions. No backend is required. Run only code you wrote yourself; local results are practice evidence, not a verified credential. Python and other language runtimes are not included.
+
+Run `node --test tools/test-lab.cjs` for catalog and evaluator regression tests.

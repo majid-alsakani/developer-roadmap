@@ -54,7 +54,9 @@ function art(slug){
 }
 function safeColor(value){ return /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : "#2d8cff"; }
 
-const keys=["navPaths","navAbout","navLearn","navGames","skipLink","learnTitle","learnDesc","gamesTitle","gamesDesc","dashLink","dashLinkDesc","dashKicker","dashTitle","dashDesc","dashAction","doneLabel","learningLabel","startedLabel","overallLabel","planKicker","planTitle","planDesc","goalLabel","levelLabel","searchLabel","difficultyLabel","sortLabel","howEyebrow","howTitle","howText","aboutEyebrow","aboutTitle","aboutText"];
+Object.assign(L.ar,{labTitle:"مختبر البرمجة",labDesc:"اكتب JavaScript وشغّل اختبارات هندسية."});
+Object.assign(L.en,{labTitle:"Coding lab",labDesc:"Write JavaScript and run engineering tests."});
+const keys=["labTitle","labDesc","navPaths","navAbout","navLearn","navGames","skipLink","learnTitle","learnDesc","gamesTitle","gamesDesc","dashLink","dashLinkDesc","dashKicker","dashTitle","dashDesc","dashAction","doneLabel","learningLabel","startedLabel","overallLabel","planKicker","planTitle","planDesc","goalLabel","levelLabel","searchLabel","difficultyLabel","sortLabel","howEyebrow","howTitle","howText","aboutEyebrow","aboutTitle","aboutText"];
 const t=k=>L[lang][k],title=i=>i[lang],url=i=>"./roadmap.html?r="+encodeURIComponent(i.slug);
 const pr=i=>C.progress(i,json("rm_progress_"+i.slug,{}));
 function optionLabels(el,labels){Array.from(el.options).forEach((o,i)=>o.textContent=labels[i])}
