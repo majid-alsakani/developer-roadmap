@@ -165,6 +165,7 @@ function renderTrackMap(){
   Array.from(filter.options).forEach((o,i)=>o.textContent=t(["allTopics","pending","learning","done","skip","quizOnly"][i]));
   const nodes=data.groups.flatMap(g=>g.nodes),covered=nodes.filter(n=>quizFor(n).length>0).length;
   document.getElementById("trackCoverage").textContent=covered+" / "+nodes.length+" "+t("coverage");
+  const visual=document.getElementById("trackVisualStudio");visual.hidden=!["data","mobile","android"].includes(slug);visual.href="./studio.html"+(slug==="data"?"#pipeline":"#sync");visual.textContent=lang==="ar"?"أكاديمية البيانات والجوال":"Data & mobile studio";
   const reliability=document.getElementById("trackReliability");reliability.hidden=!["devops","professional","backend","ai-engineer","fullstack"].includes(slug);reliability.href="./reliability.html"+(slug==="backend"?"#access":"#slo");reliability.textContent=lang==="ar"?"مختبر الموثوقية والأمن":"Reliability studio";
   const academy=document.getElementById("trackAcademy");academy.hidden=!["frontend","backend","fullstack","professional","data"].includes(slug);academy.href="./academy.html"+(slug==="backend"||slug==="data"?"#sql":slug==="professional"?"#capacity":"#cases");academy.textContent=lang==="ar"?"أكاديمية الهندسة":"Engineering academy";
   const study=document.getElementById("trackStudy");study.href="./study.html?r="+encodeURIComponent(slug);study.textContent=lang==="ar"?"خطتي التعليمية":"Study plan";
