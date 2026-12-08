@@ -9,9 +9,9 @@
   "totals": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 192,
-    "quiz_question_count": 384,
-    "coverage_percent": 46.8
+    "quiz_topic_count": 200,
+    "quiz_question_count": 400,
+    "coverage_percent": 48.8
   },
   "roadmaps": [
     {
@@ -81,9 +81,9 @@
     {
       "slug": "professional",
       "topic_count": 45,
-      "quiz_topic_count": 13,
-      "quiz_question_count": 26,
-      "coverage_percent": 28.9,
+      "quiz_topic_count": 21,
+      "quiz_question_count": 42,
+      "coverage_percent": 46.7,
       "invalid_or_empty_entries": []
     },
     {
