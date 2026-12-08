@@ -96,9 +96,14 @@
           "en": "Local storage & offline",
           "ar": "التخزين والعمل دون اتصال",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Offline-first apps need durable local data, visible sync status and conflict handling.\n\nPractice: Create an offline edit queue; test reconnect and duplicate submission.",
+          "note_ar": "تحتاج تطبيقات العمل دون اتصال إلى بيانات محلية دائمة وحالة مزامنة واضحة ومعالجة للتعارض.\n\nتطبيق: أنشئ طابور تعديل دون اتصال واختبر العودة للشبكة وتكرار الإرسال.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/topic/architecture/data-layer/offline-first",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "push",
@@ -165,9 +170,14 @@
           "en": "Crash & performance monitoring",
           "ar": "مراقبة الأعطال",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Measure crashes by app version, redact sensitive data and use release monitoring to guide rollbacks.\n\nPractice: Create a synthetic failure in a debug build and inspect the sanitized report.",
+          "note_ar": "قس الأعطال حسب إصدار التطبيق واحجب البيانات الحساسة واستخدم مراقبة الإصدار لتوجيه التراجع.\n\nتطبيق: أنشئ إخفاقًا اصطناعيًا في نسخة اختبار وافحص التقرير المنقح.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/topic/performance",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     }
