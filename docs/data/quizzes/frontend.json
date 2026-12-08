@@ -1040,6 +1040,1043 @@
           "explanation_ar": "يحافظ تنظيف دورة الحياة على سلوك واستخدام موارد متوقعين."
         }
       ]
+    },
+    "fetch": {
+      "topic_id": "fetch",
+      "questions": [
+        {
+          "id": "v8-fe-fetch-1",
+          "type": "single",
+          "question_en": "Does fetch automatically reject for an HTTP 404 response?",
+          "question_ar": "هل يرفض fetch تلقائيًا استجابة HTTP 404؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, inspect response.ok or status",
+              "ar": "لا، افحص response.ok أو status"
+            },
+            {
+              "id": "b",
+              "en": "Yes, every non-2xx response rejects",
+              "ar": "نعم كل استجابة غير 2xx ترفض"
+            },
+            {
+              "id": "c",
+              "en": "Yes, only when JSON is requested",
+              "ar": "نعم عند طلب JSON فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Fetch generally rejects on network or request failures, not solely on HTTP error status.",
+          "explanation_ar": "يرفض Fetch عادة عند فشل الشبكة أو الطلب لا لمجرد حالة HTTP خاطئة."
+        },
+        {
+          "id": "v8-fe-fetch-2",
+          "type": "single",
+          "question_en": "An older search response arrives after a newer one. What prevents stale rendering?",
+          "question_ar": "وصلت استجابة بحث أقدم بعد الأحدث. ما الذي يمنع عرضها؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Disable loading indicators",
+              "ar": "عطل مؤشرات التحميل"
+            },
+            {
+              "id": "b",
+              "en": "Cancel obsolete requests or ignore responses using request identity",
+              "ar": "ألغ الطلبات القديمة أو تجاهل الاستجابات حسب هوية الطلب"
+            },
+            {
+              "id": "c",
+              "en": "Display every response regardless of order",
+              "ar": "اعرض كل استجابة مهما كان ترتيبها"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Tie displayed results to the current query rather than arrival order.",
+          "explanation_ar": "اربط النتائج المعروضة بالاستعلام الحالي لا ترتيب الوصول."
+        }
+      ]
+    },
+    "es-modules": {
+      "topic_id": "es-modules",
+      "questions": [
+        {
+          "id": "v8-fe-es-modules-1",
+          "type": "single",
+          "question_en": "What is the primary benefit of explicit module exports?",
+          "question_ar": "ما الفائدة الأساسية للتصدير الصريح للوحدات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Automatic validation of external data",
+              "ar": "تحقق تلقائي من البيانات الخارجية"
+            },
+            {
+              "id": "b",
+              "en": "Guaranteed smaller bundles regardless of imports",
+              "ar": "حزم أصغر مضمونة بغض النظر عن الاستيراد"
+            },
+            {
+              "id": "c",
+              "en": "A defined interface between modules",
+              "ar": "واجهة محددة بين الوحدات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Module contracts clarify what other code can depend on.",
+          "explanation_ar": "توضح عقود الوحدات ما يعتمد عليه الكود الآخر."
+        },
+        {
+          "id": "v8-fe-es-modules-2",
+          "type": "single",
+          "question_en": "Why separate a calculation module from DOM updates?",
+          "question_ar": "لماذا نفصل وحدة الحساب عن تحديث DOM؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To test logic without requiring a browser UI",
+              "ar": "لاختبار المنطق دون واجهة متصفح"
+            },
+            {
+              "id": "b",
+              "en": "To make calculations depend on CSS",
+              "ar": "لجعل الحسابات تعتمد على CSS"
+            },
+            {
+              "id": "c",
+              "en": "To remove the need for exports",
+              "ar": "لإلغاء الحاجة للتصدير"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Pure logic is easier to reuse and test independently.",
+          "explanation_ar": "يسهل إعادة استخدام المنطق الصرف واختباره باستقلال."
+        }
+      ]
+    },
+    "ts": {
+      "topic_id": "ts",
+      "questions": [
+        {
+          "id": "v8-fe-ts-1",
+          "type": "single",
+          "question_en": "What does an assertion such as payload as User do at runtime?",
+          "question_ar": "ماذا يفعل تأكيد نوع مثل payload as User وقت التشغيل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It converts all values to the correct type",
+              "ar": "يحول كل القيم للنوع الصحيح"
+            },
+            {
+              "id": "b",
+              "en": "It does not validate the payload at runtime",
+              "ar": "لا يتحقق من الحمولة وقت التشغيل"
+            },
+            {
+              "id": "c",
+              "en": "It checks every required property automatically",
+              "ar": "يفحص كل خاصية مطلوبة تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Type assertions affect static analysis, not runtime data integrity.",
+          "explanation_ar": "تؤثر تأكيدات النوع على التحليل الساكن لا سلامة البيانات وقت التشغيل."
+        },
+        {
+          "id": "v8-fe-ts-2",
+          "type": "single",
+          "question_en": "Why use a discriminated union for request states?",
+          "question_ar": "لماذا نستخدم اتحادًا مميزًا لحالات الطلب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee every network call succeeds",
+              "ar": "لضمان نجاح كل اتصال"
+            },
+            {
+              "id": "b",
+              "en": "To store only CSS class names",
+              "ar": "لتخزين أسماء فئات CSS فقط"
+            },
+            {
+              "id": "c",
+              "en": "To represent distinct states and narrow valid fields",
+              "ar": "لتمثيل حالات مختلفة وتضييق الحقول الصالحة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A shared discriminant helps the checker identify valid state-specific fields.",
+          "explanation_ar": "يساعد المميز المشترك المدقق على تحديد الحقول الصالحة لكل حالة."
+        }
+      ]
+    },
+    "git": {
+      "topic_id": "git",
+      "questions": [
+        {
+          "id": "v8-fe-git-1",
+          "type": "single",
+          "question_en": "Which operation records an inverse change as a new commit?",
+          "question_ar": "أي عملية تسجل تغييرًا عكسيًا كالتزام جديد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "git revert",
+              "ar": "git revert"
+            },
+            {
+              "id": "b",
+              "en": "git reset --hard on a shared branch",
+              "ar": "git reset --hard على فرع مشترك"
+            },
+            {
+              "id": "c",
+              "en": "Deleting the repository",
+              "ar": "حذف المستودع"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Revert preserves history while undoing a commit's effect.",
+          "explanation_ar": "يحافظ revert على التاريخ ويلغي أثر الالتزام."
+        },
+        {
+          "id": "v8-fe-git-2",
+          "type": "single",
+          "question_en": "A secret was committed and pushed. Is deleting it in a later commit sufficient?",
+          "question_ar": "حُفظ سر ودُفع. هل يكفي حذفه في التزام لاحق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the filename changes",
+              "ar": "نعم إذا تغير اسم الملف"
+            },
+            {
+              "id": "b",
+              "en": "No; revoke or rotate it and address exposed history",
+              "ar": "لا؛ أبطله أو غيّره وعالج التاريخ المكشوف"
+            },
+            {
+              "id": "c",
+              "en": "Yes, old commits disappear automatically",
+              "ar": "نعم تختفي الالتزامات القديمة تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Prior commits may retain the secret; treat it as exposed.",
+          "explanation_ar": "قد تحتفظ الالتزامات السابقة بالسر؛ عامله كمكشوف."
+        }
+      ]
+    },
+    "npm": {
+      "topic_id": "npm",
+      "questions": [
+        {
+          "id": "v8-fe-npm-1",
+          "type": "single",
+          "question_en": "What is the purpose of a lockfile?",
+          "question_ar": "ما غرض ملف القفل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Prove all packages are secure",
+              "ar": "إثبات أمان كل الحزم"
+            },
+            {
+              "id": "b",
+              "en": "Replace package metadata and tests",
+              "ar": "استبدال بيانات الحزمة والاختبارات"
+            },
+            {
+              "id": "c",
+              "en": "Record resolved dependency versions for reproducible installation",
+              "ar": "تسجيل الإصدارات المحلولة لتثبيت قابل للتكرار"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A lockfile records resolution but does not establish package trust.",
+          "explanation_ar": "يسجل ملف القفل الحل ولا يثبت الثقة بالحزم."
+        },
+        {
+          "id": "v8-fe-npm-2",
+          "type": "single",
+          "question_en": "How should a new dependency be evaluated?",
+          "question_ar": "كيف نقيّم اعتمادًا جديدًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Check necessity, maintenance, license and security implications",
+              "ar": "افحص الحاجة والصيانة والترخيص والآثار الأمنية"
+            },
+            {
+              "id": "b",
+              "en": "Install every package with a similar name",
+              "ar": "ثبّت كل حزمة باسم مشابه"
+            },
+            {
+              "id": "c",
+              "en": "Disable all integrity checks for speed",
+              "ar": "عطّل فحوص السلامة للسرعة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Dependencies expand the application's trusted code and maintenance burden.",
+          "explanation_ar": "توسع الاعتماديات الكود الموثوق به وعبء صيانة التطبيق."
+        }
+      ]
+    },
+    "vite": {
+      "topic_id": "vite",
+      "questions": [
+        {
+          "id": "v8-fe-vite-1",
+          "type": "single",
+          "question_en": "Why test the built output instead of only the development server?",
+          "question_ar": "لماذا نختبر المخرجات المبنية لا خادم التطوير فقط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It eliminates all browser compatibility testing",
+              "ar": "يلغي كل اختبارات توافق المتصفح"
+            },
+            {
+              "id": "b",
+              "en": "Production asset paths, optimization and configuration can differ",
+              "ar": "قد تختلف مسارات الأصول والتحسين والإعدادات في الإنتاج"
+            },
+            {
+              "id": "c",
+              "en": "Production and development are always identical",
+              "ar": "الإنتاج والتطوير متطابقان دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Build-specific errors may appear only in the deployed output.",
+          "explanation_ar": "قد تظهر أخطاء البناء في المخرجات المنشورة فقط."
+        },
+        {
+          "id": "v8-fe-vite-2",
+          "type": "single",
+          "question_en": "Can a variable bundled into frontend JavaScript safely contain a private API key?",
+          "question_ar": "هل يمكن لمتغير مضمّن في JavaScript الواجهة احتواء مفتاح API خاص بأمان؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if its name starts with VITE_",
+              "ar": "نعم إذا بدأ اسمه بـVITE_"
+            },
+            {
+              "id": "b",
+              "en": "Yes, when minified",
+              "ar": "نعم عند التصغير"
+            },
+            {
+              "id": "c",
+              "en": "No, browser-delivered code is inspectable",
+              "ar": "لا، يمكن فحص الكود المرسل للمتصفح"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Client bundles are public to their recipients; keep secrets on a trusted server.",
+          "explanation_ar": "حزم العميل مرئية لمتلقيها؛ احفظ الأسرار بخادم موثوق."
+        }
+      ]
+    },
+    "lint": {
+      "topic_id": "lint",
+      "questions": [
+        {
+          "id": "v8-fe-lint-1",
+          "type": "single",
+          "question_en": "What does a passing lint check demonstrate?",
+          "question_ar": "ماذا يثبت نجاح فحص التدقيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The configured lint rules found no reported violations",
+              "ar": "لم تجد قواعد التدقيق المضبوطة مخالفات مبلّغًا عنها"
+            },
+            {
+              "id": "b",
+              "en": "The application has no bugs",
+              "ar": "التطبيق بلا أخطاء"
+            },
+            {
+              "id": "c",
+              "en": "All external API data is valid",
+              "ar": "كل بيانات API صالحة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Lint covers specified static rules; behavior requires separate evidence.",
+          "explanation_ar": "يغطي التدقيق قواعد ساكنة محددة؛ ويتطلب السلوك دليلًا منفصلًا."
+        },
+        {
+          "id": "v8-fe-lint-2",
+          "type": "single",
+          "question_en": "Why automate consistent formatting in a team?",
+          "question_ar": "لماذا نؤتمت التنسيق المتسق في فريق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To increase API throughput automatically",
+              "ar": "لزيادة إنتاجية API تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "To reduce stylistic churn in reviews",
+              "ar": "لتقليل تغييرات الأسلوب أثناء المراجعة"
+            },
+            {
+              "id": "c",
+              "en": "To remove all need for code review",
+              "ar": "لإلغاء مراجعة الكود"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A shared formatter reduces unrelated diff noise.",
+          "explanation_ar": "يقلل المنسق المشترك ضوضاء الفروق غير المرتبطة."
+        }
+      ]
+    },
+    "react": {
+      "topic_id": "react",
+      "questions": [
+        {
+          "id": "v8-fe-react-1",
+          "type": "single",
+          "question_en": "Why avoid array indexes as keys in reorderable lists?",
+          "question_ar": "لماذا نتجنب فهارس المصفوفة كمفاتيح لقوائم قابلة لإعادة الترتيب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "They always cause syntax errors",
+              "ar": "تسبب أخطاء صياغة دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "They prevent any list from rendering",
+              "ar": "تمنع عرض أي قائمة"
+            },
+            {
+              "id": "c",
+              "en": "They may associate component state with the wrong item",
+              "ar": "قد تربط حالة المكون بالعنصر الخطأ"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Stable keys identify items across changes in position.",
+          "explanation_ar": "تحدد المفاتيح الثابتة هوية العناصر عبر تغير الموضع."
+        },
+        {
+          "id": "v8-fe-react-2",
+          "type": "single",
+          "question_en": "A displayed total can be computed from current items. What is usually preferable?",
+          "question_ar": "يمكن حساب الإجمالي المعروض من العناصر الحالية. ما الأفضل عادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Derive it from existing state during rendering",
+              "ar": "اشتقه من الحالة الموجودة عند العرض"
+            },
+            {
+              "id": "b",
+              "en": "Keep a second independent total that can drift",
+              "ar": "احتفظ بإجمالي مستقل قد يختلف"
+            },
+            {
+              "id": "c",
+              "en": "Send it to a server on every render",
+              "ar": "أرسله للخادم عند كل عرض"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Avoiding redundant state reduces synchronization inconsistencies.",
+          "explanation_ar": "يقلل تجنب الحالة الزائدة تناقضات المزامنة."
+        }
+      ]
+    },
+    "state": {
+      "topic_id": "state",
+      "questions": [
+        {
+          "id": "v8-fe-state-1",
+          "type": "single",
+          "question_en": "Two components display the same selected record. How can they avoid inconsistent selection?",
+          "question_ar": "يعرض مكونان السجل المحدد نفسه. كيف يتجنبان اختلاف الاختيار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Store selection only as a background color",
+              "ar": "احفظ الاختيار كلون خلفية فقط"
+            },
+            {
+              "id": "b",
+              "en": "Share an authoritative selection state",
+              "ar": "شاركا حالة اختيار مرجعية"
+            },
+            {
+              "id": "c",
+              "en": "Maintain unrelated copies with no synchronization",
+              "ar": "احتفظا بنسخ مستقلة دون مزامنة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Shared authoritative state avoids conflicting copies.",
+          "explanation_ar": "تتجنب الحالة المرجعية المشتركة النسخ المتعارضة."
+        },
+        {
+          "id": "v8-fe-state-2",
+          "type": "single",
+          "question_en": "Why distinguish server data from transient local UI state?",
+          "question_ar": "لماذا نميّز بيانات الخادم عن حالة الواجهة العابرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "They must always use the same cache lifetime",
+              "ar": "يجب دائمًا أن تشترك بعمر الكاش"
+            },
+            {
+              "id": "b",
+              "en": "Server data never changes",
+              "ar": "لا تتغير بيانات الخادم"
+            },
+            {
+              "id": "c",
+              "en": "They have different ownership, freshness and synchronization needs",
+              "ar": "لها ملكية وحداثة واحتياجات مزامنة مختلفة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Server data can require refetching and invalidation independently of local controls.",
+          "explanation_ar": "قد تتطلب بيانات الخادم إعادة جلب وإبطالًا مستقلًا عن عناصر التحكم."
+        }
+      ]
+    },
+    "router": {
+      "topic_id": "router",
+      "questions": [
+        {
+          "id": "v8-fe-router-1",
+          "type": "single",
+          "question_en": "Why test a detail route by loading its URL directly?",
+          "question_ar": "لماذا نختبر مسار تفاصيل بتحميل عنوانه مباشرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To catch missing server fallback or initialization assumptions",
+              "ar": "لكشف غياب بديل الخادم أو افتراضات التهيئة"
+            },
+            {
+              "id": "b",
+              "en": "Because internal navigation never works",
+              "ar": "لأن التنقل الداخلي لا يعمل أبدًا"
+            },
+            {
+              "id": "c",
+              "en": "To disable browser history",
+              "ar": "لتعطيل تاريخ المتصفح"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Deep links must work without relying on previous in-app state.",
+          "explanation_ar": "يجب أن تعمل الروابط العميقة دون الاعتماد على حالة سابقة داخل التطبيق."
+        },
+        {
+          "id": "v8-fe-router-2",
+          "type": "single",
+          "question_en": "Does hiding a protected client route enforce backend access control?",
+          "question_ar": "هل إخفاء مسار عميل محمي يفرض صلاحيات الخلفية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if route code is minified",
+              "ar": "نعم إذا صُغّر كود المسار"
+            },
+            {
+              "id": "b",
+              "en": "No, the API must authorize each protected operation",
+              "ar": "لا، يجب أن تفوض API كل عملية محمية"
+            },
+            {
+              "id": "c",
+              "en": "Yes, a hidden route cannot be requested",
+              "ar": "نعم لا يمكن طلب المسار المخفي"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Client code is bypassable; server enforcement is necessary.",
+          "explanation_ar": "يمكن تجاوز كود العميل؛ يلزم الفرض في الخادم."
+        }
+      ]
+    },
+    "forms-lib": {
+      "topic_id": "forms-lib",
+      "questions": [
+        {
+          "id": "v8-fe-forms-lib-1",
+          "type": "single",
+          "question_en": "Why use runtime validation even in TypeScript?",
+          "question_ar": "لماذا نستخدم التحقق وقت التشغيل حتى في TypeScript؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "TypeScript automatically validates every HTTP response",
+              "ar": "يتحقق TypeScript تلقائيًا من كل استجابة"
+            },
+            {
+              "id": "b",
+              "en": "Runtime validation replaces authentication",
+              "ar": "يستبدل تحقق التشغيل المصادقة"
+            },
+            {
+              "id": "c",
+              "en": "Network and form inputs may not match static types",
+              "ar": "قد لا تطابق مدخلات الشبكة والنماذج الأنواع الساكنة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Static types describe expected shapes; actual input must be checked.",
+          "explanation_ar": "تصف الأنواع الساكنة البنية المتوقعة ويجب فحص المدخل الفعلي."
+        },
+        {
+          "id": "v8-fe-forms-lib-2",
+          "type": "single",
+          "question_en": "A field is a valid integer but is negative where only positive values are allowed. What failed?",
+          "question_ar": "حقل صحيح النوع لكنه سالب حيث يسمح بالموجب فقط. ما الذي فشل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A domain constraint",
+              "ar": "قيد مجال"
+            },
+            {
+              "id": "b",
+              "en": "The JavaScript parser necessarily",
+              "ar": "محلل JavaScript بالضرورة"
+            },
+            {
+              "id": "c",
+              "en": "The CSS cascade",
+              "ar": "تدرج CSS"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Data types alone cannot express every business invariant without constraints.",
+          "explanation_ar": "لا تعبر الأنواع وحدها عن جميع ثوابت العمل دون قيود."
+        }
+      ]
+    },
+    "vue": {
+      "topic_id": "vue",
+      "questions": [
+        {
+          "id": "v8-fe-vue-1",
+          "type": "single",
+          "question_en": "Why use framework-managed reactive state for displayed values?",
+          "question_ar": "لماذا نستخدم الحالة التفاعلية التي يديرها الإطار للقيم المعروضة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To replace all HTTP calls",
+              "ar": "لاستبدال كل اتصالات HTTP"
+            },
+            {
+              "id": "b",
+              "en": "To keep the rendered UI consistent with state updates",
+              "ar": "لإبقاء الواجهة المعروضة متسقة مع تحديث الحالة"
+            },
+            {
+              "id": "c",
+              "en": "To make external data automatically trustworthy",
+              "ar": "لجعل البيانات الخارجية موثوقة تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Reactivity connects state changes to rendering, not data authorization.",
+          "explanation_ar": "تربط التفاعلية تغيرات الحالة بالعرض لا تفويض البيانات."
+        },
+        {
+          "id": "v8-fe-vue-2",
+          "type": "single",
+          "question_en": "Which factor should guide a framework choice for a team?",
+          "question_ar": "أي عامل يوجه اختيار إطار لفريق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only logo appearance",
+              "ar": "مظهر الشعار فقط"
+            },
+            {
+              "id": "b",
+              "en": "The newest release regardless of suitability",
+              "ar": "أحدث إصدار بغض النظر عن الملاءمة"
+            },
+            {
+              "id": "c",
+              "en": "Requirements, expertise, maintainability and measured trade-offs",
+              "ar": "المتطلبات والخبرة والصيانة والمفاضلات المقاسة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Framework choice is an engineering decision with contextual constraints.",
+          "explanation_ar": "اختيار الإطار قرار هندسي بقيود سياقية."
+        }
+      ]
+    },
+    "testing": {
+      "topic_id": "testing",
+      "questions": [
+        {
+          "id": "v8-fe-testing-1",
+          "type": "single",
+          "question_en": "Which test best verifies that a keyboard user can complete a signup form?",
+          "question_ar": "أي اختبار يتحقق أفضل من إكمال مستخدم لوحة مفاتيح نموذج التسجيل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A browser workflow test using keyboard interactions",
+              "ar": "اختبار رحلة متصفح بتفاعلات لوحة المفاتيح"
+            },
+            {
+              "id": "b",
+              "en": "A test of one arithmetic helper only",
+              "ar": "اختبار دالة حساب واحدة فقط"
+            },
+            {
+              "id": "c",
+              "en": "A static file size check",
+              "ar": "فحص حجم ملف ساكن"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Browser workflows can observe interaction and focus behavior.",
+          "explanation_ar": "تستطيع رحلات المتصفح ملاحظة التفاعل وسلوك التركيز."
+        },
+        {
+          "id": "v8-fe-testing-2",
+          "type": "single",
+          "question_en": "Why avoid relying on arbitrary sleeps in UI tests?",
+          "question_ar": "لماذا نتجنب الاعتماد على انتظار ثابت اعتباطي في اختبارات الواجهة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "They replace all test data setup",
+              "ar": "تستبدل إعداد بيانات الاختبار"
+            },
+            {
+              "id": "b",
+              "en": "They can be flaky when actual readiness varies",
+              "ar": "قد تكون متذبذبة عندما تختلف الجاهزية الفعلية"
+            },
+            {
+              "id": "c",
+              "en": "They always make assertions more accurate",
+              "ar": "تجعل التحققات أدق دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Wait for relevant observable conditions rather than assuming timing.",
+          "explanation_ar": "انتظر ظروفًا ذات صلة قابلة للملاحظة بدل افتراض الزمن."
+        }
+      ]
+    },
+    "perf": {
+      "topic_id": "perf",
+      "questions": [
+        {
+          "id": "v8-fe-perf-1",
+          "type": "single",
+          "question_en": "Which metric addresses unexpected layout shifts?",
+          "question_ar": "أي مقياس يعالج تغيرات التخطيط غير المتوقعة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "LCP",
+              "ar": "LCP"
+            },
+            {
+              "id": "b",
+              "en": "INP",
+              "ar": "INP"
+            },
+            {
+              "id": "c",
+              "en": "CLS",
+              "ar": "CLS"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Cumulative Layout Shift measures unexpected visual movement.",
+          "explanation_ar": "يقيس CLS الحركة البصرية غير المتوقعة."
+        },
+        {
+          "id": "v8-fe-perf-2",
+          "type": "single",
+          "question_en": "Which metric focuses on interaction responsiveness over a page visit?",
+          "question_ar": "أي مقياس يركز على استجابة التفاعل خلال زيارة الصفحة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "INP",
+              "ar": "INP"
+            },
+            {
+              "id": "b",
+              "en": "CLS",
+              "ar": "CLS"
+            },
+            {
+              "id": "c",
+              "en": "DNS TTL",
+              "ar": "DNS TTL"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Interaction to Next Paint reflects responsiveness to qualifying interactions.",
+          "explanation_ar": "يعكس INP الاستجابة للتفاعلات المؤهلة."
+        }
+      ]
+    },
+    "pwa": {
+      "topic_id": "pwa",
+      "questions": [
+        {
+          "id": "v8-fe-pwa-1",
+          "type": "single",
+          "question_en": "Does a service worker make every private API response safe to cache?",
+          "question_ar": "هل يجعل عامل الخدمة كل استجابة API خاصة آمنة للتخزين؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the user is offline",
+              "ar": "نعم إذا كان المستخدم دون اتصال"
+            },
+            {
+              "id": "b",
+              "en": "No, caching must respect identity and sensitivity",
+              "ar": "لا، يجب احترام الهوية والحساسية"
+            },
+            {
+              "id": "c",
+              "en": "Yes, it encrypts all cached responses automatically",
+              "ar": "نعم يشفر كل الاستجابات تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Offline persistence can expose stale or private data without careful policy.",
+          "explanation_ar": "قد يكشف الحفظ دون اتصال بيانات قديمة أو خاصة دون سياسة دقيقة."
+        },
+        {
+          "id": "v8-fe-pwa-2",
+          "type": "single",
+          "question_en": "What should an offline edit show before server acknowledgment?",
+          "question_ar": "ماذا يعرض تعديل دون اتصال قبل تأكيد الخادم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Confirmed on every device",
+              "ar": "مؤكد على كل الأجهزة"
+            },
+            {
+              "id": "b",
+              "en": "A guaranteed successful server write",
+              "ar": "كتابة خادم ناجحة مضمونة"
+            },
+            {
+              "id": "c",
+              "en": "Saved locally or pending sync, not confirmed remotely",
+              "ar": "محفوظ محليًا أو بانتظار المزامنة لا مؤكد عن بعد"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Local persistence and remote confirmation are different states.",
+          "explanation_ar": "الحفظ المحلي والتأكيد البعيد حالتان مختلفتان."
+        }
+      ]
+    },
+    "ci": {
+      "topic_id": "ci",
+      "questions": [
+        {
+          "id": "v8-fe-ci-1",
+          "type": "single",
+          "question_en": "Does a successful pull-request build prove that production is updated?",
+          "question_ar": "هل يثبت نجاح بناء طلب الدمج أن الإنتاج تحدّث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, deployment and live verification are separate",
+              "ar": "لا، النشر والتحقق الحي منفصلان"
+            },
+            {
+              "id": "b",
+              "en": "Yes, building always deploys automatically",
+              "ar": "نعم البناء ينشر تلقائيًا دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the commit message mentions release",
+              "ar": "نعم إذا ذكرت الرسالة الإصدار"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A build verifies a candidate artifact, not necessarily its deployment.",
+          "explanation_ar": "يتحقق البناء من حزمة مرشحة لا نشرها بالضرورة."
+        },
+        {
+          "id": "v8-fe-ci-2",
+          "type": "single",
+          "question_en": "What should a critical failing test do to the automated release path?",
+          "question_ar": "ماذا يفعل اختبار حرج فاشل بمسار الإصدار الآلي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Delete the previous working deployment",
+              "ar": "يحذف النشر السابق العامل"
+            },
+            {
+              "id": "b",
+              "en": "Block promotion until resolved or explicitly reviewed",
+              "ar": "يحجب الترقية حتى الحل أو المراجعة الصريحة"
+            },
+            {
+              "id": "c",
+              "en": "Be silently ignored",
+              "ar": "يُتجاهل بصمت"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Release gates protect users from known regressions.",
+          "explanation_ar": "تحمي بوابات الإصدار المستخدمين من الانحدارات المعروفة."
+        }
+      ]
+    },
+    "security-fe": {
+      "topic_id": "security-fe",
+      "questions": [
+        {
+          "id": "v8-fe-security-fe-1",
+          "type": "single",
+          "question_en": "Which default is safer for rendering plain user comments?",
+          "question_ar": "أي افتراض أكثر أمانًا لعرض تعليقات المستخدم كنص عادي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Assign raw input to innerHTML",
+              "ar": "أسند المدخل الخام إلى innerHTML"
+            },
+            {
+              "id": "b",
+              "en": "Evaluate user input as JavaScript",
+              "ar": "قيّم المدخل كـJavaScript"
+            },
+            {
+              "id": "c",
+              "en": "Insert them as text, not raw HTML",
+              "ar": "أدرجها كنص لا HTML خام"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Safe text insertion avoids interpreting the comment as executable markup.",
+          "explanation_ar": "يتجنب إدراج النص الآمن تفسير التعليق كوسوم تنفيذية."
+        },
+        {
+          "id": "v8-fe-security-fe-2",
+          "type": "single",
+          "question_en": "Does CSP alone make unsafe HTML insertion acceptable?",
+          "question_ar": "هل تجعل CSP وحدها إدراج HTML غير آمن مقبولًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, safe rendering remains essential",
+              "ar": "لا، يظل العرض الآمن ضروريًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, CSP eliminates every XSS risk",
+              "ar": "نعم تلغي CSP كل خطر XSS"
+            },
+            {
+              "id": "c",
+              "en": "Yes, when the site uses HTTPS",
+              "ar": "نعم عندما يستخدم الموقع HTTPS"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "CSP mitigates some execution paths; it does not replace context-specific protections.",
+          "explanation_ar": "تخفف CSP بعض مسارات التنفيذ ولا تستبدل الحماية حسب السياق."
+        }
+      ]
     }
   }
 }
