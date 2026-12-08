@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "frontend",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "http": {
       "topic_id": "http",
@@ -184,6 +184,860 @@
           ],
           "explanation_en": "Persistent associated labels aid understanding and assistive technology.",
           "explanation_ar": "تدعم التسميات المرتبطة الدائمة الفهم والتقنيات المساعدة."
+        }
+      ]
+    },
+    "how-internet": {
+      "topic_id": "how-internet",
+      "questions": [
+        {
+          "id": "v8-fe-how-internet-1",
+          "type": "single",
+          "question_en": "A domain cannot be resolved. Which layer should you inspect first?",
+          "question_ar": "تعذر حل اسم نطاق. أي طبقة تفحص أولًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "DNS resolution",
+              "ar": "حل DNS"
+            },
+            {
+              "id": "b",
+              "en": "CSS rendering",
+              "ar": "عرض CSS"
+            },
+            {
+              "id": "c",
+              "en": "React state",
+              "ar": "حالة React"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "DNS maps names to network addresses before connecting.",
+          "explanation_ar": "يحل DNS الأسماء إلى عناوين الشبكة قبل الاتصال."
+        },
+        {
+          "id": "v8-fe-how-internet-2",
+          "type": "single",
+          "question_en": "The server returned 503. Does this alone prove DNS failed?",
+          "question_ar": "أعاد الخادم 503. هل يثبت ذلك فشل DNS؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the page is blank",
+              "ar": "نعم إذا كانت الصفحة فارغة"
+            },
+            {
+              "id": "b",
+              "en": "No; an HTTP response was received",
+              "ar": "لا؛ وصلت استجابة HTTP"
+            },
+            {
+              "id": "c",
+              "en": "Yes, all 5xx errors are DNS errors",
+              "ar": "نعم كل أخطاء 5xx أخطاء DNS"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "HTTP status codes describe an application-layer response.",
+          "explanation_ar": "تصف رموز HTTP استجابة طبقة التطبيق."
+        }
+      ]
+    },
+    "dns": {
+      "topic_id": "dns",
+      "questions": [
+        {
+          "id": "v8-fe-dns-1",
+          "type": "single",
+          "question_en": "Why can different resolvers temporarily return old and new DNS records?",
+          "question_ar": "لماذا قد تعيد محللات مختلفة سجلات قديمة وجديدة مؤقتًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Every resolver reads browser CSS",
+              "ar": "يقرأ كل محلل CSS المتصفح"
+            },
+            {
+              "id": "b",
+              "en": "HTTPS automatically changes the IP address",
+              "ar": "يغير HTTPS العنوان تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "Cached records expire according to their TTL",
+              "ar": "تنتهي السجلات المخزنة حسب TTL"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "DNS caching can retain earlier answers until expiration.",
+          "explanation_ar": "قد يحتفظ كاش DNS بالإجابات السابقة حتى انتهائها."
+        },
+        {
+          "id": "v8-fe-dns-2",
+          "type": "single",
+          "question_en": "What does a CNAME record generally specify?",
+          "question_ar": "ماذا يحدد سجل CNAME عادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An alias to another domain name",
+              "ar": "اسمًا مستعارًا لنطاق آخر"
+            },
+            {
+              "id": "b",
+              "en": "An HTML redirect status",
+              "ar": "حالة إعادة توجيه HTML"
+            },
+            {
+              "id": "c",
+              "en": "A user password",
+              "ar": "كلمة مرور مستخدم"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "CNAME aliases a DNS name, not an HTTP path.",
+          "explanation_ar": "يربط CNAME اسم DNS باسم آخر وليس مسار HTTP."
+        }
+      ]
+    },
+    "browsers": {
+      "topic_id": "browsers",
+      "questions": [
+        {
+          "id": "v8-fe-browsers-1",
+          "type": "single",
+          "question_en": "What does layout determine?",
+          "question_ar": "ماذا يحدد التخطيط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Domain registration ownership",
+              "ar": "ملكية تسجيل النطاق"
+            },
+            {
+              "id": "b",
+              "en": "Element sizes and positions",
+              "ar": "أحجام العناصر ومواضعها"
+            },
+            {
+              "id": "c",
+              "en": "Database transaction isolation",
+              "ar": "عزل معاملات البيانات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Layout computes geometry before rendering pixels.",
+          "explanation_ar": "يحسب التخطيط الهندسة قبل رسم البكسلات."
+        },
+        {
+          "id": "v8-fe-browsers-2",
+          "type": "single",
+          "question_en": "Why investigate a long main-thread task during interaction?",
+          "question_ar": "لماذا نفحص مهمة طويلة في الخيط الرئيسي أثناء التفاعل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It always reduces image file size",
+              "ar": "تقلل دائمًا حجم الصور"
+            },
+            {
+              "id": "b",
+              "en": "It proves the database is corrupted",
+              "ar": "تثبت فساد قاعدة البيانات"
+            },
+            {
+              "id": "c",
+              "en": "It can delay input handling and painting",
+              "ar": "قد تؤخر معالجة الإدخال والرسم"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Main-thread work competes with responsiveness and rendering.",
+          "explanation_ar": "ينافس عمل الخيط الرئيسي الاستجابة والعرض."
+        }
+      ]
+    },
+    "hosting": {
+      "topic_id": "hosting",
+      "questions": [
+        {
+          "id": "v8-fe-hosting-1",
+          "type": "single",
+          "question_en": "Which response is a good candidate for long-lived public CDN caching?",
+          "question_ar": "أي استجابة مرشحة لكاش CDN عام طويل العمر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A versioned public CSS file",
+              "ar": "ملف CSS عام باسم ذي إصدار"
+            },
+            {
+              "id": "b",
+              "en": "A private account statement",
+              "ar": "كشف حساب خاص"
+            },
+            {
+              "id": "c",
+              "en": "A password reset response",
+              "ar": "استجابة إعادة تعيين كلمة المرور"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Versioned immutable assets can be safely reused when public.",
+          "explanation_ar": "يمكن إعادة استخدام الأصول العامة الثابتة ذات الإصدارات."
+        },
+        {
+          "id": "v8-fe-hosting-2",
+          "type": "single",
+          "question_en": "What does CDN caching not replace?",
+          "question_ar": "ما الذي لا يستبدله كاش CDN؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Geographic edge servers",
+              "ar": "خوادم الحافة الجغرافية"
+            },
+            {
+              "id": "b",
+              "en": "Origin authorization and correct cache scope",
+              "ar": "تفويض المصدر ونطاق الكاش الصحيح"
+            },
+            {
+              "id": "c",
+              "en": "Every static file request",
+              "ar": "كل طلب ملف ثابت"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Caching must preserve access rules and cannot grant permissions.",
+          "explanation_ar": "يجب أن يحافظ الكاش على قواعد الوصول ولا يمنح صلاحيات."
+        }
+      ]
+    },
+    "html-basics": {
+      "topic_id": "html-basics",
+      "questions": [
+        {
+          "id": "v8-fe-html-basics-1",
+          "type": "single",
+          "question_en": "Which element is appropriate for navigating to another URL?",
+          "question_ar": "أي عنصر مناسب للانتقال إلى عنوان آخر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A generic div without semantics",
+              "ar": "عنصر div بلا دلالة"
+            },
+            {
+              "id": "b",
+              "en": "A text input",
+              "ar": "حقل نص"
+            },
+            {
+              "id": "c",
+              "en": "An anchor with href",
+              "ar": "رابط a مع href"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Anchors express navigation and support standard browser behavior.",
+          "explanation_ar": "تعبر الروابط عن التنقل وتدعم سلوك المتصفح القياسي."
+        },
+        {
+          "id": "v8-fe-html-basics-2",
+          "type": "single",
+          "question_en": "Why preserve a logical heading structure?",
+          "question_ar": "لماذا نحافظ على بنية عناوين منطقية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To help users and assistive technology understand document hierarchy",
+              "ar": "لمساعدة المستخدمين والتقنيات المساعدة على فهم الهرمية"
+            },
+            {
+              "id": "b",
+              "en": "To guarantee a search ranking",
+              "ar": "لضمان ترتيب البحث"
+            },
+            {
+              "id": "c",
+              "en": "To remove the need for body text",
+              "ar": "لإلغاء الحاجة لنص المحتوى"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Heading levels communicate structure beyond visual size.",
+          "explanation_ar": "تنقل مستويات العناوين البنية لا الحجم البصري فقط."
+        }
+      ]
+    },
+    "forms": {
+      "topic_id": "forms",
+      "questions": [
+        {
+          "id": "v8-fe-forms-1",
+          "type": "single",
+          "question_en": "Does required in HTML prevent all invalid API submissions?",
+          "question_ar": "هل يمنع required في HTML كل إرسال API غير صالح؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if CSS is enabled",
+              "ar": "نعم إذا تفعّل CSS"
+            },
+            {
+              "id": "b",
+              "en": "No, server validation is still necessary",
+              "ar": "لا، يلزم تحقق الخادم"
+            },
+            {
+              "id": "c",
+              "en": "Yes, all requests pass through the form",
+              "ar": "نعم كل الطلبات تمر بالنموذج"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Clients are not trusted enforcement boundaries.",
+          "explanation_ar": "العملاء ليسوا حدود فرض موثوقة."
+        },
+        {
+          "id": "v8-fe-forms-2",
+          "type": "single",
+          "question_en": "What should happen when submission fails temporarily?",
+          "question_ar": "ماذا يحدث عند فشل الإرسال مؤقتًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Erase input without explanation",
+              "ar": "امسح المدخلات بلا تفسير"
+            },
+            {
+              "id": "b",
+              "en": "Display success regardless",
+              "ar": "اعرض نجاحًا مهما حدث"
+            },
+            {
+              "id": "c",
+              "en": "Preserve input and provide clear recovery feedback",
+              "ar": "احفظ المدخلات وقدم تغذية راجعة للتعافي"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Recoverable failure should not discard user work.",
+          "explanation_ar": "يجب ألا يهدر الفشل القابل للتعافي عمل المستخدم."
+        }
+      ]
+    },
+    "seo-basics": {
+      "topic_id": "seo-basics",
+      "questions": [
+        {
+          "id": "v8-fe-seo-basics-1",
+          "type": "single",
+          "question_en": "Does adding a sitemap guarantee immediate indexing?",
+          "question_ar": "هل تضمن إضافة sitemap فهرسة فورية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, it aids discovery without guaranteeing indexing",
+              "ar": "لا، تساعد الاكتشاف دون ضمان الفهرسة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, all URLs must be indexed instantly",
+              "ar": "نعم يجب فهرسة كل الروابط فورًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the title is long",
+              "ar": "نعم إذا طال العنوان"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Search engines decide whether and when to index discovered content.",
+          "explanation_ar": "تقرر محركات البحث ما تفهرسه ومتى."
+        },
+        {
+          "id": "v8-fe-seo-basics-2",
+          "type": "single",
+          "question_en": "What is a good page title?",
+          "question_ar": "ما عنوان الصفحة الجيد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The same generic title on every page",
+              "ar": "العنوان العام نفسه في كل الصفحات"
+            },
+            {
+              "id": "b",
+              "en": "A concise unique description of its content",
+              "ar": "وصف موجز وفريد لمحتواها"
+            },
+            {
+              "id": "c",
+              "en": "Repeated unrelated keywords",
+              "ar": "كلمات غير مرتبطة مكررة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Meaningful titles help users and search engines identify content.",
+          "explanation_ar": "تساعد العناوين ذات المعنى المستخدمين والمحركات في تحديد المحتوى."
+        }
+      ]
+    },
+    "css-basics": {
+      "topic_id": "css-basics",
+      "questions": [
+        {
+          "id": "v8-fe-css-basics-1",
+          "type": "single",
+          "question_en": "With border-box, what does a declared width include?",
+          "question_ar": "مع border-box ماذا يشمل العرض المحدد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Content and margin only",
+              "ar": "المحتوى والهامش فقط"
+            },
+            {
+              "id": "b",
+              "en": "Only the margin",
+              "ar": "الهامش فقط"
+            },
+            {
+              "id": "c",
+              "en": "Content, padding and border",
+              "ar": "المحتوى والحشو والحد"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "border-box includes padding and border in the declared dimensions, not margins.",
+          "explanation_ar": "يشمل border-box الحشو والحد في الأبعاد لا الهوامش."
+        },
+        {
+          "id": "v8-fe-css-basics-2",
+          "type": "single",
+          "question_en": "Why avoid solving every cascade conflict with !important?",
+          "question_ar": "لماذا نتجنب حل كل تعارض باستخدام !important؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It can make overrides and maintenance harder",
+              "ar": "قد يصعب التجاوز والصيانة"
+            },
+            {
+              "id": "b",
+              "en": "It prevents all CSS from loading",
+              "ar": "يمنع تحميل CSS كله"
+            },
+            {
+              "id": "c",
+              "en": "It turns CSS into JavaScript",
+              "ar": "يحول CSS إلى JavaScript"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Well-structured selectors and layers make precedence easier to reason about.",
+          "explanation_ar": "تسهل المحددات والطبقات المنظمة فهم الأسبقية."
+        }
+      ]
+    },
+    "layout": {
+      "topic_id": "layout",
+      "questions": [
+        {
+          "id": "v8-fe-layout-1",
+          "type": "single",
+          "question_en": "Which layout is especially suitable for aligning cards across rows and columns?",
+          "question_ar": "أي تخطيط مناسب خصوصًا لمحاذاة البطاقات عبر صفوف وأعمدة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Manual spaces between elements",
+              "ar": "مسافات يدوية بين العناصر"
+            },
+            {
+              "id": "b",
+              "en": "CSS Grid",
+              "ar": "CSS Grid"
+            },
+            {
+              "id": "c",
+              "en": "A fixed absolute position for every card",
+              "ar": "موضع مطلق ثابت لكل بطاقة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Grid models two-dimensional tracks directly.",
+          "explanation_ar": "يمثل Grid المسارات ثنائية الأبعاد مباشرة."
+        },
+        {
+          "id": "v8-fe-layout-2",
+          "type": "single",
+          "question_en": "Why test long unbroken text inside a flexible card?",
+          "question_ar": "لماذا نختبر نصًا طويلًا غير مقطوع داخل بطاقة مرنة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It guarantees the server is reachable",
+              "ar": "يضمن وصول الخادم"
+            },
+            {
+              "id": "b",
+              "en": "It changes CSS selector specificity",
+              "ar": "يغير تخصيص المحدد"
+            },
+            {
+              "id": "c",
+              "en": "Intrinsic minimum sizes can cause overflow",
+              "ar": "قد تسبب الأحجام الدنيا الجوهرية تجاوز العرض"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Shrink and wrapping rules must accommodate real content.",
+          "explanation_ar": "يجب أن تستوعب قواعد الانكماش والالتفاف المحتوى الحقيقي."
+        }
+      ]
+    },
+    "responsive": {
+      "topic_id": "responsive",
+      "questions": [
+        {
+          "id": "v8-fe-responsive-1",
+          "type": "single",
+          "question_en": "What should drive a layout breakpoint?",
+          "question_ar": "ما الذي يحدد نقطة تحول التخطيط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "When the content no longer fits or reads well",
+              "ar": "عندما لا يلائم المحتوى المساحة أو القراءة"
+            },
+            {
+              "id": "b",
+              "en": "Only a specific phone brand name",
+              "ar": "اسم علامة هاتف فقط"
+            },
+            {
+              "id": "c",
+              "en": "The user's account ID",
+              "ar": "معرف حساب المستخدم"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Content-driven breakpoints are more resilient to varied screens.",
+          "explanation_ar": "نقاط التحول المعتمدة على المحتوى أكثر مرونة للشاشات المتنوعة."
+        },
+        {
+          "id": "v8-fe-responsive-2",
+          "type": "single",
+          "question_en": "Why use responsive image sizing?",
+          "question_ar": "لماذا نستخدم أحجام صور متجاوبة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To disable image accessibility text",
+              "ar": "لتعطيل النص البديل"
+            },
+            {
+              "id": "b",
+              "en": "To reduce overflow and unnecessary transfer when suitable sources exist",
+              "ar": "لتقليل التجاوز والنقل غير اللازم عند توفر مصادر مناسبة"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee no image decoding cost",
+              "ar": "لضمان عدم تكلفة فك الترميز"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Images should fit their layout and use appropriately sized resources.",
+          "explanation_ar": "ينبغي أن تلائم الصور التخطيط وتستخدم موارد مناسبة الحجم."
+        }
+      ]
+    },
+    "tailwind": {
+      "topic_id": "tailwind",
+      "questions": [
+        {
+          "id": "v8-fe-tailwind-1",
+          "type": "single",
+          "question_en": "What helps prevent repeated utility-class combinations from diverging across pages?",
+          "question_ar": "ما الذي يمنع اختلاف مجموعات الفئات المتكررة بين الصفحات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Duplicating unrelated styles on every page",
+              "ar": "تكرار تنسيقات غير مرتبطة بكل صفحة"
+            },
+            {
+              "id": "b",
+              "en": "Removing all focus styles",
+              "ar": "حذف كل تنسيقات التركيز"
+            },
+            {
+              "id": "c",
+              "en": "A reusable component with defined variants",
+              "ar": "مكون قابل لإعادة الاستخدام بمتغيرات محددة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Central component contracts keep variants consistent.",
+          "explanation_ar": "تحافظ عقود المكونات المركزية على اتساق المتغيرات."
+        },
+        {
+          "id": "v8-fe-tailwind-2",
+          "type": "single",
+          "question_en": "Do utility classes alone ensure accessible buttons?",
+          "question_ar": "هل تضمن فئات الأدوات وحدها أزرارًا ميسرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, semantics, labels and keyboard behavior still matter",
+              "ar": "لا، تظل الدلالة والتسميات ولوحة المفاتيح مهمة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if there are enough classes",
+              "ar": "نعم إذا كثرت الفئات"
+            },
+            {
+              "id": "c",
+              "en": "Yes, every class implies an accessible name",
+              "ar": "نعم كل فئة تمنح اسمًا ميسرًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "CSS presentation does not replace accessible HTML and interaction.",
+          "explanation_ar": "لا يستبدل عرض CSS بنية HTML الميسرة والتفاعل."
+        }
+      ]
+    },
+    "animations": {
+      "topic_id": "animations",
+      "questions": [
+        {
+          "id": "v8-fe-animations-1",
+          "type": "single",
+          "question_en": "What does prefers-reduced-motion communicate?",
+          "question_ar": "ماذا يعبّر prefers-reduced-motion؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A signal that the network is offline",
+              "ar": "إشارة أن الشبكة غير متصلة"
+            },
+            {
+              "id": "b",
+              "en": "A user's preference for less nonessential motion",
+              "ar": "تفضيل المستخدم لحركة غير أساسية أقل"
+            },
+            {
+              "id": "c",
+              "en": "A requirement to remove all content",
+              "ar": "ضرورة حذف المحتوى كله"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Respect the preference with reduced or alternative transitions.",
+          "explanation_ar": "احترم التفضيل بانتقالات مخففة أو بديلة."
+        },
+        {
+          "id": "v8-fe-animations-2",
+          "type": "single",
+          "question_en": "Which pair often avoids layout changes during visual animations?",
+          "question_ar": "أي زوج يتجنب غالبًا تغييرات التخطيط أثناء الحركة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "width and height on every frame",
+              "ar": "width وheight في كل إطار"
+            },
+            {
+              "id": "b",
+              "en": "margin and padding on every frame",
+              "ar": "margin وpadding في كل إطار"
+            },
+            {
+              "id": "c",
+              "en": "transform and opacity",
+              "ar": "transform وopacity"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Transforms and opacity often avoid layout recalculation, though actual costs need measurement.",
+          "explanation_ar": "غالبًا يتجنب التحويل والشفافية إعادة التخطيط مع ضرورة القياس."
+        }
+      ]
+    },
+    "js-syntax": {
+      "topic_id": "js-syntax",
+      "questions": [
+        {
+          "id": "v8-fe-js-syntax-1",
+          "type": "single",
+          "question_en": "What is the result of 2 + '3' in JavaScript?",
+          "question_ar": "ما نتيجة 2 + '3' في JavaScript؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The string '23'",
+              "ar": "النص '23'"
+            },
+            {
+              "id": "b",
+              "en": "The number 5",
+              "ar": "العدد 5"
+            },
+            {
+              "id": "c",
+              "en": "A syntax error",
+              "ar": "خطأ صياغة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "The plus operator concatenates when a string operand is involved.",
+          "explanation_ar": "يربط معامل الجمع النصوص عند وجود معامل نصي."
+        },
+        {
+          "id": "v8-fe-js-syntax-2",
+          "type": "single",
+          "question_en": "Which check avoids accepting NaN as a valid finite amount?",
+          "question_ar": "أي فحص يتجنب قبول NaN كمبلغ محدود صالح؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Boolean(String(value))",
+              "ar": "Boolean(String(value))"
+            },
+            {
+              "id": "b",
+              "en": "Number.isFinite(value)",
+              "ar": "Number.isFinite(value)"
+            },
+            {
+              "id": "c",
+              "en": "typeof value === 'number' alone",
+              "ar": "typeof value === 'number' وحدها"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "NaN has number type but is not finite.",
+          "explanation_ar": "نوع NaN رقمي لكنه ليس عددًا محدودًا."
+        }
+      ]
+    },
+    "dom": {
+      "topic_id": "dom",
+      "questions": [
+        {
+          "id": "v8-fe-dom-1",
+          "type": "single",
+          "question_en": "Which property safely inserts arbitrary user text into a normal element?",
+          "question_ar": "أي خاصية تدرج نص المستخدم الاعتباطي بأمان داخل عنصر عادي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "innerHTML with raw input",
+              "ar": "innerHTML مع المدخل الخام"
+            },
+            {
+              "id": "b",
+              "en": "eval",
+              "ar": "eval"
+            },
+            {
+              "id": "c",
+              "en": "textContent",
+              "ar": "textContent"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "textContent inserts literal text rather than interpreting HTML markup.",
+          "explanation_ar": "تدرج textContent نصًا حرفيًا بدل تفسير وسوم HTML."
+        },
+        {
+          "id": "v8-fe-dom-2",
+          "type": "single",
+          "question_en": "Why remove obsolete event listeners when disposing of a component?",
+          "question_ar": "لماذا نزيل مستمعي الأحداث القديمة عند التخلص من مكون؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To prevent unexpected callbacks and retained resources",
+              "ar": "لمنع الاستدعاءات غير المتوقعة والموارد المحتجزة"
+            },
+            {
+              "id": "b",
+              "en": "To automatically increase network bandwidth",
+              "ar": "لزيادة عرض الشبكة تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "To reset all browser permissions",
+              "ar": "لإعادة كل أذونات المتصفح"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Lifecycle cleanup keeps behavior and resource usage predictable.",
+          "explanation_ar": "يحافظ تنظيف دورة الحياة على سلوك واستخدام موارد متوقعين."
         }
       ]
     }
