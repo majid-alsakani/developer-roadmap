@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "devops",
-  "updated_at": "2026-08-25",
+  "updated_at": "2026-12-08",
   "topics": {
     "devops-python": {
       "topic_id": "devops-python",
@@ -62,6 +62,128 @@
           ],
           "explanation_en": "Repeatable operations and visible failures reduce deployment risk.",
           "explanation_ar": "العمليات القابلة للتكرار والأخطاء الواضحة تقللان مخاطر النشر."
+        }
+      ]
+    },
+    "devops-k8s": {
+      "topic_id": "devops-k8s",
+      "questions": [
+        {
+          "id": "devops-devops-k8s-v3-1",
+          "type": "single",
+          "question_en": "A Pod is alive but not ready to receive requests. Which probe reflects this?",
+          "question_ar": "Pod حي لكنه غير جاهز لاستقبال الطلبات. أي مجس يعكس ذلك؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "CPU limit",
+              "ar": "حد المعالج"
+            },
+            {
+              "id": "b",
+              "en": "Readiness probe",
+              "ar": "مجس الجاهزية"
+            },
+            {
+              "id": "c",
+              "en": "Liveness probe only",
+              "ar": "مجس الحيوية فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Readiness determines eligibility for service traffic.",
+          "explanation_ar": "تحدد الجاهزية أهلية استقبال حركة الخدمة."
+        },
+        {
+          "id": "devops-devops-k8s-v3-2",
+          "type": "single",
+          "question_en": "What can aggressive liveness checks cause during slow startup?",
+          "question_ar": "ماذا قد تسبب فحوص الحيوية المتشددة أثناء بدء بطيء؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Automatic backups",
+              "ar": "نسخ احتياطي تلقائي"
+            },
+            {
+              "id": "b",
+              "en": "Guaranteed zero downtime",
+              "ar": "انعدام توقف مضمون"
+            },
+            {
+              "id": "c",
+              "en": "Repeated restarts before initialization",
+              "ar": "إعادة تشغيل متكررة قبل التهيئة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A startup probe can allow slow initialization before liveness checks.",
+          "explanation_ar": "يتيح مجس بدء التشغيل التهيئة البطيئة قبل فحوص الحيوية."
+        }
+      ]
+    },
+    "devops-slo": {
+      "topic_id": "devops-slo",
+      "questions": [
+        {
+          "id": "devops-devops-slo-v3-1",
+          "type": "single",
+          "question_en": "At a 99.9% success SLO for 100,000 requests, how many failures fit the budget?",
+          "question_ar": "عند هدف نجاح 99.9% من 100 ألف طلب، كم إخفاقًا تسمح به الميزانية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "100",
+              "ar": "100"
+            },
+            {
+              "id": "b",
+              "en": "1000",
+              "ar": "1000"
+            },
+            {
+              "id": "c",
+              "en": "0",
+              "ar": "0"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "0.1% of 100,000 is 100.",
+          "explanation_ar": "0.1% من 100 ألف يساوي 100."
+        },
+        {
+          "id": "devops-devops-slo-v3-2",
+          "type": "single",
+          "question_en": "Why track p95 latency rather than only the mean?",
+          "question_ar": "لماذا نتابع زمن الاستجابة p95 بدل المتوسط وحده؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It measures disk capacity",
+              "ar": "يقيس سعة القرص"
+            },
+            {
+              "id": "b",
+              "en": "It exposes slow tail experiences",
+              "ar": "يكشف تجارب الذيل البطيئة"
+            },
+            {
+              "id": "c",
+              "en": "It equals the maximum",
+              "ar": "يساوي القيمة القصوى"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Percentiles reveal distribution beyond the mean.",
+          "explanation_ar": "تكشف المئينات توزيع القيم خارج المتوسط."
         }
       ]
     }
