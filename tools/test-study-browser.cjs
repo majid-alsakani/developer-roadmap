@@ -45,9 +45,9 @@ async function main(){
   assert.equal(await ev("document.querySelectorAll('.day-card').length"),0);
   await ev("document.getElementById('track').value='frontend';document.getElementById('track').dispatchEvent(new Event('change'))");await until(()=>ev("document.querySelectorAll('.day-card').length===3"));
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
-  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"38.8%");
-  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/159 \/ 410/);
-  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/318/);
+  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"46.8%");
+  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/192 \/ 410/);
+  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/384/);
   assert.match(await ev("document.getElementById('curriculumPython').textContent"),/19 \/ 19/);
   await call("Page.navigate",{url:base+"/roadmap.html?r=python"});await until(()=>ev("document.querySelectorAll('.node').length===19"));
   assert(await ev("document.getElementById('trackLab').href.endsWith('/python-lab.html')"));
@@ -109,6 +109,32 @@ async function main(){
   assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Reliability Studio mobile overflow");
   await ev("document.getElementById('resetCases').click()");assert(await ev("document.getElementById('feedback-release').hidden"));
   console.log("V9 browser checks passed: SLO boundaries, incident choices, permissions, RTL and mobile layout.");
+  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
+  assert.equal(await ev("document.querySelectorAll('.coverage-track').length"),10);assert.equal(await ev("document.querySelectorAll('.studio-destination').length"),4);
+  assert.equal(await ev("document.getElementById('completeTracks').textContent"),"6 / 10");assert.equal(await ev("document.getElementById('heroQuestions').textContent"),"384");assert.equal(await ev("document.getElementById('coverageBarData').value"),18);assert.equal(await ev("document.getElementById('coverageBarAndroid').value"),9);
+  assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"V10 home mobile overflow");
+  await call("Page.navigate",{url:base+"/roadmap.html?r=android"});await until(()=>ev("document.querySelectorAll('.node').length===68"));assert(await ev("!document.getElementById('trackVisualStudio').hidden&&document.getElementById('trackVisualStudio').href.endsWith('studio.html#sync')"));
+  await call("Page.navigate",{url:base+"/studio.html"});await until(()=>ev("document.querySelectorAll('#rowList tr').length===9"));await ev("if(document.documentElement.lang==='ar')document.getElementById('lang').click()");
+  assert.equal(await ev("document.getElementById('gateNode').dataset.state"),"blocked");assert.equal(await ev("document.getElementById('acceptedCount').textContent"),"4");assert.equal(await ev("document.getElementById('usdTotal').textContent"),"36.00");assert.equal(await ev("document.getElementById('eurTotal').textContent"),"4.00");
+  await ev("document.querySelector('[data-fixture=replay]').click()");assert.equal(await ev("document.getElementById('gateNode').dataset.state"),"ready");assert.equal(await ev("document.getElementById('legendDuplicates').textContent"),"1");
+  await ev("document.querySelector('[data-fixture=clean]').click()");assert.equal(await ev("document.querySelectorAll('#rowList tr').length"),4);
+  assert(await ev("document.getElementById('syncAck').disabled"));await ev("document.getElementById('add').click()");assert.equal(await ev("document.getElementById('localValue').textContent"),"1");assert.equal(await ev("document.getElementById('serverValue').textContent"),"0");assert(await ev("document.getElementById('syncAck').disabled"));
+  await ev("document.getElementById('networkToggle').click();document.getElementById('syncLose').click()");assert.equal(await ev("document.getElementById('serverValue').textContent"),"1");assert.equal(await ev("document.getElementById('pendingCount').textContent"),"1");
+  await ev("document.getElementById('syncAck').click()");assert.equal(await ev("document.getElementById('serverValue').textContent"),"1");assert.equal(await ev("document.getElementById('pendingCount').textContent"),"0");assert.match(await ev("document.getElementById('syncMessage').textContent"),/No duplicate server effect/);
+  await ev("document.getElementById('lang').click()");assert.equal(await ev("document.documentElement.dir"),"rtl");assert.equal(await ev("document.getElementById('syncConnector').dataset.online"),"true");assert.equal(await ev("document.getElementById('pendingCount').textContent"),"٠");assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Visual studio mobile overflow");
+  await ev("document.getElementById('theme').click()");assert.equal(await ev("document.documentElement.dataset.theme"),"dark");
+  await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:true});await delay(200);assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Studio narrow overflow");
+  const screenshots=path.resolve(__dirname,"../visual-qa");fs.mkdirSync(screenshots,{recursive:true});
+  async function capture(name,expression){await ev(expression);await delay(250);const img=await call("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});fs.writeFileSync(path.join(screenshots,name+".png"),Buffer.from(img.data,"base64"))}
+  await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});await capture("studio-mobile-ar","window.scrollTo(0,0)");
+  await call("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await ev("document.querySelector('[data-fixture=quality]').click()");assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Studio desktop overflow");
+  await capture("studio-data-desktop-ar","document.getElementById('pipeline').scrollIntoView({behavior:'instant'})");
+  await capture("studio-sync-desktop-ar","document.getElementById('sync').scrollIntoView({behavior:'instant'})");
+  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
+  assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Home desktop overflow");await capture("home-desktop-ar","window.scrollTo(0,0)");await capture("home-coverage-desktop-ar","document.querySelector('.hub-curriculum').scrollIntoView({behavior:'instant'})");
+  await ev("document.getElementById('langBtn').click();document.getElementById('themeBtn').click()");assert.equal(await ev("document.documentElement.dir"),"ltr");assert.equal(await ev("document.documentElement.dataset.theme"),"light");await capture("home-desktop-en-light","window.scrollTo(0,0)");
+  await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});await capture("home-mobile-en-light","window.scrollTo(0,0)");assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Home English mobile overflow");
+  console.log("V10 visual studio checks passed: coverage, pipeline, idempotency, RTL, themes, responsive layout and screenshots.");
   console.log("Study browser smoke passed: priority review, stable per-track plan, real quiz attempt, topic deep link, mobile width and persistence.");
  }finally{if(ws)ws.close();child.kill();await delay(300);}
 }
