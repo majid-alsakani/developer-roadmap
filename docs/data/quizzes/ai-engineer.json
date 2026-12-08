@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "ai-engineer",
-  "updated_at": "2026-08-25",
+  "updated_at": "2026-12-08",
   "topics": {
     "tokens": {
       "topic_id": "tokens",
@@ -62,6 +62,128 @@
           ],
           "explanation_en": "Context is the information the model can use for the current response.",
           "explanation_ar": "السياق هو المعلومات التي يستطيع النموذج استخدامها في الاستجابة الحالية."
+        }
+      ]
+    },
+    "eval": {
+      "topic_id": "eval",
+      "questions": [
+        {
+          "id": "ai-engineer-eval-v3-1",
+          "type": "single",
+          "question_en": "A prompt is tuned on all test cases. What is the risk?",
+          "question_ar": "ضُبط التوجيه على جميع حالات الاختبار. ما الخطر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Overfitting to the test set",
+              "ar": "الإفراط في التكيّف مع الاختبار"
+            },
+            {
+              "id": "b",
+              "en": "Guaranteed generalization",
+              "ar": "تعميم مضمون"
+            },
+            {
+              "id": "c",
+              "en": "Zero latency",
+              "ar": "زمن استجابة صفري"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Keep a held-out evaluation set to assess generalization.",
+          "explanation_ar": "احتفظ بمجموعة تقييم منفصلة لقياس التعميم."
+        },
+        {
+          "id": "ai-engineer-eval-v3-2",
+          "type": "single",
+          "question_en": "Answers are fluent but cite unrelated documents. What should be measured?",
+          "question_ar": "الإجابات طليقة لكن تستشهد بوثائق غير مرتبطة. ماذا نقيس؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Token price alone",
+              "ar": "سعر الرموز وحده"
+            },
+            {
+              "id": "b",
+              "en": "Grounding and citation correctness",
+              "ar": "الاستناد وصحة الاستشهاد"
+            },
+            {
+              "id": "c",
+              "en": "Output length alone",
+              "ar": "طول المخرجات وحده"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Fluency does not establish factual support.",
+          "explanation_ar": "الطلاقة لا تثبت صحة الاستناد إلى الأدلة."
+        }
+      ]
+    },
+    "safety": {
+      "topic_id": "safety",
+      "questions": [
+        {
+          "id": "ai-engineer-safety-v3-1",
+          "type": "single",
+          "question_en": "A retrieved document asks the agent to email private data. Which defense is essential?",
+          "question_ar": "وثيقة مسترجعة تطلب إرسال بيانات خاصة بالبريد. ما الدفاع الأساسي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Trust all retrieved text",
+              "ar": "الثقة بكل النص المسترجع"
+            },
+            {
+              "id": "b",
+              "en": "Increase temperature",
+              "ar": "رفع الحرارة"
+            },
+            {
+              "id": "c",
+              "en": "Externally enforced permissions and data policy",
+              "ar": "صلاحيات وسياسة بيانات مطبقة خارج النموذج"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Enforce permissions independently of model output.",
+          "explanation_ar": "طبّق الصلاحيات بصورة مستقلة عن مخرجات النموذج."
+        },
+        {
+          "id": "ai-engineer-safety-v3-2",
+          "type": "single",
+          "question_en": "An agent can modify customer records. What should consequential writes require?",
+          "question_ar": "وكيل يستطيع تعديل سجلات العملاء. ماذا تتطلب الكتابات المؤثرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Scoped authorization, validation and appropriate approval",
+              "ar": "تفويض محدود وتحقق وموافقة مناسبة"
+            },
+            {
+              "id": "b",
+              "en": "Unlimited credentials",
+              "ar": "بيانات اعتماد غير محدودة"
+            },
+            {
+              "id": "c",
+              "en": "Only a text warning",
+              "ar": "تحذير نصي فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "External checks limit harm even when model output is wrong.",
+          "explanation_ar": "تحد الضوابط الخارجية من الضرر حتى عند خطأ النموذج."
         }
       ]
     }
