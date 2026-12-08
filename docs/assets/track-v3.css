@@ -1,0 +1,21 @@
+/* Roadmap detail experience v3 */
+.track-v3 .track-controls{padding:24px;background:var(--panel-strong);border:1px solid var(--line);border-radius:20px;margin:30px 0 5px}
+.track-v3 .track-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.track-v3 .track-heading h2{font-size:26px;margin:7px 0}.track-v3 .track-heading p,.track-v3 #trackResult{color:var(--muted);font-size:13px;margin:7px 0}
+.track-v3 .track-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,230px);gap:12px;margin-top:20px}
+.track-v3 .track-filters label{display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:700}
+.track-v3 .track-filters input,.track-v3 .track-filters select{width:100%;min-width:0;min-height:44px;padding:10px 12px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;font:inherit}
+.track-v3 .stage-meter{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin:0 auto 16px;padding:9px 12px;max-width:340px;background:var(--panel-strong);border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+.track-v3 .stage-meter progress{flex:1;min-width:0}.track-v3 progress{accent-color:#24a89d;height:8px}
+.track-v3 .stage-index{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#08796e;color:white;margin-inline-end:6px}
+.track-v3 .track-empty{position:relative;background:var(--panel-strong);padding:28px;border:1px solid var(--line);border-radius:14px;text-align:center}
+.track-v3 .project-meter{display:grid;gap:7px;color:var(--muted);font-size:12px;margin:12px 0}.track-v3 .project-meter progress{width:100%}
+.track-v3 .project-checks li::before{content:none}.track-v3 .project-checks label{display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:13px;line-height:1.6;color:var(--ink)}
+.track-v3 .project-checks input{width:18px;height:18px;flex:none;accent-color:#15998b;margin-top:2px}
+.track-v3 .project-checks input:checked+span{text-decoration:line-through;color:var(--muted)}
+.track-v3 .project-local{grid-column:1/-1;color:var(--muted);font-size:12px}
+.track-v3 #dNote{white-space:pre-line}
+.track-v3 :is(a,button,input,select):focus-visible{outline:3px solid #15998b;outline-offset:3px}
+.track-v3 button[hidden]{display:none}
+@media(max-width:650px){.track-v3 .track-controls{padding:18px}.track-v3 .track-filters{grid-template-columns:1fr}.track-v3 .track-heading .btn{width:100%;text-align:center}.track-v3 .roadmap-topbar .brand{min-width:0}.track-v3 .roadmap-actions{gap:6px}.track-v3 .stage-meter{max-width:90%}}
+@media(prefers-reduced-motion:reduce){.track-v3 *,.track-v3 *::before,.track-v3 *::after{transition:none!important;animation:none!important}}
