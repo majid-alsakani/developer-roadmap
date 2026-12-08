@@ -13,7 +13,7 @@
 **إعداد وصيانة [ماجد السكني · Majid Al-Sakani](https://github.com/majid-alsakani)** — مهندس برمجيات متكامل وذكاء اصطناعي — اليمن
 
 [![Live site](https://img.shields.io/badge/🌐%20Live%20Site-Open-1f6feb?style=for-the-badge)](https://majid-alsakani.github.io/developer-roadmap/)
-[![Roadmaps](https://img.shields.io/badge/Roadmaps-9-2ea043?style=for-the-badge)](#-all-roadmaps--كل-الخرائط)
+[![Roadmaps](https://img.shields.io/badge/Roadmaps-10-2ea043?style=for-the-badge)](#-all-roadmaps--كل-الخرائط)
 [![Bilingual](https://img.shields.io/badge/Bilingual-EN%20%2F%20AR-8957e5?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-CC%20BY--SA%204.0-f0883e?style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/majid-alsakani/developer-roadmap?style=for-the-badge&color=e3b341)](https://github.com/majid-alsakani/developer-roadmap/stargazers)
@@ -256,8 +256,8 @@ Built and maintained by **[Majid Al-Sakani · ماجد السكني](https://git
 
 ## 🧭 Interactive Roadmap Engine · محرّك الخرائط التفاعلي
 
-> Designed, written and engineered from scratch by **Majid Al-Sakani · ماجد السكني** — bilingual (AR/EN), zero dependencies, no tracking, no third-party content.
-> مصمَّمة ومكتوبة ومهندسة من الصفر بواسطة **ماجد السكني · Majid Al-Sakani** — ثنائية اللغة، بدون أي مكتبات خارجية، بدون تتبّع، وبدون أي محتوى منقول.
+> Designed, written and engineered from scratch by **Majid Al-Sakani · ماجد السكني** — bilingual (AR/EN), browser-based learning with optional account sync when configured.
+> مصمَّمة ومكتوبة ومهندسة من الصفر بواسطة **ماجد السكني · Majid Al-Sakani** — ثنائية اللغة، مع تعلّم عبر المتصفح ومزامنة حساب اختيارية عند تهيئتها.
 
 **▶ افتح الخرائط التفاعلية / Open the interactive maps:** <https://majid-alsakani.github.io/developer-roadmap/>
 
@@ -276,17 +276,28 @@ Built and maintained by **[Majid Al-Sakani · ماجد السكني](https://git
 
 | # | Roadmap | الخريطة | Topics |
 |---|---|---|---|
-| 1 | [Frontend Developer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=frontend) | مطوّر الواجهات الأمامية | 31 |
+| 1 | [Frontend Developer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=frontend) | مطوّر الواجهات الأمامية | 34 |
 | 2 | [Backend Developer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=backend) | مطوّر الواجهات الخلفية | 82 |
 | 3 | [AI / Agents Engineer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=ai-engineer) | مهندس الذكاء الاصطناعي والوكلاء | 26 |
 | 4 | [Python Developer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=python) | مطوّر بايثون | 19 |
 | 5 | [DevOps Engineer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=devops) | مهندس DevOps والموثوقية | 86 |
 | 6 | [Full Stack Developer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=fullstack) | مطوّر متكامل | 17 |
 | 7 | [Mobile Developer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=mobile) | مطوّر تطبيقات الجوال | 15 |
-| 8 | [Data Engineer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=data) | مهندس البيانات | 21 |
+| 8 | [Data Engineer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=data) | مهندس البيانات | 18 |
 | 9 | [Android Developer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=android) | مطوّر أندرويد | 68 |
 
-**Total: 10 roadmaps · 70 stages · 410 topics · 100% bilingual**
+| 10 | [Professional Software Engineer](https://majid-alsakani.github.io/developer-roadmap/roadmap.html?r=professional) | المبرمج المحترف | 45 |
+
+**Catalog: 10 roadmaps · 70 stages · 410 topics.**
+
+### Learning hub / مركز التعلّم
+
+- [Learning dashboard and career path finder](https://majid-alsakani.github.io/developer-roadmap/#dashboard) — لوحة التقدّم واختيار نقطة الانطلاق.
+- [Deep lessons](https://majid-alsakani.github.io/developer-roadmap/learn.html) — الدروس المعمّقة.
+- [Coding challenges](https://majid-alsakani.github.io/developer-roadmap/games.html) — التحديات التعليمية.
+- Progress is read from existing browser storage; marking a topic done is self-reported, not a certified assessment. / التقدّم ذاتي وليس شهادة اعتماد.
+
+Run the pure hub tests with `node --test tools/test-hub.cjs`.
 
 ```
 docs/
