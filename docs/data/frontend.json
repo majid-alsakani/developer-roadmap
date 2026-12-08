@@ -100,12 +100,16 @@
           "en": "Accessibility (a11y)",
           "ar": "إتاحة الوصول",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Accessible interfaces use semantic roles, labels, keyboard operation and visible focus.\n\nPractice: Navigate a form with Tab and Enter; verify labels and visible focus.",
+          "note_ar": "تستخدم الواجهات الميسرة أدوارًا دلالية وتسميات وتشغيلًا بلوحة المفاتيح وتركيزًا مرئيًا.\n\nتطبيق: تنقل في نموذج بـTab وEnter وتحقق من التسميات والتركيز المرئي.",
           "resources": [
             {
               "url": "https://www.w3.org/WAI/WCAG21/quickref/",
               "title": "WCAG Quick Ref"
+            },
+            {
+              "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -218,9 +222,14 @@
           "en": "Promises & async/await",
           "ar": "الوعود والتزامن",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Promises represent eventual completion; await suspends an async function, not the entire thread.\n\nPractice: Predict log order for synchronous code, Promise.then and setTimeout; then run it.",
+          "note_ar": "تمثل الوعود نتيجة مستقبلية؛ ويعلّق await الدالة غير المتزامنة لا الخيط كله.\n\nتطبيق: توقع ترتيب سجل متزامن وPromise.then وsetTimeout ثم شغله.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "fetch",
