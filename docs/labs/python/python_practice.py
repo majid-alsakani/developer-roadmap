@@ -56,7 +56,7 @@ class OrdersTests(unittest.TestCase):
         self.assertEqual(self.impl.summarize_orders(data), dict(total_cents=0, accepted=0, rejected=6))
 
     def test_spaces_and_quoted_id(self):
-        self.assertEqual(self.impl.summarize_orders(HEADER+'"a,b", 10 , 2\n "ignored",0,1\n'.replace(' "ignored"', 'ignored')), dict(total_cents=20, accepted=2, rejected=0))
+        self.assertEqual(self.impl.summarize_orders(HEADER+'"a,b", 10 , 2\nignored,0,1\n'), dict(total_cents=20, accepted=2, rejected=0))
 
     def test_missing_header(self):
         with self.assertRaises(ValueError):
