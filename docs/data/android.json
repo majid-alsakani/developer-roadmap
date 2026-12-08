@@ -216,9 +216,14 @@
           "en": "Jetpack Compose",
           "ar": "جِت باك كومبوز",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Compose renders UI from state; prefer immutable state, stable keys for changing lists and effects tied to their lifecycle.\n\nPractice: Build a task list with stable item identities and test reordering, loading and empty states.",
+          "note_ar": "تعرض Compose الواجهة من الحالة؛ فضّل حالة غير متغيرة ومفاتيح مستقرة للقوائم المتغيرة وتأثيرات مرتبطة بدورة حياتها.\n\nتطبيق: ابنِ قائمة مهام بهويات مستقرة واختبر إعادة الترتيب والتحميل والفراغ.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/develop/ui/compose",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "android-layouts",
@@ -270,9 +275,14 @@
           "en": "remember / State, ViewModel state, side effects",
           "ar": "إدارة الحالة والتأثيرات الجانبية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Expose UI state from a clear state owner such as a ViewModel. Separate transient composition state from state needed after recreation; persistent data belongs in an appropriate durable store.\n\nPractice: Implement loading, content, error and pending-sync states; test screen recreation and a failed refresh.",
+          "note_ar": "اعرض حالة الواجهة من مالك واضح مثل ViewModel. افصل الحالة العابرة عن اللازمة بعد إعادة الإنشاء؛ تحفظ البيانات الدائمة في مخزن مناسب.\n\nتطبيق: نفذ حالات تحميل ومحتوى وخطأ وانتظار مزامنة واختبر إعادة إنشاء الشاشة وفشل التحديث.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/topic/architecture/ui-layer",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "android-animations",
@@ -417,9 +427,14 @@
           "en": "Room database",
           "ar": "قاعدة بيانات Room",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Room provides structured local persistence over SQLite. Use schema migrations, constraints and transactional updates; distinguish local writes from server acknowledgment.\n\nPractice: Model local notes and an outbox table; commit an edit and its pending operation in one transaction, then test rollback.",
+          "note_ar": "يوفر Room حفظًا محليًا منظمًا فوق SQLite. استخدم الترحيلات والقيود والتحديثات المعاملاتية وميّز الكتابات المحلية عن تأكيد الخادم.\n\nتطبيق: نمذج ملاحظات محلية وجدول إرسال معلق وثبت تعديلًا وعمليته بمعاملة واحدة ثم اختبر التراجع.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/training/data-storage/room",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "android-fs",
@@ -491,9 +506,14 @@
           "en": "WorkManager",
           "ar": "مدير المهام WorkManager",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "WorkManager schedules persistent deferrable work under constraints. It does not guarantee exact execution time; use idempotent jobs and explicit retry behavior.\n\nPractice: Queue a synthetic upload requiring connectivity and test retry after interruption using a stable operation ID.",
+          "note_ar": "يجدول WorkManager العمل المستمر القابل للتأجيل وفق قيود. لا يضمن وقتًا دقيقًا؛ استخدم مهام بلا أثر مكرر وسلوك تكرار صريح.\n\nتطبيق: ضع رفعًا صوريًا بطابور يتطلب اتصالًا واختبر التكرار بعد انقطاع بمعرف عملية ثابت.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/topic/libraries/architecture/workmanager",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -629,9 +649,14 @@
           "en": "JUnit",
           "ar": "جي يونت",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Local unit tests cover pure logic on the host; instrumented tests exercise Android-specific behavior. Use deterministic fixtures and verify both successful and rejected states.\n\nPractice: Write unit tests for a price validator and an instrumented test for local persistence; include invalid values and a rollback case.",
+          "note_ar": "تغطي اختبارات الوحدة المحلية المنطق الصرف بالمضيف وتختبر الاختبارات على الجهاز سلوك Android الخاص. استخدم بيانات حتمية وتحقق من النجاح والرفض.\n\nتطبيق: اكتب اختبارات وحدة لمدقق سعر واختبار جهاز للحفظ المحلي واشمل القيم الخاطئة والتراجع.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/training/testing/fundamentals",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "android-espresso",
@@ -647,9 +672,14 @@
           "en": "App security & obfuscation",
           "ar": "أمن التطبيق والتعتيم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Minimize permissions and sensitive data; use platform-backed key storage, verified transport and server-side authorization. Obfuscation is not a secret-storage or access-control boundary.\n\nPractice: Review a toy app for unnecessary permissions, embedded secrets and unauthorized API access; document fixes and negative tests.",
+          "note_ar": "قلل الأذونات والبيانات الحساسة واستخدم تخزين مفاتيح تدعمه المنصة ونقلًا متحققًا وتفويض الخادم. التعمية ليست حد تخزين أسرار أو تحكم بالوصول.\n\nتطبيق: راجع تطبيقًا صوريًا للأذونات غير اللازمة والأسرار المضمنة والوصول غير المصرح ووثق الإصلاحات واختبارات الرفض.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/privacy-and-security/security-best-practices",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },

@@ -16,27 +16,42 @@
           "en": "JavaScript / TypeScript",
           "ar": "جافاسكربت وتايبسكربت",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use typed component contracts, explicit asynchronous states and runtime validation for remote data. Avoid blocking the JavaScript thread with large synchronous work.\n\nPractice: Implement a typed loading, success and error state for a mock mobile API and test malformed data.",
+          "note_ar": "استخدم عقود مكونات محددة الأنواع وحالات غير متزامنة صريحة وتحققًا وقت التشغيل من البيانات البعيدة. تجنب حجب خيط JavaScript بعمل متزامن كبير.\n\nتطبيق: نفذ حالات تحميل ونجاح وخطأ محددة الأنواع لواجهة صورية واختبر البيانات المشوهة.",
+          "resources": [
+            {
+              "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "mobile-ux",
           "en": "Mobile UX patterns",
           "ar": "أنماط تجربة الجوال",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Design around touch targets, readable hierarchy, accessible labels and recoverable states. Handle keyboard, safe areas, large text and narrow screens.\n\nPractice: Prototype a sign-up screen at narrow width and enlarged text; test keyboard, screen-reader labels and error recovery.",
+          "note_ar": "صمم حول أهداف لمس واضحة وتسلسل مقروء وتسميات ميسرة وحالات قابلة للتعافي. عالج لوحة المفاتيح والمناطق الآمنة والنص الكبير والشاشات الضيقة.\n\nتطبيق: صمم نموذج تسجيل بعرض ضيق ونص مكبر واختبر لوحة المفاتيح وتسميات قارئ الشاشة والتعافي.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/design/ui/mobile",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "platform",
           "en": "iOS vs Android differences",
           "ar": "الفروق بين المنصتين",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Respect platform navigation, permission models, lifecycle and accessibility conventions. Shared code does not eliminate native-device testing.\n\nPractice: Compare one permission and navigation flow on iOS and Android emulators; record platform-specific behavior.",
+          "note_ar": "احترم تنقل المنصة ونموذج الإذن ودورة الحياة والإتاحة. لا يلغي الكود المشترك اختبار الأجهزة الأصلية.\n\nتطبيق: قارن تدفق إذن وتنقل على محاكيات iOS وAndroid وسجل سلوك المنصة.",
+          "resources": [
+            {
+              "url": "https://developer.apple.com/design/human-interface-guidelines/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -49,12 +64,16 @@
           "en": "React Native + Expo",
           "ar": "رياكت نيتف وإكسبو",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "React Native renders native interface components; Expo provides tooling and workflows. Profile on representative devices and test platform-specific integrations independently.\n\nPractice: Build a list and detail screen with explicit loading, error and offline states; test in development and a release build.",
+          "note_ar": "يعرض React Native مكونات واجهة أصلية؛ ويوفر Expo أدوات وسير عمل. قس الأداء بأجهزة ممثلة واختبر تكاملات المنصة مستقلًا.\n\nتطبيق: ابنِ شاشة قائمة وتفاصيل بحالات تحميل وخطأ وعدم اتصال واختبر التطوير وبناء الإصدار.",
           "resources": [
             {
               "url": "https://docs.expo.dev/",
               "title": "Expo Docs"
+            },
+            {
+              "url": "https://reactnative.dev/docs/getting-started",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -63,27 +82,42 @@
           "en": "Navigation",
           "ar": "التنقل",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Navigation represents screen state, history and deep links. Validate incoming parameters and enforce server authorization for any protected resource.\n\nPractice: Create a list-detail route and test back navigation, a cold-start deep link and a missing record.",
+          "note_ar": "يمثل التنقل حالة الشاشة والتاريخ والروابط العميقة. تحقق من المعاملات الواردة وافرض تفويض الخادم للموارد المحمية.\n\nتطبيق: أنشئ مسار قائمة وتفاصيل واختبر الرجوع والرابط عند بدء بارد والسجل المفقود.",
+          "resources": [
+            {
+              "url": "https://reactnavigation.org/docs/getting-started",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "state-mob",
           "en": "State & data fetching",
           "ar": "الحالة وجلب البيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Separate transient UI state, cached server data and durable pending edits. Model loading, error and stale states; reconcile only after confirmed remote outcomes.\n\nPractice: Build a list with a local pending update and server refresh; test a failed write and a stale response.",
+          "note_ar": "افصل حالة الواجهة العابرة وبيانات الخادم المخزنة والتعديلات المعلقة الدائمة. مثّل التحميل والخطأ والقدم ولا تطابق إلا بعد نتيجة بعيدة مؤكدة.\n\nتطبيق: ابنِ قائمة بتعديل محلي معلق وتحديث خادم واختبر كتابة فاشلة واستجابة قديمة.",
+          "resources": [
+            {
+              "url": "https://react.dev/learn/managing-state",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "flutter",
           "en": "Flutter",
           "ar": "فلاتر",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Flutter composes declarative widgets; state changes trigger rebuilding. Separate UI from domain behavior and profile rendering and memory on target devices.\n\nPractice: Create a list with a testable domain filter and test widget loading, empty and error states.",
+          "note_ar": "يركب Flutter واجهات تصريحية من widgets؛ تؤدي تغييرات الحالة لإعادة البناء. افصل الواجهة عن منطق المجال وقس العرض والذاكرة بالأجهزة المستهدفة.\n\nتطبيق: أنشئ قائمة بمرشح مجال قابل للاختبار واختبر حالات التحميل والفراغ والخطأ.",
+          "resources": [
+            {
+              "url": "https://docs.flutter.dev/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -96,8 +130,8 @@
           "en": "Local storage & offline",
           "ar": "التخزين والعمل دون اتصال",
           "type": "primary",
-          "note_en": "Offline-first apps need durable local data, visible sync status and conflict handling.\n\nPractice: Create an offline edit queue; test reconnect and duplicate submission.",
-          "note_ar": "تحتاج تطبيقات العمل دون اتصال إلى بيانات محلية دائمة وحالة مزامنة واضحة ومعالجة للتعارض.\n\nتطبيق: أنشئ طابور تعديل دون اتصال واختبر العودة للشبكة وتكرار الإرسال.",
+          "note_en": "Offline-first apps need durable local data, visible sync status and conflict handling.\n\nPractice: Create an offline edit queue; test reconnect and duplicate submission.\n\nUse a local source of truth, durable pending operations and server-side idempotency. Distinguish queued, acknowledged, failed and conflicted changes; resolve conflicts explicitly.\n\nPractice: Simulate a saved offline edit, lost acknowledgment, retry and concurrent server change; verify no duplicate effect.",
+          "note_ar": "تحتاج تطبيقات العمل دون اتصال إلى بيانات محلية دائمة وحالة مزامنة واضحة ومعالجة للتعارض.\n\nتطبيق: أنشئ طابور تعديل دون اتصال واختبر العودة للشبكة وتكرار الإرسال.\n\nاستخدم مصدر حقيقة محليًا وعمليات معلقة دائمة وعدم تكرار أثر بالخادم. ميّز المعلق والمؤكد والفاشل والمتعارض وعالج التعارض صراحة.\n\nتطبيق: حاك تعديلًا محفوظًا دون اتصال وفقد تأكيد وإعادة وتغيير خادم متزامن وتحقق من عدم تكرار الأثر.",
           "resources": [
             {
               "url": "https://developer.android.com/topic/architecture/data-layer/offline-first",
@@ -110,27 +144,42 @@
           "en": "Push notifications",
           "ar": "الإشعارات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Push delivery is not guaranteed or necessarily ordered. Request permissions appropriately, minimize sensitive content and fetch authoritative state when a user opens a notification.\n\nPractice: Simulate duplicate, delayed and denied notifications; ensure opening one checks the current authorized record.",
+          "note_ar": "تسليم الإشعارات غير مضمون ولا مرتب بالضرورة. اطلب الأذونات بصورة مناسبة وقلل المحتوى الحساس واجلب الحالة المرجعية عند فتح الإشعار.\n\nتطبيق: حاك إشعارات مكررة ومتأخرة ومرفوضة وتحقق أن فتحها يفحص السجل المصرح الحالي.",
+          "resources": [
+            {
+              "url": "https://firebase.google.com/docs/cloud-messaging",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "camera",
           "en": "Camera, files, location",
           "ar": "الكاميرا والملفات والموقع",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Request only necessary permissions at the point of use. Handle denial and revocation, minimize stored media and location, and validate uploads on the server.\n\nPractice: Create a mock avatar flow with a permission-denied state and a file-selection fallback; test size and type validation.",
+          "note_ar": "اطلب الأذونات اللازمة فقط عند الاستخدام. عالج الرفض والإلغاء وقلل الوسائط والموقع المخزنين وتحقق من الرفع بالخادم.\n\nتطبيق: أنشئ تدفق صورة صوريًا بحالة رفض الإذن وبديل اختيار ملف واختبر الحجم والنوع.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/training/permissions/requesting",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "biometric",
           "en": "Biometric auth",
           "ar": "المصادقة الحيوية",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use platform biometric APIs with appropriate fallback and secure key storage. A successful local biometric prompt does not itself grant backend authorization.\n\nPractice: Design a local reauthentication step for a sensitive action and test cancellation, unavailable biometrics and server rejection.",
+          "note_ar": "استخدم واجهات القياسات الحيوية الأصلية مع بديل مناسب وتخزين مفاتيح آمن. نجاح الطلب الحيوي المحلي لا يمنح تفويض الخلفية بذاته.\n\nتطبيق: صمم إعادة مصادقة محلية لإجراء حساس واختبر الإلغاء وعدم توفر القياسات ورفض الخادم.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/identity/sign-in/biometric-auth",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -143,38 +192,57 @@
           "en": "EAS build & signing",
           "ar": "البناء والتوقيع",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Mobile builds package platform-specific code and signing identity. Protect signing credentials, separate environments and test the exact release artifact before distribution.\n\nPractice: Produce a test build with synthetic configuration; verify version, target environment and signing plan without committing credentials.",
+          "note_ar": "تحزم عمليات بناء الهاتف كود المنصة وهوية التوقيع. احم بيانات التوقيع وافصل البيئات واختبر حزمة الإصدار الفعلية قبل التوزيع.\n\nتطبيق: أنتج بناء اختبار بإعداد صوري وتحقق من الإصدار والبيئة وخطة التوقيع دون حفظ الاعتماديات.",
+          "resources": [
+            {
+              "url": "https://docs.expo.dev/build/introduction/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "store",
           "en": "App Store & Play submission",
           "ar": "النشر في المتاجر",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Prepare accurate store metadata, privacy disclosures and tested builds. Review current platform requirements before submitting, and use staged testing where available.\n\nPractice: Prepare a release checklist with permissions, screenshots, privacy declarations, test accounts when required and rollback considerations.",
+          "note_ar": "جهز بيانات متجر دقيقة وإفصاحات خصوصية وبناءً مختبرًا. راجع متطلبات المنصة الحالية قبل الإرسال واستخدم اختبارًا مرحليًا حيث يتاح.\n\nتطبيق: جهز قائمة إصدار بالأذونات واللقطات وإفصاحات الخصوصية وحسابات الاختبار عند طلبها واعتبارات التراجع.",
+          "resources": [
+            {
+              "url": "https://developer.android.com/distribute",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "ota",
           "en": "OTA updates",
           "ar": "التحديثات الفورية",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Over-the-air updates must match the installed native runtime and applicable platform rules. Use version compatibility, rollout monitoring and rollback plans; native changes may require a new binary.\n\nPractice: Plan an update for a JavaScript-only fix and a separate update requiring a new native module; define compatibility and rollout checks.",
+          "note_ar": "يجب أن تطابق تحديثات OTA بيئة التشغيل الأصلية المثبتة وقواعد المنصة. استخدم توافق الإصدارات والمراقبة والتراجع؛ قد تتطلب التغييرات الأصلية حزمة جديدة.\n\nتطبيق: خطط لتحديث إصلاح JavaScript وآخر يحتاج وحدة أصلية جديدة وحدد فحوص التوافق والنشر.",
+          "resources": [
+            {
+              "url": "https://docs.expo.dev/eas-update/introduction/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "crash",
           "en": "Crash & performance monitoring",
           "ar": "مراقبة الأعطال",
           "type": "primary",
-          "note_en": "Measure crashes by app version, redact sensitive data and use release monitoring to guide rollbacks.\n\nPractice: Create a synthetic failure in a debug build and inspect the sanitized report.",
-          "note_ar": "قس الأعطال حسب إصدار التطبيق واحجب البيانات الحساسة واستخدم مراقبة الإصدار لتوجيه التراجع.\n\nتطبيق: أنشئ إخفاقًا اصطناعيًا في نسخة اختبار وافحص التقرير المنقح.",
+          "note_en": "Measure crashes by app version, redact sensitive data and use release monitoring to guide rollbacks.\n\nPractice: Create a synthetic failure in a debug build and inspect the sanitized report.\n\nMonitor crash rates with explicit session or user denominators and app version. Protect private telemetry, distinguish release cohorts and verify corrective changes with new evidence.\n\nPractice: Create a debug-only synthetic crash; verify that logs contain no credentials and compare crash rates for equal test cohorts.",
+          "note_ar": "قس الأعطال حسب إصدار التطبيق واحجب البيانات الحساسة واستخدم مراقبة الإصدار لتوجيه التراجع.\n\nتطبيق: أنشئ إخفاقًا اصطناعيًا في نسخة اختبار وافحص التقرير المنقح.\n\nراقب معدلات الانهيار بمقامات جلسات أو مستخدمين وإصدار التطبيق. احم القياسات الخاصة وميّز شرائح الإصدار وتحقق من الإصلاح بأدلة جديدة.\n\nتطبيق: أنشئ انهيارًا صوريًا في وضع التصحيح وتحقق من خلو السجلات من الاعتماديات وقارن معدلات شرائح اختبار متساوية.",
           "resources": [
             {
               "url": "https://developer.android.com/topic/performance",
+              "title": "Technical reference / مرجع تقني"
+            },
+            {
+              "url": "https://firebase.google.com/docs/crashlytics",
               "title": "Technical reference / مرجع تقني"
             }
           ]

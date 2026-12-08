@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "data",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "stats": {
       "topic_id": "stats",
@@ -184,6 +184,921 @@
           ],
           "explanation_en": "Partitioning enables parallelism; global order needs extra coordination.",
           "explanation_ar": "يتيح التقسيم التوازي؛ يتطلب الترتيب العالمي تنسيقًا إضافيًا."
+        }
+      ]
+    },
+    "sql-de": {
+      "topic_id": "sql-de",
+      "questions": [
+        {
+          "id": "v10-data-sql-de-1",
+          "type": "single",
+          "question_en": "Which operation can retain each row while calculating a per-customer ranking?",
+          "question_ar": "أي عملية تحافظ على كل صف مع حساب ترتيب لكل عميل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A window function partitioned by customer",
+              "ar": "دالة نافذة مقسمة حسب العميل"
+            },
+            {
+              "id": "b",
+              "en": "GROUP BY customer alone",
+              "ar": "GROUP BY العميل وحدها"
+            },
+            {
+              "id": "c",
+              "en": "DISTINCT without a ranking",
+              "ar": "DISTINCT دون ترتيب"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Window functions preserve input row grain while computing across a partition.",
+          "explanation_ar": "تحافظ دوال النوافذ على مستوى الصف أثناء الحساب عبر القسم."
+        },
+        {
+          "id": "v10-data-sql-de-2",
+          "type": "single",
+          "question_en": "A join multiplies each order by three line items. What should you check before summing order totals?",
+          "question_ar": "يضاعف الربط كل طلب بثلاثة بنود. ماذا تفحص قبل جمع إجماليات الطلبات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Whether the chart uses a bar or line",
+              "ar": "نوع الرسم فقط"
+            },
+            {
+              "id": "b",
+              "en": "Join grain and cardinality; aggregate at the intended order grain",
+              "ar": "مستوى الربط وتعدده؛ جمّع عند مستوى الطلب المقصود"
+            },
+            {
+              "id": "c",
+              "en": "Only the number of selected columns",
+              "ar": "عدد الأعمدة المحددة فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Summing order totals after a fan-out can overcount revenue.",
+          "explanation_ar": "قد يضخم جمع إجماليات الطلب بعد توسع الربط الإيراد."
+        }
+      ]
+    },
+    "py-de": {
+      "topic_id": "py-de",
+      "questions": [
+        {
+          "id": "v10-data-py-de-1",
+          "type": "single",
+          "question_en": "A CSV contains blank revenue fields. What is the safest first step?",
+          "question_ar": "يحتوي CSV حقول إيراد فارغة. ما الخطوة الأولى الآمنة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Replace every blank with a guessed value",
+              "ar": "استبدل كل فراغ بقيمة مخمنة"
+            },
+            {
+              "id": "b",
+              "en": "Ignore them without reporting",
+              "ar": "تجاهلها دون إبلاغ"
+            },
+            {
+              "id": "c",
+              "en": "Determine their meaning and validate/report missingness",
+              "ar": "حدد معناها وتحقق وأبلغ عن الفقد"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Missing values may be unknown, not zero; explicit handling protects metric integrity.",
+          "explanation_ar": "قد تكون القيم المفقودة مجهولة لا صفرًا؛ تحمي المعالجة الصريحة سلامة المؤشر."
+        },
+        {
+          "id": "v10-data-py-de-2",
+          "type": "single",
+          "question_en": "Why process large inputs in chunks?",
+          "question_ar": "لماذا نعالج المدخلات الكبيرة بدفعات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To bound memory while preserving correct aggregation",
+              "ar": "لضبط الذاكرة مع حفظ التجميع الصحيح"
+            },
+            {
+              "id": "b",
+              "en": "To guarantee identical runtime on all machines",
+              "ar": "لضمان زمن مطابق بكل الأجهزة"
+            },
+            {
+              "id": "c",
+              "en": "To avoid validating any records",
+              "ar": "لتجنب تحقق السجلات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Chunking reduces peak memory only if downstream processing avoids retaining all rows.",
+          "explanation_ar": "تقلل الدفعات ذروة الذاكرة إذا لم تحتفظ المعالجة بكل الصفوف."
+        }
+      ]
+    },
+    "linux-de": {
+      "topic_id": "linux-de",
+      "questions": [
+        {
+          "id": "v10-data-linux-de-1",
+          "type": "single",
+          "question_en": "A pipeline command fails midway. What should happen to the final published output?",
+          "question_ar": "يفشل أمر خط منتصف التنفيذ. ماذا يحدث للمخرج النهائي المنشور؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Delete all input files",
+              "ar": "احذف كل المدخلات"
+            },
+            {
+              "id": "b",
+              "en": "Do not replace a valid prior output with a partial result",
+              "ar": "لا تستبدل مخرجًا سابقًا صالحًا بنتيجة جزئية"
+            },
+            {
+              "id": "c",
+              "en": "Publish whatever bytes exist as complete",
+              "ar": "انشر البايتات الموجودة كمكتملة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Checked failures and atomic publication prevent partial artifacts from appearing complete.",
+          "explanation_ar": "تمنع فحوص الفشل والنشر الذري ظهور الحزم الجزئية كمكتملة."
+        },
+        {
+          "id": "v10-data-linux-de-2",
+          "type": "single",
+          "question_en": "Why quote paths passed to shell tools?",
+          "question_ar": "لماذا نقتبس المسارات الممررة لأدوات shell؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Convert CSV into Parquet",
+              "ar": "لتحويل CSV إلى Parquet"
+            },
+            {
+              "id": "b",
+              "en": "Encrypt the path",
+              "ar": "لتشفير المسار"
+            },
+            {
+              "id": "c",
+              "en": "Preserve spaces and argument boundaries",
+              "ar": "لحفظ المسافات وحدود المعاملات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Quoting prevents unintended splitting and pattern expansion.",
+          "explanation_ar": "يمنع الاقتباس التقسيم وتوسيع الأنماط غير المقصود."
+        }
+      ]
+    },
+    "warehouse": {
+      "topic_id": "warehouse",
+      "questions": [
+        {
+          "id": "v10-data-warehouse-1",
+          "type": "single",
+          "question_en": "What should be defined before choosing dimensions for a fact table?",
+          "question_ar": "ماذا يحدد قبل اختيار أبعاد جدول الحقائق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The grain of one fact row",
+              "ar": "مستوى سجل الحقيقة الواحد"
+            },
+            {
+              "id": "b",
+              "en": "The chart colors",
+              "ar": "ألوان الرسم"
+            },
+            {
+              "id": "c",
+              "en": "The number of UI tabs",
+              "ar": "عدد تبويبات الواجهة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Grain specifies what a row represents and prevents mixing incompatible measures.",
+          "explanation_ar": "يحدد المستوى معنى الصف ويمنع خلط المقاييس غير المتوافقة."
+        },
+        {
+          "id": "v10-data-warehouse-2",
+          "type": "single",
+          "question_en": "How can date partition pruning reduce scanned data?",
+          "question_ar": "كيف يقلل استبعاد أقسام التاريخ البيانات الممسوحة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "By bypassing authorization",
+              "ar": "بتجاوز التفويض"
+            },
+            {
+              "id": "b",
+              "en": "By skipping partitions outside the query range",
+              "ar": "بتجاوز الأقسام خارج نطاق الاستعلام"
+            },
+            {
+              "id": "c",
+              "en": "By deleting all historical data",
+              "ar": "بحذف التاريخ كله"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Filtering on partition keys can reduce work without changing the requested result.",
+          "explanation_ar": "قد تقلل تصفية مفاتيح التقسيم العمل دون تغيير النتيجة المطلوبة."
+        }
+      ]
+    },
+    "lake": {
+      "topic_id": "lake",
+      "questions": [
+        {
+          "id": "v10-data-lake-1",
+          "type": "single",
+          "question_en": "Why can Parquet be efficient for a query selecting two of many columns?",
+          "question_ar": "لماذا قد يكون Parquet فعالًا لاستعلام يختار عمودين من أعمدة كثيرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It guarantees zero disk reads",
+              "ar": "يضمن عدم قراءة القرص"
+            },
+            {
+              "id": "b",
+              "en": "It automatically authorizes every query",
+              "ar": "يفوض كل استعلام تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "Columnar storage can avoid reading unnecessary columns",
+              "ar": "قد يتجنب التخزين العمودي قراءة أعمدة غير لازمة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Column pruning can reduce I/O when supported by the reader and file layout.",
+          "explanation_ar": "قد يقلل استبعاد الأعمدة I/O عند دعمه بالقارئ والتخطيط."
+        },
+        {
+          "id": "v10-data-lake-2",
+          "type": "single",
+          "question_en": "Does storing files in a lake automatically establish a reliable dataset contract?",
+          "question_ar": "هل يثبت تخزين الملفات في بحيرة عقد بيانات موثوقًا تلقائيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, define schemas, quality, ownership and access rules",
+              "ar": "لا، حدد المخططات والجودة والملكية والوصول"
+            },
+            {
+              "id": "b",
+              "en": "Yes, every object has identical meaning",
+              "ar": "نعم لكل كائن المعنى نفسه"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if files are large",
+              "ar": "نعم إذا كانت الملفات كبيرة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Storage format is not a substitute for data management.",
+          "explanation_ar": "صيغة التخزين لا تستبدل إدارة البيانات."
+        }
+      ]
+    },
+    "olap": {
+      "topic_id": "olap",
+      "questions": [
+        {
+          "id": "v10-data-olap-1",
+          "type": "single",
+          "question_en": "Which workload is typically OLAP-oriented?",
+          "question_ar": "أي حمل موجه عادة إلى OLAP؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Creating a session token",
+              "ar": "إنشاء رمز جلسة"
+            },
+            {
+              "id": "b",
+              "en": "Aggregating one year of sales by region",
+              "ar": "تجميع مبيعات سنة حسب المنطقة"
+            },
+            {
+              "id": "c",
+              "en": "Updating one order's status",
+              "ar": "تحديث حالة طلب واحد"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "OLAP commonly performs large analytical scans and aggregates.",
+          "explanation_ar": "ينفذ OLAP عادة عمليات مسح وتجميع تحليلية واسعة."
+        },
+        {
+          "id": "v10-data-olap-2",
+          "type": "single",
+          "question_en": "Why isolate a heavy analytical workload from a transactional system?",
+          "question_ar": "لماذا نعزل حملًا تحليليًا ثقيلًا عن نظام معاملات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To remove all synchronization concerns",
+              "ar": "لإزالة كل مخاوف المزامنة"
+            },
+            {
+              "id": "b",
+              "en": "To guarantee zero cost",
+              "ar": "لضمان كلفة صفر"
+            },
+            {
+              "id": "c",
+              "en": "To avoid resource contention harming operational requests",
+              "ar": "لتجنب تنافس الموارد المضر بالطلبات التشغيلية"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Separate workload capacity can protect latency, with freshness trade-offs.",
+          "explanation_ar": "قد تحمي السعة المنفصلة الزمن مع مفاضلات حداثة البيانات."
+        }
+      ]
+    },
+    "duckdb": {
+      "topic_id": "duckdb",
+      "questions": [
+        {
+          "id": "v10-data-duckdb-1",
+          "type": "single",
+          "question_en": "What is a suitable DuckDB learning exercise?",
+          "question_ar": "ما تمرين DuckDB مناسب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Local analytical SQL over a Parquet file",
+              "ar": "SQL تحليلي محلي على ملف Parquet"
+            },
+            {
+              "id": "b",
+              "en": "Assuming all network concurrency concerns disappear",
+              "ar": "افتراض اختفاء مخاوف تزامن الشبكة"
+            },
+            {
+              "id": "c",
+              "en": "Using a spreadsheet color as an index",
+              "ar": "استخدام لون جدول كفهرس"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Embedded analytical execution is useful for local transformations and exploration.",
+          "explanation_ar": "التنفيذ التحليلي المدمج مفيد للتحويلات والاستكشاف المحلي."
+        },
+        {
+          "id": "v10-data-duckdb-2",
+          "type": "single",
+          "question_en": "Why verify a SQL aggregation with a known fixture?",
+          "question_ar": "لماذا نتحقق من تجميع SQL ببيانات معروفة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To eliminate schema definitions",
+              "ar": "لإلغاء تعريف المخطط"
+            },
+            {
+              "id": "b",
+              "en": "To detect incorrect filtering or duplicated rows",
+              "ar": "لكشف التصفية الخاطئة أو الصفوف المكررة"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee arbitrary production performance",
+              "ar": "لضمان أداء إنتاج اعتباطي"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A fixture provides an independently expected result for correctness checks.",
+          "explanation_ar": "توفر بيانات الاختبار نتيجة متوقعة مستقلة لفحوص الصحة."
+        }
+      ]
+    },
+    "etl": {
+      "topic_id": "etl",
+      "questions": [
+        {
+          "id": "v10-data-etl-1",
+          "type": "single",
+          "question_en": "What distinguishes ELT from ETL?",
+          "question_ar": "ما الذي يميز ELT عن ETL؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "ELT never validates data",
+              "ar": "لا يتحقق ELT من البيانات أبدًا"
+            },
+            {
+              "id": "b",
+              "en": "ETL cannot process batches",
+              "ar": "لا يستطيع ETL معالجة دفعات"
+            },
+            {
+              "id": "c",
+              "en": "Data is loaded into the target before transformation",
+              "ar": "تحمّل البيانات إلى الهدف قبل التحويل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "The ordering and execution location of transformation differ.",
+          "explanation_ar": "يختلف ترتيب التحويل ومكان تنفيذه."
+        },
+        {
+          "id": "v10-data-etl-2",
+          "type": "single",
+          "question_en": "A batch job is retried after an uncertain completion. What is important?",
+          "question_ar": "أعيدت مهمة دفعة بعد اكتمال غير مؤكد. ما المهم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Idempotent processing with stable record identity",
+              "ar": "معالجة بلا أثر مكرر بهوية سجل ثابتة"
+            },
+            {
+              "id": "b",
+              "en": "Generate a new logical ID for each retry",
+              "ar": "توليد معرف منطقي جديد لكل إعادة"
+            },
+            {
+              "id": "c",
+              "en": "Append duplicate outputs unconditionally",
+              "ar": "إضافة مخرجات مكررة دون شرط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Stable identities and durable processing evidence reduce duplicate results.",
+          "explanation_ar": "تقلل الهويات الثابتة ودليل المعالجة الدائم النتائج المكررة."
+        }
+      ]
+    },
+    "airflow": {
+      "topic_id": "airflow",
+      "questions": [
+        {
+          "id": "v10-data-airflow-1",
+          "type": "single",
+          "question_en": "A validation task fails in a dependency graph. What should happen to publication of validated data?",
+          "question_ar": "تفشل مهمة تحقق في رسم اعتماديات. ماذا يحدث لنشر البيانات المتحققة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Publish the partial data as verified",
+              "ar": "انشر البيانات الجزئية كمحققة"
+            },
+            {
+              "id": "b",
+              "en": "Block dependent publication until the validation policy permits it",
+              "ar": "احجب النشر التابع حتى تسمح سياسة التحقق"
+            },
+            {
+              "id": "c",
+              "en": "Mark validation successful automatically",
+              "ar": "اعتبر التحقق ناجحًا تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Task dependencies enforce ordering and quality gates.",
+          "explanation_ar": "تفرض اعتماديات المهام الترتيب وبوابات الجودة."
+        },
+        {
+          "id": "v10-data-airflow-2",
+          "type": "single",
+          "question_en": "What makes a historical backfill safer?",
+          "question_ar": "ما الذي يجعل إعادة تعبئة تاريخية أكثر أمانًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Unbounded retries with blind appends",
+              "ar": "تكرار بلا حدود وإضافات عمياء"
+            },
+            {
+              "id": "b",
+              "en": "Overwriting every dataset without review",
+              "ar": "استبدال كل البيانات دون مراجعة"
+            },
+            {
+              "id": "c",
+              "en": "Explicit date partitions and idempotent writes",
+              "ar": "أقسام تاريخ صريحة وكتابات بلا أثر مكرر"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Scoped repeatable processing reduces unintended changes outside the backfill window.",
+          "explanation_ar": "تقلل المعالجة المحددة القابلة للتكرار التغييرات خارج النافذة."
+        }
+      ]
+    },
+    "dbt": {
+      "topic_id": "dbt",
+      "questions": [
+        {
+          "id": "v10-data-dbt-1",
+          "type": "single",
+          "question_en": "What does a uniqueness test on an order key detect?",
+          "question_ar": "ماذا يكشف اختبار تفرد مفتاح الطلب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Repeated key values where one row per key is expected",
+              "ar": "قيم مفاتيح مكررة حيث يتوقع صف لكل مفتاح"
+            },
+            {
+              "id": "b",
+              "en": "Every possible business error",
+              "ar": "كل أخطاء العمل الممكنة"
+            },
+            {
+              "id": "c",
+              "en": "The speed of mobile rendering",
+              "ar": "سرعة عرض الهاتف"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Uniqueness checks an explicit grain constraint, not every data invariant.",
+          "explanation_ar": "يفحص التفرد قيد مستوى صريحًا لا كل ثوابت البيانات."
+        },
+        {
+          "id": "v10-data-dbt-2",
+          "type": "single",
+          "question_en": "Why test incremental transformations against a full refresh on a fixture?",
+          "question_ar": "لماذا نختبر التحويل التزايدي مقابل تحديث كامل ببيانات اختبار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To remove model dependencies",
+              "ar": "لإزالة اعتماديات النماذج"
+            },
+            {
+              "id": "b",
+              "en": "To catch divergence due to updates or late-arriving records",
+              "ar": "لكشف الاختلاف بسبب التحديثات أو السجلات المتأخرة"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee all queries are free",
+              "ar": "لضمان مجانية كل الاستعلامات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Comparing equivalent input histories reveals incremental consistency bugs.",
+          "explanation_ar": "تكشف مقارنة تواريخ مدخلات مكافئة أخطاء الاتساق التزايدي."
+        }
+      ]
+    },
+    "cdc": {
+      "topic_id": "cdc",
+      "questions": [
+        {
+          "id": "v10-data-cdc-1",
+          "type": "single",
+          "question_en": "Why must a downstream CDC consumer handle replay?",
+          "question_ar": "لماذا يجب أن يعالج مستهلك CDC الإعادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "CDC guarantees no duplicate delivery in every configuration",
+              "ar": "يضمن CDC عدم التكرار بكل الإعدادات"
+            },
+            {
+              "id": "b",
+              "en": "Databases never update rows",
+              "ar": "لا تحدث قواعد البيانات الصفوف"
+            },
+            {
+              "id": "c",
+              "en": "Restarts or retries may deliver previously processed changes",
+              "ar": "قد تسلم إعادة التشغيل أو المحاولة تغييرات معالجة سابقًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Replay-aware logic protects downstream state from repeated changes.",
+          "explanation_ar": "يحمي المنطق الواعي بالإعادة الحالة اللاحقة من التغييرات المكررة."
+        },
+        {
+          "id": "v10-data-cdc-2",
+          "type": "single",
+          "question_en": "A source row is deleted but the downstream view still contains it. What should you inspect?",
+          "question_ar": "حُذف صف مصدر لكنه موجود في العرض اللاحق. ماذا تفحص؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Delete-event handling, checkpoints and replication lag",
+              "ar": "معالجة حدث الحذف ونقاط التقدم وتأخر النسخ"
+            },
+            {
+              "id": "b",
+              "en": "Only dashboard font size",
+              "ar": "حجم خط اللوحة فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only the database product logo",
+              "ar": "شعار القاعدة فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Correctness includes deletes and freshness, not only inserted records.",
+          "explanation_ar": "تشمل الصحة الحذف والحداثة لا الإدراج وحده."
+        }
+      ]
+    },
+    "lineage": {
+      "topic_id": "lineage",
+      "questions": [
+        {
+          "id": "v10-data-lineage-1",
+          "type": "single",
+          "question_en": "What helps identify dashboards affected by renaming a source field?",
+          "question_ar": "ما الذي يساعد بتحديد اللوحات المتأثرة بإعادة تسمية حقل مصدر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A random file name",
+              "ar": "اسم ملف عشوائي"
+            },
+            {
+              "id": "b",
+              "en": "Dataset and transformation lineage",
+              "ar": "نسب البيانات والتحويلات"
+            },
+            {
+              "id": "c",
+              "en": "The number of dashboard viewers alone",
+              "ar": "عدد مشاهدي اللوحة وحده"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Lineage shows dependencies used in impact analysis.",
+          "explanation_ar": "يعرض النسب الاعتماديات لتحليل الأثر."
+        },
+        {
+          "id": "v10-data-lineage-2",
+          "type": "single",
+          "question_en": "Does lineage automatically prove data is correct?",
+          "question_ar": "هل يثبت نسب البيانات صحتها تلقائيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, every linked dataset is valid",
+              "ar": "نعم كل بيانات مترابطة صالحة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the graph is large",
+              "ar": "نعم إذا كان الرسم كبيرًا"
+            },
+            {
+              "id": "c",
+              "en": "No, it describes provenance and dependencies; quality tests remain needed",
+              "ar": "لا، يصف المصدر والاعتماديات وتظل اختبارات الجودة لازمة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Traceability and validation provide different evidence.",
+          "explanation_ar": "يوفر التتبع والتحقق أدلة مختلفة."
+        }
+      ]
+    },
+    "bi": {
+      "topic_id": "bi",
+      "questions": [
+        {
+          "id": "v10-data-bi-1",
+          "type": "single",
+          "question_en": "A conversion chart reports 20%. What is necessary to interpret it?",
+          "question_ar": "يعرض رسم تحويل 20%. ما اللازم لتفسيره؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A defined numerator, eligible denominator and window",
+              "ar": "بسط ومقام مؤهل ونافذة محددة"
+            },
+            {
+              "id": "b",
+              "en": "Only the bar color",
+              "ar": "لون العمود فقط"
+            },
+            {
+              "id": "c",
+              "en": "The dashboard author's name alone",
+              "ar": "اسم المؤلف وحده"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Ratios need a precise population and period to be meaningful.",
+          "explanation_ar": "تحتاج النسب مجتمعًا وفترة دقيقين لتكون ذات معنى."
+        },
+        {
+          "id": "v10-data-bi-2",
+          "type": "single",
+          "question_en": "No eligible users were observed. What should conversion display?",
+          "question_ar": "لم يُرصد مستخدمون مؤهلون. ماذا يعرض التحويل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Always 50%",
+              "ar": "دائمًا 50%"
+            },
+            {
+              "id": "b",
+              "en": "Not measurable, rather than inventing a zero percent rate",
+              "ar": "غير قابل للقياس بدل اختلاق نسبة صفر"
+            },
+            {
+              "id": "c",
+              "en": "Always 100%",
+              "ar": "دائمًا 100%"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A zero denominator does not define a conversion ratio.",
+          "explanation_ar": "لا يحدد المقام الصفري نسبة تحويل."
+        }
+      ]
+    },
+    "ml-serve": {
+      "topic_id": "ml-serve",
+      "questions": [
+        {
+          "id": "v10-data-ml-serve-1",
+          "type": "single",
+          "question_en": "Why use point-in-time joins for historical training examples?",
+          "question_ar": "لماذا نستخدم ربطًا صحيحًا زمنيًا لأمثلة تدريب تاريخية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee a perfect model",
+              "ar": "لضمان نموذج مثالي"
+            },
+            {
+              "id": "b",
+              "en": "To remove feature definitions",
+              "ar": "لإزالة تعريفات الخصائص"
+            },
+            {
+              "id": "c",
+              "en": "To avoid features derived from information unavailable at prediction time",
+              "ar": "لتجنب خصائص مشتقة من معلومات غير متاحة وقت التنبؤ"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Future-information leakage can make offline evaluation misleading.",
+          "explanation_ar": "قد يجعل تسرب معلومات المستقبل التقييم غير المتصل مضللًا."
+        },
+        {
+          "id": "v10-data-ml-serve-2",
+          "type": "single",
+          "question_en": "What is training-serving skew?",
+          "question_ar": "ما اختلاف التدريب والخدمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Different feature computation or distribution between training and serving",
+              "ar": "اختلاف حساب أو توزيع الخصائص بين التدريب والخدمة"
+            },
+            {
+              "id": "b",
+              "en": "Identical feature values in all systems",
+              "ar": "قيم خصائص متطابقة في كل الأنظمة"
+            },
+            {
+              "id": "c",
+              "en": "The size of a CSS file",
+              "ar": "حجم ملف CSS"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Consistent definitions and monitoring reduce mismatch risks.",
+          "explanation_ar": "تقلل التعريفات المتسقة والمراقبة مخاطر الاختلاف."
+        }
+      ]
+    },
+    "gov": {
+      "topic_id": "gov",
+      "questions": [
+        {
+          "id": "v10-data-gov-1",
+          "type": "single",
+          "question_en": "What is a good default for a personal field not needed by an analytical metric?",
+          "question_ar": "ما الافتراض الجيد لحقل شخصي لا يحتاجه مؤشر تحليلي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Expose it to all dashboard viewers",
+              "ar": "اكشفه لكل مشاهدي اللوحة"
+            },
+            {
+              "id": "b",
+              "en": "Exclude it unless a justified purpose requires it",
+              "ar": "استبعده ما لم يتطلبه غرض مبرر"
+            },
+            {
+              "id": "c",
+              "en": "Collect it indefinitely",
+              "ar": "اجمعه بلا نهاية"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Data minimization reduces unnecessary privacy exposure.",
+          "explanation_ar": "يقلل تقليل البيانات التعرض غير اللازم للخصوصية."
+        },
+        {
+          "id": "v10-data-gov-2",
+          "type": "single",
+          "question_en": "Does replacing names with stable IDs guarantee anonymity?",
+          "question_ar": "هل يضمن استبدال الأسماء بمعرفات ثابتة إخفاء الهوية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, all stable IDs are anonymous",
+              "ar": "نعم كل المعرفات الثابتة مجهولة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if stored in a warehouse",
+              "ar": "نعم عند التخزين في مستودع"
+            },
+            {
+              "id": "c",
+              "en": "No, records may remain linkable to individuals",
+              "ar": "لا، قد تبقى السجلات قابلة للربط بأفراد"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Pseudonymization can reduce exposure without eliminating re-identification risk.",
+          "explanation_ar": "قد يقلل الترميز المستعار التعرض دون إلغاء خطر إعادة التعرف."
         }
       ]
     }
