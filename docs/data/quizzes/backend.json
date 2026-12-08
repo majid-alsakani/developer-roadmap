@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "backend",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "backend-http": {
       "topic_id": "backend-http",
@@ -184,6 +184,494 @@
           ],
           "explanation_en": "A valid signature alone does not establish the intended recipient.",
           "explanation_ar": "التوقيع الصحيح وحده لا يثبت الجهة المقصودة."
+        }
+      ]
+    },
+    "backend-postgres": {
+      "topic_id": "backend-postgres",
+      "questions": [
+        {
+          "id": "v8-be-backend-postgres-1",
+          "type": "single",
+          "question_en": "What prevents inserting an order for a nonexistent customer?",
+          "question_ar": "ما الذي يمنع إدراج طلب لعميل غير موجود؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An enforced foreign key constraint",
+              "ar": "قيد مفتاح أجنبي مفروض"
+            },
+            {
+              "id": "b",
+              "en": "A frontend dropdown alone",
+              "ar": "قائمة واجهة وحدها"
+            },
+            {
+              "id": "c",
+              "en": "A column name containing customer",
+              "ar": "اسم عمود يحتوي customer"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Foreign keys enforce referential integrity between related records.",
+          "explanation_ar": "تفرض المفاتيح الأجنبية سلامة العلاقات بين السجلات."
+        },
+        {
+          "id": "v8-be-backend-postgres-2",
+          "type": "single",
+          "question_en": "How should external search values be passed to a SQL query?",
+          "question_ar": "كيف تمرر قيم البحث الخارجية لاستعلام SQL؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "By trusting text from authenticated users",
+              "ar": "بالثقة بنص المصادقين"
+            },
+            {
+              "id": "b",
+              "en": "As bound query parameters",
+              "ar": "كمعاملات استعلام مرتبطة"
+            },
+            {
+              "id": "c",
+              "en": "By concatenating raw user input into SQL",
+              "ar": "بربط مدخل المستخدم الخام مع SQL"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Binding values separates data from SQL syntax and helps prevent injection.",
+          "explanation_ar": "يفصل ربط القيم البيانات عن صياغة SQL ويساعد على منع الحقن."
+        }
+      ]
+    },
+    "backend-normalization": {
+      "topic_id": "backend-normalization",
+      "questions": [
+        {
+          "id": "v8-be-backend-normalization-1",
+          "type": "single",
+          "question_en": "Why avoid copying a customer's current email into every order as the only source of truth?",
+          "question_ar": "لماذا نتجنب نسخ البريد الحالي للعميل بكل طلب كمصدر الحقيقة الوحيد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Foreign keys become impossible",
+              "ar": "تصبح المفاتيح الأجنبية مستحيلة"
+            },
+            {
+              "id": "b",
+              "en": "SQL cannot store repeated strings",
+              "ar": "لا يمكن لـSQL تخزين نصوص مكررة"
+            },
+            {
+              "id": "c",
+              "en": "Updates may leave contradictory copies",
+              "ar": "قد تترك التحديثات نسخًا متناقضة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Normalization reduces inconsistent updates of the same fact.",
+          "explanation_ar": "يقلل التطبيع التحديثات غير المتسقة للحقيقة نفسها."
+        },
+        {
+          "id": "v8-be-backend-normalization-2",
+          "type": "single",
+          "question_en": "Should an order's historical shipping address always change when the customer edits their current address?",
+          "question_ar": "هل يتغير عنوان شحن الطلب التاريخي دائمًا عند تعديل عنوان العميل الحالي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, retain the historical snapshot when the domain requires it",
+              "ar": "لا، احتفظ باللقطة التاريخية عندما يتطلب المجال"
+            },
+            {
+              "id": "b",
+              "en": "Yes, all repeated fields must be deleted",
+              "ar": "نعم يجب حذف كل الحقول المتكررة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, normalization forbids historical facts",
+              "ar": "نعم يمنع التطبيع الحقائق التاريخية"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Historical order facts differ from current profile data and may need separate storage.",
+          "explanation_ar": "تختلف حقائق الطلب التاريخية عن بيانات الملف الحالية وقد تحتاج تخزينًا مستقلًا."
+        }
+      ]
+    },
+    "backend-acid": {
+      "topic_id": "backend-acid",
+      "questions": [
+        {
+          "id": "v8-be-backend-acid-1",
+          "type": "single",
+          "question_en": "A transfer debits one account but fails before crediting the other. Which property requires all or nothing?",
+          "question_ar": "تخصم عملية نقل من حساب وتفشل قبل إضافة الآخر. أي خاصية تتطلب الكل أو لا شيء؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Index selectivity",
+              "ar": "انتقائية الفهرس"
+            },
+            {
+              "id": "b",
+              "en": "Atomicity",
+              "ar": "الذرية"
+            },
+            {
+              "id": "c",
+              "en": "Availability",
+              "ar": "التوفر"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Atomicity groups operations so partial effects do not commit.",
+          "explanation_ar": "تجمع الذرية العمليات كي لا تُثبت آثار جزئية."
+        },
+        {
+          "id": "v8-be-backend-acid-2",
+          "type": "single",
+          "question_en": "Two concurrent orders compete for one remaining item. What is required?",
+          "question_ar": "طلبان متزامنان يتنافسان على عنصر أخير. ما المطلوب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A client-side stock display only",
+              "ar": "عرض مخزون العميل فقط"
+            },
+            {
+              "id": "b",
+              "en": "A larger cache expiry",
+              "ar": "انتهاء كاش أطول"
+            },
+            {
+              "id": "c",
+              "en": "An enforced transactional concurrency strategy for the stock invariant",
+              "ar": "استراتيجية تزامن معاملات مفروضة لقيد المخزون"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Use appropriate conditional updates, locking or isolation to preserve inventory correctness.",
+          "explanation_ar": "استخدم تحديثات شرطية أو قفلًا أو عزلًا مناسبًا لحفظ صحة المخزون."
+        }
+      ]
+    },
+    "backend-n1": {
+      "topic_id": "backend-n1",
+      "questions": [
+        {
+          "id": "v8-be-backend-n1-1",
+          "type": "single",
+          "question_en": "One query fetches 100 orders and one additional query fetches each customer. How many queries run?",
+          "question_ar": "استعلام يجلب 100 طلب واستعلام إضافي لكل عميل. كم استعلامًا ينفذ؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "101",
+              "ar": "101"
+            },
+            {
+              "id": "b",
+              "en": "100",
+              "ar": "100"
+            },
+            {
+              "id": "c",
+              "en": "2",
+              "ar": "2"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "One parent query plus 100 child queries yields 101 total.",
+          "explanation_ar": "استعلام أصل و100 استعلام تابع يعطي 101."
+        },
+        {
+          "id": "v8-be-backend-n1-2",
+          "type": "single",
+          "question_en": "What is an appropriate way to detect an N+1 regression?",
+          "question_ar": "ما الطريقة المناسبة لكشف انحدار N+1؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Inspect database brand names",
+              "ar": "افحص أسماء قواعد البيانات"
+            },
+            {
+              "id": "b",
+              "en": "Measure query count as the number of parent rows grows",
+              "ar": "قس عدد الاستعلامات مع نمو الصفوف الأصلية"
+            },
+            {
+              "id": "c",
+              "en": "Measure only CSS size",
+              "ar": "قس حجم CSS فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A query count that grows linearly with parents is a useful diagnostic signal.",
+          "explanation_ar": "عدد استعلامات ينمو خطيًا مع الأصول إشارة تشخيص مفيدة."
+        }
+      ]
+    },
+    "backend-migrations": {
+      "topic_id": "backend-migrations",
+      "questions": [
+        {
+          "id": "v8-be-backend-migrations-1",
+          "type": "single",
+          "question_en": "Why avoid dropping a column while old application instances still read it?",
+          "question_ar": "لماذا نتجنب حذف عمود بينما تقرؤه نسخ التطبيق القديمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Column deletion always speeds up every request",
+              "ar": "يسرع حذف العمود كل طلب دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "Old versions automatically discover replacement semantics",
+              "ar": "تكتشف النسخ القديمة الدلالة البديلة تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "Old versions may fail during a rolling release",
+              "ar": "قد تفشل النسخ القديمة أثناء النشر التدريجي"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Backward-compatible migration stages allow versions to coexist safely.",
+          "explanation_ar": "تتيح مراحل الترحيل المتوافقة تعايش الإصدارات بأمان."
+        },
+        {
+          "id": "v8-be-backend-migrations-2",
+          "type": "single",
+          "question_en": "What should be verified before enforcing a new NOT NULL constraint on existing rows?",
+          "question_ar": "ماذا نتحقق قبل فرض NOT NULL جديد على الصفوف الموجودة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Existing data satisfies the constraint and writers are compatible",
+              "ar": "تطابق البيانات القيد وتوافق الجهات الكاتبة"
+            },
+            {
+              "id": "b",
+              "en": "Only the frontend color theme",
+              "ar": "سمة ألوان الواجهة فقط"
+            },
+            {
+              "id": "c",
+              "en": "That all backups were deleted",
+              "ar": "حذف كل النسخ الاحتياطية"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Validate and backfill data before enforcing stronger schema constraints.",
+          "explanation_ar": "تحقق وأعد تعبئة البيانات قبل فرض قيود أقوى."
+        }
+      ]
+    },
+    "backend-replication": {
+      "topic_id": "backend-replication",
+      "questions": [
+        {
+          "id": "v8-be-backend-replication-1",
+          "type": "single",
+          "question_en": "A user writes to the primary then immediately reads a lagging replica. What may happen?",
+          "question_ar": "يكتب مستخدم في الأساسي ثم يقرأ نسخة متأخرة فورًا. ماذا قد يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The primary automatically loses the write",
+              "ar": "يفقد الأساسي الكتابة تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "The read may not include the new write",
+              "ar": "قد لا تشمل القراءة الكتابة الجديدة"
+            },
+            {
+              "id": "c",
+              "en": "Replicas always reflect the latest commit instantly",
+              "ar": "تعكس النسخ أحدث تثبيت فورًا دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Asynchronous replication permits temporary stale reads.",
+          "explanation_ar": "يسمح النسخ غير المتزامن بقراءات قديمة مؤقتًا."
+        },
+        {
+          "id": "v8-be-backend-replication-2",
+          "type": "single",
+          "question_en": "How does sharding differ from replication?",
+          "question_ar": "كيف يختلف sharding عن replication؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Both always store identical full copies",
+              "ar": "يخزن كلاهما نسخًا كاملة متطابقة دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "Sharding only changes HTTP headers",
+              "ar": "يغير التقسيم ترويسات HTTP فقط"
+            },
+            {
+              "id": "c",
+              "en": "Sharding distributes partitions; replication copies data",
+              "ar": "يوزع التقسيم الأقسام بينما ينسخ التكرار البيانات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Partitioning and copying solve different capacity and resilience problems.",
+          "explanation_ar": "يحل التقسيم والنسخ مشكلات مختلفة للسعة والمرونة."
+        }
+      ]
+    },
+    "backend-cap": {
+      "topic_id": "backend-cap",
+      "questions": [
+        {
+          "id": "v8-be-backend-cap-1",
+          "type": "single",
+          "question_en": "During a network partition, what does CAP rule out for a distributed service?",
+          "question_ar": "أثناء انقسام الشبكة ماذا تستبعد CAP لخدمة موزعة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Guaranteeing both linearizable consistency and availability for every request",
+              "ar": "ضمان الاتساق الخطي والتوفر لكل طلب معًا"
+            },
+            {
+              "id": "b",
+              "en": "Using more than one node",
+              "ar": "استخدام أكثر من عقدة"
+            },
+            {
+              "id": "c",
+              "en": "Having any database constraints",
+              "ar": "وجود أي قيود قاعدة بيانات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A separated replica cannot always provide an immediate current answer without coordination.",
+          "explanation_ar": "لا تستطيع نسخة معزولة دائمًا تقديم جواب آني حديث دون تنسيق."
+        },
+        {
+          "id": "v8-be-backend-cap-2",
+          "type": "single",
+          "question_en": "Can different operations in one product choose different partition behavior?",
+          "question_ar": "هل يمكن لعمليات مختلفة في منتج اختيار سلوك مختلف عند الانقسام؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, all operations have identical business risks",
+              "ar": "لا لكل العمليات المخاطر نفسها"
+            },
+            {
+              "id": "b",
+              "en": "Yes, policies can reflect operation-specific invariants and stale-read tolerance",
+              "ar": "نعم تعكس السياسات ثوابت العملية وتحمل القراءات القديمة"
+            },
+            {
+              "id": "c",
+              "en": "No, every operation must always accept stale writes",
+              "ar": "لا يجب أن تقبل كل العمليات كتابات قديمة دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Design partition handling around each operation's correctness and availability requirements.",
+          "explanation_ar": "صمم معالجة الانقسام حول متطلبات الصحة والتوفر لكل عملية."
+        }
+      ]
+    },
+    "backend-rest": {
+      "topic_id": "backend-rest",
+      "questions": [
+        {
+          "id": "v8-be-backend-rest-1",
+          "type": "single",
+          "question_en": "What does idempotency mean for an HTTP method's intended effect?",
+          "question_ar": "ماذا يعني عدم تكرار الأثر لنتيجة طريقة HTTP المقصودة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Every repeated response must have identical status and body",
+              "ar": "يجب أن تتطابق حالة ومحتوى كل استجابة مكررة"
+            },
+            {
+              "id": "b",
+              "en": "All requests are automatically authorized",
+              "ar": "كل الطلبات مفوضة تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "Repeated identical requests have the same intended server effect as one",
+              "ar": "للطلبات المتطابقة المكررة أثر خادم مقصود كالطلب الواحد"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Idempotency concerns intended effects, not necessarily identical responses.",
+          "explanation_ar": "يتعلق عدم التكرار بالآثار المقصودة لا بتطابق الاستجابات بالضرورة."
+        },
+        {
+          "id": "v8-be-backend-rest-2",
+          "type": "single",
+          "question_en": "Which method should normally retrieve a representation without a requested state change?",
+          "question_ar": "أي طريقة تجلب عادة تمثيلًا دون طلب تغيير الحالة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "GET",
+              "ar": "GET"
+            },
+            {
+              "id": "b",
+              "en": "POST for every read",
+              "ar": "POST لكل قراءة"
+            },
+            {
+              "id": "c",
+              "en": "DELETE",
+              "ar": "DELETE"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "GET is defined as a safe retrieval method.",
+          "explanation_ar": "تعرف GET كطريقة استرجاع آمنة."
         }
       ]
     }
