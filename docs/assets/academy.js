@@ -12,7 +12,7 @@ function get(k,f){try{return localStorage.getItem(k)||f}catch(_){return f}}
 function save(k,v){try{localStorage.setItem(k,v)}catch(_){}}
 let lang=get("rm_lang","ar")==="en"?"en":"ar",theme=get("rm_theme","dark")==="light"?"light":"dark",preset="orders";
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
-const t=k=>(lang==="ar"?ar:en)[k],num=v=>new Intl.NumberFormat(lang==="ar"?"ar":"en",{maximumFractionDigits:3}).format(v);
+const t=k=>(lang==="ar"?ar:en)[k],num=v=>v>0&&v<0.001?v.toExponential(2):new Intl.NumberFormat(lang==="ar"?"ar":"en",{maximumFractionDigits:3}).format(v);
 function update(){
  const values={};for(const [k,id] of Object.entries(fields))values[k]=$(id).valueAsNumber;
  const result=C.calculate(values);$("error").textContent=result?"":t("invalid");
