@@ -165,6 +165,7 @@ function renderTrackMap(){
   Array.from(filter.options).forEach((o,i)=>o.textContent=t(["allTopics","pending","learning","done","skip","quizOnly"][i]));
   const nodes=data.groups.flatMap(g=>g.nodes),covered=nodes.filter(n=>quizFor(n).length>0).length;
   document.getElementById("trackCoverage").textContent=covered+" / "+nodes.length+" "+t("coverage");
+  const study=document.getElementById("trackStudy");study.href="./study.html?r="+encodeURIComponent(slug);study.textContent=lang==="ar"?"خطتي التعليمية":"Study plan";
   const career=document.getElementById("trackCareer");career.href="./career.html?r="+encodeURIComponent(slug);career.textContent=lang==="ar"?"مركز التطوير المهني":"Career center";
   const labByTrack={frontend:"search",backend:"access","ai-engineer":"grounding",devops:"retry",fullstack:"orders",mobile:"offline",data:"dedupe",professional:"latency"};
   const lab=document.getElementById("trackLab");lab.href="./lab.html"+(labByTrack[slug]?"?lab="+encodeURIComponent(labByTrack[slug]):"");lab.textContent=lang==="ar"?"مختبر JavaScript":"JavaScript lab";
@@ -205,6 +206,8 @@ function quizFor(node){
 }
 function saveQuizResult(node, score){
   const old = quizResults[node.id] || { bestScore: 0, attempts: 0, passed: false };
+  // Keep local attempt evidence separate from cloud-merged best-score records.
+  if(node.id!=="__path_quiz__"){const key="rm_study_attempts_"+slug,attempts=safeStoredObject(key);attempts[node.id]={score,at:new Date().toISOString()};try{localStorage.setItem(key,JSON.stringify(attempts))}catch(_){}}
   quizResults[node.id] = { bestScore: Math.max(old.bestScore || 0, score), attempts: (old.attempts || 0) + 1, passed: Boolean(old.passed || score >= 70), updatedAt: new Date().toISOString() };
   localStorage.setItem(QUIZ_KEY, JSON.stringify(quizResults)); recordActivity("quiz", node.id === "__path_quiz__" ? null : node.id, { score, passed: score >= 70 }); window.dispatchEvent(new CustomEvent("rm:quiz-changed", { detail: { slug, results: quizResults } }));
 }
@@ -368,5 +371,6 @@ Promise.all([
     educationData = education;
     mediaData = media.items || [];
     render();
+    const requestedTopic=q.get("topic");if(requestedTopic&&findNode(requestedTopic)){openNode(requestedTopic);document.getElementById("dClose").focus();}
   })
   .catch(() => { document.getElementById("map").innerHTML = "<p>Roadmap not found.</p>"; });
