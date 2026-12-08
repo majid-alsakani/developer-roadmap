@@ -367,4 +367,11 @@ V10 adds 66 questions across 33 previously unassessed topics. Data (18/18) and M
 
 [Learning Workspace](https://majid-alsakani.github.io/developer-roadmap/workspace.html) reads existing browser-local progress and quiz evidence across the ten tracks. It excludes unknown topic IDs, separates self-completion from assessment evidence, shows priority reviews using the existing study rules, and exposes unavailable datasets rather than counting them as zero. It includes six curated skill pathways (36 topic placements with suggested, not mandatory, learning relationships), a bilingual searchable explorer of the 410 topics, and six project briefs with proposed acceptance criteria and links to existing labs and career tools. No backend account, synchronization, automated project grading or mastery certification is added. Only language and theme preferences are written by this page.
 
-V11 adds 16 questions across eight previously unassessed professional engineering topics (21/45). **200/410 topics (48.8%) · 400 questions · six fully covered tracks.** Coverage describes the presence of assessments, not proficiency.
+V11 adds 16 questions across eight previously unassessed professional engineering topics (21/45). V11 totals: 200/410 topics (48.8%) · 400 questions · six fully covered tracks. Coverage describes the presence of assessments, not proficiency.
+
+
+### Engineering Mission Center V12 / مركز التحديات الهندسية
+
+[Engineering Mission Center](https://majid-alsakani.github.io/developer-roadmap/missions.html) provides five synthetic engineering scenarios, fifteen predefined JavaScript candidate patches, and 38 public test fixtures across tenant isolation, integer-cent totals, release gates, idempotent batch synchronization and request-based SLOs. The displayed candidate function is executed against independent expected outputs; failed cases expose inputs and actual/expected values. No user-authored code is executed on this page, no production system is connected, and passing public fixtures is not a certification or production-readiness verdict. Best results are stored separately under `rm_missions_v1` as candidate IDs and recalculated against the current fixture set; JSON export is local and user-initiated. Existing roadmap progress remains unchanged.
+
+V12 adds 24 questions across 12 backend topics (36/82). **212/410 topics (51.7%) · 424 questions · six fully covered tracks.** Assessment coverage is the presence of topic quizzes, not measured mastery.

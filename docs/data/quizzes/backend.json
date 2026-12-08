@@ -1467,6 +1467,738 @@
           "explanation_ar": "تساعد المقاطع المترابطة على تحديد التأخيرات عبر حدود الخدمة."
         }
       ]
+    },
+    "backend-code-review": {
+      "topic_id": "backend-code-review",
+      "questions": [
+        {
+          "id": "v12-backend-code-review-1",
+          "type": "single",
+          "question_en": "A pull request changes who may read private records. What must the review verify?",
+          "question_ar": "يغير طلب دمج من يمكنه قراءة سجلات خاصة. ما الذي يجب التحقق منه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Server-side access rules and allowed/denied test cases",
+              "ar": "قواعد الوصول بالخادم وحالات الاختبار المسموحة والمرفوضة"
+            },
+            {
+              "id": "b",
+              "en": "Only indentation and filenames",
+              "ar": "المسافات وأسماء الملفات فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only the author's confidence",
+              "ar": "ثقة المؤلف فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Authorization changes require direct evidence at the trusted boundary.",
+          "explanation_ar": "تتطلب تغييرات التفويض دليلًا مباشرًا عند الحد الموثوق."
+        },
+        {
+          "id": "v12-backend-code-review-2",
+          "type": "single",
+          "question_en": "Why keep a bug fix separate from unrelated refactoring?",
+          "question_ar": "لماذا نفصل إصلاح العيب عن إعادة الهيكلة غير المرتبطة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To prevent all merge conflicts forever",
+              "ar": "لمنع كل تعارضات الدمج للأبد"
+            },
+            {
+              "id": "b",
+              "en": "To make behavior changes easier to inspect and verify",
+              "ar": "لتسهيل فحص تغييرات السلوك والتحقق منها"
+            },
+            {
+              "id": "c",
+              "en": "To eliminate the need for tests",
+              "ar": "لإلغاء الحاجة للاختبارات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Focused changes reduce review ambiguity and simplify regression analysis.",
+          "explanation_ar": "تقلل التغييرات المركزة غموض المراجعة وتسهل تحليل الانحدار."
+        }
+      ]
+    },
+    "backend-json-api": {
+      "topic_id": "backend-json-api",
+      "questions": [
+        {
+          "id": "v12-backend-json-api-1",
+          "type": "single",
+          "question_en": "A JSON body parses successfully but contains a string where an integer is required. What should the API do?",
+          "question_ar": "يحلل جسم JSON بنجاح لكنه يحتوي نصًا بدل عدد صحيح مطلوب. ماذا تفعل API؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Assume parsing proves business validity",
+              "ar": "افترض أن التحليل يثبت صحة العمل"
+            },
+            {
+              "id": "b",
+              "en": "Silently store any value",
+              "ar": "خزّن أي قيمة بصمت"
+            },
+            {
+              "id": "c",
+              "en": "Reject or explicitly normalize according to the documented contract",
+              "ar": "ارفضه أو طبّعه صراحة وفق العقد الموثق"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Parsing and schema/business validation are different operations.",
+          "explanation_ar": "التحليل والتحقق من المخطط والعمل عمليتان مختلفتان."
+        },
+        {
+          "id": "v12-backend-json-api-2",
+          "type": "single",
+          "question_en": "Why enforce request size limits before expensive processing?",
+          "question_ar": "لماذا نفرض حدود حجم الطلب قبل المعالجة المكلفة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To bound resource consumption and reject unsupported input sizes",
+              "ar": "لضبط استهلاك الموارد ورفض الأحجام غير المدعومة"
+            },
+            {
+              "id": "b",
+              "en": "To replace authentication",
+              "ar": "لاستبدال المصادقة"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee zero server load",
+              "ar": "لضمان انعدام حمل الخادم"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Input limits complement schema validation and access control.",
+          "explanation_ar": "تكمل حدود المدخلات تحقق المخطط والتحكم بالوصول."
+        }
+      ]
+    },
+    "backend-orm": {
+      "topic_id": "backend-orm",
+      "questions": [
+        {
+          "id": "v12-backend-orm-1",
+          "type": "single",
+          "question_en": "What should you inspect when an ORM list endpoint is unexpectedly slow?",
+          "question_ar": "ماذا تفحص عندما تكون نقطة قوائم ORM بطيئة بشكل غير متوقع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the number of source files",
+              "ar": "عدد ملفات المصدر فقط"
+            },
+            {
+              "id": "b",
+              "en": "Generated SQL, query count and execution plans",
+              "ar": "SQL المولد وعدد الاستعلامات وخطط التنفيذ"
+            },
+            {
+              "id": "c",
+              "en": "Only the framework logo",
+              "ar": "شعار الإطار فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "ORM abstraction does not remove database execution costs.",
+          "explanation_ar": "لا يلغي تجريد ORM تكاليف التنفيذ في القاعدة."
+        },
+        {
+          "id": "v12-backend-orm-2",
+          "type": "single",
+          "question_en": "Does using an ORM automatically make concatenated raw SQL safe?",
+          "question_ar": "هل يجعل استخدام ORM نص SQL الخام المركب آمنًا تلقائيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, every raw string is automatically escaped",
+              "ar": "نعم يهرب كل نص خام تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the result is an object",
+              "ar": "نعم إذا كانت النتيجة كائنًا"
+            },
+            {
+              "id": "c",
+              "en": "No, use parameterization and validated query construction",
+              "ar": "لا، استخدم المعاملات وبناء الاستعلام المتحقق"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Raw query paths still require safe construction.",
+          "explanation_ar": "لا تزال مسارات الاستعلام الخام بحاجة لبناء آمن."
+        }
+      ]
+    },
+    "backend-https": {
+      "topic_id": "backend-https",
+      "questions": [
+        {
+          "id": "v12-backend-https-1",
+          "type": "single",
+          "question_en": "A user has a valid HTTPS connection. Are they authorized to read every account?",
+          "question_ar": "لدى مستخدم اتصال HTTPS صالح. هل هو مفوض بقراءة كل الحسابات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, authentication and resource authorization remain necessary",
+              "ar": "لا، تظل المصادقة وتفويض الموارد لازمين"
+            },
+            {
+              "id": "b",
+              "en": "Yes, encryption establishes ownership",
+              "ar": "نعم التشفير يثبت الملكية"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the browser shows a lock",
+              "ar": "نعم إذا عرض المتصفح قفلًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Transport protection and application permissions solve different problems.",
+          "explanation_ar": "تحل حماية النقل وصلاحيات التطبيق مشكلتين مختلفتين."
+        },
+        {
+          "id": "v12-backend-https-2",
+          "type": "single",
+          "question_en": "What is safer when a production client reports certificate validation failure?",
+          "question_ar": "ما الأكثر أمانًا عند إبلاغ عميل إنتاج بفشل تحقق الشهادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Send secrets over plain HTTP instead",
+              "ar": "أرسل الأسرار عبر HTTP غير المشفر بدلًا من ذلك"
+            },
+            {
+              "id": "b",
+              "en": "Investigate certificate chain, hostname and trust configuration",
+              "ar": "تحقق من سلسلة الشهادة واسم المضيف وإعداد الثقة"
+            },
+            {
+              "id": "c",
+              "en": "Disable validation permanently",
+              "ar": "عطّل التحقق دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Fix the trust configuration rather than weakening verification.",
+          "explanation_ar": "أصلح إعداد الثقة بدل إضعاف التحقق."
+        }
+      ]
+    },
+    "backend-http-cache": {
+      "topic_id": "backend-http-cache",
+      "questions": [
+        {
+          "id": "v12-backend-http-cache-1",
+          "type": "single",
+          "question_en": "What does an ETag enable when the client sends If-None-Match?",
+          "question_ar": "ماذا يتيح ETag عندما يرسل العميل If-None-Match؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Automatic account authorization",
+              "ar": "تفويضًا تلقائيًا للحساب"
+            },
+            {
+              "id": "b",
+              "en": "Encryption of every database row",
+              "ar": "تشفير كل صف في القاعدة"
+            },
+            {
+              "id": "c",
+              "en": "Conditional validation of a stored representation",
+              "ar": "تحققًا شرطيًا من تمثيل مخزن"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Validators let a server determine whether a cached representation remains applicable.",
+          "explanation_ar": "تتيح المدققات للخادم تحديد استمرار صلاحية التمثيل المخزن."
+        },
+        {
+          "id": "v12-backend-http-cache-2",
+          "type": "single",
+          "question_en": "A response contains private account details. What should the cache policy consider?",
+          "question_ar": "تحتوي استجابة تفاصيل حساب خاصة. ماذا تراعي سياسة الكاش؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Preventing unauthorized shared reuse of the private response",
+              "ar": "منع إعادة الاستخدام المشتركة غير المصرح بها للاستجابة الخاصة"
+            },
+            {
+              "id": "b",
+              "en": "Maximizing shared cache lifetime regardless of privacy",
+              "ar": "تعظيم مدة الكاش المشترك بغض النظر عن الخصوصية"
+            },
+            {
+              "id": "c",
+              "en": "Removing all account checks on cache hits",
+              "ar": "إزالة فحوص الحساب عند إصابة الكاش"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A cache must preserve the response's privacy boundary.",
+          "explanation_ar": "يجب أن يحفظ الكاش حد خصوصية الاستجابة."
+        }
+      ]
+    },
+    "backend-redis": {
+      "topic_id": "backend-redis",
+      "questions": [
+        {
+          "id": "v12-backend-redis-1",
+          "type": "single",
+          "question_en": "A nonessential cache is unavailable. What fallback may be appropriate?",
+          "question_ar": "كاش غير أساسي غير متاح. أي بديل قد يناسب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Treat every missing key as proof the record was deleted",
+              "ar": "اعتبر غياب المفتاح دليل حذف السجل"
+            },
+            {
+              "id": "b",
+              "en": "Bounded reads from the authoritative store if capacity permits",
+              "ar": "قراءات محدودة من المخزن المرجعي إن سمحت السعة"
+            },
+            {
+              "id": "c",
+              "en": "Invent a successful result",
+              "ar": "اختلق نتيجة ناجحة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Cache misses and failures do not establish authoritative business state.",
+          "explanation_ar": "لا يثبت غياب الكاش أو فشله حالة العمل المرجعية."
+        },
+        {
+          "id": "v12-backend-redis-2",
+          "type": "single",
+          "question_en": "Why use a TTL on a cache entry?",
+          "question_ar": "لماذا نستخدم مدة صلاحية لمدخل كاش؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To prove the value is always current before expiration",
+              "ar": "لإثبات حداثة القيمة دائمًا قبل الانتهاء"
+            },
+            {
+              "id": "b",
+              "en": "To make the key permanent",
+              "ar": "لجعل المفتاح دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "To bound ordinary cache reuse time, subject to the chosen invalidation policy",
+              "ar": "لضبط زمن إعادة الاستخدام المعتاد وفق سياسة الإبطال المختارة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Expiration limits reuse but does not guarantee freshness after source updates.",
+          "explanation_ar": "يحد الانتهاء من الاستخدام لكنه لا يضمن الحداثة بعد تحديثات المصدر."
+        }
+      ]
+    },
+    "backend-websockets": {
+      "topic_id": "backend-websockets",
+      "questions": [
+        {
+          "id": "v12-backend-websockets-1",
+          "type": "single",
+          "question_en": "A client reconnects after missing messages. What should it do?",
+          "question_ar": "يعيد عميل الاتصال بعد فقد رسائل. ماذا يفعل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Reconcile from a checkpoint or authoritative snapshot",
+              "ar": "يطابق من نقطة تقدم أو لقطة مرجعية"
+            },
+            {
+              "id": "b",
+              "en": "Assume every missed message was applied",
+              "ar": "يفترض تطبيق كل رسالة فائتة"
+            },
+            {
+              "id": "c",
+              "en": "Replay arbitrary writes without identities",
+              "ar": "يعيد كتابات اعتباطية بلا هويات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Reconnect does not itself restore missed application state.",
+          "explanation_ar": "لا تستعيد إعادة الاتصال بذاتها حالة التطبيق الفائتة."
+        },
+        {
+          "id": "v12-backend-websockets-2",
+          "type": "single",
+          "question_en": "Can a server trust every message on an authenticated socket indefinitely?",
+          "question_ar": "هل يثق الخادم بكل رسالة على اتصال مصادق إلى الأبد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if messages are short",
+              "ar": "نعم إذا كانت الرسائل قصيرة"
+            },
+            {
+              "id": "b",
+              "en": "No, validate messages and enforce applicable permissions and session policy",
+              "ar": "لا، تحقق من الرسائل وافرض الصلاحيات وسياسة الجلسة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, one handshake authorizes all future actions",
+              "ar": "نعم مصافحة واحدة تفوض كل الإجراءات المستقبلية"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Long-lived connections still carry untrusted input and evolving permissions.",
+          "explanation_ar": "تحمل الاتصالات طويلة العمر مدخلات غير موثوقة وصلاحيات متغيرة."
+        }
+      ]
+    },
+    "backend-unit": {
+      "topic_id": "backend-unit",
+      "questions": [
+        {
+          "id": "v12-backend-unit-1",
+          "type": "single",
+          "question_en": "Which is a useful negative test for a quantity validator?",
+          "question_ar": "أي اختبار سلبي مفيد لمدقق الكمية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A valid quantity is always ignored",
+              "ar": "تجاهل كمية صحيحة دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "The test file has a short name",
+              "ar": "اسم ملف الاختبار قصير"
+            },
+            {
+              "id": "c",
+              "en": "A negative or fractional quantity is rejected according to the contract",
+              "ar": "رفض كمية سالبة أو كسرية وفق العقد"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Negative tests establish expected rejection behavior.",
+          "explanation_ar": "تثبت الاختبارات السلبية سلوك الرفض المتوقع."
+        },
+        {
+          "id": "v12-backend-unit-2",
+          "type": "single",
+          "question_en": "What is a weakness of calculating expected output with the same implementation under test?",
+          "question_ar": "ما ضعف حساب الناتج المتوقع بالتنفيذ نفسه قيد الاختبار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The same defect may appear in both actual and expected output",
+              "ar": "قد يظهر العيب نفسه في الناتج الفعلي والمتوقع"
+            },
+            {
+              "id": "b",
+              "en": "It guarantees independent verification",
+              "ar": "يضمن تحققًا مستقلًا"
+            },
+            {
+              "id": "c",
+              "en": "It always improves defect detection",
+              "ar": "يحسن كشف العيوب دائمًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Independent expected values help reveal incorrect behavior.",
+          "explanation_ar": "تساعد القيم المتوقعة المستقلة على كشف السلوك الخاطئ."
+        }
+      ]
+    },
+    "backend-integration": {
+      "topic_id": "backend-integration",
+      "questions": [
+        {
+          "id": "v12-backend-integration-1",
+          "type": "single",
+          "question_en": "Which test provides evidence that a database migration creates the intended constraint?",
+          "question_ar": "أي اختبار يقدم دليلًا أن ترحيل القاعدة ينشئ القيد المقصود؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Review only an application screenshot",
+              "ar": "راجع لقطة تطبيق فقط"
+            },
+            {
+              "id": "b",
+              "en": "Apply it to an isolated database and attempt a violating write",
+              "ar": "طبقه على قاعدة معزولة وحاول كتابة تنتهك القيد"
+            },
+            {
+              "id": "c",
+              "en": "Mock all writes as successful",
+              "ar": "حاك كل الكتابات كنجاح"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Exercising the actual database verifies the migrated schema boundary.",
+          "explanation_ar": "يحقق اختبار القاعدة الفعلية حد المخطط المرحل."
+        },
+        {
+          "id": "v12-backend-integration-2",
+          "type": "single",
+          "question_en": "Why give integration tests isolated state?",
+          "question_ar": "لماذا نعطي اختبارات التكامل حالة معزولة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To make all failures impossible",
+              "ar": "لجعل كل الإخفاقات مستحيلة"
+            },
+            {
+              "id": "b",
+              "en": "To avoid applying the schema",
+              "ar": "لتجنب تطبيق المخطط"
+            },
+            {
+              "id": "c",
+              "en": "To reduce dependence on test order and unrelated records",
+              "ar": "لتقليل الاعتماد على ترتيب الاختبار والسجلات غير المرتبطة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Isolation supports reproducible results and avoids unintended external effects.",
+          "explanation_ar": "يدعم العزل النتائج القابلة للتكرار ويتجنب آثارًا خارجية غير مقصودة."
+        }
+      ]
+    },
+    "backend-functional": {
+      "topic_id": "backend-functional",
+      "questions": [
+        {
+          "id": "v12-backend-functional-1",
+          "type": "single",
+          "question_en": "A form displays success but the saved record is missing after reload. What should the test report?",
+          "question_ar": "يعرض نموذج نجاحًا لكن السجل المحفوظ مفقود بعد التحميل. ماذا يبلغ الاختبار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A failed end-to-end outcome despite the success message",
+              "ar": "فشل نتيجة طرف لطرف رغم رسالة النجاح"
+            },
+            {
+              "id": "b",
+              "en": "A pass because the button was clicked",
+              "ar": "نجاحًا لأن الزر نُقر"
+            },
+            {
+              "id": "c",
+              "en": "A pass because CSS loaded",
+              "ar": "نجاحًا لأن CSS حُمّل"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Meaningful outcome assertions must check the intended durable effect.",
+          "explanation_ar": "يجب لتأكيدات النتائج المهمة فحص الأثر الدائم المقصود."
+        },
+        {
+          "id": "v12-backend-functional-2",
+          "type": "single",
+          "question_en": "Why use condition-based assertions rather than arbitrary long sleeps?",
+          "question_ar": "لماذا نستخدم تأكيدات قائمة على الحالة بدل انتظار طويل اعتباطي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To make all network requests instantaneous",
+              "ar": "لجعل كل الطلبات فورية"
+            },
+            {
+              "id": "b",
+              "en": "To wait for observable expected behavior within bounded time",
+              "ar": "لانتظار السلوك المتوقع المرصود خلال زمن محدود"
+            },
+            {
+              "id": "c",
+              "en": "To bypass application failures",
+              "ar": "لتجاوز إخفاقات التطبيق"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Observable conditions reduce brittle timing assumptions.",
+          "explanation_ar": "تقلل الحالات المرصودة افتراضات التوقيت الهشة."
+        }
+      ]
+    },
+    "backend-cicd": {
+      "topic_id": "backend-cicd",
+      "questions": [
+        {
+          "id": "v12-backend-cicd-1",
+          "type": "single",
+          "question_en": "Required integration tests fail. What should a release gate do?",
+          "question_ar": "تفشل اختبارات تكامل مطلوبة. ماذا تفعل بوابة الإصدار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Deploy and mark all tests passed",
+              "ar": "تنشر وتعتبر كل الاختبارات ناجحة"
+            },
+            {
+              "id": "b",
+              "en": "Delete the failed evidence",
+              "ar": "تحذف دليل الفشل"
+            },
+            {
+              "id": "c",
+              "en": "Block promotion and expose the failure",
+              "ar": "تحجب الترقية وتظهر الفشل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A gate should fail closed on required unsuccessful checks.",
+          "explanation_ar": "ينبغي أن تحجب البوابة عند إخفاق فحوص مطلوبة."
+        },
+        {
+          "id": "v12-backend-cicd-2",
+          "type": "single",
+          "question_en": "Why promote the same immutable reviewed artifact across environments?",
+          "question_ar": "لماذا نرقي الحزمة المراجعة الثابتة نفسها بين البيئات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To preserve traceability from tested content to deployed content",
+              "ar": "لحفظ التتبع من المحتوى المختبر إلى المنشور"
+            },
+            {
+              "id": "b",
+              "en": "To guarantee all configurations are identical",
+              "ar": "لضمان تطابق كل الإعدادات"
+            },
+            {
+              "id": "c",
+              "en": "To remove deployment verification",
+              "ar": "لإزالة تحقق النشر"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Artifact identity reduces uncertainty about which code was validated.",
+          "explanation_ar": "تقلل هوية الحزمة عدم اليقين بشأن الكود المتحقق."
+        }
+      ]
+    },
+    "backend-docker": {
+      "topic_id": "backend-docker",
+      "questions": [
+        {
+          "id": "v12-backend-docker-1",
+          "type": "single",
+          "question_en": "Should private deployment tokens be baked into a distributed container image?",
+          "question_ar": "هل تدمج رموز النشر الخاصة داخل صورة حاوية موزعة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the image tag is long",
+              "ar": "نعم إذا كان وسم الصورة طويلًا"
+            },
+            {
+              "id": "b",
+              "en": "No, use appropriate protected secret handling",
+              "ar": "لا، استخدم معالجة أسرار محمية مناسبة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, image layers cannot be inspected",
+              "ar": "نعم لا يمكن فحص طبقات الصورة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Distributed image contents and layers are not a secret boundary.",
+          "explanation_ar": "ليست محتويات الصورة الموزعة وطبقاتها حدًا للأسرار."
+        },
+        {
+          "id": "v12-backend-docker-2",
+          "type": "single",
+          "question_en": "A container process is running. Does that prove the API is ready to serve requests?",
+          "question_ar": "تعمل عملية الحاوية. هل يثبت ذلك جاهزية API لاستقبال الطلبات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, running always means healthy",
+              "ar": "نعم التشغيل يعني الصحة دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if memory use is low",
+              "ar": "نعم إذا كان استهلاك الذاكرة منخفضًا"
+            },
+            {
+              "id": "c",
+              "en": "No, check application readiness and critical dependencies",
+              "ar": "لا، افحص جاهزية التطبيق والاعتماديات الحرجة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Process liveness and application readiness are distinct evidence.",
+          "explanation_ar": "حيوية العملية وجاهزية التطبيق دليلان مختلفان."
+        }
+      ]
     }
   }
 }
