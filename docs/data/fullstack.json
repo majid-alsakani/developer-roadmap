@@ -16,36 +16,56 @@
           "en": "HTML, CSS, JS",
           "ar": "الأساسيات الثلاثة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "HTML supplies semantic structure, CSS controls presentation, and JavaScript handles interaction. Native links, buttons and form controls support keyboard behavior; server validation is still required.\n\nPractice: Build a contact form with labels, responsive layout and client-side feedback; test keyboard use and invalid input at the server boundary.",
+          "note_ar": "يوفر HTML البنية الدلالية وCSS العرض وJavaScript التفاعل. تدعم الروابط والأزرار وحقول النماذج الأصلية لوحة المفاتيح؛ ويظل التحقق في الخادم ضروريًا.\n\nتطبيق: ابنِ نموذج اتصال بتسميات وتخطيط متجاوب وتغذية راجعة؛ اختبر لوحة المفاتيح والمدخلات الخاطئة عند الخادم.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "react-fs",
           "en": "React + TypeScript",
           "ar": "رياكت وتايبسكربت",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Compose UI from small components with explicit props and state ownership. TypeScript checks types statically, while runtime parsing validates external API data.\n\nPractice: Build a typed task list with loading, empty, success and failure states. Test an invalid API response.",
+          "note_ar": "ركّب الواجهة من مكونات صغيرة بخصائص وملكية حالة صريحة. يفحص TypeScript الأنواع ساكنًا بينما يتحقق التحليل وقت التشغيل من بيانات API الخارجية.\n\nتطبيق: ابنِ قائمة مهام بأنواع واضحة وحالات تحميل وفراغ ونجاح وفشل. اختبر استجابة API غير صالحة.",
+          "resources": [
+            {
+              "url": "https://react.dev/learn",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "design-sys",
           "en": "Design systems & tokens",
           "ar": "أنظمة التصميم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A design system couples reusable components with semantic tokens for color, typography and spacing. Tokens should express meaning, while component contracts cover states, interaction and accessibility.\n\nPractice: Define surface, text, danger and focus tokens for light and dark themes; test a button in disabled, focused and loading states.",
+          "note_ar": "يربط نظام التصميم المكونات القابلة لإعادة الاستخدام برموز دلالية للألوان والخطوط والمسافات. تعبّر الرموز عن المعنى وتغطي عقود المكونات الحالات والتفاعل والإتاحة.\n\nتطبيق: عرّف رموز السطح والنص والخطر والتركيز للوضعين النهاري والليلي واختبر زرًا في حالات التعطيل والتركيز والتحميل.",
+          "resources": [
+            {
+              "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "a11y-fs",
           "en": "Accessibility",
           "ar": "إتاحة الوصول",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Accessible products support perceivable content, keyboard interaction, clear labels and understandable feedback. Test complete workflows with keyboard and assistive technology, not just visual contrast.\n\nPractice: Navigate a registration flow without a mouse; verify error messages are associated with inputs and focus remains predictable.",
+          "note_ar": "تدعم المنتجات الميسرة محتوى قابلًا للإدراك وتفاعل لوحة المفاتيح وتسميات واضحة وتغذية راجعة مفهومة. اختبر الرحلات كاملة بتقنيات مساعدة لا التباين البصري فقط.\n\nتطبيق: تنقل في رحلة تسجيل دون فأرة وتحقق من ارتباط الأخطاء بالحقول وبقاء التركيز متوقعًا.",
+          "resources": [
+            {
+              "url": "https://www.w3.org/WAI/tutorials/forms/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -58,9 +78,14 @@
           "en": "REST APIs & server functions",
           "ar": "الواجهات ودوال الخادم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Define API contracts around resources, request and response schemas, status codes and error formats. Validate and authorize requests in server-side code; make retry semantics explicit.\n\nPractice: Specify create and list endpoints for tasks; write integration cases for invalid payloads, unauthorized reads and repeated submissions.",
+          "note_ar": "حدد عقود API حول الموارد ومخططات الطلب والاستجابة ورموز الحالة والأخطاء. تحقق من الطلبات وفوّضها في الخادم ووضح سلوك إعادة المحاولة.\n\nتطبيق: حدد نقطتي إنشاء وعرض المهام واكتب حالات تكامل للحمولات غير الصالحة والقراءات غير المصرح بها والإرسال المكرر.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "db-fs",
@@ -81,18 +106,28 @@
           "en": "Auth & sessions",
           "ar": "المصادقة والجلسات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Authentication establishes identity; authorization determines access. Sessions need expiration and revocation. Secure cookies and CSRF defenses must match the application's threat model.\n\nPractice: Create a test matrix for anonymous, authenticated owner, other user and expired session across read and write operations.",
+          "note_ar": "تحدد المصادقة الهوية ويحدد التفويض الوصول. تحتاج الجلسات انتهاءً وإبطالًا. يجب ملاءمة الكوكيز الآمنة ودفاعات CSRF لنموذج تهديد التطبيق.\n\nتطبيق: أنشئ مصفوفة اختبار للزائر والمالك المصادق ومستخدم آخر وجلسة منتهية عبر القراءة والكتابة.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "files",
           "en": "File storage & uploads",
           "ar": "التخزين والرفع",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Treat uploads as untrusted. Enforce authorization, size and content rules, safe generated names and restricted storage. Private downloads require permission checks or short-lived scoped links.\n\nPractice: Design avatar uploads with a size limit, validated image decoding and private or explicitly public storage; test invalid content and unauthorized access.",
+          "note_ar": "عامل الملفات المرفوعة كغير موثوقة. افرض التفويض والحجم وقواعد المحتوى وأسماء مولدة آمنة وتخزينًا مقيدًا. تتطلب التنزيلات الخاصة صلاحيات أو روابط قصيرة العمر محدودة.\n\nتطبيق: صمم رفع صور بحد حجم وفك ترميز محقق وتخزين خاص أو عام صراحة؛ اختبر المحتوى الخاطئ والوصول غير المصرح.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -105,45 +140,70 @@
           "en": "UX thinking",
           "ar": "التفكير في تجربة المستخدم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Start with user goals and task flows. Show system status, prevent predictable mistakes, provide recoverable errors and validate changes with representative users.\n\nPractice: Prototype a checkout with progress, error recovery and confirmation. Observe three test users performing a scripted task and record friction.",
+          "note_ar": "ابدأ بأهداف المستخدم وتدفق المهام. اعرض حالة النظام وامنع الأخطاء المتوقعة وقدم أخطاء قابلة للتعافي وتحقق مع مستخدمين ممثلين.\n\nتطبيق: صمم نموذج شراء بتقدم وتعافٍ وتأكيد وراقب ثلاثة مستخدمين تجريبيين ينفذون مهمة محددة وسجل الصعوبات.",
+          "resources": [
+            {
+              "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "payments",
           "en": "Payments (Stripe)",
           "ar": "المدفوعات",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Calculate amounts and verify orders on the server. Treat verified provider events as asynchronous evidence of payment; deduplicate events and separate payment state from fulfillment. Use test mode for development.\n\nPractice: Simulate a successful test payment, duplicate webhook and delayed event. Check that fulfillment occurs at most once for a paid order.",
+          "note_ar": "احسب المبالغ وتحقق من الطلبات في الخادم. عامل أحداث المزود المتحقق منها كدليل غير متزامن للدفع وأزل التكرار وافصل حالة الدفع عن التنفيذ. استخدم وضع الاختبار.\n\nتطبيق: حاكِ دفع اختبار ناجحًا وإشعارًا مكررًا وحدثًا متأخرًا وتحقق أن التنفيذ لا يتكرر للطلب المدفوع.",
+          "resources": [
+            {
+              "url": "https://docs.stripe.com/webhooks",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "email",
           "en": "Transactional email",
           "ar": "البريد التشغيلي",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Transactional email should follow durable business events, with bounded retry, delivery tracking and appropriate domain authentication. Avoid secrets in templates and do not equate provider acceptance with inbox delivery.\n\nPractice: Queue a synthetic receipt email after an order commit; simulate provider timeout and duplicate job execution.",
+          "note_ar": "ينبغي أن يتبع البريد التشغيلي أحداث العمل الدائمة مع تكرار محدود وتتبع التسليم ومصادقة نطاق مناسبة. تجنب الأسرار في القوالب ولا تساوِ قبول المزود بالتسليم للصندوق.\n\nتطبيق: ضع إيصالًا اصطناعيًا في طابور بعد تثبيت الطلب وحاكِ انتهاء مهلة المزود وتكرار تنفيذ المهمة.",
+          "resources": [
+            {
+              "url": "https://www.rfc-editor.org/rfc/rfc5321",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "analytics",
           "en": "Analytics & funnels",
           "ar": "التحليلات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Define events, denominators and time windows before interpreting funnels. Deduplicate events, segment consistently and minimize personal data. Observational changes do not establish causation.\n\nPractice: Create a synthetic signup funnel with duplicate events; compute unique-user conversion and document its denominator.",
+          "note_ar": "حدد الأحداث والمقامات والنوافذ الزمنية قبل تفسير القمع. أزل التكرار وقسّم باتساق وقلل البيانات الشخصية. لا تثبت التغيرات الرصدية السببية.\n\nتطبيق: أنشئ قمع تسجيل اصطناعيًا بأحداث مكررة واحسب تحويل المستخدمين الفريدين ووثق مقام النسبة.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "seo-fs",
           "en": "SEO & metadata",
           "ar": "السيو والبيانات الوصفية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Make public content accessible to crawlers through meaningful HTML, stable URLs, titles and internal links. Canonicals help consolidate duplicate variants; private pages still require real authorization.\n\nPractice: Create a public article with a title, description, canonical and crawlable links; inspect server response and rendered content.",
+          "note_ar": "اجعل المحتوى العام قابلًا للزحف عبر HTML ذي معنى وروابط ثابتة وعناوين وروابط داخلية. تساعد canonical على تجميع النسخ المكررة؛ وتتطلب الصفحات الخاصة تفويضًا حقيقيًا.\n\nتطبيق: أنشئ مقالًا عامًا بعنوان ووصف وcanonical وروابط قابلة للزحف وافحص استجابة الخادم والمحتوى المعروض.",
+          "resources": [
+            {
+              "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -170,27 +230,42 @@
           "en": "CI/CD",
           "ar": "التسليم المستمر",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A delivery pipeline builds, tests and packages repeatable artifacts, then deploys them under controlled permissions and environments. Record versions and use rollback or forward-fix plans for failures.\n\nPractice: Configure a test pipeline for frontend build and backend tests. Simulate a failed check and verify deployment is blocked.",
+          "note_ar": "يبني خط التسليم الحزم ويختبرها ويجهزها بصورة قابلة للتكرار ثم ينشرها بصلاحيات وبيئات مضبوطة. سجل الإصدارات وخطط التراجع أو الإصلاح الأمامي للفشل.\n\nتطبيق: اضبط خط اختبار لبناء الواجهة واختبارات الخلفية وحاكِ فحصًا فاشلًا وتحقق من حجب النشر.",
+          "resources": [
+            {
+              "url": "https://docs.github.com/en/actions",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "monitor-fs",
           "en": "Monitoring & error tracking",
           "ar": "المراقبة وتتبع الأخطاء",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Measure request rate, errors, latency and saturation, then correlate traces and sanitized logs. Define actionable alerts tied to user impact and avoid sensitive payload logging by default.\n\nPractice: Instrument a mock checkout journey; correlate a failed API request with a frontend error via a request ID.",
+          "note_ar": "قس معدل الطلبات والأخطاء والزمن والتشبع واربط الآثار والسجلات المنقحة. حدد تنبيهات قابلة للتصرف مرتبطة بأثر المستخدم وتجنب تسجيل الحمولات الحساسة افتراضيًا.\n\nتطبيق: أضف مراقبة لرحلة شراء صورية واربط طلب API فاشلًا بخطأ الواجهة عبر معرف طلب.",
+          "resources": [
+            {
+              "url": "https://opentelemetry.io/docs/concepts/signals/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "scale-fs",
           "en": "Caching & performance",
           "ar": "الكاش والأداء",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Measure end-to-end latency before optimization. Cache reusable data with scoped keys, expiration and invalidation rules; use pagination and bounded requests to reduce load.\n\nPractice: Compare a paginated list against an unbounded list with synthetic data. Test stale-cache invalidation and user-specific cache isolation.",
+          "note_ar": "قس زمن الاستجابة الشامل قبل التحسين. خزّن البيانات القابلة لإعادة الاستخدام بمفاتيح محدودة النطاق وقواعد انتهاء وإبطال واستخدم التقسيم والطلبات المحدودة لتقليل الحمل.\n\nتطبيق: قارن قائمة مقسمة بغير محدودة ببيانات اصطناعية واختبر إبطال الكاش القديم وعزل المستخدمين.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     }

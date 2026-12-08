@@ -16,12 +16,16 @@
           "en": "How the Internet works",
           "ar": "كيف يعمل الإنترنت",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Web requests involve name resolution, network connections and application protocols. Distinguish DNS, transport and HTTP failures.\n\nPractice: Inspect a page in browser Network tools; identify connection timing and response status.",
+          "note_ar": "تتضمن طلبات الويب حل الأسماء واتصالات الشبكة وبروتوكولات التطبيق. ميّز إخفاق DNS والنقل وHTTP.\n\nتطبيق: افحص صفحة بأدوات الشبكة وحدد زمن الاتصال وحالة الاستجابة.",
           "resources": [
             {
               "url": "https://developer.mozilla.org/en-US/docs/Learn/Common_questions/How_does_the_Internet_work",
               "title": "MDN: How the Internet works"
+            },
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -30,8 +34,8 @@
           "en": "HTTP / HTTPS",
           "ar": "بروتوكول HTTP و HTTPS",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "HTTP defines requests, responses, methods and status codes. HTTPS protects transport with TLS; it does not establish business authorization.\n\nPractice: Inspect GET, POST and a missing-resource response; compare headers and bodies.",
+          "note_ar": "يحدد HTTP الطلبات والاستجابات والطرق والحالات. يحمي HTTPS النقل عبر TLS ولا يثبت تفويض العمل.\n\nتطبيق: افحص GET وPOST واستجابة مورد مفقود وقارن الترويسات والمحتوى.",
           "resources": [
             {
               "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
@@ -44,27 +48,42 @@
           "en": "DNS & Domain names",
           "ar": "نظام أسماء النطاقات",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "DNS resolves names through records and resolvers. TTL affects caching; records may not update everywhere instantly.\n\nPractice: Inspect A, AAAA and CNAME records for a public test domain; document their purposes.",
+          "note_ar": "يحل DNS الأسماء عبر السجلات والمحللات. يؤثر TTL في التخزين المؤقت وقد لا تظهر التغييرات فورًا للجميع.\n\nتطبيق: افحص سجلات A وAAAA وCNAME لنطاق اختبار عام ووثق أغراضها.",
+          "resources": [
+            {
+              "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "browsers",
           "en": "How browsers render",
           "ar": "كيف يعرض المتصفح الصفحة",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Browsers parse HTML and CSS, compute styles, lay out elements and paint pixels. JavaScript can affect rendering; measure expensive main-thread work.\n\nPractice: Record a performance trace while repeatedly changing element geometry; inspect layout and scripting costs.",
+          "note_ar": "تحلل المتصفحات HTML وCSS وتحسب الأنماط وتخطط العناصر وترسمها. قد تؤثر JavaScript في العرض؛ قس عمل الخيط الرئيسي المكلف.\n\nتطبيق: سجل أثر أداء أثناء تغيير أبعاد عنصر مرارًا وافحص تكلفة التخطيط والنصوص.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "hosting",
           "en": "Hosting & CDN",
           "ar": "الاستضافة وشبكات التوزيع",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Hosting serves site files or application responses; a CDN can cache eligible content near users. Cache policies must distinguish public and private responses.\n\nPractice: Deploy a static test page and compare asset cache headers with a private API response design.",
+          "note_ar": "تقدم الاستضافة ملفات الموقع أو استجابات التطبيق؛ وقد تخزن CDN محتوى مؤهلًا قرب المستخدمين. يجب تمييز العام والخاص في سياسة الكاش.\n\nتطبيق: انشر صفحة اختبار ثابتة وقارن ترويسات كاش الأصول بتصميم استجابة API خاصة.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/Upload_files_to_a_web_server",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -77,8 +96,8 @@
           "en": "Semantic HTML",
           "ar": "HTML الدلالية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Semantic HTML expresses content roles through headings, landmarks, links and buttons. Prefer native elements over custom approximations.\n\nPractice: Create an article with header, main, headings and navigation; inspect its accessibility tree.",
+          "note_ar": "يعبر HTML الدلالي عن أدوار المحتوى بالعناوين والمعالم والروابط والأزرار. فضّل العناصر الأصلية على البدائل المصطنعة.\n\nتطبيق: أنشئ مقالًا بترويسة ومحتوى رئيسي وعناوين وتنقل وافحص شجرة الإتاحة.",
           "resources": [
             {
               "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
@@ -91,9 +110,14 @@
           "en": "Forms & validation",
           "ar": "النماذج والتحقق",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Forms collect user input. Use associated labels, appropriate input types and clear errors. Client checks improve UX; server checks enforce the contract.\n\nPractice: Build a signup form with required email and password length feedback; test empty and invalid entries.",
+          "note_ar": "تجمع النماذج مدخلات المستخدم. استخدم تسميات مرتبطة وأنواع إدخال مناسبة وأخطاء واضحة. يحسن تحقق العميل التجربة ويفرض الخادم العقد.\n\nتطبيق: ابنِ نموذج تسجيل ببريد مطلوب وتغذية راجعة لطول كلمة المرور واختبر الفراغ والخطأ.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "a11y",
@@ -118,9 +142,14 @@
           "en": "SEO basics",
           "ar": "أساسيات السيو",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Public content needs descriptive titles, accessible HTML, stable URLs and internal links. Sitemap and canonical signals help discovery but do not guarantee indexing or ranking.\n\nPractice: Create a public page with a unique title, description, canonical and crawlable links; inspect the response.",
+          "note_ar": "يحتاج المحتوى العام عناوين وصفية وHTML ميسرًا وروابط ثابتة وداخلية. تساعد خريطة الموقع وcanonical الاكتشاف ولا تضمن الفهرسة أو الترتيب.\n\nتطبيق: أنشئ صفحة عامة بعنوان ووصف وcanonical وروابط قابلة للزحف وافحص الاستجابة.",
+          "resources": [
+            {
+              "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -133,12 +162,16 @@
           "en": "Selectors, box model",
           "ar": "المحددات ونموذج الصندوق",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "The cascade resolves competing declarations using origin, importance, layers, specificity and order. The box model includes content, padding, border and margin.\n\nPractice: Create a 200px box with padding and border; compare content-box and border-box in DevTools.",
+          "note_ar": "تحسم التدرجات التعريفات المتنافسة بالأصل والأهمية والطبقات والتخصيص والترتيب. يشمل نموذج الصندوق المحتوى والحشو والحد والهامش.\n\nتطبيق: أنشئ صندوقًا 200px بحشو وحد وقارن content-box وborder-box في أدوات المطور.",
           "resources": [
             {
               "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
               "title": "MDN CSS"
+            },
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -147,12 +180,16 @@
           "en": "Flexbox & Grid",
           "ar": "Flexbox و Grid",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Flexbox is useful for one-dimensional distribution; Grid handles rows and columns together. Allow children to shrink and wrap rather than assume fixed screen widths.\n\nPractice: Build a toolbar with Flexbox and a responsive card grid; test long text and narrow viewports.",
+          "note_ar": "يفيد Flexbox للتوزيع أحادي البعد وGrid للصفوف والأعمدة معًا. اسمح للعناصر بالانكماش والالتفاف بدل افتراض عرض ثابت.\n\nتطبيق: ابنِ شريط أدوات بـFlexbox وشبكة بطاقات متجاوبة واختبر نصًا طويلًا وعرضًا ضيقًا.",
           "resources": [
             {
               "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
               "title": "Flexbox Guide"
+            },
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -161,17 +198,22 @@
           "en": "Responsive design",
           "ar": "التصميم المتجاوب",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Responsive design adapts layout and media to available space, not specific device brands. Test narrow widths, zoom, text enlargement and touch interaction.\n\nPractice: Test a dashboard at 320, 390, 768 and 1280 CSS pixels and at increased text zoom; fix unintended overflow.",
+          "note_ar": "يكيف التصميم المتجاوب التخطيط والوسائط مع المساحة المتاحة لا علامات الأجهزة. اختبر العرض الضيق والتكبير وتكبير النص واللمس.\n\nتطبيق: اختبر لوحة عند 320 و390 و768 و1280 بكسل CSS ومع تكبير النص وأصلح التجاوز غير المقصود.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "tailwind",
           "en": "Tailwind CSS",
           "ar": "تيلويند",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Utility classes compose visual rules; reusable components and semantic design tokens prevent inconsistent ad hoc styling. Accessibility and responsive behavior still require testing.\n\nPractice: Build a shared button component with primary, secondary and disabled states; use the same focus treatment across variants.",
+          "note_ar": "تركب فئات الأدوات القواعد البصرية؛ تمنع المكونات والرموز الدلالية التنسيق الارتجالي غير المتسق. تظل الإتاحة والتجاوب بحاجة لاختبار.\n\nتطبيق: ابنِ زرًا مشتركًا بحالات أساسية وثانوية ومعطلة واستخدم معالجة تركيز متسقة.",
           "resources": [
             {
               "url": "https://tailwindcss.com/docs",
@@ -184,9 +226,14 @@
           "en": "CSS animations",
           "ar": "حركات CSS",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Animations should clarify state changes without delaying important actions. Favor properties such as transform and opacity when suitable, and honor reduced-motion preferences.\n\nPractice: Animate a status indicator and implement a reduced-motion alternative; measure the rendering trace.",
+          "note_ar": "ينبغي أن توضح الحركات تغير الحالة دون تأخير إجراءات مهمة. فضّل transform وopacity عند ملاءمتهما واحترم تفضيل تقليل الحركة.\n\nتطبيق: حرّك مؤشر حالة ونفذ بديلًا لتقليل الحركة وقس أثر العرض.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -199,12 +246,16 @@
           "en": "Syntax & data types",
           "ar": "الصياغة وأنواع البيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "JavaScript distinguishes primitive values and objects. Use explicit conversions, strict comparisons and clear scope. Validate external values before arithmetic or property access.\n\nPractice: Write a price calculation that rejects strings, NaN and negative quantities; test valid and invalid inputs.",
+          "note_ar": "تميز JavaScript القيم الأولية والكائنات. استخدم تحويلات صريحة ومقارنات صارمة ونطاقًا واضحًا. تحقق من القيم الخارجية قبل الحساب أو الوصول للخصائص.\n\nتطبيق: اكتب حساب سعر يرفض النصوص وNaN والكميات السالبة واختبر المدخلات.",
           "resources": [
             {
               "url": "https://javascript.info/",
               "title": "JavaScript.info"
+            },
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -213,9 +264,14 @@
           "en": "DOM manipulation",
           "ar": "التعامل مع DOM",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "The DOM is the browser's document representation. Use safe text insertion for untrusted strings, manage event listeners, and update accessible states alongside visuals.\n\nPractice: Build a list renderer that displays user-provided strings as text; test markup-like strings and event handling.",
+          "note_ar": "DOM تمثيل المتصفح للمستند. استخدم إدراج النص الآمن للسلاسل غير الموثوقة وأدر المستمعين وحدّث الحالات الميسرة مع الشكل.\n\nتطبيق: ابنِ عارض قائمة يعرض نصوص المستخدم كنص واختبر سلاسل تشبه الوسوم ومعالجة الأحداث.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "async",
@@ -236,30 +292,44 @@
           "en": "Fetch API & JSON",
           "ar": "جلب البيانات و JSON",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Fetch returns a response even for HTTP error statuses; check response.ok and validate decoded data. Handle cancellation and stale responses.\n\nPractice: Build a search UI with loading, empty and error states. Cancel stale requests and test 404, malformed JSON and out-of-order responses.",
+          "note_ar": "يعيد Fetch استجابة حتى لحالات خطأ HTTP؛ افحص response.ok وتحقق من البيانات المفكوكة. عالج الإلغاء والاستجابات القديمة.\n\nتطبيق: ابنِ واجهة بحث بحالات تحميل وفراغ وخطأ وألغ الطلبات القديمة واختبر 404 وJSON غير صالح وترتيب استجابات مختلف.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "es-modules",
           "en": "ES Modules",
           "ar": "وحدات ES",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "ES modules define explicit import and export boundaries. Separate pure logic from UI and side effects; avoid circular dependencies that depend on initialization order.\n\nPractice: Split a price calculator into a pure module and a UI module; import the calculation into unit tests.",
+          "note_ar": "تحدد وحدات ES حدود الاستيراد والتصدير صراحة. افصل المنطق الصرف عن الواجهة والآثار الجانبية وتجنب الدورات المعتمدة على ترتيب التهيئة.\n\nتطبيق: قسّم حاسبة أسعار إلى وحدة منطق صرفة ووحدة واجهة واستورد الحساب في اختبارات الوحدة.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "ts",
           "en": "TypeScript",
           "ar": "تايبسكربت",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "TypeScript adds static types to JavaScript. Model nullable values and narrow unions before use. Types are not runtime validation for untrusted data.\n\nPractice: Define a discriminated union for loading, success and error; parse an unknown API payload and render all cases.",
+          "note_ar": "يضيف TypeScript أنواعًا ساكنة إلى JavaScript. مثّل القيم القابلة للفراغ وضيّق الاتحادات قبل الاستخدام. الأنواع ليست تحققًا وقت التشغيل للبيانات غير الموثوقة.\n\nتطبيق: عرّف اتحادًا مميزًا للتحميل والنجاح والخطأ وحلل حمولة API مجهولة واعرض كل الحالات.",
           "resources": [
             {
               "url": "https://www.typescriptlang.org/docs/",
               "title": "TS Docs"
+            },
+            {
+              "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         }
@@ -274,8 +344,8 @@
           "en": "Git & GitHub",
           "ar": "جِت وجيت هب",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Git tracks content changes in commits and branches. Keep commits focused, review diffs and avoid rewriting shared history without coordination. Never commit secrets.\n\nPractice: Create a feature branch, make two focused commits and review a diff; revert one change without deleting shared history.",
+          "note_ar": "يتتبع Git تغيرات المحتوى في الالتزامات والفروع. اجعل الالتزامات مركزة وراجع الفروق وتجنب إعادة كتابة التاريخ المشترك دون تنسيق. لا تحفظ الأسرار.\n\nتطبيق: أنشئ فرع ميزة والتزامين مركزين وراجع الفروق وتراجع عن تغيير دون حذف التاريخ المشترك.",
           "resources": [
             {
               "url": "https://git-scm.com/book/en/v2",
@@ -288,27 +358,42 @@
           "en": "npm / pnpm / bun",
           "ar": "مديرو الحزم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Package managers resolve dependencies and lock versions. Commit the relevant lockfile, use reproducible CI installs and evaluate dependency updates and install scripts as supply-chain risks.\n\nPractice: Create a small npm project with a committed lockfile; reinstall using npm ci and run tests in a clean directory.",
+          "note_ar": "تحل مديرات الحزم الاعتماديات وتقفل الإصدارات. احفظ ملف القفل المناسب واستخدم تثبيتًا قابلًا للتكرار في CI وقيّم تحديثات الحزم ونصوص التثبيت كمخاطر سلسلة توريد.\n\nتطبيق: أنشئ مشروع npm صغيرًا بملف قفل محفوظ وأعد التثبيت عبر npm ci وشغل الاختبارات بمجلد نظيف.",
+          "resources": [
+            {
+              "url": "https://docs.npmjs.com/cli/commands/npm-ci",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "vite",
           "en": "Vite & bundlers",
           "ar": "Vite وأدوات الحزم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Build tools resolve modules and assets and generate production output. Development behavior differs from production; test the actual built assets at their deployment base path.\n\nPractice: Build a sample app for a subdirectory and serve the output; check deep links and asset URLs.",
+          "note_ar": "تحل أدوات البناء الوحدات والأصول وتنتج مخرجات الإنتاج. يختلف التطوير عن الإنتاج؛ اختبر الأصول المبنية فعليًا عند مسار النشر الأساسي.\n\nتطبيق: ابنِ تطبيقًا نموذجيًا لمجلد فرعي وقدّم المخرجات وافحص الروابط العميقة وعناوين الأصول.",
+          "resources": [
+            {
+              "url": "https://vite.dev/guide/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "lint",
           "en": "ESLint & Prettier",
           "ar": "التدقيق والتنسيق",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Linting flags selected code issues and formatting standardizes style. Neither proves correct behavior. Keep configuration consistent and use tests for runtime contracts.\n\nPractice: Run lint and formatting on a module with an unused variable, then add a test for a logical bug that lint misses.",
+          "note_ar": "يكشف التدقيق مشكلات كود محددة ويوحد التنسيق الأسلوب. لا يثبت أي منهما السلوك الصحيح. وحّد الإعدادات واستخدم اختبارات لعقود التشغيل.\n\nتطبيق: شغل التدقيق والتنسيق على وحدة بمتغير غير مستخدم ثم أضف اختبارًا لخلل منطقي لم يكتشفه التدقيق.",
+          "resources": [
+            {
+              "url": "https://eslint.org/docs/latest/use/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -321,8 +406,8 @@
           "en": "React",
           "ar": "رياكت",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "React components derive UI from props and state. Treat state as immutable snapshots, use stable keys for lists and reserve effects for synchronization with external systems.\n\nPractice: Build a todo list that edits and reorders items using stable IDs; test that local item state follows identity.",
+          "note_ar": "تشتق مكونات React الواجهة من الخصائص والحالة. عامل الحالة كلقطات غير متغيرة واستخدم مفاتيح مستقرة للقوائم وخصص effects للمزامنة مع الأنظمة الخارجية.\n\nتطبيق: ابنِ قائمة مهام تعدل وترتب العناصر بمعرفات ثابتة واختبر تبعية حالة العنصر لهويته.",
           "resources": [
             {
               "url": "https://react.dev/learn",
@@ -335,12 +420,16 @@
           "en": "State management",
           "ar": "إدارة الحالة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
+          "note_en": "Distinguish local UI state, shared application state and server data. Keep one source of truth for each value; derive related values and model loading and error states explicitly.\n\nPractice: Design a cart with item quantities, derived totals and a server checkout result. Test changes without duplicating derived state.",
+          "note_ar": "ميّز حالة الواجهة المحلية وحالة التطبيق المشتركة وبيانات الخادم. احتفظ بمصدر حقيقة واحد لكل قيمة واشتق القيم المرتبطة ومثّل التحميل والخطأ صراحة.\n\nتطبيق: صمم سلة بكميات وإجماليات مشتقة ونتيجة شراء خادم واختبر التغييرات دون تكرار الحالة المشتقة.",
           "resources": [
             {
               "url": "https://tanstack.com/query/latest",
               "title": "TanStack Query"
+            },
+            {
+              "url": "https://react.dev/learn/managing-state",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -349,27 +438,42 @@
           "en": "Routing (TanStack / Next)",
           "ar": "التوجيه",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Routing maps URLs to application views and supports deep linking and history. Client route guards improve UX but cannot authorize server data.\n\nPractice: Create list and detail URLs; test direct navigation, reload, back button, missing ID and unauthorized API access.",
+          "note_ar": "يربط التوجيه العناوين بمشاهد التطبيق ويدعم الروابط العميقة والتاريخ. تحسن حواجز مسار العميل التجربة ولا تفوض بيانات الخادم.\n\nتطبيق: أنشئ عناوين قائمة وتفاصيل واختبر التنقل المباشر وإعادة التحميل والرجوع والمعرف المفقود والوصول غير المصرح.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/History_API",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "forms-lib",
           "en": "Forms & validation (Zod)",
           "ar": "النماذج والتحقق",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A schema validator checks external data at runtime and can produce field-level errors. Choose explicit coercion rules and keep domain constraints and authorization on the server.\n\nPractice: Define a schema for email and positive quantity; test missing fields, numeric strings and invalid quantities with clear messages.",
+          "note_ar": "يتحقق مدقق المخطط من البيانات الخارجية وقت التشغيل وقد ينتج أخطاء حقول. اختر قواعد تحويل صريحة وحافظ على قيود المجال والتفويض في الخادم.\n\nتطبيق: عرّف مخططًا للبريد والكمية الموجبة واختبر الحقول الناقصة والنصوص الرقمية والكميات الخاطئة برسائل واضحة.",
+          "resources": [
+            {
+              "url": "https://zod.dev/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "vue",
           "en": "Vue / Svelte",
           "ar": "فيو / سفلت",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Component frameworks provide reactive UI, templates and composition mechanisms. Choose based on team needs and ecosystem fit; evaluate maintainability and runtime behavior rather than framework popularity alone.\n\nPractice: Implement the same small counter and filtered list in Vue or Svelte; document how reactive state and cleanup are handled.",
+          "note_ar": "توفر أطر المكونات واجهات تفاعلية وقوالب وآليات تركيب. اختر وفق احتياجات الفريق وملاءمة المنظومة وقيّم الصيانة والسلوك لا الشعبية وحدها.\n\nتطبيق: نفذ عدادًا وقائمة مرشحة في Vue أو Svelte ووثق كيفية إدارة الحالة التفاعلية والتنظيف.",
+          "resources": [
+            {
+              "url": "https://vuejs.org/guide/introduction.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -382,45 +486,70 @@
           "en": "Testing (Vitest, Playwright)",
           "ar": "الاختبارات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Unit tests check focused logic, integration tests check connected components and browser tests exercise user journeys. Prefer observable assertions and deterministic fixtures.\n\nPractice: Test a form validator in isolation and a registration journey in a browser with a mock API; include a rejected response.",
+          "note_ar": "تفحص اختبارات الوحدة منطقًا مركزًا والتكامل مكونات مترابطة واختبارات المتصفح رحلات المستخدم. فضّل تحققات قابلة للملاحظة وبيانات اختبار حتمية.\n\nتطبيق: اختبر مدقق نموذج منفصلًا ورحلة تسجيل في متصفح مع API صورية واشمل استجابة مرفوضة.",
+          "resources": [
+            {
+              "url": "https://playwright.dev/docs/intro",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "perf",
           "en": "Web performance & Core Web Vitals",
           "ar": "الأداء ومؤشرات الويب",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Web performance includes loading, interaction responsiveness and visual stability. LCP, INP and CLS describe different user experiences; use field data where available and lab traces for diagnosis.\n\nPractice: Measure a page before and after reserving image dimensions and reducing long tasks; document the device and test environment.",
+          "note_ar": "يشمل أداء الويب التحميل واستجابة التفاعل والثبات البصري. تصف LCP وINP وCLS تجارب مختلفة؛ استخدم بيانات الميدان عند توفرها وآثار المختبر للتشخيص.\n\nتطبيق: قس صفحة قبل وبعد حجز أبعاد الصور وتقليل المهام الطويلة ووثق الجهاز وبيئة الاختبار.",
+          "resources": [
+            {
+              "url": "https://web.dev/articles/vitals",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "pwa",
           "en": "PWA & offline",
           "ar": "تطبيقات الويب التقدمية",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Progressive web apps use web capabilities such as manifests and service workers to support installability or offline experiences where supported. Cache only appropriate data and communicate pending sync.\n\nPractice: Build an offline fallback for a public lesson; test first visit, offline reload and cache update after a new version.",
+          "note_ar": "تستخدم تطبيقات الويب التقدمية قدرات مثل manifests وعمال الخدمة لدعم التثبيت أو العمل دون اتصال حيث يتوفر. خزّن البيانات المناسبة فقط ووضح انتظار المزامنة.\n\nتطبيق: ابنِ بديلًا دون اتصال لدرس عام واختبر الزيارة الأولى وإعادة التحميل دون اتصال وتحديث الكاش بعد إصدار جديد.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "ci",
           "en": "CI/CD & deploy",
           "ar": "التكامل والنشر المستمر",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Continuous integration runs reproducible checks on changes; delivery promotes tested output through controlled deployment. Use explicit failure gates and verify the public release separately.\n\nPractice: Set up syntax, unit and build checks on a pull request; introduce an intentional regression and verify the gate fails.",
+          "note_ar": "يشغل التكامل المستمر فحوصًا قابلة للتكرار على التغييرات؛ ويرقي التسليم المخرجات المختبرة عبر نشر مضبوط. استخدم بوابات فشل صريحة وتحقق من الإصدار العام منفصلًا.\n\nتطبيق: اضبط فحوص الصياغة والوحدة والبناء لطلب دمج وأدخل انحدارًا متعمدًا وتحقق من فشل البوابة.",
+          "resources": [
+            {
+              "url": "https://docs.github.com/en/actions",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "security-fe",
           "en": "Web security (XSS, CSP)",
           "ar": "أمن الويب",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Prevent XSS with context-appropriate encoding, safe DOM APIs and sanitization when HTML is required. CSP is defense in depth, not a replacement for safe rendering or server authorization.\n\nPractice: Render a synthetic comment containing markup-like text without executing it; document an appropriate CSP and test authorized versus unauthorized API access.",
+          "note_ar": "امنع XSS بترميز مناسب للسياق وواجهات DOM آمنة وتنقية عند الحاجة إلى HTML. CSP دفاع متعدد الطبقات لا يستبدل العرض الآمن أو تفويض الخادم.\n\nتطبيق: اعرض تعليقًا اصطناعيًا يحتوي نصًا شبيهًا بالوسوم دون تنفيذه ووثق CSP مناسبًا واختبر الوصول المصرح وغير المصرح.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     }

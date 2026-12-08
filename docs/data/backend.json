@@ -25,9 +25,14 @@
           "en": "What is HTTP?",
           "ar": "ما هو HTTP؟",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "HTTP defines request methods, headers, responses and status codes. Design safe read operations and explicit retry semantics; TLS protects transport, not resource authorization.\n\nPractice: Inspect GET and POST requests and record response status, cache policy and failure handling.",
+          "note_ar": "يحدد HTTP طرق الطلب والترويسات والاستجابات ورموز الحالة. صمم قراءات آمنة وسلوك تكرار صريحًا؛ يحمي TLS النقل لا تفويض المورد.\n\nتطبيق: افحص طلبي GET وPOST وسجل الحالة وسياسة الكاش ومعالجة الفشل.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-domain",
@@ -214,9 +219,14 @@
           "en": "PostgreSQL",
           "ar": "بوستجريس",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "PostgreSQL is a relational database with SQL, constraints and transactional operations. Enforce domain invariants in the database and use parameterized queries for external values.\n\nPractice: Create customers and orders tables with a foreign key, unique order ID and nonnegative amount constraint; test invalid and duplicate inserts.",
+          "note_ar": "PostgreSQL قاعدة علائقية تدعم SQL والقيود والمعاملات. افرض ثوابت المجال في القاعدة واستخدم استعلامات ذات معاملات للقيم الخارجية.\n\nتطبيق: أنشئ جدولي العملاء والطلبات بمفتاح أجنبي ومعرف طلب فريد وقيد مبلغ غير سالب واختبر الإدراج غير الصالح والمكرر.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/tutorial.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-mysql",
@@ -295,18 +305,28 @@
           "en": "Normalization & data modeling",
           "ar": "التطبيع ونمذجة البيانات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Normalization separates facts by their dependencies to reduce duplication and update anomalies. Use keys and constraints to preserve relationships; denormalize only for measured access needs.\n\nPractice: Model customers, products and order lines; change a customer address without rewriting all order rows. Distinguish current address from historical shipping snapshots.",
+          "note_ar": "يفصل التطبيع الحقائق وفق اعتمادياتها لتقليل التكرار وشذوذ التحديث. استخدم المفاتيح والقيود لحفظ العلاقات ولا تتراجع عن التطبيع إلا لحاجة وصول مقاسة.\n\nتطبيق: نمذج العملاء والمنتجات وبنود الطلب وغيّر عنوان العميل دون إعادة كتابة كل صفوف الطلب. ميّز العنوان الحالي عن لقطة الشحن التاريخية.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-acid",
           "en": "ACID & transactions",
           "ar": "ACID والمعاملات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "ACID describes atomicity, consistency, isolation and durability. A transaction groups related writes; isolation and concurrency controls protect invariants from concurrent changes.\n\nPractice: Simulate transferring inventory between two locations. Force failure after the first update and verify the transaction rolls back both changes.",
+          "note_ar": "تصف ACID الذرية والاتساق والعزل والمتانة. تجمع المعاملة الكتابات المرتبطة وتحمي ضوابط العزل والتزامن الثوابت من التغييرات المتزامنة.\n\nتطبيق: حاكِ نقل مخزون بين موقعين وافرض فشلًا بعد التحديث الأول وتحقق أن المعاملة تتراجع عن التغييرين.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-indexes",
@@ -327,36 +347,56 @@
           "en": "N+1 problem & profiling",
           "ar": "مشكلة N+1 وتحليل الأداء",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "N+1 occurs when one query retrieves parent rows and additional queries run for each parent. Measure query counts and use suitable joins, batching or prefetching without unintentionally multiplying results.\n\nPractice: Load 100 orders with customer names; compare individual lookups with a joined or batched query and validate identical output.",
+          "note_ar": "تحدث N+1 عندما يجلب استعلام الصفوف الأصلية وتعمل استعلامات إضافية لكل أصل. قس العدد واستخدم الربط أو التجميع أو الجلب المسبق دون مضاعفة غير مقصودة للنتائج.\n\nتطبيق: حمّل 100 طلب بأسماء العملاء وقارن البحث المنفرد باستعلام ربط أو دفعات وتحقق من تطابق المخرجات.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/using-explain.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-migrations",
           "en": "Migrations",
           "ar": "الترحيلات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Migrations track schema evolution. Plan compatibility between old and new application versions; use staged changes and backfills when a destructive change cannot be applied safely in one release.\n\nPractice: Plan adding a required column to a populated table: add nullable, backfill and validate, switch consumers, then enforce the constraint after compatibility checks.",
+          "note_ar": "تتبع الترحيلات تطور المخطط. خطط للتوافق بين إصدارات التطبيق القديمة والجديدة واستخدم تغييرات مرحلية وإعادة تعبئة عندما لا يكون التغيير المدمر آمنًا بإصدار واحد.\n\nتطبيق: خطط لإضافة عمود مطلوب لجدول ممتلئ: أضفه اختياريًا وأعد التعبئة وتحقق وبدل المستهلكين ثم افرض القيد بعد فحوص التوافق.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/ddl-alter.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-replication",
           "en": "Replication & sharding",
           "ar": "النسخ والتقسيم",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Replication copies changes across database instances for resilience or reads; asynchronous replicas can lag. Sharding partitions data and changes routing, balancing and cross-shard consistency concerns.\n\nPractice: Sketch a primary with two asynchronous replicas; explain how a just-created record is read consistently and test a simulated lag.",
+          "note_ar": "ينسخ التكرار التغييرات عبر نسخ القاعدة للمرونة أو القراءة؛ وقد تتأخر النسخ غير المتزامنة. يقسم sharding البيانات ويغير التوجيه والتوازن والاتساق بين الأقسام.\n\nتطبيق: ارسم قاعدة أساسية ونسختين غير متزامنتين واشرح قراءة سجل منشأ حديثًا باتساق واختبر تأخرًا صوريًا.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-cap",
           "en": "CAP theorem & failure modes",
           "ar": "نظرية CAP وأنماط الفشل",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "CAP concerns distributed systems during a network partition: linearizable consistency and availability for every request cannot both be guaranteed. Define which operations may reject or return stale data during partitions.\n\nPractice: Compare a strict stock-reservation operation with a public catalog read under an isolated network partition; document each availability and consistency policy.",
+          "note_ar": "تتناول CAP الأنظمة الموزعة أثناء انقسام الشبكة: لا يمكن ضمان الاتساق الخطي والتوفر لكل طلب معًا. حدد العمليات التي قد ترفض أو تعيد بيانات قديمة أثناء الانقسام.\n\nتطبيق: قارن حجز مخزون صارمًا بقراءة كتالوج عام أثناء انقسام شبكة معزول ووثق سياسة التوفر والاتساق لكل منهما.",
+          "resources": [
+            {
+              "url": "https://doi.org/10.1145/564585.564601",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -369,9 +409,14 @@
           "en": "REST",
           "ar": "REST",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "REST-style HTTP APIs expose resources through representations and consistent method semantics. Define status codes, pagination, safe reads and idempotent retry behavior.\n\nPractice: Design list, detail, create and delete endpoints for tasks; specify error formats and repeat DELETE in tests.",
+          "note_ar": "تعرض واجهات HTTP بأسلوب REST الموارد بتمثيلات ودلالة طرق متسقة. حدد الحالات والتقسيم والقراءات الآمنة وسلوك التكرار دون أثر مزدوج.\n\nتطبيق: صمم نقاط قائمة وتفاصيل وإنشاء وحذف للمهام وحدد صيغ الأخطاء وكرر DELETE في الاختبارات.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-json-api",
@@ -387,9 +432,14 @@
           "en": "OpenAPI specs & docs",
           "ar": "توثيق OpenAPI",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "OpenAPI describes HTTP paths, methods, schemas, security schemes and responses in a machine-readable contract. Keep the contract synchronized with implementation and test compatibility.\n\nPractice: Write an OpenAPI contract for an order endpoint; verify successful and invalid responses against it.",
+          "note_ar": "يصف OpenAPI المسارات والطرق والمخططات وأنظمة الأمان والاستجابات بعقد قابل للقراءة آليًا. حافظ على تطابق العقد مع التنفيذ واختبر التوافق.\n\nتطبيق: اكتب عقد OpenAPI لنقطة طلب وتحقق من الاستجابات الناجحة وغير الصالحة مقابله.",
+          "resources": [
+            {
+              "url": "https://spec.openapis.org/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-graphql",
@@ -438,9 +488,14 @@
           "en": "Authentication fundamentals",
           "ar": "أساسيات المصادقة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Authentication establishes identity and session assurance; authorization decides access to particular operations. Design safe account recovery, rate limiting and reauthentication for sensitive actions.\n\nPractice: Build a test matrix for wrong password, expired session, valid session and unauthorized record access.",
+          "note_ar": "تحدد المصادقة الهوية وضمان الجلسة؛ ويحدد التفويض الوصول لعمليات معينة. صمم استعادة حساب آمنة وحدود معدل وإعادة مصادقة للإجراءات الحساسة.\n\nتطبيق: ابنِ مصفوفة اختبار لكلمة مرور خاطئة وجلسة منتهية وجلسة صالحة ووصول غير مصرح لسجل.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-jwt",
@@ -461,9 +516,14 @@
           "en": "OAuth 2.0 / OpenID",
           "ar": "OAuth 2.0 / OpenID",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "OAuth 2.0 delegates access through scoped tokens; OpenID Connect adds an identity layer. Validate token issuer, audience and expiry as appropriate. Use established libraries and appropriate authorization-code/PKCE flows.\n\nPractice: Draw a sign-in flow with a browser client, authorization server and API; identify which token is intended for each consumer.",
+          "note_ar": "يفوض OAuth 2.0 الوصول عبر رموز محددة النطاق؛ ويضيف OpenID Connect طبقة هوية. تحقق من المصدر والجمهور والانتهاء حسب الحاجة واستخدم مكتبات موثوقة وتدفقات رمز التفويض وPKCE المناسبة.\n\nتطبيق: ارسم تدفق تسجيل دخول بعميل متصفح وخادم تفويض وAPI وحدد الرمز المقصود لكل مستهلك.",
+          "resources": [
+            {
+              "url": "https://openid.net/developers/how-connect-works/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-cookie-auth",
@@ -488,9 +548,14 @@
           "en": "Hashing: bcrypt, scrypt, SHA",
           "ar": "التجزئة: bcrypt و scrypt و SHA",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Password storage requires a purpose-built salted password hashing function with a configurable work cost, such as Argon2id. General-purpose fast hashes alone are unsuitable for passwords. Use vetted libraries rather than custom cryptography.\n\nPractice: Compare two stored hashes of the same synthetic password generated by a vetted library with distinct salts; verify password checking without storing the plaintext.",
+          "note_ar": "يتطلب تخزين كلمات المرور دالة تجزئة مخصصة بملح وكلفة قابلة للضبط مثل Argon2id. التجزئة السريعة العامة وحدها غير مناسبة. استخدم مكتبات مدققة بدل تشفير مخصص.\n\nتطبيق: قارن تجزئتين لكلمة اختبار واحدة بمكتبة مدققة وملحين مختلفين وتحقق من فحص كلمة المرور دون تخزين نصها.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-https",
@@ -722,9 +787,14 @@
           "en": "Kafka / RabbitMQ message brokers",
           "ar": "وسطاء الرسائل Kafka و RabbitMQ",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Message brokers decouple producers and consumers. Delivery, ordering and replay guarantees depend on configuration and the full processing pipeline. Handle duplicates and use bounded retries and dead-letter or quarantine policies.\n\nPractice: Simulate duplicate order events and consumer restart; apply idempotent writes keyed by event ID and verify totals.",
+          "note_ar": "تفصل وسطاء الرسائل المنتجين عن المستهلكين. تعتمد ضمانات التسليم والترتيب والإعادة على الإعدادات وخط المعالجة الكامل. عالج التكرار واستخدم محاولات محدودة وسياسات عزل الرسائل.\n\nتطبيق: حاكِ أحداث طلب مكررة وإعادة تشغيل المستهلك وطبق كتابات لا تكرر الأثر بمعرف الحدث وتحقق من الإجماليات.",
+          "resources": [
+            {
+              "url": "https://kafka.apache.org/documentation/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-nginx",
@@ -758,9 +828,14 @@
           "en": "Circuit breaker & backpressure",
           "ar": "قاطع الدائرة وضغط الرجوع",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A circuit breaker temporarily stops calls to an unhealthy dependency and probes recovery. Backpressure limits work entering a saturated component; use bounded queues, deadlines and explicit overload responses.\n\nPractice: Simulate a dependency failing repeatedly; model open, half-open and closed states and verify that a bounded queue rejects overload.",
+          "note_ar": "يوقف قاطع الدائرة مؤقتًا استدعاءات اعتماد غير سليم ويجس التعافي. يحد ضغط الرجوع من العمل الداخل لمكون مشبع؛ استخدم طوابير محدودة ومهلًا واستجابات حمل زائد صريحة.\n\nتطبيق: حاكِ اعتمادًا يفشل مرارًا ومثّل حالات القاطع المفتوحة ونصف المفتوحة والمغلقة وتحقق أن الطابور المحدود يرفض الحمل الزائد.",
+          "resources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-observability",
@@ -776,9 +851,14 @@
           "en": "System design",
           "ar": "تصميم الأنظمة",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Start with functional requirements, workload, data invariants and reliability objectives. Estimate peak traffic and storage, compare simple architectures and document failure modes, scaling and observability assumptions.\n\nPractice: Design an order service for 1 million requests per day with a fivefold peak multiplier; estimate peak requests per second and specify correctness, access and failure trade-offs.",
+          "note_ar": "ابدأ بالمتطلبات الوظيفية والحمل وثوابت البيانات وأهداف الموثوقية. قدّر ذروة الحمل والتخزين وقارن معماريات بسيطة ووثق افتراضات الفشل والتوسع والمراقبة.\n\nتطبيق: صمم خدمة طلبات لمليون طلب يوميًا بمعامل ذروة خمسة وقدّر طلبات الذروة في الثانية وحدد مفاضلات الصحة والوصول والفشل.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/table-of-contents/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },

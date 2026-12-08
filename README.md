@@ -335,6 +335,15 @@ Run `node --test tools/test-lab.cjs` for catalog and evaluator regression tests.
 
 ### Curriculum v7 / تطوير المحتوى
 
-All 26 AI engineering and 19 Python topics now have bilingual explanations, exercises, references and at least two public quiz questions. Platform totals: **69 of 410 topics assessed (16.8%), 138 questions**. Coverage means presence of questions, not comprehensive mastery assessment. The remaining eight tracks retain partial coverage.
+All 26 AI engineering and 19 Python topics now have bilingual explanations, exercises, references and at least two public quiz questions. V7 totals: 69 of 410 topics assessed (16.8%), 138 questions. See V8 below for current totals. Coverage means presence of questions, not comprehensive mastery assessment.
 
 [Local Python practice](https://majid-alsakani.github.io/developer-roadmap/python-lab.html): three executable exercises (CSV data quality, lazy deduplication, bounded async execution) with 18 public tests. Python 3.10+ and standard library only. Download the starter and run `python python_practice.py`; initial failures are intentional. Optional reference solution: `python python_reference.py` in the same directory. No browser Python runtime or synced lab results. The reference suite runs in CI.
+
+
+### Engineering Academy V8 / أكاديمية الهندسة
+
+[Engineering Academy](https://majid-alsakani.github.io/developer-roadmap/academy.html) adds bilingual interactive system-capacity estimates, three engineering case studies with acceptance criteria, and a downloadable SQLite/Python practice kit (three SQL queries and one atomic stock-transfer exercise, 14 public tests). The calculator is an educational first-order estimate, not a production-sizing guarantee. SQL execution is local, not in the browser; SQLite behavior is not evidence of PostgreSQL production concurrency or security. Results are not uploaded.
+
+All Frontend (34/34), Full Stack (17/17), AI (26/26) and Python (19/19) topics now have notes, practice tasks, references and questions. Backend: 18/82 topics with quizzes. **129/410 topics (31.5%) · 258 questions** across the platform. These figures measure question coverage, not learner mastery.
+
+SQL reference tests: download `sql_practice.py` and `sql_reference.py` into the same directory, then run `python sql_reference.py` using Python 3.10+. The starter intentionally fails until exercises are implemented.
