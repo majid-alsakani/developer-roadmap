@@ -9,6 +9,9 @@ const T = {
         resources:"مصادر مجانية", nores:"لا توجد روابط بعد — مساهماتك مرحّب بها.", close:"إغلاق", saved:"يُحفظ تقدمك على هذا الجهاز.",
         of:"من", topics:"موضوعًا", markAs:"حدّد حالة الموضوع", share:"نسخ الرابط", quiz:"اختبار قصير", testYourself:"اختبر نفسك", quizIntro:"تحقق من فهمك في سؤالين سريعين.", startQuiz:"ابدأ الاختبار", question:"السؤال", checkAnswer:"تحقق من الإجابة", nextQuestion:"السؤال التالي", finishQuiz:"إنهاء الاختبار", correct:"إجابة صحيحة", incorrect:"ليست الإجابة الصحيحة", chooseAnswer:"اختر إجابة أولًا.", score:"نتيجتك", bestScore:"أفضل نتيجة", attempts:"محاولات", passed:"اجتاز الاختبار", tryAgain:"أعد المحاولة", noQuiz:"سيُضاف اختبار لهذا الموضوع قريبًا.", pathQuiz:"اختبار المسار", pathQuizIntro:"اختبار مركز مبني على اختبارات موضوعات هذا المسار.", pathQuizStart:"ابدأ اختبار المسار", pathQuizEmpty:"سيظهر اختبار المسار عند إضافة اختبارات إلى مزيد من موضوعاته.", pathQuizResult:"اكتمل اختبار المسار", pathQuizPassed:"أساس قوي", pathQuizRetry:"أعد اختبار المسار", pathQuizNext:"السؤال التالي", topicLabel:"الموضوع", mediaTitle:"تعلّم من مصادر موثوقة", video:"فيديو", course:"دورة", interactive:"دورة تفاعلية", openResource:"فتح المصدر", educationKicker:"نظام التعلم", educationTitle:"تعلّم، طبّق، راجع، ابنِ", educationProject:"مشروع تطبيقي", milestones:"مراحل التسليم", beginner:"مبتدئ", intermediate:"متوسط", advanced:"متقدم" }
 };
+Object.assign(T.ar,{trackMapKicker:"خطوة بخطوة",trackMapTitle:"خريطة المهارات",trackSearchLabel:"ابحث داخل المسار",trackFilterLabel:"حالة الموضوع",allTopics:"كل المواضيع",quizOnly:"يتضمن اختبارًا",shown:"موضوع معروض",coverage:"مواضيع تتضمن اختبارات",nextTopic:"الموضوع التالي",noMatches:"لا توجد مواضيع مطابقة. غيّر البحث أو الفلتر.",projectLocal:"مراحل المشروع محفوظة محليًا على هذا الجهاز، والتحديد ذاتي وليس تقييمًا معتمدًا.",projectProgress:"مراحل مكتملة",resetConfirm:"هل تريد إعادة تعيين تقدّم مواضيع هذا المسار؟ ستبقى نتائج الاختبارات والمشاريع.",pathQuizPassed:"اجتزت هذا الاختبار المحدود",pathQuizIntro:"تدريب قصير من المواضيع المتاحة، وليس تقييمًا شاملاً للمسار."});
+Object.assign(T.en,{trackMapKicker:"Step by step",trackMapTitle:"Skill map",trackSearchLabel:"Search this roadmap",trackFilterLabel:"Topic status",allTopics:"All topics",quizOnly:"Has quiz",shown:"topics shown",coverage:"topics with quizzes",nextTopic:"Next topic",noMatches:"No matching topics. Change the search or filter.",projectLocal:"Project milestones are saved locally on this device. Completion is self-reported, not certified.",projectProgress:"milestones completed",resetConfirm:"Reset this roadmap's topic progress? Quiz results and projects will remain.",pathQuizPassed:"You passed this limited check",pathQuizIntro:"A short practice check using available topics, not a comprehensive assessment."});
+const TC=window.RoadmapTrackCore;
 const q = new URLSearchParams(location.search);
 const knownSlugs = ["professional","frontend","backend","ai-engineer","python","devops","fullstack","mobile","data","android"];
 const requestedSlug = q.get("r") || "frontend";
@@ -38,7 +41,10 @@ function applyShell(){
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.documentElement.dataset.theme = theme;
   document.getElementById("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+  document.querySelector(".brand-name").textContent=lang==="ar"?"ماجد السكني":"Majid Al-Sakani";
+  document.querySelector(".brand-sub").textContent=lang==="ar"?"خرائط تعلّم البرمجة":"Developer Roadmaps";
   document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+  document.getElementById("themeBtn").setAttribute("aria-label",lang==="ar"?(theme==="dark"?"الوضع النهاري":"الوضع الليلي"):(theme==="dark"?"Light theme":"Dark theme"));
 }
 const t = k => T[lang][k];
 
@@ -120,13 +126,7 @@ function renderHeroTrack(){
 }
 function save(){ localStorage.setItem(KEY, JSON.stringify(progress)); recordActivity("progress", current?.id || null, { status: current ? progress[current.id] || "pending" : null }); window.dispatchEvent(new CustomEvent("rm:progress-changed", { detail: { slug, progress } })); }
 
-function stats(){
-  const total = topicTotal(data);
-  const done = Object.values(progress).filter(v => v === "done").length;
-  const learning = Object.values(progress).filter(v => v === "learning").length;
-  return { total, done, learning, pct: total ? Math.round(done / total * 100) : 0 };
-}
-
+function stats(){return TC.stats(data.groups.flatMap(g=>g.nodes),progress);}
 function renderProgress(){
   const s = stats();
   document.getElementById("bar").style.width = s.pct + "%";
@@ -152,23 +152,32 @@ function render(){
      ["done","var(--done)"],["learning","var(--learn)"]]
     .map(([k,c]) => `<span><i class="dot" style="background:${c}"></i>${t(k)}</span>`).join("");
 
-  const map = document.getElementById("map");
-  map.innerHTML = data.groups.map(g => `
-    <section class="group">
-      <div class="gtitle">${lang === "ar" ? g.ar : g.en}</div>
-      <div class="nodes">
-        ${g.nodes.map(nd => {
-          const st = progress[nd.id] || "";
-          const mark = st === "done" ? "✔" : st === "learning" ? "◐" : st === "skip" ? "✕" : "";
-          return `<button class="node ${nd.type} ${quizFor(nd).length ? "has-quiz" : ""}" data-id="${nd.id}" ${st ? `data-state="${st}"` : ""}>
-            <span>${lang === "ar" ? nd.ar : nd.en}<span class="sub">${lang === "ar" ? nd.en : nd.ar}</span></span>
-            ${quizFor(nd).length ? `<span class="quiz-badge" title="${t("quiz")}">Q</span>` : ""}<span class="tick">${mark}</span></button>`;
-        }).join("")}
-      </div>
-    </section>`).join("");
-
-  map.querySelectorAll(".node").forEach(b => b.addEventListener("click", () => openNode(b.dataset.id)));
+  renderTrackMap();
   renderProgress();
+}
+
+function escTrack(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderTrackMap(){
+  if(!data)return;
+  const map=document.getElementById("map"),search=document.getElementById("trackSearch"),filter=document.getElementById("trackFilter");
+  for(const key of ["trackMapKicker","trackMapTitle","trackSearchLabel","trackFilterLabel"])document.getElementById(key).textContent=t(key);
+  search.placeholder=lang==="ar"?"مثال: API، قواعد البيانات":"e.g. API, database";
+  Array.from(filter.options).forEach((o,i)=>o.textContent=t(["allTopics","pending","learning","done","skip","quizOnly"][i]));
+  const nodes=data.groups.flatMap(g=>g.nodes),covered=nodes.filter(n=>quizFor(n).length>0).length;
+  document.getElementById("trackCoverage").textContent=covered+" / "+nodes.length+" "+t("coverage");
+  const next=TC.next(nodes,progress),nextBtn=document.getElementById("trackNext");nextBtn.hidden=!next;
+  if(next){nextBtn.textContent=t("nextTopic")+": "+next[lang];nextBtn.onclick=()=>openNode(next.id);}
+  let shown=0;
+  map.innerHTML=data.groups.map((g,idx)=>{
+    const all=g.nodes,stat=TC.stats(all,progress),visible=all.filter(n=>TC.matches(n,progress,search.value,filter.value,quizFor(n).length>0));shown+=visible.length;
+    if(!visible.length)return "";
+    return '<section class="group"><div class="gtitle"><span class="stage-index">'+(idx+1)+'</span> '+escTrack(g[lang])+'</div><div class="stage-meter"><span>'+stat.done+' / '+stat.total+' '+escTrack(t("done"))+'</span><progress max="100" value="'+stat.pct+'" aria-label="'+escTrack(g[lang])+'"></progress><b>'+stat.pct+'%</b></div><div class="nodes">'+visible.map(nd=>{
+      const state=TC.status(progress[nd.id]),mark=state==="done"?"✔":state==="learning"?"◐":state==="skip"?"✕":"",quiz=quizFor(nd).length;
+      return '<button type="button" class="node '+escTrack(nd.type)+(quiz?" has-quiz":"")+'" data-id="'+escTrack(nd.id)+'" data-state="'+state+'" aria-label="'+escTrack(nd[lang]+" — "+t(state))+'"><span>'+escTrack(nd[lang])+'<span class="sub">'+escTrack(nd[lang==="ar"?"en":"ar"])+'</span></span>'+(quiz?'<span class="quiz-badge" title="'+escTrack(t("quiz"))+'">Q</span>':'')+'<span class="tick" aria-hidden="true">'+mark+'</span></button>';
+    }).join("")+'</div></section>';
+  }).join("")||'<p class="track-empty">'+escTrack(t("noMatches"))+'</p>';
+  document.getElementById("trackResult").textContent=shown+" / "+nodes.length+" "+t("shown");
+  map.querySelectorAll(".node").forEach(b=>b.addEventListener("click",()=>openNode(b.dataset.id)));
 }
 
 function mediaFor(node){ return mediaData.filter(item => item.roadmap_slug === slug && item.topic_id === node?.id && item.status === "verified"); }
@@ -231,30 +240,31 @@ function renderQuiz(node){
   }
 }
 
+const PROJECT_KEY="rm_project_milestones_"+slug;
 function renderEducation(){
-  const panel = document.getElementById("educationPanel");
-  if (!panel) return;
-  const track = educationData?.roadmaps?.[slug];
-  panel.hidden = !track?.projects?.length;
-  if (!track?.projects?.length) return;
-  document.getElementById("educationKicker").textContent = t("educationKicker");
-  document.getElementById("educationTitle").textContent = t("educationTitle");
-  document.getElementById("educationMethod").textContent = educationData.method?.[lang] || "";
-  document.getElementById("educationRules").innerHTML = (educationData.rules?.[lang] || []).map(rule => `<span>${rule}</span>`).join("");
-  const difficultyLabel = value => t(value) || value;
-  document.getElementById("educationProjects").innerHTML = track.projects.map(project => `<article class="education-project"><span class="project-label">${t("educationProject")}</span><h3>${lang === "ar" ? project.title_ar : project.title_en}</h3><p>${lang === "ar" ? project.brief_ar : project.brief_en}</p><span class="project-label">${t("milestones")}</span><ul class="education-milestones">${(lang === "ar" ? project.milestones_ar : project.milestones_en).map(step => `<li>${step}</li>`).join("")}</ul><span class="education-difficulty">${difficultyLabel(project.difficulty)}</span></article>`).join("");
+  const panel=document.getElementById("educationPanel"),track=educationData?.roadmaps?.[slug];
+  panel.hidden=!track?.projects?.length;if(panel.hidden)return;
+  for(const key of ["educationKicker","educationTitle"])document.getElementById(key).textContent=t(key);
+  document.getElementById("educationMethod").textContent=educationData.method?.[lang]||"";
+  document.getElementById("educationRules").innerHTML=(educationData.rules?.[lang]||[]).map(rule=>'<span>'+escTrack(rule)+'</span>').join("");
+  const host=document.getElementById("educationProjects"),saved=safeStoredObject(PROJECT_KEY);
+  host.innerHTML=track.projects.map((p,pi)=>{
+    const steps=p["milestones_"+lang]||[],done=TC.milestones(p,saved[p.id]),n=done.filter(Boolean).length;
+    return '<article class="education-project"><span class="project-label">'+escTrack(t("educationProject"))+'</span><h3>'+escTrack(p["title_"+lang])+'</h3><p>'+escTrack(p["brief_"+lang])+'</p><div class="project-meter"><span>'+n+' / '+steps.length+' '+escTrack(t("projectProgress"))+'</span><progress max="'+Math.max(1,steps.length)+'" value="'+n+'" aria-label="'+escTrack(p["title_"+lang])+'"></progress></div><ul class="education-milestones project-checks">'+steps.map((step,i)=>'<li><label><input type="checkbox" data-project="'+pi+'" data-step="'+i+'" '+(done[i]?"checked":"")+'><span>'+escTrack(step)+'</span></label></li>').join("")+'</ul><span class="education-difficulty">'+escTrack(t(p.difficulty)||p.difficulty)+'</span></article>';
+  }).join("")+'<p class="project-local">'+escTrack(t("projectLocal"))+'</p>';
+  host.querySelectorAll("input[type=checkbox]").forEach(input=>input.addEventListener("change",()=>{
+    const p=track.projects[Number(input.dataset.project)],i=Number(input.dataset.step);if(!p||!Number.isInteger(i))return;
+    const value=safeStoredObject(PROJECT_KEY),steps=TC.milestones(p,value[p.id]);if(i<0||i>=steps.length)return;
+    steps[i]=input.checked;value[p.id]=steps;try{localStorage.setItem(PROJECT_KEY,JSON.stringify(value));}catch(_){input.checked=!input.checked;return;}
+    const article=input.closest("article"),n=steps.filter(Boolean).length;article.querySelector(".project-meter span").textContent=n+" / "+steps.length+" "+t("projectProgress");article.querySelector("progress").value=n;
+  }));
 }
 
 function pathQuestions(){
   if (!data) return [];
   return data.groups.flatMap(g => g.nodes || []).flatMap(node => quizFor(node).map(question => ({ question, topicId: node.id, topicName: lang === "ar" ? node.ar : node.en })));
 }
-function pathQuizPool(){
-  const all = pathQuestions();
-  const weak = all.filter(item => !quizResults[item.topicId]?.passed || (quizResults[item.topicId]?.bestScore || 0) < 70);
-  const strong = all.filter(item => !weak.includes(item));
-  return [...weak, ...strong].slice(0, Math.min(10, all.length));
-}
+function pathQuizPool(){return TC.pool(pathQuestions(),quizResults,10);}
 function renderPathQuizBar(){
   const bar = document.getElementById("pathQuizBar");
   if (!bar) return;
@@ -330,15 +340,19 @@ document.getElementById("pathQuizModal").addEventListener("click", e => { if (e.
 document.getElementById("dClose").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => { if (e.key === "Escape") { closeDrawer(); closePathQuiz(); } });
 document.getElementById("langBtn").addEventListener("click", () => {
-  lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("rm_lang", lang); window.dispatchEvent(new CustomEvent("rm:language-changed", { detail: { lang } })); render(); if (!document.getElementById("pathQuizModal").hidden) renderPathQuiz(); closeDrawer();
+  lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("rm_lang", lang); window.dispatchEvent(new CustomEvent("rm:language-changed", { detail: { lang } })); applyShell(); if(!data)return; render(); if (!document.getElementById("pathQuizModal").hidden) renderPathQuiz(); closeDrawer();
 });
 document.getElementById("themeBtn").addEventListener("click", () => {
   theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("rm_theme", theme); applyShell();
 });
 document.getElementById("resetBtn").addEventListener("click", () => {
+  if(!data||!window.confirm(t("resetConfirm")))return;
   progress = {}; localStorage.removeItem(KEY); window.dispatchEvent(new CustomEvent("rm:progress-reset", { detail: { slug } })); render();
 });
 
+document.getElementById("trackSearch").addEventListener("input",renderTrackMap);
+document.getElementById("trackFilter").addEventListener("change",renderTrackMap);
+window.addEventListener("rm:sync-applied",event=>{if(!data||(event.detail?.slug&&event.detail.slug!==slug))return;progress=safeStoredObject(KEY);quizResults=safeStoredObject(QUIZ_KEY);render();});
 Promise.all([
   fetch(`./data/${slug}.json`).then(r => r.ok ? r.json() : Promise.reject()),
   fetch(`./data/quizzes/${slug}.json`).then(r => r.ok ? r.json() : { topics: {} }).catch(() => ({ topics: {} })),
