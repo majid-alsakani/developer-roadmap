@@ -9,9 +9,9 @@
   "totals": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 69,
-    "quiz_question_count": 138,
-    "coverage_percent": 16.8
+    "quiz_topic_count": 129,
+    "quiz_question_count": 258,
+    "coverage_percent": 31.5
   },
   "roadmaps": [
     {
@@ -33,9 +33,9 @@
     {
       "slug": "backend",
       "topic_count": 82,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "coverage_percent": 3.7,
+      "quiz_topic_count": 18,
+      "quiz_question_count": 36,
+      "coverage_percent": 22,
       "invalid_or_empty_entries": []
     },
     {
@@ -57,17 +57,17 @@
     {
       "slug": "frontend",
       "topic_count": 34,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "coverage_percent": 8.8,
+      "quiz_topic_count": 34,
+      "quiz_question_count": 68,
+      "coverage_percent": 100,
       "invalid_or_empty_entries": []
     },
     {
       "slug": "fullstack",
       "topic_count": 17,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "coverage_percent": 17.6,
+      "quiz_topic_count": 17,
+      "quiz_question_count": 34,
+      "coverage_percent": 100,
       "invalid_or_empty_entries": []
     },
     {
