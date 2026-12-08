@@ -313,9 +313,14 @@
           "en": "Indexes & query plans",
           "ar": "الفهارس وخطط الاستعلام",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Indexes trade storage and write cost for faster suitable reads; verify with query plans.\n\nPractice: Compare EXPLAIN before and after adding a composite index to test data.",
+          "note_ar": "تبادل الفهارس التخزين وتكلفة الكتابة بتسريع القراءات المناسبة؛ تحقق بخطط الاستعلام.\n\nتطبيق: قارن EXPLAIN قبل وبعد إضافة فهرس مركب لبيانات اختبار.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/indexes.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-n1",
@@ -442,9 +447,14 @@
           "en": "JWT",
           "ar": "رموز JWT",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Signed JWTs are not encrypted by default; verify expected algorithm, signature, issuer, audience and expiry.\n\nPractice: Test expired tokens and tokens intended for a different audience.",
+          "note_ar": "JWT الموقّع ليس مشفرًا افتراضيًا؛ تحقق من الخوارزمية والتوقيع والمصدر والجمهور والانتهاء.\n\nتطبيق: اختبر توكنات منتهية وأخرى موجهة لجمهور مختلف.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-oauth",
