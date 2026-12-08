@@ -30,23 +30,29 @@ ORDER BY pending_count DESC, customer_id ASC
 
 
 def transfer_stock(conn, source, target, quantity):
-    if type(quantity) is not int or quantity <= 0 or source == target:
+    if type(quantity) is not int or not 1 <= quantity <= 2**63-1 or source == target:
         raise ValueError("Invalid transfer")
     if not isinstance(source,str) or not isinstance(target,str) or not source or not target:
         raise ValueError("Invalid locations")
     # The conditional debit prevents an insufficient balance from committing.
-    # The context manager rolls back the debit if credit fails.
-    with conn:
+    # Use an explicit transaction, including when the connection is in autocommit mode.
+    conn.execute("BEGIN IMMEDIATE")
+    try:
         debit=conn.execute(
             "UPDATE stock SET quantity=quantity-? WHERE location=? AND quantity>=?",
             (quantity,source,quantity))
         if debit.rowcount!=1:
             raise ValueError("Missing source or insufficient stock")
         credit=conn.execute(
-            "UPDATE stock SET quantity=quantity+? WHERE location=?",
-            (quantity,target))
+            "UPDATE stock SET quantity=quantity+? WHERE location=? AND quantity<=?",
+            (quantity,target,2**63-1-quantity))
         if credit.rowcount!=1:
-            raise ValueError("Missing target")
+            raise ValueError("Missing target or destination overflow")
+        conn.execute("COMMIT")
+    except BaseException:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        raise
 
 
 if __name__=="__main__":
