@@ -344,6 +344,13 @@ All 26 AI engineering and 19 Python topics now have bilingual explanations, exer
 
 [Engineering Academy](https://majid-alsakani.github.io/developer-roadmap/academy.html) adds bilingual interactive system-capacity estimates, three engineering case studies with acceptance criteria, and a downloadable SQLite/Python practice kit (three SQL queries and one atomic stock-transfer exercise, 14 public tests). The calculator is an educational first-order estimate, not a production-sizing guarantee. SQL execution is local, not in the browser; SQLite behavior is not evidence of PostgreSQL production concurrency or security. Results are not uploaded.
 
-All Frontend (34/34), Full Stack (17/17), AI (26/26) and Python (19/19) topics now have notes, practice tasks, references and questions. Backend: 18/82 topics with quizzes. **129/410 topics (31.5%) · 258 questions** across the platform. These figures measure question coverage, not learner mastery.
+All Frontend (34/34), Full Stack (17/17), AI (26/26) and Python (19/19) topics now have notes, practice tasks, references and questions. V8 totals: Backend 18/82 topics; 129/410 topics (31.5%) and 258 questions. See V9 below for current totals. These figures measure question coverage, not learner mastery.
 
 SQL reference tests: download `sql_practice.py` and `sql_reference.py` into the same directory, then run `python sql_reference.py` using Python 3.10+. The starter intentionally fails until exercises are implemented.
+
+
+### Reliability Studio V9 / مختبر الموثوقية والأمن
+
+[Reliability Studio](https://majid-alsakani.github.io/developer-roadmap/reliability.html) provides a bilingual request-based SLO calculator with whole-request error budgets, evaluation-window and recent burn rates, strict validation of subset counts, and an explicit unknown state for zero eligible requests. Three incident-response scenarios and three fictional service-access exercises explain decision trade-offs and identify missing/excess permissions. Inputs and scenarios are synthetic, do not connect to production, and do not implement deployable IAM policy or alerting automation. Exercise answers are session-only; existing learning progress is unchanged.
+
+V9 adds 60 questions covering 30 previously unassessed topics: DevOps 17/86, Professional 13/45, Backend 24/82. Current platform total: **159/410 topics (38.8%) · 318 questions**. Four tracks retain complete question coverage; other tracks remain partial. Question coverage is not measured mastery or a certification.
