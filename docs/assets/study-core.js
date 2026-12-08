@@ -7,6 +7,7 @@
  function addDays(s,n){return new Date(Date.parse(s+"T00:00:00Z")+n*dayMs).toISOString().slice(0,10)}
  function score(v){return typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100?v:null}
  function iso(v){return typeof v==="string"&&Number.isFinite(Date.parse(v))?Date.parse(v):null}
+ function quizEvidence(bestRecords,localAttempts){const best=obj(bestRecords),local=obj(localAttempts),out=Object.create(null);for(const id of new Set([...Object.keys(best),...Object.keys(local)])){const b=score(best[id]?.bestScore),s=score(local[id]?.score),at=iso(local[id]?.at);out[id]={bestScore:b,latestScore:s!==null&&at!==null?s:null,updatedAt:s!==null&&at!==null?local[id].at:null};}return out;}
  function quizState(r,now){
   const best=score(r?.bestScore),latest=score(r?.latestScore);
   const s=latest??best,at=iso(r?.updatedAt);
@@ -28,7 +29,7 @@
    else if(p[n.id]==="done"&&has&&state.kind==="untested")push("review","untested",3);
    else if(p[n.id]!=="done")push("learn",p[n.id]==="learning"?"continue":n.type==="primary"?"core":"extra",p[n.id]==="learning"?2:n.type==="primary"?5:n.type==="secondary"?7:8);
   }
-  for(const [i,lab] of labs.entries()){if(lab.track!==road.slug||l[lab.id]?.best===lab.cases.length)continue;out.push({id:lab.id,kind:"lab",reason:"practice",rank:6,order:i,minutes:cost.lab,ar:lab.ar,en:lab.en,score:null,source:"none"})}
+  for(const [i,lab] of labs.entries()){if(lab.track!==road.slug||l[lab.id]?.best===lab.cases.length)continue;out.push({id:lab.id,kind:"lab",reason:"practice",rank:nodes.some(n=>p[n.id]==="done"||p[n.id]==="learning")?4:6,order:i,minutes:cost.lab,ar:lab.ar,en:lab.en,score:null,source:"none"})}
   return out.sort((a,b)=>a.rank-b.rank||a.order-b.order);
  }
  function settings(v){return {days:daysAllowed.includes(v?.days)?v.days:5,minutes:minutesAllowed.includes(v?.minutes)?v.minutes:30}}
@@ -41,15 +42,15 @@
  function validate(plan,road,quiz,labs){
   if(plan?.version!==1||!validDay(plan.start)||iso(plan.createdAt)===null||!daysAllowed.includes(plan.days)||!minutesAllowed.includes(plan.minutes)||!Array.isArray(plan.sessions)||plan.sessions.length!==plan.days)return null;
   const ids=new Set(road.groups.flatMap(g=>g.nodes.map(n=>n.id))),q=obj(quiz.topics),labIds=new Set(labs.filter(l=>l.track===road.slug).map(l=>l.id)),seen=new Set();
-  for(const [i,s] of plan.sessions.entries()){if(s?.date!==addDays(plan.start,Math.floor(i*7/plan.days))||!Array.isArray(s.tasks)||s.tasks.length>6)return null;let sum=0;for(const t of s.tasks){if(!t||!cost[t.kind]||t.minutes!==cost[t.kind]||typeof t.id!=="string"||seen.has(t.kind+":"+t.id))return null;if(t.kind==="lab"?!labIds.has(t.id):!ids.has(t.id))return null;if(t.kind==="review"&&(!Array.isArray(q[t.id]?.questions)||!q[t.id].questions.length))return null;seen.add(t.kind+":"+t.id);sum+=t.minutes;}if(sum>plan.minutes)return null}
+  for(const [i,s] of plan.sessions.entries()){if(s?.date!==addDays(plan.start,Math.floor(i*7/plan.days))||!Array.isArray(s.tasks)||s.tasks.length>6)return null;let sum=0;for(const t of s.tasks){if(!t||!Object.hasOwn(cost,t.kind)||t.minutes!==cost[t.kind]||typeof t.id!=="string"||seen.has(t.kind+":"+t.id))return null;if(t.kind==="lab"?!labIds.has(t.id):!ids.has(t.id))return null;if(t.kind==="review"&&(!Array.isArray(q[t.id]?.questions)||!q[t.id].questions.length))return null;seen.add(t.kind+":"+t.id);sum+=t.minutes;}if(sum>plan.minutes)return null}
   return plan;
  }
  function completed(task,plan,progress,results,labState,labs){
   const p=obj(progress),r=obj(results),l=obj(labState),created=iso(plan.createdAt);
   if(task.kind==="learn")return p[task.id]==="done";
-  if(task.kind==="review"){const at=iso(r[task.id]?.updatedAt);return created!==null&&at!==null&&at>=created&&score(r[task.id]?.latestScore??r[task.id]?.bestScore)!==null}
+  if(task.kind==="review"){const at=iso(r[task.id]?.updatedAt);return created!==null&&at!==null&&at>=created&&score(r[task.id]?.latestScore)!==null}
   if(task.kind==="lab"){const lab=labs.find(x=>x.id===task.id);return Boolean(lab&&l[task.id]?.best===lab.cases.length)}
   return false;
  }
- return {dateKey,validDay,addDays,quizState,candidates,settings,generate,validate,completed};
+ return {dateKey,validDay,addDays,quizEvidence,quizState,candidates,settings,generate,validate,completed};
 };const api=makeStudyCore();if(typeof module==='object'&&module.exports)module.exports=api;else root.RoadmapStudyCore=api;})(typeof globalThis==='object'?globalThis:this);
