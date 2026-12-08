@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "mobile",
-  "updated_at": "2026-08-25",
+  "updated_at": "2026-12-08",
   "topics": {
     "rn": {
       "topic_id": "rn",
@@ -62,6 +62,128 @@
           ],
           "explanation_en": "Responsive layouts reduce friction across devices.",
           "explanation_ar": "تقلل الواجهات المتجاوبة الصعوبة بين الأجهزة المختلفة."
+        }
+      ]
+    },
+    "storage-mob": {
+      "topic_id": "storage-mob",
+      "questions": [
+        {
+          "id": "mobile-storage-mob-v3-1",
+          "type": "single",
+          "question_en": "A request times out after the server may have accepted it. How can retries avoid duplicate writes?",
+          "question_ar": "انتهت مهلة طلب ربما قبله الخادم. كيف نتجنب تكرار الكتابة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Stable idempotency key enforced by server",
+              "ar": "مفتاح عدم تكرار ثابت يطبقه الخادم"
+            },
+            {
+              "id": "b",
+              "en": "New random identity every retry",
+              "ar": "هوية عشوائية جديدة لكل محاولة"
+            },
+            {
+              "id": "c",
+              "en": "Assume no write happened",
+              "ar": "افترض عدم حدوث كتابة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A stable key identifies retries of the same logical operation.",
+          "explanation_ar": "يحدد المفتاح الثابت محاولات العملية المنطقية نفسها."
+        },
+        {
+          "id": "mobile-storage-mob-v3-2",
+          "type": "single",
+          "question_en": "What should the UI show after an offline edit?",
+          "question_ar": "ماذا تعرض الواجهة بعد تعديل دون اتصال؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Nothing until restart",
+              "ar": "لا شيء حتى إعادة التشغيل"
+            },
+            {
+              "id": "b",
+              "en": "Saved locally; synchronization pending",
+              "ar": "حُفظ محليًا؛ المزامنة معلقة"
+            },
+            {
+              "id": "c",
+              "en": "Confirmed on all devices",
+              "ar": "مؤكد على جميع الأجهزة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Local persistence is different from confirmed remote synchronization.",
+          "explanation_ar": "الحفظ المحلي يختلف عن المزامنة المؤكدة عن بعد."
+        }
+      ]
+    },
+    "crash": {
+      "topic_id": "crash",
+      "questions": [
+        {
+          "id": "mobile-crash-v3-1",
+          "type": "single",
+          "question_en": "Crash rate increases after a release. What segmentation helps first?",
+          "question_ar": "ازداد معدل الأعطال بعد إصدار. ما التقسيم المفيد أولًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "App icon color",
+              "ar": "لون الأيقونة"
+            },
+            {
+              "id": "b",
+              "en": "Lifetime downloads alone",
+              "ar": "إجمالي التنزيلات وحده"
+            },
+            {
+              "id": "c",
+              "en": "App version and device or OS cohort",
+              "ar": "إصدار التطبيق ومجموعة الجهاز أو النظام"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Version and environment narrow the affected population.",
+          "explanation_ar": "يضيّق الإصدار والبيئة نطاق المستخدمين المتأثرين."
+        },
+        {
+          "id": "mobile-crash-v3-2",
+          "type": "single",
+          "question_en": "What should crash logs exclude by default?",
+          "question_ar": "ما الذي تستبعده سجلات الأعطال افتراضيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Credentials and unnecessary personal data",
+              "ar": "بيانات الاعتماد والبيانات الشخصية غير الضرورية"
+            },
+            {
+              "id": "b",
+              "en": "App version",
+              "ar": "إصدار التطبيق"
+            },
+            {
+              "id": "c",
+              "en": "Stack frame names",
+              "ar": "أسماء إطارات المكدس"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Diagnostic value does not justify collecting secrets.",
+          "explanation_ar": "القيمة التشخيصية لا تبرر جمع الأسرار."
         }
       ]
     }
