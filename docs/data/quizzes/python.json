@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "python",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "syntax": {
       "topic_id": "syntax",
@@ -184,6 +184,982 @@
           ],
           "explanation_en": "Coverage measures execution, not the adequacy of assertions.",
           "explanation_ar": "تقيس التغطية التنفيذ لا كفاية التحققات."
+        }
+      ]
+    },
+    "collections": {
+      "topic_id": "collections",
+      "questions": [
+        {
+          "id": "v7-py-collections-1",
+          "type": "single",
+          "question_en": "Which structure is suitable for fast average-case membership checks of unique hashable IDs?",
+          "question_ar": "ما البنية المناسبة لفحص العضوية سريعًا في المتوسط لمعرفات فريدة قابلة للتجزئة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "set",
+              "ar": "set"
+            },
+            {
+              "id": "b",
+              "en": "A list scanned from beginning each time",
+              "ar": "قائمة تُفحص من البداية كل مرة"
+            },
+            {
+              "id": "c",
+              "en": "A tuple scanned from beginning each time",
+              "ar": "صف يُفحص من البداية كل مرة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Hash-based sets support efficient average-case membership checks.",
+          "explanation_ar": "تدعم المجموعات المبنية على التجزئة فحص العضوية بكفاءة في المتوسط."
+        },
+        {
+          "id": "v7-py-collections-2",
+          "type": "single",
+          "question_en": "What is a safe way to deduplicate a list while preserving its first-occurrence order?",
+          "question_ar": "ما الطريقة الآمنة لإزالة تكرار قائمة مع الحفاظ على ترتيب أول ظهور؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Sort the list and remove neighboring duplicates",
+              "ar": "رتب القائمة وأزل المتجاورات"
+            },
+            {
+              "id": "b",
+              "en": "Track seen values in a set and append new values to a list",
+              "ar": "تتبّع القيم في مجموعة وأضف الجديدة لقائمة"
+            },
+            {
+              "id": "c",
+              "en": "Convert to a set and rely on its iteration order",
+              "ar": "حوّل لمجموعة واعتمد على ترتيب تكرارها"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Sets are not an ordered-sequence contract; a result list preserves input order.",
+          "explanation_ar": "المجموعة ليست عقد تسلسل مرتب؛ وتحفظ قائمة النتائج ترتيب المدخل."
+        }
+      ]
+    },
+    "functions": {
+      "topic_id": "functions",
+      "questions": [
+        {
+          "id": "v7-py-functions-1",
+          "type": "single",
+          "question_en": "Why can def add(x, items=[]) produce unexpected results across calls?",
+          "question_ar": "لماذا قد تعطي def add(x, items=[]) نتائج غير متوقعة عبر الاستدعاءات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Python creates a fresh default list on every call",
+              "ar": "تنشئ بايثون قائمة افتراضية جديدة كل مرة"
+            },
+            {
+              "id": "b",
+              "en": "Lists cannot be passed to functions",
+              "ar": "لا يمكن تمرير القوائم للدوال"
+            },
+            {
+              "id": "c",
+              "en": "The same default list is reused across calls",
+              "ar": "تعاد استخدام القائمة الافتراضية نفسها"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Mutable defaults are evaluated once at definition time; use None and initialize inside.",
+          "explanation_ar": "تُقيّم القيم الافتراضية المتغيرة مرة عند التعريف؛ استخدم None وهيئ داخل الدالة."
+        },
+        {
+          "id": "v7-py-functions-2",
+          "type": "single",
+          "question_en": "What makes a function easier to test deterministically?",
+          "question_ar": "ما الذي يجعل اختبار الدالة بصورة حتمية أسهل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Explicit inputs and return values with limited side effects",
+              "ar": "مدخلات ومخرجات صريحة وآثار جانبية محدودة"
+            },
+            {
+              "id": "b",
+              "en": "Reading changing global state silently",
+              "ar": "قراءة حالة عامة متغيرة بصمت"
+            },
+            {
+              "id": "c",
+              "en": "Performing live network calls for every calculation",
+              "ar": "اتصالات شبكة حقيقية لكل حساب"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Explicit dependencies allow tests to control inputs and observe behavior.",
+          "explanation_ar": "تتيح الاعتماديات الصريحة التحكم بالمدخلات وملاحظة السلوك."
+        }
+      ]
+    },
+    "oop": {
+      "topic_id": "oop",
+      "questions": [
+        {
+          "id": "v7-py-oop-1",
+          "type": "single",
+          "question_en": "How should a dataclass define an independent mutable list default?",
+          "question_ar": "كيف تعرّف dataclass قيمة قائمة افتراضية متغيرة مستقلة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A class-wide global variable",
+              "ar": "متغير عام للصنف"
+            },
+            {
+              "id": "b",
+              "en": "field(default_factory=list)",
+              "ar": "field(default_factory=list)"
+            },
+            {
+              "id": "c",
+              "en": "A single list shared by all instances",
+              "ar": "قائمة واحدة مشتركة بين جميع الكائنات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A default factory creates a separate list for each instance.",
+          "explanation_ar": "ينشئ المصنع الافتراضي قائمة منفصلة لكل كائن."
+        },
+        {
+          "id": "v7-py-oop-2",
+          "type": "single",
+          "question_en": "Does a field annotation amount: int enforce integer values at runtime by itself?",
+          "question_ar": "هل يفرض التلميح amount: int قيمًا صحيحة وقت التشغيل وحده؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, every annotation is a runtime cast",
+              "ar": "نعم كل تلميح تحويل وقت التشغيل"
+            },
+            {
+              "id": "b",
+              "en": "Yes, when using a dataclass",
+              "ar": "نعم عند استخدام dataclass"
+            },
+            {
+              "id": "c",
+              "en": "No, explicit validation or a validating library is needed",
+              "ar": "لا، يلزم تحقق صريح أو مكتبة تحقق"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Ordinary annotations describe types; they do not automatically enforce runtime validation.",
+          "explanation_ar": "تصف التلميحات العادية الأنواع ولا تفرض التحقق تلقائيًا."
+        }
+      ]
+    },
+    "typing": {
+      "topic_id": "typing",
+      "questions": [
+        {
+          "id": "v7-py-typing-1",
+          "type": "single",
+          "question_en": "What is a static type checker mainly intended to detect?",
+          "question_ar": "ما الهدف الأساسي لمدقق الأنواع الساكن؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Incompatible uses of annotated types before runtime",
+              "ar": "استخدامات غير متوافقة للأنواع قبل التشغيل"
+            },
+            {
+              "id": "b",
+              "en": "All possible production outages",
+              "ar": "جميع انقطاعات الإنتاج المحتملة"
+            },
+            {
+              "id": "c",
+              "en": "Whether every external JSON payload is valid",
+              "ar": "صلاحية كل JSON خارجي"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Static analysis detects certain contract mismatches without executing the application.",
+          "explanation_ar": "يكشف التحليل الساكن بعض تعارضات العقود دون تنفيذ التطبيق."
+        },
+        {
+          "id": "v7-py-typing-2",
+          "type": "single",
+          "question_en": "A function returns str or None. What should a caller do before calling string methods?",
+          "question_ar": "تعيد دالة str أو None. ماذا يفعل المستدعي قبل استدعاء دوال النص؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Cast every value to a string and assume correctness",
+              "ar": "حوّل كل قيمة لنص وافترض الصحة"
+            },
+            {
+              "id": "b",
+              "en": "Check for None and handle that branch",
+              "ar": "تحقق من None وعالج هذا الفرع"
+            },
+            {
+              "id": "c",
+              "en": "Ignore the annotation because it guarantees a string",
+              "ar": "تجاهل التلميح لأنه يضمن نصًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Narrowing the type handles the missing-value case explicitly.",
+          "explanation_ar": "تضييق النوع يعالج حالة القيمة المفقودة صراحة."
+        }
+      ]
+    },
+    "iter": {
+      "topic_id": "iter",
+      "questions": [
+        {
+          "id": "v7-py-iter-1",
+          "type": "single",
+          "question_en": "What usually happens when an exhausted generator is iterated again?",
+          "question_ar": "ماذا يحدث عادة عند تكرار مولد نفدت قيمه مرة أخرى؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It automatically restarts from the beginning",
+              "ar": "يبدأ تلقائيًا من البداية"
+            },
+            {
+              "id": "b",
+              "en": "It converts itself to a reusable list",
+              "ar": "يحوّل نفسه لقائمة قابلة لإعادة الاستخدام"
+            },
+            {
+              "id": "c",
+              "en": "It produces no additional values",
+              "ar": "لا ينتج قيمًا إضافية"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A generator is a one-pass iterator; create a new one to repeat the computation.",
+          "explanation_ar": "المولد مكرر أحادي المرور؛ أنشئ جديدًا لإعادة الحساب."
+        },
+        {
+          "id": "v7-py-iter-2",
+          "type": "single",
+          "question_en": "When can lazy iteration reduce peak memory?",
+          "question_ar": "متى يقلل التكرار الكسول ذروة الذاكرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "When records are consumed incrementally rather than all retained",
+              "ar": "عند استهلاك السجلات تدريجيًا بدل الاحتفاظ بها كلها"
+            },
+            {
+              "id": "b",
+              "en": "When the caller immediately materializes every result into a list",
+              "ar": "عندما يحول المستدعي كل النتائج فورًا لقائمة"
+            },
+            {
+              "id": "c",
+              "en": "Always, even if results are all cached",
+              "ar": "دائمًا حتى عند تخزين كل النتائج"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Memory savings depend on how downstream code consumes the iterator.",
+          "explanation_ar": "تعتمد وفورات الذاكرة على كيفية استهلاك الكود اللاحق للمكرر."
+        }
+      ]
+    },
+    "deco": {
+      "topic_id": "deco",
+      "questions": [
+        {
+          "id": "v7-py-deco-1",
+          "type": "single",
+          "question_en": "Why use functools.wraps in a function decorator?",
+          "question_ar": "لماذا نستخدم functools.wraps في مزخرف دالة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To suppress every exception",
+              "ar": "لإخفاء كل استثناء"
+            },
+            {
+              "id": "b",
+              "en": "To preserve function metadata and expose the wrapped function",
+              "ar": "لحفظ البيانات الوصفية وإتاحة الدالة المغلفة"
+            },
+            {
+              "id": "c",
+              "en": "To automatically cache all results",
+              "ar": "لتخزين كل النتائج تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "wraps copies useful metadata and sets __wrapped__.",
+          "explanation_ar": "تنسخ wraps البيانات الوصفية المفيدة وتضبط __wrapped__."
+        },
+        {
+          "id": "v7-py-deco-2",
+          "type": "single",
+          "question_en": "A timing wrapper calls the underlying function. What should it preserve by default?",
+          "question_ar": "يستدعي غلاف التوقيت الدالة الأصلية. ماذا يحفظ افتراضيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the wrapper's own return value",
+              "ar": "قيمة الغلاف المعادة فقط"
+            },
+            {
+              "id": "b",
+              "en": "A successful response even when the wrapped function fails",
+              "ar": "نجاحًا حتى إذا فشلت الدالة المغلفة"
+            },
+            {
+              "id": "c",
+              "en": "Its result and exception behavior",
+              "ar": "نتيجتها وسلوك استثناءاتها"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Observability wrappers should not silently alter business behavior.",
+          "explanation_ar": "يجب ألا تغير أغلفة المراقبة سلوك العمل بصمت."
+        }
+      ]
+    },
+    "asyncio": {
+      "topic_id": "asyncio",
+      "questions": [
+        {
+          "id": "v7-py-asyncio-1",
+          "type": "single",
+          "question_en": "Does adding async def automatically make a blocking disk read nonblocking?",
+          "question_ar": "هل تجعل async def قراءة القرص الحاجبة غير حاجبة تلقائيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; blocking work still needs an appropriate execution strategy",
+              "ar": "لا؛ يحتاج العمل الحاجب استراتيجية تنفيذ مناسبة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, every async function runs on its own thread",
+              "ar": "نعم كل دالة async تعمل بخيط مستقل"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the function contains any await",
+              "ar": "نعم إذا احتوت الدالة أي await"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A coroutine may still block the event loop when it performs synchronous blocking work.",
+          "explanation_ar": "قد يحجب coroutine حلقة الأحداث عند تنفيذ عمل متزامن حاجب."
+        },
+        {
+          "id": "v7-py-asyncio-2",
+          "type": "single",
+          "question_en": "Why limit concurrent outbound requests?",
+          "question_ar": "لماذا نحد الطلبات الخارجية المتزامنة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To remove all timeouts",
+              "ar": "لإلغاء كل المهل"
+            },
+            {
+              "id": "b",
+              "en": "To bound resource usage and respect downstream capacity",
+              "ar": "لضبط الموارد واحترام سعة الخدمة اللاحقة"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee no request ever fails",
+              "ar": "لضمان عدم فشل أي طلب"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Concurrency limits and timeouts prevent overload; failures still need handling.",
+          "explanation_ar": "تمنع حدود التزامن والمهل الحمل الزائد؛ ويظل الفشل بحاجة لمعالجة."
+        }
+      ]
+    },
+    "perf": {
+      "topic_id": "perf",
+      "questions": [
+        {
+          "id": "v7-py-perf-1",
+          "type": "single",
+          "question_en": "What should you do before rewriting a suspected bottleneck?",
+          "question_ar": "ماذا تفعل قبل إعادة كتابة عنق زجاجة مشتبه به؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Rewrite the entire system without baseline measurements",
+              "ar": "أعد كتابة النظام دون قياسات أساس"
+            },
+            {
+              "id": "b",
+              "en": "Disable correctness tests to improve speed",
+              "ar": "عطل اختبارات الصحة لتحسين السرعة"
+            },
+            {
+              "id": "c",
+              "en": "Profile a representative workload to identify the hotspot",
+              "ar": "حلل حملًا ممثلًا لتحديد موضع البطء"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Measurements help identify actual bottlenecks and quantify improvements.",
+          "explanation_ar": "تحدد القياسات الاختناقات الفعلية وتقيس التحسن."
+        },
+        {
+          "id": "v7-py-perf-2",
+          "type": "single",
+          "question_en": "Why use repeated benchmark runs on comparable inputs?",
+          "question_ar": "لماذا نكرر القياس على مدخلات متقاربة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To reduce noise and compare performance fairly",
+              "ar": "لتقليل الضوضاء ومقارنة الأداء بعدل"
+            },
+            {
+              "id": "b",
+              "en": "To prove there are no security bugs",
+              "ar": "لإثبات غياب الثغرات"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee identical timings on every machine",
+              "ar": "لضمان أزمنة مطابقة على كل جهاز"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Timing varies with environment and workload; multiple samples improve interpretation.",
+          "explanation_ar": "يتغير الزمن حسب البيئة والحمل؛ وتساعد العينات المتعددة على تفسيره."
+        }
+      ]
+    },
+    "venv": {
+      "topic_id": "venv",
+      "questions": [
+        {
+          "id": "v7-py-venv-1",
+          "type": "single",
+          "question_en": "What problem does a virtual environment address?",
+          "question_ar": "ما المشكلة التي تعالجها البيئة الافتراضية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Replacing a dependency declaration",
+              "ar": "استبدال التصريح بالاعتماديات"
+            },
+            {
+              "id": "b",
+              "en": "Package isolation between projects",
+              "ar": "عزل الحزم بين المشاريع"
+            },
+            {
+              "id": "c",
+              "en": "Automatic application security certification",
+              "ar": "اعتماد أمان التطبيق تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A virtual environment isolates installed packages but still needs declared dependencies.",
+          "explanation_ar": "تعزل البيئة الحزم المثبتة لكنها لا تلغي التصريح بالاعتماديات."
+        },
+        {
+          "id": "v7-py-venv-2",
+          "type": "single",
+          "question_en": "What should be committed to make dependency installation reproducible?",
+          "question_ar": "ما الذي يحفظ في المستودع لتكرار تثبيت الاعتماديات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The entire machine-specific virtual environment",
+              "ar": "البيئة الافتراضية الخاصة بالجهاز كاملة"
+            },
+            {
+              "id": "b",
+              "en": "API keys alongside package names",
+              "ar": "مفاتيح API مع أسماء الحزم"
+            },
+            {
+              "id": "c",
+              "en": "Dependency metadata and suitable lock or pinned requirements",
+              "ar": "بيانات الاعتماديات وملف قفل مناسب أو متطلبات مثبتة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A dependency specification enables rebuilding without copying a local environment.",
+          "explanation_ar": "يتيح توصيف الاعتماديات إعادة البناء دون نسخ البيئة المحلية."
+        }
+      ]
+    },
+    "ruff": {
+      "topic_id": "ruff",
+      "questions": [
+        {
+          "id": "v7-py-ruff-1",
+          "type": "single",
+          "question_en": "What is the difference between a formatter and a linter?",
+          "question_ar": "ما الفرق بين المنسق والمدقق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A formatter normalizes layout; a linter flags selected code issues",
+              "ar": "يوحّد المنسق الشكل ويكشف المدقق مشكلات مختارة"
+            },
+            {
+              "id": "b",
+              "en": "Both prove business correctness",
+              "ar": "كلاهما يثبت صحة العمل"
+            },
+            {
+              "id": "c",
+              "en": "A formatter automatically implements missing business logic",
+              "ar": "ينفذ المنسق منطق العمل الناقص تلقائيًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Formatting and linting improve consistency and detect certain problems, not complete correctness.",
+          "explanation_ar": "يحسن التنسيق والتدقيق الاتساق ويكشفان مشكلات محددة لا الصحة الكاملة."
+        },
+        {
+          "id": "v7-py-ruff-2",
+          "type": "single",
+          "question_en": "A module passes lint and formatting checks. What is still needed?",
+          "question_ar": "اجتازت وحدة التدقيق والتنسيق. ما الذي لا يزال مطلوبًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only a larger line length setting",
+              "ar": "إعداد طول أسطر أكبر فقط"
+            },
+            {
+              "id": "b",
+              "en": "Behavior tests for expected and failing cases",
+              "ar": "اختبارات سلوك للحالات المتوقعة والفاشلة"
+            },
+            {
+              "id": "c",
+              "en": "No testing of any kind",
+              "ar": "لا اختبارات من أي نوع"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Static style checks do not establish application behavior.",
+          "explanation_ar": "لا تثبت فحوص الأسلوب الساكنة سلوك التطبيق."
+        }
+      ]
+    },
+    "pydantic": {
+      "topic_id": "pydantic",
+      "questions": [
+        {
+          "id": "v7-py-pydantic-1",
+          "type": "single",
+          "question_en": "Why choose strict validation for an external numeric field when coercion is undesirable?",
+          "question_ar": "لماذا نختار تحققًا صارمًا لحقل رقمي خارجي عندما لا نريد التحويل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To skip all validation",
+              "ar": "لتخطي كل التحقق"
+            },
+            {
+              "id": "b",
+              "en": "To automatically authorize the requester",
+              "ar": "لتفويض صاحب الطلب تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "To reject incompatible input types instead of silently converting them",
+              "ar": "لرفض أنواع المدخلات غير المتوافقة بدل تحويلها بصمت"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Validation strictness is part of the data contract, independent of authorization.",
+          "explanation_ar": "صرامة التحقق جزء من عقد البيانات مستقل عن التفويض."
+        },
+        {
+          "id": "v7-py-pydantic-2",
+          "type": "single",
+          "question_en": "A model validates an order amount as an integer. Is that enough to ensure it is nonnegative?",
+          "question_ar": "يتحقق نموذج من أن مبلغ الطلب صحيح النوع. هل يكفي لضمان عدم السالب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, define a nonnegative domain constraint",
+              "ar": "لا، عرّف قيد مجال يمنع السالب"
+            },
+            {
+              "id": "b",
+              "en": "Yes, integers cannot be negative",
+              "ar": "نعم الأعداد الصحيحة لا تكون سالبة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, JSON validation guarantees business rules",
+              "ar": "نعم تحقق JSON يضمن قواعد العمل"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Type validation and domain constraints are distinct.",
+          "explanation_ar": "التحقق من النوع وقيود المجال أمران مختلفان."
+        }
+      ]
+    },
+    "fastapi-py": {
+      "topic_id": "fastapi-py",
+      "questions": [
+        {
+          "id": "v7-py-fastapi-py-1",
+          "type": "single",
+          "question_en": "Why define a response schema for an API returning records?",
+          "question_ar": "لماذا نحدد مخطط استجابة لواجهة تعيد سجلات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To eliminate the need for request validation",
+              "ar": "لإلغاء التحقق من الطلب"
+            },
+            {
+              "id": "b",
+              "en": "To specify allowed output fields and a predictable contract",
+              "ar": "لتحديد حقول المخرجات المسموحة وعقد متوقع"
+            },
+            {
+              "id": "c",
+              "en": "To automatically grant access to every record",
+              "ar": "لمنح الوصول لكل سجل تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Response schemas help constrain output; authorization remains a separate requirement.",
+          "explanation_ar": "تساعد المخططات على ضبط المخرجات ويظل التفويض مطلبًا مستقلًا."
+        },
+        {
+          "id": "v7-py-fastapi-py-2",
+          "type": "single",
+          "question_en": "Where should expensive blocking I/O in a service be handled?",
+          "question_ar": "أين يعالج I/O الحاجب المكلف في الخدمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Always directly on the event loop",
+              "ar": "دائمًا مباشرة على حلقة الأحداث"
+            },
+            {
+              "id": "b",
+              "en": "By increasing output JSON indentation",
+              "ar": "بزيادة المسافات البادئة في JSON"
+            },
+            {
+              "id": "c",
+              "en": "In a suitable nonblocking or offloaded execution path",
+              "ar": "في مسار تنفيذ غير حاجب أو مُرحّل مناسب"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Blocking event-loop work harms concurrent request handling.",
+          "explanation_ar": "يضر حجب حلقة الأحداث بمعالجة الطلبات المتزامنة."
+        }
+      ]
+    },
+    "django": {
+      "topic_id": "django",
+      "questions": [
+        {
+          "id": "v7-py-django-1",
+          "type": "single",
+          "question_en": "A logged-in user requests another user's note by ID. What must the view check?",
+          "question_ar": "يطلب مستخدم مصادق ملاحظة شخص آخر بالمعرف. ماذا يفحص العرض؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Authorization for that specific object",
+              "ar": "التفويض للكائن المحدد"
+            },
+            {
+              "id": "b",
+              "en": "Only that the user logged in",
+              "ar": "فقط أن المستخدم سجل الدخول"
+            },
+            {
+              "id": "c",
+              "en": "Only that the ID is numeric",
+              "ar": "فقط أن المعرف رقمي"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Authentication alone does not authorize access to another user's record.",
+          "explanation_ar": "لا تفوض المصادقة وحدها الوصول لسجل مستخدم آخر."
+        },
+        {
+          "id": "v7-py-django-2",
+          "type": "single",
+          "question_en": "What is a database migration used for?",
+          "question_ar": "لماذا يستخدم ترحيل قاعدة البيانات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To automatically validate every business decision",
+              "ar": "للتحقق تلقائيًا من كل قرار عمل"
+            },
+            {
+              "id": "b",
+              "en": "To apply and track schema evolution",
+              "ar": "لتطبيق وتتبع تطور المخطط"
+            },
+            {
+              "id": "c",
+              "en": "To replace all data backups",
+              "ar": "لاستبدال النسخ الاحتياطية كلها"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Migrations make schema changes explicit and repeatable; test them before deployment.",
+          "explanation_ar": "تجعل الترحيلات تغييرات المخطط صريحة وقابلة للتكرار؛ اختبرها قبل النشر."
+        }
+      ]
+    },
+    "data-py": {
+      "topic_id": "data-py",
+      "questions": [
+        {
+          "id": "v7-py-data-py-1",
+          "type": "single",
+          "question_en": "Why check join cardinality before aggregating a merged dataset?",
+          "question_ar": "لماذا نفحص تعدد صفوف الربط قبل تجميع البيانات المدمجة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Joins always remove duplicates automatically",
+              "ar": "تحذف عمليات الربط التكرار دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "Cardinality only changes the font used in output",
+              "ar": "يغير التعدد خط المخرجات فقط"
+            },
+            {
+              "id": "c",
+              "en": "Unexpected many-to-many matches can duplicate rows and inflate totals",
+              "ar": "قد تكرر علاقات متعدد لمتعدد غير متوقعة الصفوف وتضخم الإجماليات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A join can multiply matching rows; validate expected keys and row counts.",
+          "explanation_ar": "قد يضاعف الربط الصفوف المتطابقة؛ تحقق من المفاتيح المتوقعة والأعداد."
+        },
+        {
+          "id": "v7-py-data-py-2",
+          "type": "single",
+          "question_en": "A revenue column contains missing values. Is replacing all of them with zero automatically correct?",
+          "question_ar": "يحتوي عمود الإيرادات قيمًا مفقودة. هل استبدالها كلها بصفر صحيح تلقائيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, determine what missing means and report quality limitations",
+              "ar": "لا، حدد معنى الفقد وأبلغ عن قيود الجودة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, missing and zero always mean the same",
+              "ar": "نعم الفقد والصفر متماثلان دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the final chart looks reasonable",
+              "ar": "نعم إذا بدا الرسم مقبولًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Missing revenue may be unknown rather than zero; silent replacement can bias results.",
+          "explanation_ar": "قد يكون الإيراد المفقود مجهولًا لا صفرًا؛ وقد يحيز الاستبدال الصامت النتائج."
+        }
+      ]
+    },
+    "scrape": {
+      "topic_id": "scrape",
+      "questions": [
+        {
+          "id": "v7-py-scrape-1",
+          "type": "single",
+          "question_en": "A selector no longer matches an expected price after a page change. What should happen?",
+          "question_ar": "لم يعد المحدد يطابق السعر بعد تغير الصفحة. ماذا يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Assume extraction is correct because HTTP returned 200",
+              "ar": "افترض الصحة لأن HTTP أعاد 200"
+            },
+            {
+              "id": "b",
+              "en": "Report a validation failure or missing value explicitly",
+              "ar": "أبلغ صراحة عن فشل تحقق أو قيمة مفقودة"
+            },
+            {
+              "id": "c",
+              "en": "Silently substitute an invented price",
+              "ar": "استبدل السعر بقيمة مختلقة بصمت"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A successful HTTP response does not guarantee the extraction contract still holds.",
+          "explanation_ar": "لا تضمن استجابة HTTP ناجحة بقاء عقد الاستخلاص صالحًا."
+        },
+        {
+          "id": "v7-py-scrape-2",
+          "type": "single",
+          "question_en": "A service offers a documented API for the data you need. Which is the preferred starting point?",
+          "question_ar": "توفر الخدمة API موثقة للبيانات المطلوبة. ما نقطة البداية المفضلة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Bypass access controls to scrape private data",
+              "ar": "تجاوز الصلاحيات لاستخلاص بيانات خاصة"
+            },
+            {
+              "id": "b",
+              "en": "Send unrestricted requests until blocked",
+              "ar": "أرسل طلبات بلا حد حتى الحظر"
+            },
+            {
+              "id": "c",
+              "en": "Use the authorized documented API and respect its limits",
+              "ar": "استخدم API الموثقة المصرح بها واحترم حدودها"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Documented APIs provide a more explicit contract and usage boundaries.",
+          "explanation_ar": "توفر الواجهات الموثقة عقدًا وحدود استخدام أوضح."
+        }
+      ]
+    },
+    "pkg": {
+      "topic_id": "pkg",
+      "questions": [
+        {
+          "id": "v7-py-pkg-1",
+          "type": "single",
+          "question_en": "Why test a built wheel in a fresh environment?",
+          "question_ar": "لماذا نختبر wheel مبنية في بيئة جديدة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To detect missing package files or undeclared dependencies",
+              "ar": "لكشف ملفات حزمة ناقصة أو اعتماديات غير معلنة"
+            },
+            {
+              "id": "b",
+              "en": "To automatically publish the package",
+              "ar": "لنشر الحزمة تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "To skip testing installation",
+              "ar": "لتخطي اختبار التثبيت"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A fresh environment tests the distribution instead of relying on local source-tree state.",
+          "explanation_ar": "تختبر البيئة الجديدة الحزمة الموزعة بدل الاعتماد على حالة شجرة المصدر المحلية."
+        },
+        {
+          "id": "v7-py-pkg-2",
+          "type": "single",
+          "question_en": "What is the role of pyproject.toml in packaging?",
+          "question_ar": "ما دور pyproject.toml في التغليف؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Replace the Python interpreter",
+              "ar": "استبدال مفسر بايثون"
+            },
+            {
+              "id": "b",
+              "en": "Declare project and build-system metadata",
+              "ar": "التصريح ببيانات المشروع ونظام البناء"
+            },
+            {
+              "id": "c",
+              "en": "Store user passwords and production secrets",
+              "ar": "تخزين كلمات مرور المستخدمين وأسرار الإنتاج"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Standard metadata lets build tools discover project and build requirements.",
+          "explanation_ar": "تتيح البيانات القياسية لأدوات البناء معرفة متطلبات المشروع والبناء."
         }
       ]
     }
