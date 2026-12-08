@@ -165,6 +165,7 @@ function renderTrackMap(){
   Array.from(filter.options).forEach((o,i)=>o.textContent=t(["allTopics","pending","learning","done","skip","quizOnly"][i]));
   const nodes=data.groups.flatMap(g=>g.nodes),covered=nodes.filter(n=>quizFor(n).length>0).length;
   document.getElementById("trackCoverage").textContent=covered+" / "+nodes.length+" "+t("coverage");
+  const academy=document.getElementById("trackAcademy");academy.hidden=!["frontend","backend","fullstack","professional","data"].includes(slug);academy.href="./academy.html"+(slug==="backend"||slug==="data"?"#sql":slug==="professional"?"#capacity":"#cases");academy.textContent=lang==="ar"?"أكاديمية الهندسة":"Engineering academy";
   const study=document.getElementById("trackStudy");study.href="./study.html?r="+encodeURIComponent(slug);study.textContent=lang==="ar"?"خطتي التعليمية":"Study plan";
   const career=document.getElementById("trackCareer");career.href="./career.html?r="+encodeURIComponent(slug);career.textContent=lang==="ar"?"مركز التطوير المهني":"Career center";
   const labByTrack={frontend:"search",backend:"access","ai-engineer":"grounding",devops:"retry",fullstack:"orders",mobile:"offline",data:"dedupe",professional:"latency"};
