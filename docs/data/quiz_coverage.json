@@ -9,9 +9,9 @@
   "totals": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 129,
-    "quiz_question_count": 258,
-    "coverage_percent": 31.5
+    "quiz_topic_count": 159,
+    "quiz_question_count": 318,
+    "coverage_percent": 38.8
   },
   "roadmaps": [
     {
@@ -33,9 +33,9 @@
     {
       "slug": "backend",
       "topic_count": 82,
-      "quiz_topic_count": 18,
-      "quiz_question_count": 36,
-      "coverage_percent": 22,
+      "quiz_topic_count": 24,
+      "quiz_question_count": 48,
+      "coverage_percent": 29.3,
       "invalid_or_empty_entries": []
     },
     {
@@ -49,9 +49,9 @@
     {
       "slug": "devops",
       "topic_count": 86,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "coverage_percent": 3.5,
+      "quiz_topic_count": 17,
+      "quiz_question_count": 34,
+      "coverage_percent": 19.8,
       "invalid_or_empty_entries": []
     },
     {
@@ -81,9 +81,9 @@
     {
       "slug": "professional",
       "topic_count": 45,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "coverage_percent": 6.7,
+      "quiz_topic_count": 13,
+      "quiz_question_count": 26,
+      "coverage_percent": 28.9,
       "invalid_or_empty_entries": []
     },
     {

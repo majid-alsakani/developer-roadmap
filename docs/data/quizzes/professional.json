@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "professional",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "problem-solving": {
       "topic_id": "problem-solving",
@@ -184,6 +184,616 @@
           ],
           "explanation_en": "Client-side restrictions can be bypassed.",
           "explanation_ar": "يمكن تجاوز قيود العميل."
+        }
+      ]
+    },
+    "observability": {
+      "topic_id": "observability",
+      "questions": [
+        {
+          "id": "v9-pro-observability-1",
+          "type": "single",
+          "question_en": "What helps determine which downstream operation contributes most to a slow request?",
+          "question_ar": "ما الذي يساعد في تحديد العملية اللاحقة الأكثر مساهمة في بطء طلب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A distributed trace with span durations",
+              "ar": "أثر موزع بمدد المقاطع"
+            },
+            {
+              "id": "b",
+              "en": "A count of repository stars",
+              "ar": "عدد نجوم المستودع"
+            },
+            {
+              "id": "c",
+              "en": "Only total storage size",
+              "ar": "حجم التخزين الكلي فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Span timing locates where a request spent time; it does not alone prove root cause.",
+          "explanation_ar": "يحدد زمن المقاطع أين قضى الطلب وقته ولا يثبت وحده السبب الجذري."
+        },
+        {
+          "id": "v9-pro-observability-2",
+          "type": "single",
+          "question_en": "Why avoid raw access tokens in logs?",
+          "question_ar": "لماذا نتجنب رموز الوصول الخام في السجلات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Every logging system automatically removes them",
+              "ar": "يزيلها كل نظام تسجيل تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "Logs may be accessed or retained beyond the original request",
+              "ar": "قد تُقرأ السجلات أو تُحفظ بعد الطلب الأصلي"
+            },
+            {
+              "id": "c",
+              "en": "Tokens improve chart readability",
+              "ar": "تحسن الرموز قراءة الرسم"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Minimize credentials at collection and enforce retention and access controls.",
+          "explanation_ar": "قلل الاعتماديات عند الجمع واضبط الاحتفاظ والوصول."
+        }
+      ]
+    },
+    "error-budget": {
+      "topic_id": "error-budget",
+      "questions": [
+        {
+          "id": "v9-pro-error-budget-1",
+          "type": "single",
+          "question_en": "How many bad requests fit a 99.9% request-based target over 100,000 eligible requests?",
+          "question_ar": "كم طلبًا سيئًا يلائم هدف 99.9% عبر 100000 طلب مؤهل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "1000",
+              "ar": "1000"
+            },
+            {
+              "id": "b",
+              "en": "10",
+              "ar": "10"
+            },
+            {
+              "id": "c",
+              "en": "100",
+              "ar": "100"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Allowed fraction = 0.001, multiplied by 100,000 = 100.",
+          "explanation_ar": "النسبة المسموحة 0.001 مضروبة في 100000 = 100."
+        },
+        {
+          "id": "v9-pro-error-budget-2",
+          "type": "single",
+          "question_en": "A 99.9% target and recent 1% errors imply what burn rate?",
+          "question_ar": "هدف 99.9% وخطأ حديث 1% يعني أي معدل استهلاك؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "10 times the allowed error rate",
+              "ar": "عشرة أضعاف معدل الخطأ المسموح"
+            },
+            {
+              "id": "b",
+              "en": "0.1 times",
+              "ar": "0.1 ضعف"
+            },
+            {
+              "id": "c",
+              "en": "Exactly 1 time",
+              "ar": "ضعف واحد بالضبط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Burn rate = 1% / 0.1% = 10; alert policy also needs window and volume context.",
+          "explanation_ar": "المعدل = 1% ÷ 0.1% = 10؛ وتحتاج سياسة التنبيه أيضًا سياق النافذة والحجم."
+        }
+      ]
+    },
+    "owasp": {
+      "topic_id": "owasp",
+      "questions": [
+        {
+          "id": "v9-pro-owasp-1",
+          "type": "single",
+          "question_en": "A security scanner reports no findings. Does that establish the application is secure?",
+          "question_ar": "لا يبلغ ماسح أمني عن نتائج. هل يثبت ذلك أمان التطبيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, access controls are now unnecessary",
+              "ar": "نعم لم تعد الصلاحيات لازمة"
+            },
+            {
+              "id": "b",
+              "en": "No, scanners cover limited checks and require complementary review and testing",
+              "ar": "لا، تغطي فحوصًا محدودة وتحتاج مراجعة واختبارات مكملة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, all business-logic flaws are detected",
+              "ar": "نعم تكشف كل عيوب منطق العمل"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A clean scan is limited evidence, not a security guarantee.",
+          "explanation_ar": "الفحص النظيف دليل محدود لا ضمان أمان."
+        },
+        {
+          "id": "v9-pro-owasp-2",
+          "type": "single",
+          "question_en": "What must prevent an authenticated user from reading another user's private note?",
+          "question_ar": "ما الذي يمنع مستخدمًا مصادقًا من قراءة ملاحظة خاصة لمستخدم آخر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A hidden link in the UI",
+              "ar": "رابط مخفي بالواجهة"
+            },
+            {
+              "id": "b",
+              "en": "A long random CSS class",
+              "ar": "فئة CSS عشوائية طويلة"
+            },
+            {
+              "id": "c",
+              "en": "Server-side resource authorization",
+              "ar": "تفويض المورد في الخادم"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "The resource boundary must enforce access independently of the interface.",
+          "explanation_ar": "يجب أن يفرض حد المورد الوصول مستقلًا عن الواجهة."
+        }
+      ]
+    },
+    "secrets": {
+      "topic_id": "secrets",
+      "questions": [
+        {
+          "id": "v9-pro-secrets-1",
+          "type": "single",
+          "question_en": "A private API key was pushed to a public repository. What is the immediate priority?",
+          "question_ar": "دُفع مفتاح API خاص لمستودع عام. ما الأولوية الفورية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Revoke or rotate the exposed key and assess its use",
+              "ar": "أبطل أو دوّر المفتاح المكشوف وقيّم استخدامه"
+            },
+            {
+              "id": "b",
+              "en": "Rename the file without changing the key",
+              "ar": "أعد تسمية الملف دون تغيير المفتاح"
+            },
+            {
+              "id": "c",
+              "en": "Make the key longer in the README",
+              "ar": "اجعل المفتاح أطول في README"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Old history and copies may retain it; deleting a line does not revoke access.",
+          "explanation_ar": "قد يحتفظ التاريخ والنسخ به؛ حذف سطر لا يبطل الوصول."
+        },
+        {
+          "id": "v9-pro-secrets-2",
+          "type": "single",
+          "question_en": "Why give separate services separate credentials?",
+          "question_ar": "لماذا نعطي الخدمات المنفصلة اعتماديات مختلفة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To avoid all authentication",
+              "ar": "لتجنب كل المصادقة"
+            },
+            {
+              "id": "b",
+              "en": "To scope access and independently revoke or audit each identity",
+              "ar": "لتحديد نطاق الوصول وإبطال أو تدقيق كل هوية مستقلًا"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee no service ever fails",
+              "ar": "لضمان عدم فشل خدمة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Separate identities reduce shared blast radius and improve accountability.",
+          "explanation_ar": "تقلل الهويات المنفصلة نطاق الأثر المشترك وتحسن المساءلة."
+        }
+      ]
+    },
+    "supply-chain": {
+      "topic_id": "supply-chain",
+      "questions": [
+        {
+          "id": "v9-pro-supply-chain-1",
+          "type": "single",
+          "question_en": "Does a dependency lockfile prove every package is trustworthy?",
+          "question_ar": "هل يثبت ملف القفل موثوقية كل حزمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, locked versions cannot contain malicious code",
+              "ar": "نعم لا تحوي الإصدارات المثبتة كودًا ضارًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, no package review is needed",
+              "ar": "نعم لا حاجة لمراجعة الحزم"
+            },
+            {
+              "id": "c",
+              "en": "No, it records resolution but trust and vulnerability review remain separate",
+              "ar": "لا، يسجل الحل وتظل مراجعة الثقة والثغرات منفصلة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Reproducibility does not by itself establish security.",
+          "explanation_ar": "قابلية التكرار لا تثبت الأمان بذاتها."
+        },
+        {
+          "id": "v9-pro-supply-chain-2",
+          "type": "single",
+          "question_en": "Why verify that the deployed artifact matches the reviewed build?",
+          "question_ar": "لماذا نتحقق أن الحزمة المنشورة تطابق البناء المراجع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To reduce unreviewed substitution and improve traceability",
+              "ar": "لتقليل الاستبدال غير المراجع وتحسين التتبع"
+            },
+            {
+              "id": "b",
+              "en": "To guarantee every feature is bug-free",
+              "ar": "لضمان خلو كل ميزة من الأخطاء"
+            },
+            {
+              "id": "c",
+              "en": "To remove the need for access controls",
+              "ar": "لإلغاء الحاجة للصلاحيات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Artifact identity ties release evidence to the deployed bytes.",
+          "explanation_ar": "تربط هوية الحزمة دليل الإصدار بالبايتات المنشورة."
+        }
+      ]
+    },
+    "privacy": {
+      "topic_id": "privacy",
+      "questions": [
+        {
+          "id": "v9-pro-privacy-1",
+          "type": "single",
+          "question_en": "What should happen to a field unnecessary for the service's stated purpose?",
+          "question_ar": "ماذا يحدث لحقل لا يلزم لغرض الخدمة المعلن؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Send it to every analytics service",
+              "ar": "أرسله لكل خدمة تحليلات"
+            },
+            {
+              "id": "b",
+              "en": "Avoid collecting it unless a separate justified purpose exists",
+              "ar": "تجنب جمعه ما لم يوجد غرض مستقل مبرر"
+            },
+            {
+              "id": "c",
+              "en": "Collect it indefinitely just in case",
+              "ar": "اجمعه بلا نهاية احتياطًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Data minimization reduces unnecessary privacy exposure.",
+          "explanation_ar": "يقلل تقليل البيانات التعرض غير الضروري للخصوصية."
+        },
+        {
+          "id": "v9-pro-privacy-2",
+          "type": "single",
+          "question_en": "Is a dataset necessarily anonymous after removing names?",
+          "question_ar": "هل تصبح مجموعة البيانات مجهولة الهوية بالضرورة بعد إزالة الأسماء؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, names are the only identifiers",
+              "ar": "نعم الأسماء هي المعرفات الوحيدة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if stored as JSON",
+              "ar": "نعم إذا خزنت كـJSON"
+            },
+            {
+              "id": "c",
+              "en": "No, combinations of other attributes may identify individuals",
+              "ar": "لا، قد تحدد تركيبات السمات الأخرى الأشخاص"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Consider linkability and context, not just direct identifiers.",
+          "explanation_ar": "راع قابلية الربط والسياق لا المعرفات المباشرة فقط."
+        }
+      ]
+    },
+    "ci-cd": {
+      "topic_id": "ci-cd",
+      "questions": [
+        {
+          "id": "v9-pro-ci-cd-1",
+          "type": "single",
+          "question_en": "A pull request passed its unit tests. Does that prove the public site is running the change?",
+          "question_ar": "نجحت اختبارات وحدة طلب دمج. هل يثبت ذلك تشغيل التغيير بالموقع العام؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, merge, deployment and live verification are distinct",
+              "ar": "لا، الدمج والنشر والتحقق الحي مراحل مختلفة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, unit tests always deploy the change",
+              "ar": "نعم تنشر اختبارات الوحدة التغيير دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the branch is public",
+              "ar": "نعم إذا كان الفرع عامًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Passing candidate checks is not evidence of completed deployment.",
+          "explanation_ar": "نجاح فحوص المرشح ليس دليل اكتمال النشر."
+        },
+        {
+          "id": "v9-pro-ci-cd-2",
+          "type": "single",
+          "question_en": "Why separate test job permissions from deployment job permissions?",
+          "question_ar": "لماذا نفصل صلاحيات مهمة الاختبار عن النشر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To eliminate the need for testing",
+              "ar": "لإلغاء الاختبارات"
+            },
+            {
+              "id": "b",
+              "en": "To limit the capabilities available to each execution context",
+              "ar": "لتقييد القدرات المتاحة لكل سياق تنفيذ"
+            },
+            {
+              "id": "c",
+              "en": "To make all jobs administrators",
+              "ar": "لجعل كل المهام مديرين"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Least privilege limits impact if a test dependency or input is compromised.",
+          "explanation_ar": "تحد أقل صلاحية من الأثر إذا اختُرق اعتماد أو مدخل اختبار."
+        }
+      ]
+    },
+    "release": {
+      "topic_id": "release",
+      "questions": [
+        {
+          "id": "v9-pro-release-1",
+          "type": "single",
+          "question_en": "A canary shows a materially higher error rate at comparable traffic. What is appropriate?",
+          "question_ar": "يعرض نشر تجريبي معدل خطأ أعلى جوهريًا عند حمل مماثل. ما المناسب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Immediately expand to 100%",
+              "ar": "وسع فورًا إلى 100%"
+            },
+            {
+              "id": "b",
+              "en": "Ignore errors because the build passed",
+              "ar": "تجاهل الأخطاء لأن البناء نجح"
+            },
+            {
+              "id": "c",
+              "en": "Stop expansion and investigate or mitigate according to the release policy",
+              "ar": "أوقف التوسع وحقق أو خفف وفق سياسة الإصدار"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Canaries reduce blast radius only when their evidence guides decisions.",
+          "explanation_ar": "تقلل التجارب نطاق الأثر فقط عندما توجه أدلتها القرارات."
+        },
+        {
+          "id": "v9-pro-release-2",
+          "type": "single",
+          "question_en": "What can make an application rollback unsafe?",
+          "question_ar": "ما الذي قد يجعل تراجع التطبيق غير آمن؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An incompatible database schema change already applied",
+              "ar": "تغيير مخطط قاعدة غير متوافق طُبق بالفعل"
+            },
+            {
+              "id": "b",
+              "en": "A reviewed compatible release artifact",
+              "ar": "حزمة إصدار متوافقة مراجعة"
+            },
+            {
+              "id": "c",
+              "en": "An unchanged service interface",
+              "ar": "واجهة خدمة لم تتغير"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Rollback plans must account for state and schema compatibility.",
+          "explanation_ar": "يجب أن تراعي خطط التراجع توافق الحالة والمخطط."
+        }
+      ]
+    },
+    "scalability": {
+      "topic_id": "scalability",
+      "questions": [
+        {
+          "id": "v9-pro-scalability-1",
+          "type": "single",
+          "question_en": "Throughput stops increasing as latency and errors rise. What might this indicate?",
+          "question_ar": "توقف ارتفاع الإنتاجية مع ارتفاع الزمن والأخطاء. ماذا قد يعني؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Guaranteed successful scaling",
+              "ar": "توسعًا ناجحًا مضمونًا"
+            },
+            {
+              "id": "b",
+              "en": "A saturated component or bottleneck",
+              "ar": "مكونًا مشبعًا أو عنق زجاجة"
+            },
+            {
+              "id": "c",
+              "en": "Unlimited spare capacity",
+              "ar": "سعة إضافية بلا حد"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A plateau with degrading latency suggests capacity pressure requiring diagnosis.",
+          "explanation_ar": "يشير الثبات مع تدهور الزمن لضغط سعة يحتاج تشخيصًا."
+        },
+        {
+          "id": "v9-pro-scalability-2",
+          "type": "single",
+          "question_en": "Why document workload and environment with a benchmark?",
+          "question_ar": "لماذا نوثق الحمل والبيئة مع القياس؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "All environments have identical capacity",
+              "ar": "لكل البيئات السعة نفسها"
+            },
+            {
+              "id": "b",
+              "en": "To make a single test a universal guarantee",
+              "ar": "لجعل اختبار واحد ضمانًا عامًا"
+            },
+            {
+              "id": "c",
+              "en": "Results are conditional on the measured setup and request mix",
+              "ar": "النتائج مشروطة بالإعداد ومزيج الطلبات المقاس"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Reproducible context helps others interpret and validate capacity claims.",
+          "explanation_ar": "يساعد السياق القابل للتكرار الآخرين على تفسير ادعاءات السعة والتحقق منها."
+        }
+      ]
+    },
+    "ai-review": {
+      "topic_id": "ai-review",
+      "questions": [
+        {
+          "id": "v9-pro-ai-review-1",
+          "type": "single",
+          "question_en": "An AI patch passes one happy-path test but changes authorization. What should reviewers do?",
+          "question_ar": "نجح تعديل AI في اختبار نجاح واحد لكنه يغير التفويض. ماذا يفعل المراجعون؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Review policy and add denied-access and cross-user regression tests",
+              "ar": "راجع السياسة وأضف اختبارات رفض ووصول بين المستخدمين"
+            },
+            {
+              "id": "b",
+              "en": "Merge solely because the model is confident",
+              "ar": "ادمج فقط لأن النموذج واثق"
+            },
+            {
+              "id": "c",
+              "en": "Remove all authorization checks",
+              "ar": "احذف كل فحوص التفويض"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Security-sensitive changes require tests of both allowed and denied behavior.",
+          "explanation_ar": "تتطلب التغييرات الأمنية اختبار السلوك المسموح والمرفوض."
+        },
+        {
+          "id": "v9-pro-ai-review-2",
+          "type": "single",
+          "question_en": "Can code review by a second AI independently certify a patch as secure?",
+          "question_ar": "هل تستطيع مراجعة ذكاء ثانٍ اعتماد أمان تعديل مستقلًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if their answers agree",
+              "ar": "نعم إذا اتفقت الإجابات"
+            },
+            {
+              "id": "b",
+              "en": "No, use enforceable checks, tests and accountable review",
+              "ar": "لا، استخدم فحوصًا مفروضة واختبارات ومراجعة مسؤولة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, two models guarantee correctness",
+              "ar": "نعم يضمن نموذجان الصحة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Agreement between fallible models is not a security boundary.",
+          "explanation_ar": "اتفاق نماذج قابلة للخطأ ليس حدًا أمنيًا."
         }
       ]
     }

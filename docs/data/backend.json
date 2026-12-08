@@ -473,9 +473,14 @@
           "en": "API security best practices",
           "ar": "أفضل ممارسات أمن الـAPI",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "API security requires object-level authorization, validated inputs, bounded resource use and safe error handling. Authentication alone does not protect individual records.\n\nPractice: Build a synthetic document API with owner and tenant fields. Test allowed reads, cross-tenant denial, oversized inputs and safe errors.",
+          "note_ar": "يتطلب أمن API تفويضًا لكل كائن ومدخلات محققة واستخدامًا محدودًا للموارد وأخطاء آمنة. المصادقة وحدها لا تحمي السجلات الفردية.\n\nتطبيق: ابنِ API مستندات اصطناعية بحقول المالك والمستأجر واختبر القراءة المسموحة والرفض بين المستأجرين والمدخل الكبير والأخطاء الآمنة.",
+          "resources": [
+            {
+              "url": "https://owasp.org/www-project-api-security/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -530,9 +535,14 @@
           "en": "Cookie & token based auth",
           "ar": "المصادقة بالكوكيز والتوكن",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Sessions require secure issuance, expiration, revocation and protection against misuse. Cookie attributes constrain browser behavior; cookie-based state-changing requests also need appropriate CSRF defenses.\n\nPractice: Design a test session cookie policy and verify an expired session, sign-out, and rejected cross-site state-changing request.",
+          "note_ar": "تحتاج الجلسات إصدارًا آمنًا وانتهاءً وإبطالًا وحماية من الإساءة. تقيد سمات الكوكيز سلوك المتصفح وتحتاج طلبات تغيير الحالة دفاعات CSRF مناسبة.\n\nتطبيق: صمم سياسة كوكي جلسة اختبار وتحقق من جلسة منتهية وتسجيل خروج ورفض طلب تغيير حالة من موقع آخر.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-saml",
@@ -571,18 +581,28 @@
           "en": "CORS & CSP",
           "ar": "CORS و CSP",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "CORS governs browser access to cross-origin responses; it is not application authorization and is not enforced by all HTTP clients. CSP constrains browser content execution as defense in depth.\n\nPractice: Use a local test frontend and API at different origins; verify a permitted origin, a disallowed origin and server-side authorization independently.",
+          "note_ar": "تحكم CORS وصول المتصفح لاستجابات عبر الأصول؛ وليست تفويض تطبيق ولا تفرضها كل عملاء HTTP. تقيد CSP تنفيذ المحتوى بالمتصفح كدفاع متعدد الطبقات.\n\nتطبيق: استخدم واجهة وAPI محليتين بأصلين مختلفين واختبر الأصل المسموح والمرفوض وتفويض الخادم مستقلًا.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-owasp",
           "en": "OWASP Top 10 risks",
           "ar": "أهم 10 مخاطر OWASP",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use a threat model and negative tests to address actual application risks. Verify access checks, input contracts, dependency trust, failure handling and logging; no checklist alone certifies security.\n\nPractice: Review a mock API endpoint and create a threat-to-test matrix, prioritizing unauthorized record access and sensitive error disclosure.",
+          "note_ar": "استخدم نموذج تهديد واختبارات رفض لمعالجة مخاطر التطبيق الفعلية. تحقق من الصلاحيات وعقود المدخلات وثقة الاعتماديات والفشل والسجلات؛ لا تعتمد قائمة وحدها الأمان.\n\nتطبيق: راجع نقطة API صورية وأنشئ مصفوفة تهديد إلى اختبار مع أولوية الوصول غير المصرح وكشف الأخطاء الحساسة.",
+          "resources": [
+            {
+              "url": "https://owasp.org/www-project-top-ten/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-server-sec",
@@ -819,9 +839,14 @@
           "en": "Graceful degradation & throttling",
           "ar": "التدهور الرشيق وتحديد المعدل",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Graceful degradation preserves essential behavior under failure by reducing optional work or rejecting excess load explicitly. Use bounded queues and timeouts; never replace critical correctness with invented success.\n\nPractice: Simulate a recommendation service outage during checkout. Keep core order validation correct and show recommendations as unavailable.",
+          "note_ar": "يحافظ التدهور الرشيق على السلوك الأساسي عند الفشل بتقليل العمل الاختياري أو رفض الحمل الزائد صراحة. استخدم طوابير ومهلًا محدودة ولا تستبدل الصحة الحرجة بنجاح مختلق.\n\nتطبيق: حاكِ انقطاع خدمة توصيات أثناء الشراء وحافظ على صحة تحقق الطلب وأظهر التوصيات غير متاحة.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/handling-overload/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-circuit",
@@ -842,9 +867,14 @@
           "en": "Observability: metrics, logs, tracing",
           "ar": "الرصد: المقاييس والسجلات والتتبع",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Instrument user-facing success, latency and downstream operations. Correlate traces and sanitized logs; monitor missing telemetry separately from measured healthy behavior.\n\nPractice: Generate synthetic request metrics and traces; diagnose a slow query and test that absent metric data displays unknown rather than zero errors.",
+          "note_ar": "راقب النجاح والزمن والعمليات اللاحقة المؤثرة على المستخدم. اربط الآثار والسجلات المنقحة وراقب غياب القياسات منفصلًا عن السلوك السليم المقاس.\n\nتطبيق: ولّد مؤشرات وآثار طلبات اصطناعية وشخص استعلامًا بطيئًا واختبر أن غياب المؤشر يعرض مجهولًا لا صفر أخطاء.",
+          "resources": [
+            {
+              "url": "https://opentelemetry.io/docs/concepts/signals/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "backend-system-design",

@@ -1101,6 +1101,372 @@
           "explanation_ar": "قرّب 250 ÷ 100 للأعلى إلى 3؛ ويراعي النشر الحقيقي الفشل والكلفة."
         }
       ]
+    },
+    "backend-api-sec": {
+      "topic_id": "backend-api-sec",
+      "questions": [
+        {
+          "id": "v9-backend-api-sec-1",
+          "type": "single",
+          "question_en": "A valid user requests a record belonging to another tenant. What must the API verify?",
+          "question_ar": "يطلب مستخدم صالح سجل مستأجر آخر. ماذا تتحقق API؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Authorization for the specific record and operation",
+              "ar": "التفويض للسجل والعملية المحددين"
+            },
+            {
+              "id": "b",
+              "en": "Only whether the token is syntactically valid",
+              "ar": "فقط صحة صياغة الرمز"
+            },
+            {
+              "id": "c",
+              "en": "Only the frontend route name",
+              "ar": "اسم مسار الواجهة فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Each protected operation needs server-side authorization for its resource.",
+          "explanation_ar": "تحتاج كل عملية محمية تفويضًا في الخادم لموردها."
+        },
+        {
+          "id": "v9-backend-api-sec-2",
+          "type": "single",
+          "question_en": "Why impose pagination limits on list endpoints?",
+          "question_ar": "لماذا نفرض حدود تقسيم صفحات على نقاط القوائم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To make all response data public",
+              "ar": "لجعل كل بيانات الاستجابة عامة"
+            },
+            {
+              "id": "b",
+              "en": "To bound response size and resource consumption",
+              "ar": "لضبط حجم الاستجابة واستهلاك الموارد"
+            },
+            {
+              "id": "c",
+              "en": "To bypass tenant restrictions",
+              "ar": "لتجاوز قيود المستأجر"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Bounded requests help resist resource exhaustion but do not replace access checks.",
+          "explanation_ar": "تساعد الطلبات المحدودة على مقاومة نفاد الموارد ولا تستبدل فحوص الوصول."
+        }
+      ]
+    },
+    "backend-cookie-auth": {
+      "topic_id": "backend-cookie-auth",
+      "questions": [
+        {
+          "id": "v9-backend-cookie-auth-1",
+          "type": "single",
+          "question_en": "Which cookie attribute prevents direct script access to the cookie value?",
+          "question_ar": "أي سمة كوكي تمنع الوصول المباشر لقيمته من النص البرمجي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Path alone",
+              "ar": "Path وحدها"
+            },
+            {
+              "id": "b",
+              "en": "Max-Age alone",
+              "ar": "Max-Age وحدها"
+            },
+            {
+              "id": "c",
+              "en": "HttpOnly",
+              "ar": "HttpOnly"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "HttpOnly limits JavaScript access, but does not prevent every XSS effect or replace CSRF controls.",
+          "explanation_ar": "يقيد HttpOnly وصول JavaScript ولا يمنع كل آثار XSS ولا يستبدل ضوابط CSRF."
+        },
+        {
+          "id": "v9-backend-cookie-auth-2",
+          "type": "single",
+          "question_en": "Why invalidate a server-side session on logout?",
+          "question_ar": "لماذا نبطل جلسة الخادم عند تسجيل الخروج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To reject subsequent use of that session identifier",
+              "ar": "لرفض استخدام معرف الجلسة لاحقًا"
+            },
+            {
+              "id": "b",
+              "en": "To make the cookie valid forever",
+              "ar": "لجعل الكوكي صالحًا للأبد"
+            },
+            {
+              "id": "c",
+              "en": "To disable all future logins",
+              "ar": "لتعطيل كل دخول مستقبلي"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Deleting a local cookie alone may not revoke a copied session identifier.",
+          "explanation_ar": "قد لا يبطل حذف الكوكي المحلي وحده معرف جلسة منسوخًا."
+        }
+      ]
+    },
+    "backend-cors": {
+      "topic_id": "backend-cors",
+      "questions": [
+        {
+          "id": "v9-backend-cors-1",
+          "type": "single",
+          "question_en": "Can CORS alone prevent a non-browser client from reading a protected API?",
+          "question_ar": "هل تمنع CORS وحدها عميلًا غير المتصفح من قراءة API محمية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the response is JSON",
+              "ar": "نعم إذا كانت الاستجابة JSON"
+            },
+            {
+              "id": "b",
+              "en": "No, enforce authentication and authorization on the server",
+              "ar": "لا، افرض المصادقة والتفويض في الخادم"
+            },
+            {
+              "id": "c",
+              "en": "Yes, all HTTP clients enforce CORS",
+              "ar": "نعم كل عملاء HTTP يفرضون CORS"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "CORS is a browser mechanism, not a universal access-control boundary.",
+          "explanation_ar": "CORS آلية متصفح لا حد تحكم عالمي بالوصول."
+        },
+        {
+          "id": "v9-backend-cors-2",
+          "type": "single",
+          "question_en": "Does enabling CSP justify rendering arbitrary unsanitized HTML?",
+          "question_ar": "هل يبرر تفعيل CSP عرض HTML اعتباطي دون تنقية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, CSP prevents every injection effect",
+              "ar": "نعم تمنع CSP كل أثر حقن"
+            },
+            {
+              "id": "b",
+              "en": "Yes, on any HTTPS site",
+              "ar": "نعم بأي موقع HTTPS"
+            },
+            {
+              "id": "c",
+              "en": "No, safe rendering remains necessary",
+              "ar": "لا، يبقى العرض الآمن ضروريًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Defense in depth complements context-appropriate encoding and sanitization.",
+          "explanation_ar": "يكمل الدفاع متعدد الطبقات الترميز والتنقية المناسبين للسياق."
+        }
+      ]
+    },
+    "backend-owasp": {
+      "topic_id": "backend-owasp",
+      "questions": [
+        {
+          "id": "v9-backend-owasp-1",
+          "type": "single",
+          "question_en": "What is the best evidence that a cross-user record read is blocked?",
+          "question_ar": "ما أفضل دليل على حجب قراءة سجل مستخدم آخر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An automated negative integration test exercising server policy",
+              "ar": "اختبار تكامل سلبي آلي يختبر سياسة الخادم"
+            },
+            {
+              "id": "b",
+              "en": "A hidden button screenshot",
+              "ar": "لقطة زر مخفي"
+            },
+            {
+              "id": "c",
+              "en": "The number of dependencies",
+              "ar": "عدد الاعتماديات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Negative tests verify that the enforcement boundary rejects the forbidden request.",
+          "explanation_ar": "تتحقق الاختبارات السلبية أن حد الفرض يرفض الطلب المحظور."
+        },
+        {
+          "id": "v9-backend-owasp-2",
+          "type": "single",
+          "question_en": "Should error responses include secret environment variables for easier debugging?",
+          "question_ar": "هل تتضمن استجابات الخطأ متغيرات البيئة السرية لتسهيل التصحيح؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, when HTTP status is 500",
+              "ar": "نعم عندما تكون الحالة 500"
+            },
+            {
+              "id": "b",
+              "en": "No, return safe errors and keep restricted sanitized diagnostics",
+              "ar": "لا، أعد أخطاء آمنة واحتفظ بتشخيص مقيد ومنقح"
+            },
+            {
+              "id": "c",
+              "en": "Yes, expose every configuration value",
+              "ar": "نعم اكشف كل قيم الإعداد"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Useful diagnostics must be separated from public error responses.",
+          "explanation_ar": "يجب فصل التشخيص المفيد عن استجابات الخطأ العامة."
+        }
+      ]
+    },
+    "backend-degradation": {
+      "topic_id": "backend-degradation",
+      "questions": [
+        {
+          "id": "v9-backend-degradation-1",
+          "type": "single",
+          "question_en": "An optional recommendation service fails. What fallback can preserve checkout integrity?",
+          "question_ar": "تفشل خدمة توصيات اختيارية. أي بديل يحافظ على سلامة الشراء؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Mark unpaid orders as paid",
+              "ar": "اعتبر الطلبات غير المدفوعة مدفوعة"
+            },
+            {
+              "id": "b",
+              "en": "Skip all resource authorization",
+              "ar": "تخط كل تفويض الموارد"
+            },
+            {
+              "id": "c",
+              "en": "Omit recommendations while keeping required payment and order checks",
+              "ar": "احذف التوصيات مع إبقاء فحوص الدفع والطلب المطلوبة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Optional features can degrade without weakening core business invariants.",
+          "explanation_ar": "يمكن أن تتدهور الميزات الاختيارية دون إضعاف ثوابت العمل الأساسية."
+        },
+        {
+          "id": "v9-backend-degradation-2",
+          "type": "single",
+          "question_en": "A saturated worker receives more tasks than it can process. What is a safe response?",
+          "question_ar": "يستقبل عامل مشبع مهام أكثر من قدرته. ما الاستجابة الآمنة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Bound admission and signal overload or retry policy",
+              "ar": "حد القبول وأشر للحمل الزائد أو سياسة التكرار"
+            },
+            {
+              "id": "b",
+              "en": "Create an unlimited in-memory queue",
+              "ar": "أنشئ طابور ذاكرة بلا حد"
+            },
+            {
+              "id": "c",
+              "en": "Return success before accepting work",
+              "ar": "أعد نجاحًا قبل قبول العمل"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Explicit overload handling reduces runaway latency and memory growth.",
+          "explanation_ar": "يقلل التعامل الصريح مع الحمل الزائد انفلات الزمن والذاكرة."
+        }
+      ]
+    },
+    "backend-observability": {
+      "topic_id": "backend-observability",
+      "questions": [
+        {
+          "id": "v9-backend-observability-1",
+          "type": "single",
+          "question_en": "No request metrics arrived in a window. Is zero observed errors proof of 100% availability?",
+          "question_ar": "لم تصل مؤشرات طلبات في نافذة. هل صفر أخطاء مرصودة دليل توفر 100%؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if a dashboard is green",
+              "ar": "نعم إذا كانت اللوحة خضراء"
+            },
+            {
+              "id": "b",
+              "en": "No, missing observations or zero traffic cannot establish request availability",
+              "ar": "لا، غياب الرصد أو انعدام الحركة لا يثبت توفر الطلبات"
+            },
+            {
+              "id": "c",
+              "en": "Yes, no metric means no failure",
+              "ar": "نعم غياب المؤشر يعني غياب الفشل"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A request ratio requires a nonzero eligible denominator and trustworthy telemetry.",
+          "explanation_ar": "تتطلب نسبة الطلبات مقامًا مؤهلًا غير صفري وقياسات موثوقة."
+        },
+        {
+          "id": "v9-backend-observability-2",
+          "type": "single",
+          "question_en": "Which signal can correlate a slow API request with a specific database operation?",
+          "question_ar": "أي إشارة تربط طلب API بطيئًا بعملية قاعدة محددة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only total repository size",
+              "ar": "حجم المستودع الكلي فقط"
+            },
+            {
+              "id": "b",
+              "en": "A random unrelated log entry",
+              "ar": "سجل عشوائي غير مرتبط"
+            },
+            {
+              "id": "c",
+              "en": "A trace linking request and database spans",
+              "ar": "أثر يربط مقاطع الطلب والقاعدة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Correlated spans help localize delays across service boundaries.",
+          "explanation_ar": "تساعد المقاطع المترابطة على تحديد التأخيرات عبر حدود الخدمة."
+        }
+      ]
     }
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "devops",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "topics": {
     "devops-python": {
       "topic_id": "devops-python",
@@ -184,6 +184,860 @@
           ],
           "explanation_en": "Percentiles reveal distribution beyond the mean.",
           "explanation_ar": "تكشف المئينات توزيع القيم خارج المتوسط."
+        }
+      ]
+    },
+    "devops-os-concepts": {
+      "topic_id": "devops-os-concepts",
+      "questions": [
+        {
+          "id": "v9-devops-os-concepts-1",
+          "type": "single",
+          "question_en": "A service fails with permission denied when opening a config file. What should you inspect first?",
+          "question_ar": "تفشل خدمة برفض الإذن عند فتح إعداد. ماذا تفحص أولًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Service identity and file/path permissions",
+              "ar": "هوية الخدمة وصلاحيات الملف والمسار"
+            },
+            {
+              "id": "b",
+              "en": "Only network throughput",
+              "ar": "إنتاجية الشبكة فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only CSS size",
+              "ar": "حجم CSS فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Access depends on the executing identity and permissions along the path.",
+          "explanation_ar": "يعتمد الوصول على هوية التنفيذ وصلاحيات المسار."
+        },
+        {
+          "id": "v9-devops-os-concepts-2",
+          "type": "single",
+          "question_en": "Why limit file descriptors per process?",
+          "question_ar": "لماذا نحد واصفات الملفات لكل عملية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To encrypt file contents",
+              "ar": "لتشفير محتوى الملفات"
+            },
+            {
+              "id": "b",
+              "en": "To bound shared resource consumption",
+              "ar": "لضبط استهلاك الموارد المشتركة"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee the process never fails",
+              "ar": "لضمان عدم فشل العملية"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Limits bound resource use but require monitoring and error handling.",
+          "explanation_ar": "تحد القيود الاستهلاك مع ضرورة المراقبة ومعالجة الأخطاء."
+        }
+      ]
+    },
+    "devops-bash": {
+      "topic_id": "devops-bash",
+      "questions": [
+        {
+          "id": "v9-devops-bash-1",
+          "type": "single",
+          "question_en": "Why quote a shell variable containing a filename?",
+          "question_ar": "لماذا نقتبس متغير shell يحتوي اسم ملف؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To make the file executable",
+              "ar": "لجعل الملف قابلًا للتنفيذ"
+            },
+            {
+              "id": "b",
+              "en": "To bypass file permissions",
+              "ar": "لتجاوز صلاحيات الملفات"
+            },
+            {
+              "id": "c",
+              "en": "To prevent unintended word splitting and glob expansion",
+              "ar": "لمنع تقسيم الكلمات وتوسيع الأنماط غير المقصود"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Quoting preserves the intended argument boundary.",
+          "explanation_ar": "يحافظ الاقتباس على حدود المعامل المقصودة."
+        },
+        {
+          "id": "v9-devops-bash-2",
+          "type": "single",
+          "question_en": "A deployment script's verification command returns nonzero. What is a safe default?",
+          "question_ar": "يعيد أمر التحقق في نص نشر قيمة خروج غير صفرية. ما الافتراض الآمن؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Stop promotion and report the failed verification",
+              "ar": "أوقف الترقية وأبلغ عن فشل التحقق"
+            },
+            {
+              "id": "b",
+              "en": "Report success regardless",
+              "ar": "أبلغ عن النجاح رغم ذلك"
+            },
+            {
+              "id": "c",
+              "en": "Delete verification logs",
+              "ar": "احذف سجلات التحقق"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A failed verification must not silently authorize promotion.",
+          "explanation_ar": "يجب ألا يسمح فشل التحقق بالترقية بصمت."
+        }
+      ]
+    },
+    "devops-perf-mon": {
+      "topic_id": "devops-perf-mon",
+      "questions": [
+        {
+          "id": "v9-devops-perf-mon-1",
+          "type": "single",
+          "question_en": "Latency rises but local CPU remains low. Which hypothesis is worth testing?",
+          "question_ar": "ارتفع الزمن وبقي المعالج المحلي منخفضًا. أي فرضية تستحق الفحص؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The CSS theme is the root cause",
+              "ar": "سمة CSS هي السبب الجذري"
+            },
+            {
+              "id": "b",
+              "en": "A slow dependency or blocked I/O",
+              "ar": "اعتماد بطيء أو إدخال وإخراج محجوب"
+            },
+            {
+              "id": "c",
+              "en": "The CPU metric proves there is no issue",
+              "ar": "يثبت مؤشر المعالج عدم وجود مشكلة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Waiting on remote services or I/O can dominate latency without high local CPU.",
+          "explanation_ar": "قد يهيمن انتظار الخدمات أو الإدخال والإخراج على الزمن دون معالج محلي مرتفع."
+        },
+        {
+          "id": "v9-devops-perf-mon-2",
+          "type": "single",
+          "question_en": "Why examine p95 latency instead of only the mean?",
+          "question_ar": "لماذا نفحص زمن p95 بدل المتوسط فقط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It is always the maximum latency",
+              "ar": "هو دائمًا أقصى زمن"
+            },
+            {
+              "id": "b",
+              "en": "It measures disk space",
+              "ar": "يقيس مساحة القرص"
+            },
+            {
+              "id": "c",
+              "en": "It reveals slow-tail behavior that averages can hide",
+              "ar": "يكشف بطء الطرف الذي قد تخفيه المتوسطات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Percentiles help describe the distribution of request latency.",
+          "explanation_ar": "تساعد المئينات على وصف توزيع أزمنة الطلبات."
+        }
+      ]
+    },
+    "devops-dns": {
+      "topic_id": "devops-dns",
+      "questions": [
+        {
+          "id": "v9-devops-dns-1",
+          "type": "single",
+          "question_en": "Why might a DNS change not appear instantly to all users?",
+          "question_ar": "لماذا قد لا يظهر تغيير DNS فورًا للجميع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Resolvers may still cache earlier answers",
+              "ar": "قد تحتفظ المحللات بإجابات سابقة"
+            },
+            {
+              "id": "b",
+              "en": "TLS certificates rewrite all DNS records",
+              "ar": "تعيد شهادات TLS كتابة كل السجلات"
+            },
+            {
+              "id": "c",
+              "en": "HTTP 200 forces all caches to update",
+              "ar": "تجبر HTTP 200 كل الكاش على التحديث"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Cached records can remain until their TTL expires.",
+          "explanation_ar": "قد تبقى السجلات المخزنة حتى انتهاء TTL."
+        },
+        {
+          "id": "v9-devops-dns-2",
+          "type": "single",
+          "question_en": "If a hostname resolves but the certificate name mismatches, which layer is failing?",
+          "question_ar": "إذا حُل اسم المضيف لكن اسم الشهادة لا يطابقه فأي طبقة تفشل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "CSS layout",
+              "ar": "تخطيط CSS"
+            },
+            {
+              "id": "b",
+              "en": "TLS identity verification",
+              "ar": "التحقق من هوية TLS"
+            },
+            {
+              "id": "c",
+              "en": "DNS resolution necessarily",
+              "ar": "حل DNS بالضرورة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Resolution and certificate identity checks are distinct steps.",
+          "explanation_ar": "حل الاسم والتحقق من هوية الشهادة خطوتان منفصلتان."
+        }
+      ]
+    },
+    "devops-ssl": {
+      "topic_id": "devops-ssl",
+      "questions": [
+        {
+          "id": "v9-devops-ssl-1",
+          "type": "single",
+          "question_en": "A certificate expires tomorrow. What is the appropriate remediation?",
+          "question_ar": "تنتهي شهادة غدًا. ما المعالجة المناسبة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Disable TLS verification in all clients",
+              "ar": "عطل تحقق TLS في كل العملاء"
+            },
+            {
+              "id": "b",
+              "en": "Publish the private key",
+              "ar": "انشر المفتاح الخاص"
+            },
+            {
+              "id": "c",
+              "en": "Renew and verify the replacement before expiry",
+              "ar": "جدد وتحقق من البديل قبل الانتهاء"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Renewal maintains verified transport without weakening client trust.",
+          "explanation_ar": "يحافظ التجديد على النقل المتحقق دون إضعاف الثقة."
+        },
+        {
+          "id": "v9-devops-ssl-2",
+          "type": "single",
+          "question_en": "Does valid TLS prove a user is authorized to read an account record?",
+          "question_ar": "هل يثبت TLS صالح تفويض مستخدم لقراءة سجل حساب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, application authorization remains required",
+              "ar": "لا، يظل تفويض التطبيق مطلوبًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, encryption grants record access",
+              "ar": "نعم يمنح التشفير وصول السجل"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the certificate uses a public CA",
+              "ar": "نعم إذا استخدمت الشهادة جهة عامة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Transport security and resource authorization are separate controls.",
+          "explanation_ar": "أمن النقل وتفويض الموارد ضابطان منفصلان."
+        }
+      ]
+    },
+    "devops-lb": {
+      "topic_id": "devops-lb",
+      "questions": [
+        {
+          "id": "v9-devops-lb-1",
+          "type": "single",
+          "question_en": "Why drain an instance before taking it out of service?",
+          "question_ar": "لماذا نصرف اتصالات نسخة قبل إخراجها من الخدمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To delete all persistent data",
+              "ar": "لحذف البيانات الدائمة كلها"
+            },
+            {
+              "id": "b",
+              "en": "To allow in-flight work to complete where possible",
+              "ar": "للسماح للعمل الجاري بالاكتمال إن أمكن"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee every request is retried infinitely",
+              "ar": "لضمان تكرار كل طلب بلا حد"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Draining can reduce avoidable interruption during planned changes.",
+          "explanation_ar": "يقلل التصريف الانقطاع الممكن تجنبه أثناء التغييرات المخططة."
+        },
+        {
+          "id": "v9-devops-lb-2",
+          "type": "single",
+          "question_en": "Three instances each safely handle 100 requests/s; peak demand is 250. Can they lose one without exceeding that capacity?",
+          "question_ar": "ثلاث نسخ تسع كل منها 100 طلب/ث والذروة 250. هل تتحمل فقد واحدة ضمن السعة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, the load balancer creates extra capacity",
+              "ar": "نعم ينشئ الموازن سعة إضافية"
+            },
+            {
+              "id": "b",
+              "en": "Yes, because average demand is irrelevant",
+              "ar": "نعم لأن المتوسط غير مهم"
+            },
+            {
+              "id": "c",
+              "en": "No, two remaining instances provide only 200 requests/s",
+              "ar": "لا، توفر النسختان 200 طلب/ث فقط"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Failure headroom must be evaluated against peak demand and actual capacity.",
+          "explanation_ar": "يجب تقييم هامش الفشل مقابل الذروة والسعة الفعلية."
+        }
+      ]
+    },
+    "devops-docker": {
+      "topic_id": "devops-docker",
+      "questions": [
+        {
+          "id": "v9-devops-docker-1",
+          "type": "single",
+          "question_en": "Why must secrets not be copied into an image layer and then deleted in a later layer?",
+          "question_ar": "لماذا لا ننسخ سرًا لطبقة صورة ثم نحذفه في طبقة لاحقة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Earlier layers may still contain the secret",
+              "ar": "قد تحتفظ الطبقات السابقة بالسر"
+            },
+            {
+              "id": "b",
+              "en": "Deleted layers always disappear from distributed images",
+              "ar": "تختفي الطبقات المحذوفة دائمًا من الصور"
+            },
+            {
+              "id": "c",
+              "en": "Because containers cannot read files",
+              "ar": "لأن الحاويات لا تقرأ الملفات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Treat embedded build secrets as potentially exposed; use appropriate secret mechanisms.",
+          "explanation_ar": "عامل أسرار البناء المضمنة كمكشوفة محتملة واستخدم آليات الأسرار المناسبة."
+        },
+        {
+          "id": "v9-devops-docker-2",
+          "type": "single",
+          "question_en": "Does running in a container remove the need for least privilege?",
+          "question_ar": "هل يلغي التشغيل داخل حاوية الحاجة لأقل صلاحية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the image is small",
+              "ar": "نعم إذا كانت الصورة صغيرة"
+            },
+            {
+              "id": "b",
+              "en": "No, restrict runtime permissions and capabilities",
+              "ar": "لا، قيّد صلاحيات وقدرات التشغيل"
+            },
+            {
+              "id": "c",
+              "en": "Yes, containers provide unlimited safe privileges",
+              "ar": "نعم توفر الحاويات صلاحيات آمنة غير محدودة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Isolation is defense in depth, not a reason for unnecessary privilege.",
+          "explanation_ar": "العزل دفاع متعدد الطبقات لا مبرر لصلاحيات زائدة."
+        }
+      ]
+    },
+    "devops-terraform": {
+      "topic_id": "devops-terraform",
+      "questions": [
+        {
+          "id": "v9-devops-terraform-1",
+          "type": "single",
+          "question_en": "A plan shows an unexpected production database replacement. What should happen?",
+          "question_ar": "تعرض خطة استبدال قاعدة إنتاج غير متوقع. ماذا يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Apply automatically because syntax is valid",
+              "ar": "طبق تلقائيًا لأن الصياغة صالحة"
+            },
+            {
+              "id": "b",
+              "en": "Delete the state file to hide the replacement",
+              "ar": "احذف ملف الحالة لإخفاء الاستبدال"
+            },
+            {
+              "id": "c",
+              "en": "Stop and review the change and recovery plan before applying",
+              "ar": "أوقف وراجع التغيير وخطة التعافي قبل التطبيق"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A valid plan can still describe unacceptable destructive changes.",
+          "explanation_ar": "قد تصف خطة صالحة تغييرات مدمرة غير مقبولة."
+        },
+        {
+          "id": "v9-devops-terraform-2",
+          "type": "single",
+          "question_en": "Why protect access to infrastructure state?",
+          "question_ar": "لماذا نحمي الوصول لحالة البنية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It may expose resource identifiers and sensitive values",
+              "ar": "قد تكشف معرفات موارد وقيمًا حساسة"
+            },
+            {
+              "id": "b",
+              "en": "It contains only public CSS",
+              "ar": "تحتوي CSS عامًا فقط"
+            },
+            {
+              "id": "c",
+              "en": "It is automatically safe to publish",
+              "ar": "نشرها آمن تلقائيًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "State is operational data and may contain secrets even if output is redacted.",
+          "explanation_ar": "الحالة بيانات تشغيل وقد تحتوي أسرارًا حتى إذا نقحت المخرجات."
+        }
+      ]
+    },
+    "devops-gha": {
+      "topic_id": "devops-gha",
+      "questions": [
+        {
+          "id": "v9-devops-gha-1",
+          "type": "single",
+          "question_en": "What permission should a test-only workflow normally have for repository contents?",
+          "question_ar": "ما صلاحية محتوى المستودع المعتادة لسير اختبار فقط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Permission to modify billing",
+              "ar": "صلاحية تعديل الفوترة"
+            },
+            {
+              "id": "b",
+              "en": "Read access when sufficient",
+              "ar": "قراءة عند كفايتها"
+            },
+            {
+              "id": "c",
+              "en": "Unrestricted write and administrator access",
+              "ar": "كتابة وإدارة مطلقة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Grant only the capabilities needed by the job.",
+          "explanation_ar": "امنح فقط القدرات اللازمة للمهمة."
+        },
+        {
+          "id": "v9-devops-gha-2",
+          "type": "single",
+          "question_en": "Why avoid inserting an untrusted pull-request title directly into a shell program?",
+          "question_ar": "لماذا نتجنب إدراج عنوان طلب دمج غير موثوق مباشرة في برنامج shell؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It automatically improves test reliability",
+              "ar": "يحسن موثوقية الاختبار تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "It prevents all environment variables from working",
+              "ar": "يمنع كل متغيرات البيئة من العمل"
+            },
+            {
+              "id": "c",
+              "en": "It can be interpreted as executable syntax rather than data",
+              "ar": "قد يفسر كصياغة تنفيذية بدل بيانات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Keep untrusted strings separate from generated command syntax.",
+          "explanation_ar": "افصل النصوص غير الموثوقة عن صياغة الأوامر المولدة."
+        }
+      ]
+    },
+    "devops-least-priv": {
+      "topic_id": "devops-least-priv",
+      "questions": [
+        {
+          "id": "v9-devops-least-priv-1",
+          "type": "single",
+          "question_en": "A worker only reads public catalog data. Should it receive database administrator rights?",
+          "question_ar": "عامل يقرأ كتالوجًا عامًا فقط. هل يمنح إدارة قاعدة البيانات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, grant only the necessary read scope",
+              "ar": "لا، امنح نطاق القراءة اللازم فقط"
+            },
+            {
+              "id": "b",
+              "en": "Yes, to simplify every future task",
+              "ar": "نعم لتبسيط كل مهمة مستقبلية"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if credentials are stored securely",
+              "ar": "نعم إذا حفظت الاعتماديات بأمان"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Credential protection does not justify excessive privileges.",
+          "explanation_ar": "حماية الاعتماديات لا تبرر الصلاحيات الزائدة."
+        },
+        {
+          "id": "v9-devops-least-priv-2",
+          "type": "single",
+          "question_en": "What is a useful authorization default for a new unclassified operation?",
+          "question_ar": "ما افتراض التفويض المفيد لعملية جديدة غير مصنفة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Trust any caller-provided role",
+              "ar": "ثق بأي دور يقدمه المستدعي"
+            },
+            {
+              "id": "b",
+              "en": "Deny until an explicit policy permits it",
+              "ar": "ارفض حتى تسمح سياسة صريحة"
+            },
+            {
+              "id": "c",
+              "en": "Allow all until an incident occurs",
+              "ar": "اسمح للجميع حتى وقوع حادث"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Default-deny reduces accidental access when policy is missing.",
+          "explanation_ar": "يقلل الرفض الافتراضي الوصول العرضي عند غياب السياسة."
+        }
+      ]
+    },
+    "devops-prometheus": {
+      "topic_id": "devops-prometheus",
+      "questions": [
+        {
+          "id": "v9-devops-prometheus-1",
+          "type": "single",
+          "question_en": "Which metric type fits the current number of active requests?",
+          "question_ar": "أي نوع يناسب عدد الطلبات النشطة حاليًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Monotonically increasing counter",
+              "ar": "عداد متزايد أحاديًا"
+            },
+            {
+              "id": "b",
+              "en": "Static build hash",
+              "ar": "تجزئة بناء ثابتة"
+            },
+            {
+              "id": "c",
+              "en": "Gauge",
+              "ar": "مقياس لحظي Gauge"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "The current active count may increase and decrease.",
+          "explanation_ar": "قد يزيد عدد الطلبات النشطة الحالي وينقص."
+        },
+        {
+          "id": "v9-devops-prometheus-2",
+          "type": "single",
+          "question_en": "Why avoid an unbounded user ID label on request metrics?",
+          "question_ar": "لماذا نتجنب تسمية معرف مستخدم غير محدودة في المؤشرات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It can create excessive time-series cardinality and expose identifiers",
+              "ar": "قد تنشئ عددًا مفرطًا من السلاسل وتكشف المعرفات"
+            },
+            {
+              "id": "b",
+              "en": "It guarantees lower memory usage",
+              "ar": "تضمن ذاكرة أقل"
+            },
+            {
+              "id": "c",
+              "en": "It eliminates the need for aggregation",
+              "ar": "تلغي التجميع"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Bounded label cardinality controls monitoring resource use and privacy risk.",
+          "explanation_ar": "تضبط محدودية التسميات موارد المراقبة ومخاطر الخصوصية."
+        }
+      ]
+    },
+    "devops-otel": {
+      "topic_id": "devops-otel",
+      "questions": [
+        {
+          "id": "v9-devops-otel-1",
+          "type": "single",
+          "question_en": "What connects spans belonging to the same distributed operation?",
+          "question_ar": "ما الذي يربط المقاطع التابعة للعملية الموزعة نفسها؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A shared plaintext password",
+              "ar": "كلمة مرور صريحة مشتركة"
+            },
+            {
+              "id": "b",
+              "en": "Propagated trace context",
+              "ar": "سياق التتبع الممرر"
+            },
+            {
+              "id": "c",
+              "en": "A different unrelated request ID at every hop",
+              "ar": "معرف غير مرتبط عند كل خطوة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Trace context provides correlation across participating components.",
+          "explanation_ar": "يوفر سياق التتبع ارتباطًا بين المكونات المشاركة."
+        },
+        {
+          "id": "v9-devops-otel-2",
+          "type": "single",
+          "question_en": "Should every request body be logged by default to improve traces?",
+          "question_ar": "هل تسجل كل حمولة طلب افتراضيًا لتحسين التتبع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, raw bodies are always harmless",
+              "ar": "نعم الحمولات الخام غير ضارة دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, redact only after public export",
+              "ar": "نعم نقح بعد التصدير العام فقط"
+            },
+            {
+              "id": "c",
+              "en": "No, minimize sensitive content and record useful metadata",
+              "ar": "لا، قلل المحتوى الحساس وسجل بيانات وصفية مفيدة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Telemetry should expose enough for diagnosis without unnecessary sensitive data.",
+          "explanation_ar": "ينبغي أن تكفي القياسات للتشخيص دون بيانات حساسة غير لازمة."
+        }
+      ]
+    },
+    "devops-incident": {
+      "topic_id": "devops-incident",
+      "questions": [
+        {
+          "id": "v9-devops-incident-1",
+          "type": "single",
+          "question_en": "Error rates rise immediately after a release and a compatible rollback is available. What is a sensible first mitigation?",
+          "question_ar": "ارتفعت الأخطاء فور إصدار مع توفر تراجع متوافق. ما التخفيف الأول المعقول؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Pause rollout and execute the reviewed rollback or safe mitigation",
+              "ar": "أوقف التوسع ونفذ التراجع المراجع أو تخفيفًا آمنًا"
+            },
+            {
+              "id": "b",
+              "en": "Expand the rollout to every user",
+              "ar": "وسع النشر لكل المستخدمين"
+            },
+            {
+              "id": "c",
+              "en": "Declare the incident closed without measurement",
+              "ar": "أعلن الإغلاق دون قياس"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Reduce impact first, then validate recovery and investigate contributing causes.",
+          "explanation_ar": "قلل الأثر أولًا ثم تحقق من التعافي وافحص الأسباب المساهمة."
+        },
+        {
+          "id": "v9-devops-incident-2",
+          "type": "single",
+          "question_en": "What makes a postmortem action more useful?",
+          "question_ar": "ما الذي يجعل إجراء ما بعد الحادث أكثر فائدة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Publicly blaming one engineer without system changes",
+              "ar": "لوم مهندس علنًا دون تغييرات نظامية"
+            },
+            {
+              "id": "b",
+              "en": "A concrete owner, change, due point and verification criterion",
+              "ar": "مسؤول وتغيير وموعد ومعيار تحقق واضح"
+            },
+            {
+              "id": "c",
+              "en": "A vague instruction to be more careful",
+              "ar": "تعليمات مبهمة لمزيد من الحذر"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Actionable system changes support learning and reduce recurrence.",
+          "explanation_ar": "تدعم التغييرات النظامية القابلة للتنفيذ التعلم وتقليل التكرار."
+        }
+      ]
+    },
+    "devops-dr": {
+      "topic_id": "devops-dr",
+      "questions": [
+        {
+          "id": "v9-devops-dr-1",
+          "type": "single",
+          "question_en": "An RPO of 15 minutes describes what?",
+          "question_ar": "ماذا يصف RPO قدره 15 دقيقة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The exact time to restart every server",
+              "ar": "الزمن الدقيق لإعادة تشغيل كل خادم"
+            },
+            {
+              "id": "b",
+              "en": "The retention period for all logs",
+              "ar": "مدة احتفاظ كل السجلات"
+            },
+            {
+              "id": "c",
+              "en": "The targeted maximum acceptable data-loss interval",
+              "ar": "أقصى فترة فقد بيانات مقبولة مستهدفة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "RPO is about how far back recovery may need to go in time.",
+          "explanation_ar": "يتعلق RPO بمقدار الرجوع الزمني المحتمل عند الاستعادة."
+        },
+        {
+          "id": "v9-devops-dr-2",
+          "type": "single",
+          "question_en": "What evidence best demonstrates a backup is usable?",
+          "question_ar": "أي دليل يثبت قابلية استخدام نسخة احتياطية بصورة أفضل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A tested restore with integrity and recovery checks",
+              "ar": "استعادة مختبرة بفحوص السلامة والتعافي"
+            },
+            {
+              "id": "b",
+              "en": "Only a successful upload message",
+              "ar": "رسالة نجاح رفع فقط"
+            },
+            {
+              "id": "c",
+              "en": "A large file size",
+              "ar": "حجم ملف كبير"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Restoration exercises verify whether backup data can support recovery.",
+          "explanation_ar": "تتحقق تمارين الاستعادة من قدرة بيانات النسخ على دعم التعافي."
         }
       ]
     }

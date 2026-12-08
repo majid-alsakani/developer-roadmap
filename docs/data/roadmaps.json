@@ -10,9 +10,9 @@
   "stats": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 129,
-    "quiz_question_count": 258,
-    "quiz_coverage_percent": 31.5
+    "quiz_topic_count": 159,
+    "quiz_question_count": 318,
+    "quiz_coverage_percent": 38.8
   },
   "roadmaps": [
     {
@@ -26,9 +26,9 @@
       "schema_version": "1.0.0",
       "topic_count": 45,
       "stage_count": 8,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 6.7
+      "quiz_topic_count": 13,
+      "quiz_question_count": 26,
+      "quiz_coverage_percent": 28.9
     },
     {
       "slug": "frontend",
@@ -56,9 +56,9 @@
       "schema_version": "1.0.0",
       "topic_count": 82,
       "stage_count": 10,
-      "quiz_topic_count": 18,
-      "quiz_question_count": 36,
-      "quiz_coverage_percent": 22
+      "quiz_topic_count": 24,
+      "quiz_question_count": 48,
+      "quiz_coverage_percent": 29.3
     },
     {
       "slug": "ai-engineer",
@@ -101,9 +101,9 @@
       "schema_version": "1.0.0",
       "topic_count": 86,
       "stage_count": 13,
-      "quiz_topic_count": 3,
-      "quiz_question_count": 6,
-      "quiz_coverage_percent": 3.5
+      "quiz_topic_count": 17,
+      "quiz_question_count": 34,
+      "quiz_coverage_percent": 19.8
     },
     {
       "slug": "fullstack",

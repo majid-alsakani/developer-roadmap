@@ -16,9 +16,14 @@
           "en": "Python",
           "ar": "بايثون",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Automate repeatable operations with explicit inputs, bounded execution time, exit-status handling and safe logs.\n\nPractice: Write a local script that checks a synthetic command result and reports failure without printing credentials.",
+          "note_ar": "أتمت العمليات المتكررة بمدخلات صريحة وزمن تنفيذ محدود ومعالجة رمز الخروج وسجلات آمنة.\n\nتطبيق: اكتب نصًا محليًا يفحص نتيجة أمر صورية ويبلغ عن الفشل دون طباعة بيانات اعتماد.",
+          "resources": [
+            {
+              "url": "https://docs.python.org/3/library/subprocess.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-go",
@@ -112,9 +117,14 @@
           "en": "Processes, memory, filesystems, permissions",
           "ar": "العمليات والذاكرة وأنظمة الملفات والصلاحيات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Processes execute with identity and permissions; memory, file descriptors and storage are finite. Distinguish resource exhaustion from access denial.\n\nPractice: Inspect a local process's resource limits and read permissions using a disposable test account; record the symptoms of denial versus exhaustion.",
+          "note_ar": "تعمل العمليات بهوية وصلاحيات؛ والذاكرة وواصفات الملفات والتخزين محدودة. ميّز نفاد الموارد عن رفض الوصول.\n\nتطبيق: افحص حدود موارد عملية محلية وصلاحيات القراءة بحساب اختبار مؤقت وسجل أعراض الرفض مقابل النفاد.",
+          "resources": [
+            {
+              "url": "https://man7.org/linux/man-pages/man7/credentials.7.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -127,9 +137,14 @@
           "en": "Bash scripting",
           "ar": "سكربتات Bash",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use quoted expansions, explicit argument validation and checked exit statuses. Scripts should distinguish dry runs and real changes; avoid exposing secrets in command traces.\n\nPractice: Create a read-only local file-check script; test paths with spaces, missing arguments and nonzero exit statuses.",
+          "note_ar": "استخدم توسعات مقتبسة وتحققًا صريحًا من المعاملات وفحص رموز الخروج. ميّز المحاكاة عن التغيير الحقيقي وتجنب كشف الأسرار بآثار الأوامر.\n\nتطبيق: أنشئ نص فحص ملفات محلي للقراءة فقط واختبر المسارات ذات الفراغات والمعاملات الناقصة ورموز الخروج غير الصفرية.",
+          "resources": [
+            {
+              "url": "https://www.gnu.org/software/bash/manual/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-powershell",
@@ -163,9 +178,14 @@
           "en": "Performance monitoring",
           "ar": "مراقبة الأداء",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use latency, traffic, errors and saturation to diagnose service behavior. Distinguish CPU usage, memory pressure and I/O waits and correlate them with user impact.\n\nPractice: Compare synthetic metrics for CPU saturation and a slow dependency; explain why latency may rise without high local CPU.",
+          "note_ar": "استخدم الزمن والحمل والأخطاء والتشبع لتشخيص الخدمة. ميّز استهلاك المعالج وضغط الذاكرة وانتظار الإدخال والإخراج واربطها بأثر المستخدم.\n\nتطبيق: قارن مؤشرات صورية لتشبع المعالج واعتماد بطيء واشرح ارتفاع الزمن دون استهلاك محلي مرتفع.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-net-tools",
@@ -247,9 +267,14 @@
           "en": "DNS",
           "ar": "نظام أسماء النطاقات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Resolvers cache DNS answers according to TTLs. Separate name-resolution errors from TLS or HTTP failures; verify intended record changes before rollout.\n\nPractice: Compare record responses from two resolvers after a hypothetical change and document expected cache expiration.",
+          "note_ar": "تخزن المحللات إجابات DNS حسب TTL. افصل أخطاء حل الأسماء عن TLS أو HTTP وتحقق من تغييرات السجلات المقصودة قبل النشر.\n\nتطبيق: قارن إجابات سجل من محللين بعد تغيير افتراضي ووثق انتهاء الكاش المتوقع.",
+          "resources": [
+            {
+              "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-http",
@@ -265,9 +290,14 @@
           "en": "SSL / TLS certificates",
           "ar": "شهادات SSL/TLS",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "TLS protects transport and authenticates endpoints according to certificate verification. Monitor expiration, protect private keys and test renewals; never disable verification as a normal fix.\n\nPractice: Plan renewal of a disposable test certificate and verify hostname, validity and trust chain before switching traffic.",
+          "note_ar": "يحمي TLS النقل ويصادق نقاط الاتصال حسب التحقق من الشهادات. راقب الانتهاء واحم المفاتيح الخاصة واختبر التجديد ولا تعطل التحقق كحل اعتيادي.\n\nتطبيق: خطط لتجديد شهادة اختبار مؤقتة وتحقق من اسم المضيف والصلاحية وسلسلة الثقة قبل تحويل الحركة.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-ssh",
@@ -361,9 +391,14 @@
           "en": "Load balancer",
           "ar": "موزّع الأحمال",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Load balancing distributes requests across eligible endpoints. Health checks, graceful draining and capacity headroom matter; distribution alone does not guarantee availability.\n\nPractice: Draw three service instances and remove one in a synthetic load model; check whether the remaining capacity covers peak demand.",
+          "note_ar": "يوزع موازن الحمل الطلبات على نقاط مؤهلة. تهم فحوص الصحة وتصريف الاتصالات وهامش السعة؛ ولا يضمن التوزيع وحده التوفر.\n\nتطبيق: ارسم ثلاث نسخ وأزل واحدة في نموذج حمل صوري وافحص تغطية السعة المتبقية للذروة.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/load-balancing-datacenter/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-cache-server",
@@ -394,9 +429,14 @@
           "en": "Docker",
           "ar": "دوكر",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Container images package application dependencies; containers share host-kernel isolation mechanisms. Pin dependencies, run with appropriate privileges, keep secrets out of image layers and scan the final artifact.\n\nPractice: Build a small local image with a non-root runtime user; inspect image contents and verify no synthetic secret is embedded.",
+          "note_ar": "تحزم صور الحاويات اعتماديات التطبيق؛ وتشارك الحاويات آليات عزل نواة المضيف. ثبّت الاعتماديات وشغّل بصلاحيات مناسبة وأبعد الأسرار عن الطبقات وافحص الحزمة النهائية.\n\nتطبيق: ابنِ صورة محلية صغيرة بمستخدم تشغيل غير جذري وافحص محتواها وتحقق من عدم تضمين سر اختباري.",
+          "resources": [
+            {
+              "url": "https://docs.docker.com/build/building/best-practices/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-lxc",
@@ -412,11 +452,15 @@
           "en": "Kubernetes",
           "ar": "كوبرنيتيس",
           "type": "primary",
-          "note_en": "Distinguish startup, readiness and liveness probes; tune them to the workload.\n\nPractice: Deploy a test service and observe readiness during a rolling update.",
-          "note_ar": "ميّز مجسات بدء التشغيل والجاهزية والحيوية واضبطها حسب عبء العمل.\n\nتطبيق: انشر خدمة اختبار وراقب الجاهزية أثناء تحديث تدريجي.",
+          "note_en": "Distinguish startup, readiness and liveness probes; tune them to the workload.\n\nPractice: Deploy a test service and observe readiness during a rolling update.\n\nReadiness controls whether a workload receives service traffic; liveness can restart an unhealthy container; startup probes protect slow initialization. Misconfigured probes can amplify outages.\n\nPractice: In a disposable environment, test a slow startup, temporary unready condition and unrecoverable process failure separately.",
+          "note_ar": "ميّز مجسات بدء التشغيل والجاهزية والحيوية واضبطها حسب عبء العمل.\n\nتطبيق: انشر خدمة اختبار وراقب الجاهزية أثناء تحديث تدريجي.\n\nتحدد الجاهزية استقبال حركة الخدمة؛ وقد يعيد فحص الحيوية تشغيل حاوية غير سليمة؛ وتحمي فحوص البدء التهيئة البطيئة. قد تضخم الفحوص السيئة الانقطاعات.\n\nتطبيق: في بيئة مؤقتة اختبر بدءًا بطيئًا وعدم جاهزية مؤقتًا وفشل عملية غير قابل للتعافي كلًا على حدة.",
           "resources": [
             {
               "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+              "title": "Technical reference / مرجع تقني"
+            },
+            {
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
               "title": "Technical reference / مرجع تقني"
             }
           ]
@@ -537,9 +581,14 @@
           "en": "Terraform",
           "ar": "تيرافورم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Infrastructure as code declares desired resources; review plans before applying changes. Protect state because it may contain sensitive data and coordinate concurrent writers.\n\nPractice: Review a hypothetical plan replacing a database; identify destructive changes, backup requirements and a safe approval gate.",
+          "note_ar": "تصرح البنية ككود بالموارد المطلوبة؛ راجع الخطط قبل التطبيق. احم الحالة لاحتمال احتوائها بيانات حساسة ونسق الجهات الكاتبة المتزامنة.\n\nتطبيق: راجع خطة افتراضية تستبدل قاعدة بيانات وحدد التغييرات المدمرة ومتطلبات النسخ وبوابة الموافقة الآمنة.",
+          "resources": [
+            {
+              "url": "https://developer.hashicorp.com/terraform/intro",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-pulumi",
@@ -588,9 +637,14 @@
           "en": "GitHub Actions",
           "ar": "GitHub Actions",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "CI jobs should use narrowly scoped permissions, trusted dependencies and reviewed deployment environments. Treat untrusted pull-request inputs as data, not shell instructions.\n\nPractice: Design separate read-only test and deployment jobs; document their token permissions and approval boundaries.",
+          "note_ar": "ينبغي أن تستخدم مهام CI صلاحيات محددة واعتماديات موثوقة وبيئات نشر مراجعة. عامل مدخلات طلبات الدمج غير الموثوقة كبيانات لا أوامر shell.\n\nتطبيق: صمم مهام اختبار للقراءة فقط ونشر منفصلة ووثق صلاحيات الرموز وحدود الموافقة.",
+          "resources": [
+            {
+              "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-gitlabci",
@@ -693,9 +747,14 @@
           "en": "Least privilege & IAM",
           "ar": "أقل صلاحية وإدارة الهويات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Least privilege gives an identity only the actions and resource scope required for a task. Default deny, short-lived credentials and regular access review reduce the impact of misuse.\n\nPractice: Design permissions for a read-only catalog worker and a deployment worker; test that each cannot perform the other's writes.",
+          "note_ar": "تعطي أقل صلاحية للهوية الإجراءات ونطاق الموارد اللازمة فقط. يقلل الرفض الافتراضي والاعتماد قصير العمر ومراجعة الوصول أثر الإساءة.\n\nتطبيق: صمم صلاحيات عامل كتالوج للقراءة وعامل نشر واختبر عدم قدرة كل منهما على كتابات الآخر.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -708,9 +767,14 @@
           "en": "Prometheus",
           "ar": "بروميثيوس",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Counters accumulate events and may reset on restart; gauges can rise or fall; histograms represent distributions through buckets. Choose bounded labels and aggregate rates over suitable windows.\n\nPractice: Design metrics for HTTP request totals, in-flight work and request duration; avoid user IDs as labels.",
+          "note_ar": "تراكم العدادات الأحداث وقد تصفر عند إعادة التشغيل؛ وترتفع المقاييس اللحظية وتنخفض؛ وتمثل المدرجات التوزيعات بحاويات. اختر تسميات محدودة ومعدلات مجمعة بنوافذ مناسبة.\n\nتطبيق: صمم مؤشرات لإجمالي الطلبات والعمل الجاري ومدتها وتجنب معرفات المستخدم كتسميات.",
+          "resources": [
+            {
+              "url": "https://prometheus.io/docs/concepts/metric_types/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-grafana",
@@ -726,9 +790,14 @@
           "en": "OpenTelemetry",
           "ar": "أوبن تيليمتري",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Telemetry includes metrics, traces and logs. Propagate correlation context across trusted services, record useful bounded attributes and redact sensitive values.\n\nPractice: Map a request across an API, queue and database; identify spans and a safe correlation ID and omit raw credentials.",
+          "note_ar": "تشمل القياسات عن بعد المؤشرات والآثار والسجلات. مرر سياق الارتباط عبر الخدمات الموثوقة وسجل سمات مفيدة محدودة ونقح القيم الحساسة.\n\nتطبيق: ارسم طلبًا عبر API وطابور وقاعدة وحدد المقاطع ومعرف ارتباط آمن واحذف بيانات الاعتماد الخام.",
+          "resources": [
+            {
+              "url": "https://opentelemetry.io/docs/concepts/signals/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-jaeger",
@@ -789,11 +858,15 @@
           "en": "SLI / SLO / error budgets",
           "ar": "مؤشرات وأهداف الخدمة وميزانية الأخطاء",
           "type": "primary",
-          "note_en": "An SLI measures a service property, an SLO sets a target, and an error budget quantifies tolerated failure.\n\nPractice: Calculate the error budget for 100,000 eligible requests at 99.9% success.",
-          "note_ar": "يقيس SLI خاصية للخدمة ويحدد SLO هدفًا وتحدد ميزانية الخطأ الفشل المقبول.\n\nتطبيق: احسب ميزانية الخطأ لـ100 ألف طلب مؤهل عند نجاح 99.9%.",
+          "note_en": "An SLI measures a service property, an SLO sets a target, and an error budget quantifies tolerated failure.\n\nPractice: Calculate the error budget for 100,000 eligible requests at 99.9% success.\n\nA request-based SLI is good eligible events divided by total eligible events. The SLO sets a target and the remaining error budget measures permitted bad events; burn rate compares observed error ratio with the allowed ratio.\n\nPractice: Compare a 99.9% target with 1,000,000 eligible requests and 500 failures; calculate observed availability, remaining budget and burn rate for 100 failures in 10,000 recent requests.",
+          "note_ar": "يقيس SLI خاصية للخدمة ويحدد SLO هدفًا وتحدد ميزانية الخطأ الفشل المقبول.\n\nتطبيق: احسب ميزانية الخطأ لـ100 ألف طلب مؤهل عند نجاح 99.9%.\n\nمؤشر SLI للطلبات هو الأحداث الجيدة المؤهلة مقسومة على مجموع الأحداث المؤهلة. يحدد SLO الهدف وتقيس الميزانية الأحداث السيئة المسموحة؛ ويقارن معدل الاستهلاك نسبة الخطأ المرصودة بالمسموحة.\n\nتطبيق: قارن هدف 99.9% مع مليون طلب مؤهل و500 إخفاق واحسب التوفر المرصود والميزانية الباقية ومعدل الاستهلاك لـ100 إخفاق في 10000 طلب حديث.",
           "resources": [
             {
               "url": "https://sre.google/sre-book/service-level-objectives/",
+              "title": "Technical reference / مرجع تقني"
+            },
+            {
+              "url": "https://sre.google/workbook/alerting-on-slos/",
               "title": "Technical reference / مرجع تقني"
             }
           ]
@@ -854,18 +927,28 @@
           "en": "Incident response & postmortems",
           "ar": "الاستجابة للحوادث والتحليل اللاحق",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "During an incident, establish ownership, impact and safe mitigation; communicate evidence and verify recovery from user-facing signals. A blameless review identifies contributing conditions and owned corrective actions.\n\nPractice: Simulate a failed release with rising errors. Write an incident timeline, rollback decision, recovery checks and three owned follow-up actions.",
+          "note_ar": "أثناء الحادث حدد المسؤولية والأثر والتخفيف الآمن وأبلغ بالأدلة وتحقق من التعافي بمؤشرات المستخدم. تحدد المراجعة غير اللائمة الظروف المساهمة وإجراءات تصحيح بمسؤولين.\n\nتطبيق: حاكِ إصدارًا فاشلًا بأخطاء متصاعدة واكتب تسلسل الحادث وقرار التراجع وفحوص التعافي وثلاثة إجراءات متابعة بمسؤولين.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/postmortem-culture/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-dr",
           "en": "Backups & disaster recovery",
           "ar": "النسخ الاحتياطي والتعافي من الكوارث",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Backups need protected copies and tested restoration. RPO bounds acceptable data loss in time; RTO defines the recovery-time objective. A successful backup job does not prove restoration works.\n\nPractice: Restore a synthetic database backup to an isolated environment; validate record counts and measure recovery time and restore-point age.",
+          "note_ar": "تحتاج النسخ الاحتياطية نسخًا محمية واستعادة مختبرة. يحد RPO فقد البيانات المقبول زمنيًا ويحدد RTO هدف زمن التعافي. لا يثبت نجاح النسخ إمكانية الاستعادة.\n\nتطبيق: استعد نسخة قاعدة اصطناعية لبيئة معزولة وتحقق من أعداد السجلات وقس زمن التعافي وعمر نقطة الاستعادة.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/data-integrity/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     }

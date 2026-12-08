@@ -179,12 +179,16 @@
           "en": "Logging, Metrics & Tracing",
           "ar": "السجلات والقياسات والتتبّع",
           "type": "primary",
-          "note_en": "You cannot fix what you cannot see.",
-          "note_ar": "لا يمكنك إصلاح ما لا تستطيع رؤيته.",
+          "note_en": "You cannot fix what you cannot see.\n\nDistinguish metrics for aggregate trends, logs for discrete events and traces for request paths. Correlate signals with safe identifiers.\n\nPractice: Investigate a simulated slow checkout with a latency histogram and three correlated spans; record evidence before proposing a cause.",
+          "note_ar": "لا يمكنك إصلاح ما لا تستطيع رؤيته.\n\nميّز المؤشرات للاتجاهات الإجمالية والسجلات للأحداث والآثار لمسارات الطلب. اربطها بمعرفات آمنة.\n\nتطبيق: حقق في شراء صوري بطيء بمدرج زمن وثلاثة مقاطع مترابطة وسجل الدليل قبل اقتراح السبب.",
           "resources": [
             {
               "url": "https://opentelemetry.io/docs/",
               "title": "OpenTelemetry Docs"
+            },
+            {
+              "url": "https://opentelemetry.io/docs/concepts/signals/",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -193,12 +197,16 @@
           "en": "SLO / Error Budgets",
           "ar": "مستويات الخدمة وميزانية الأخطاء",
           "type": "optional",
-          "note_en": "Define acceptable failure instead of chasing perfection.",
-          "note_ar": "حدّد نسبة الفشل المقبولة بدل السعي للكمال.",
+          "note_en": "Define acceptable failure instead of chasing perfection.\n\nDefine an SLI with explicit eligible events, target and evaluation window. Error budget represents tolerated failures; burn rate is observed error ratio divided by allowed error ratio. Agree on an action policy before violations.\n\nPractice: For a 99.9% target over 100,000 requests, calculate the budget and compare 80 and 120 failures. Describe a release policy.",
+          "note_ar": "حدّد نسبة الفشل المقبولة بدل السعي للكمال.\n\nعرّف مؤشرًا بأحداث مؤهلة وهدف ونافذة تقييم صريحة. تمثل ميزانية الخطأ الإخفاقات المتحملة؛ ومعدل الاستهلاك نسبة الخطأ المرصودة إلى المسموحة. اتفق على سياسة عمل قبل التجاوزات.\n\nتطبيق: لهدف 99.9% عبر 100000 طلب احسب الميزانية وقارن 80 و120 إخفاقًا وصف سياسة إصدار.",
           "resources": [
             {
               "url": "https://sre.google/books/",
               "title": "Google SRE Books"
+            },
+            {
+              "url": "https://sre.google/workbook/implementing-slos/",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         }
@@ -281,12 +289,16 @@
           "en": "Scalability & Load Testing",
           "ar": "التوسّع واختبار الحمل",
           "type": "secondary",
-          "note_en": "Measure before optimising.",
-          "note_ar": "قِس قبل أن تحسّن، وحسّن ما يهم فقط.",
+          "note_en": "Measure before optimising.\n\nLoad tests should model representative request mixes, arrival patterns and data sizes. Measure errors and latency at saturation; capacity claims require an environment and assumptions.\n\nPractice: For a local mock service, run increasing load and record throughput, p95 and error rate. Identify a safe test capacity and limitations.",
+          "note_ar": "قِس قبل أن تحسّن، وحسّن ما يهم فقط.\n\nينبغي لاختبارات الحمل تمثيل مزيج الطلبات وأنماط الوصول وأحجام البيانات. قس الأخطاء والزمن عند التشبع؛ وتتطلب ادعاءات السعة بيئة وافتراضات.\n\nتطبيق: لخدمة محلية صورية شغل حملًا متزايدًا وسجل الإنتاجية وp95 والخطأ وحدد سعة اختبار آمنة وقيودها.",
           "resources": [
             {
               "url": "https://k6.io/docs/",
               "title": "k6 Load Testing"
+            },
+            {
+              "url": "https://sre.google/sre-book/handling-overload/",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         }
@@ -301,8 +313,8 @@
           "en": "OWASP Top 10",
           "ar": "أهم عشر ثغرات",
           "type": "primary",
-          "note_en": "The first checklist any professional reviewer runs.",
-          "note_ar": "أول ما يفحصه أي مراجع محترف لتطبيقك.",
+          "note_en": "The first checklist any professional reviewer runs.\n\nTreat security risk categories as a starting point for threat modeling and verification. Prioritize access control, safe data handling, dependency hygiene and security logging based on the actual application.\n\nPractice: For a synthetic notes API, write tests for unauthenticated access, cross-user reads, invalid input and safe error responses.",
+          "note_ar": "أول ما يفحصه أي مراجع محترف لتطبيقك.\n\nعامل فئات المخاطر الأمنية كنقطة بداية لنمذجة التهديد والتحقق. أعط الأولوية للتحكم بالوصول ومعالجة البيانات الآمنة وسلامة الاعتماديات والتسجيل الأمني حسب التطبيق الفعلي.\n\nتطبيق: لواجهة ملاحظات اصطناعية اكتب اختبارات وصول بلا مصادقة وقراءة بين المستخدمين ومدخل خاطئ واستجابات خطأ آمنة.",
           "resources": [
             {
               "url": "https://owasp.org/www-project-top-ten/",
@@ -329,27 +341,42 @@
           "en": "Secrets & Key Management",
           "ar": "إدارة المفاتيح والأسرار",
           "type": "primary",
-          "note_en": "Never commit keys; rotate regularly.",
-          "note_ar": "لا مفاتيح في المستودع أبدًا، ودوّر المفاتيح دوريًا.",
-          "resources": []
+          "note_en": "Never commit keys; rotate regularly.\n\nKeep credentials out of source, logs and client bundles. Use managed storage, narrow access, rotation and revocation. Treat an exposed credential as compromised, even after deleting its visible copy.\n\nPractice: Design a credential lifecycle for a test service: issuance, access, rotation, revocation and audit. Use fake values only.",
+          "note_ar": "لا مفاتيح في المستودع أبدًا، ودوّر المفاتيح دوريًا.\n\nأبعد بيانات الاعتماد عن المصدر والسجلات وحزم العميل. استخدم تخزينًا مدارًا ووصولًا ضيقًا وتدويرًا وإبطالًا. عامل السر المكشوف كمخترق حتى بعد حذف نسخته الظاهرة.\n\nتطبيق: صمم دورة اعتماد لخدمة اختبار: الإصدار والوصول والتدوير والإبطال والتدقيق. استخدم قيمًا صورية فقط.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "supply-chain",
           "en": "Supply Chain & Dependencies",
           "ar": "سلسلة الإمداد والاعتماديات",
           "type": "secondary",
-          "note_en": "Scan dependencies automatically and sign releases.",
-          "note_ar": "افحص الاعتماديات آليًا ووقّع إصداراتك.",
-          "resources": []
+          "note_en": "Scan dependencies automatically and sign releases.\n\nDependencies and build tools extend the trusted computing base. Review provenance, lock versions, control build permissions and verify released artifact identity. Treat automated updates as changes requiring tests.\n\nPractice: Compare two synthetic build manifests; identify an unexpected dependency and unsigned artifact, then define review and verification steps.",
+          "note_ar": "افحص الاعتماديات آليًا ووقّع إصداراتك.\n\nتوسع الاعتماديات وأدوات البناء قاعدة الكود الموثوق. راجع المصدر وثبّت الإصدارات واضبط صلاحيات البناء وتحقق من هوية الحزمة المنشورة. عامل التحديثات الآلية كتغييرات تحتاج اختبارًا.\n\nتطبيق: قارن بيانَي بناء اصطناعيين وحدد اعتمادًا غير متوقع وحزمة بلا توقيع ثم حدد خطوات المراجعة والتحقق.",
+          "resources": [
+            {
+              "url": "https://slsa.dev/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "privacy",
           "en": "Privacy & Data Protection",
           "ar": "الخصوصية وحماية البيانات",
           "type": "secondary",
-          "note_en": "Collect the least data for the shortest time.",
-          "note_ar": "اجمع أقل قدر من البيانات ولأقصر مدة.",
-          "resources": []
+          "note_en": "Collect the least data for the shortest time.\n\nCollect only needed data, define purpose, access and retention, and test deletion workflows. Removing direct identifiers alone does not guarantee anonymity.\n\nPractice: Review a synthetic event schema and remove fields unrelated to the product metric. Document retention and deletion expectations.",
+          "note_ar": "اجمع أقل قدر من البيانات ولأقصر مدة.\n\nاجمع البيانات اللازمة فقط وحدد الغرض والوصول والاحتفاظ واختبر الحذف. إزالة المعرفات المباشرة وحدها لا تضمن إخفاء الهوية.\n\nتطبيق: راجع مخطط أحداث اصطناعيًا وأزل الحقول غير المرتبطة بمؤشر المنتج ووثق توقعات الاحتفاظ والحذف.",
+          "resources": [
+            {
+              "url": "https://www.nist.gov/privacy-framework",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -376,12 +403,16 @@
           "en": "CI/CD Pipelines",
           "ar": "خطوط التكامل والنشر",
           "type": "primary",
-          "note_en": "Every merge passes automated tests and linting.",
-          "note_ar": "كل دمج يجب أن يمرّ باختبار وفحص جودة آلي.",
+          "note_en": "Every merge passes automated tests and linting.\n\nCI provides repeatable checks; delivery promotes reviewed artifacts through controlled environments. Define permissions, failure gates and deployment verification independently.\n\nPractice: Create a workflow plan with separate test, package, deploy and live verification stages. Inject a failed test and confirm promotion stops.",
+          "note_ar": "كل دمج يجب أن يمرّ باختبار وفحص جودة آلي.\n\nيوفر CI فحوصًا قابلة للتكرار؛ ويرقي التسليم حزمًا مراجعة عبر بيئات مضبوطة. حدد الصلاحيات وبوابات الفشل والتحقق من النشر باستقلال.\n\nتطبيق: أنشئ خطة سير بفحوص وحزم ونشر وتحقق حي منفصلة وأدخل اختبارًا فاشلًا وتأكد من توقف الترقية.",
           "resources": [
             {
               "url": "https://docs.github.com/actions",
               "title": "GitHub Actions"
+            },
+            {
+              "url": "https://docs.github.com/en/actions",
+              "title": "Technical reference / مرجع تقني"
             }
           ]
         },
@@ -413,9 +444,14 @@
           "en": "Release Strategies",
           "ar": "استراتيجيات الإصدار",
           "type": "secondary",
-          "note_en": "Canary, blue-green and flags reduce release risk.",
-          "note_ar": "Canary وBlue-Green وfeature flags تقلّل خطر النشر.",
-          "resources": []
+          "note_en": "Canary, blue-green and flags reduce release risk.\n\nA canary exposes a bounded portion of traffic to a candidate version; compare relevant user-facing signals against a baseline. Define rollback or mitigation criteria before rollout, including schema compatibility.\n\nPractice: Plan a 5% synthetic canary with error and latency thresholds, minimum observation volume and a compatible rollback path.",
+          "note_ar": "Canary وBlue-Green وfeature flags تقلّل خطر النشر.\n\nيعرض النشر التجريبي جزءًا محدودًا من الحركة لنسخة مرشحة؛ قارن مؤشرات المستخدم بخط أساس. حدد معايير التراجع أو التخفيف قبل النشر بما فيها توافق المخطط.\n\nتطبيق: خطط لنشر تجريبي صوري بنسبة 5% بحدود خطأ وزمن وحد أدنى لحجم المشاهدة ومسار تراجع متوافق.",
+          "resources": [
+            {
+              "url": "https://sre.google/workbook/canarying-releases/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "cost",
@@ -483,9 +519,14 @@
           "en": "AI Code Review Guardrails",
           "ar": "ضوابط مراجعة الكود بالذكاء",
           "type": "optional",
-          "note_en": "Never merge code you do not understand.",
-          "note_ar": "لا تدمج كودًا لا تفهمه ولو كتبه نموذج ممتاز.",
-          "resources": []
+          "note_en": "Never merge code you do not understand.\n\nAI-generated changes require human review of scope, contracts, security and tests. Do not treat a model's confidence or a passing superficial check as proof of correctness.\n\nPractice: Review a synthetic AI patch changing access control and arithmetic; identify missing negative tests and compare behavior against requirements.",
+          "note_ar": "لا تدمج كودًا لا تفهمه ولو كتبه نموذج ممتاز.\n\nتحتاج التغييرات المولدة بالذكاء مراجعة بشرية للنطاق والعقود والأمان والاختبارات. لا تعامل ثقة النموذج أو نجاح فحص سطحي كدليل صحة.\n\nتطبيق: راجع تعديلًا اصطناعيًا مولدًا يغير الصلاحيات والحساب وحدد اختبارات الرفض الناقصة وقارن السلوك بالمتطلبات.",
+          "resources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
