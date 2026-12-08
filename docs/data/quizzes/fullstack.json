@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "fullstack",
-  "updated_at": "2026-08-25",
+  "updated_at": "2026-12-08",
   "topics": {
     "react-fs": {
       "topic_id": "react-fs",
@@ -62,6 +62,128 @@
           ],
           "explanation_en": "Static types improve feedback during development but do not replace runtime tests.",
           "explanation_ar": "تحسن الأنواع الثابتة التغذية الراجعة أثناء التطوير لكنها لا تستبدل اختبارات التشغيل."
+        }
+      ]
+    },
+    "db-fs": {
+      "topic_id": "db-fs",
+      "questions": [
+        {
+          "id": "fullstack-db-fs-v3-1",
+          "type": "single",
+          "question_en": "The UI hides other users' records but the API accepts arbitrary IDs. What is missing?",
+          "question_ar": "الواجهة تخفي سجلات الآخرين لكن API يقبل معرّفات اعتباطية. ما الناقص؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Larger UI font",
+              "ar": "خط أكبر"
+            },
+            {
+              "id": "b",
+              "en": "Another client filter",
+              "ar": "مرشح إضافي في العميل"
+            },
+            {
+              "id": "c",
+              "en": "Server or database authorization per record",
+              "ar": "تفويض في الخادم أو القاعدة لكل سجل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Client-side hiding is not an access-control boundary.",
+          "explanation_ar": "الإخفاء في العميل ليس حدًا أمنيًا."
+        },
+        {
+          "id": "fullstack-db-fs-v3-2",
+          "type": "single",
+          "question_en": "How should tenant isolation be tested?",
+          "question_ar": "كيف نختبر عزل المستأجرين؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Attempt reads and writes across distinct tenant identities",
+              "ar": "جرّب القراءة والكتابة عبر هويات مستأجرين مختلفة"
+            },
+            {
+              "id": "b",
+              "en": "Only test the admin account",
+              "ar": "اختبر المدير فقط"
+            },
+            {
+              "id": "c",
+              "en": "Check logo rendering",
+              "ar": "تحقق من الشعار"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Negative cross-tenant tests reveal accidental exposure.",
+          "explanation_ar": "تكشف اختبارات العبور السلبية تسريب البيانات."
+        }
+      ]
+    },
+    "test-fs": {
+      "topic_id": "test-fs",
+      "questions": [
+        {
+          "id": "fullstack-test-fs-v3-1",
+          "type": "single",
+          "question_en": "Which test checks that an API writes to the real test database?",
+          "question_ar": "أي اختبار يتحقق من كتابة API إلى قاعدة اختبار حقيقية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Homepage screenshot",
+              "ar": "لقطة الصفحة الرئيسية"
+            },
+            {
+              "id": "b",
+              "en": "Integration test",
+              "ar": "اختبار تكامل"
+            },
+            {
+              "id": "c",
+              "en": "Pure function test without database",
+              "ar": "اختبار دالة دون قاعدة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Integration tests exercise component interactions.",
+          "explanation_ar": "تختبر اختبارات التكامل تفاعل المكونات."
+        },
+        {
+          "id": "fullstack-test-fs-v3-2",
+          "type": "single",
+          "question_en": "Why focus end-to-end tests on critical journeys?",
+          "question_ar": "لماذا نركز الاختبارات الشاملة على الرحلات الحرجة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "They never detect integration bugs",
+              "ar": "لا تكتشف أخطاء التكامل"
+            },
+            {
+              "id": "b",
+              "en": "They replace all lower-level tests",
+              "ar": "تستبدل الاختبارات الأدنى"
+            },
+            {
+              "id": "c",
+              "en": "They are typically slower and environment-sensitive",
+              "ar": "هي عادة أبطأ وأكثر حساسية للبيئة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A balanced suite provides useful feedback with manageable maintenance.",
+          "explanation_ar": "توفر المجموعة المتوازنة تغذية راجعة مع صيانة قابلة للإدارة."
         }
       ]
     }
