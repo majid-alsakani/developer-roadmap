@@ -9,7 +9,7 @@ test("catalog and quiz manifest agree with real files",()=>{const fs=require("no
 
 test("V11 fully covered curricula and manifest match topic-level assessments",()=>{
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),catalog=read("roadmaps.json"),manifest=read("quiz_coverage.json");
- assert.deepEqual([catalog.stats.quiz_topic_count,catalog.stats.quiz_question_count,catalog.stats.quiz_coverage_percent],[212,424,51.7]);
+ assert.deepEqual([catalog.stats.quiz_topic_count,catalog.stats.quiz_question_count,catalog.stats.quiz_coverage_percent],[220,440,53.7]);
  for(const [slug,count] of [["ai-engineer",26],["python",19],["frontend",34],["fullstack",17],["data",18],["mobile",15]]){
   const road=read(slug+".json"),quiz=read("quizzes/"+slug+".json"),nodes=road.groups.flatMap(g=>g.nodes);
   assert.equal(nodes.length,count);assert.equal(Object.keys(quiz.topics).length,count);
@@ -30,7 +30,7 @@ test("Backend practice preserves partial coverage and valid topic IDs",()=>{
 
 test("V9 operations and professional assessments match real content and stable topic IDs",()=>{
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),catalog=read("roadmaps.json"),manifest=read("quiz_coverage.json");
- for(const [slug,total,covered,added] of [["devops",86,17,14],["professional",45,21,10],["backend",82,36,6]]){
+ for(const [slug,total,covered,added] of [["devops",86,25,14],["professional",45,21,10],["backend",82,36,6]]){
   const d=read(slug+".json"),q=read("quizzes/"+slug+".json"),nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n]));
   assert.equal(nodes.size,total);assert.equal(Object.keys(q.topics).length,covered);let addedTopics=0;
   for(const [id,entry] of Object.entries(q.topics)){assert(nodes.has(id));if(!entry.questions.some(x=>x.id.startsWith("v9-")))continue;addedTopics++;const n=nodes.get(id);
@@ -60,4 +60,10 @@ test("V12 backend topics extend twelve stable IDs with bilingual practice",()=>{
  const nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n]));
  const added=Object.entries(q.topics).filter(([id,e])=>e.questions.some(x=>x.id.startsWith("v12-")));assert.equal(added.length,12);
  for(const [id,e] of added){const n=nodes.get(id);assert(n.note_en.includes("Practice:")&&n.note_ar.includes("تطبيق:"));assert(n.resources.length);assert.equal(e.questions.length,2);}
+});
+
+test("V13 eight DevOps topics have bilingual practice and valid assessments",()=>{
+ const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),d=read("devops.json"),q=read("quizzes/devops.json");
+ const nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n])),added=Object.entries(q.topics).filter(([id,e])=>e.questions.some(x=>x.id.startsWith("v13-")));assert.equal(added.length,8);
+ for(const [id,e] of added){const n=nodes.get(id);assert(n.note_en.includes("Practice:")&&n.note_ar.includes("تطبيق:"));assert(n.resources.length);assert.equal(e.questions.length,2);for(const qq of e.questions){assert.equal(qq.options.length,3);assert.equal(new Set(qq.options.map(o=>o.en)).size,3);assert.equal(new Set(qq.options.map(o=>o.ar)).size,3);assert(qq.question_en&&qq.question_ar&&qq.explanation_en&&qq.explanation_ar);}}
 });
