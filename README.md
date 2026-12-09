@@ -374,4 +374,11 @@ V11 adds 16 questions across eight previously unassessed professional engineerin
 
 [Engineering Mission Center](https://majid-alsakani.github.io/developer-roadmap/missions.html) provides five synthetic engineering scenarios, fifteen predefined JavaScript candidate patches, and 38 public test fixtures across tenant isolation, integer-cent totals, release gates, idempotent batch synchronization and request-based SLOs. The displayed candidate function is executed against independent expected outputs; failed cases expose inputs and actual/expected values. No user-authored code is executed on this page, no production system is connected, and passing public fixtures is not a certification or production-readiness verdict. Best results are stored separately under `rm_missions_v1` as candidate IDs and recalculated against the current fixture set; JSON export is local and user-initiated. Existing roadmap progress remains unchanged.
 
-V12 adds 24 questions across 12 backend topics (36/82). **212/410 topics (51.7%) · 424 questions · six fully covered tracks.** Assessment coverage is the presence of topic quizzes, not measured mastery.
+V12 adds 24 questions across 12 backend topics (36/82). V12 totals: 212/410 topics (51.7%) · 424 questions · six fully covered tracks. Assessment coverage is the presence of topic quizzes, not measured mastery.
+
+
+### Architecture Studio V13 / استوديو المعمارية
+
+[Architecture Studio](https://majid-alsakani.github.io/developer-roadmap/architecture.html) explores a fixed configurable topology (traffic, app instances, cache, asynchronous queue, workers and database). The deterministic steady-rate model accounts for every offered request as completed, unserved, or queue growth; it distinguishes queued admission from modeled completion. Simulate one unavailable app instance or cache outage, compare a pinned baseline with the current scenario, and export both configurations and results as local JSON. It assumes one operation per request, equal app capacity, read-first database service, an initially empty unbounded queue, fixed rates and illustrative USD/hour unit costs over 720 hours. It does not predict real response latency, uptime, production throughput, durability, or actual provider pricing. No backend connection or deployment is performed.
+
+V13 adds 16 questions across eight DevOps topics (25/86). **220/410 topics (53.7%) · 440 questions · six fully covered tracks.**

@@ -1,8 +1,8 @@
 const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),C=require("../docs/assets/workspace-core.js"),S=require("../docs/assets/study-core.js");
 const root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),catalog=read("roadmaps.json").roadmaps,now=Date.parse("2026-12-09T00:00:00Z");
 function load(item,progress={},best={},latest={}){const nodes=C.validateRoad(item,read(item.slug+".json")),quiz=C.validateQuiz(read("quizzes/"+item.slug+".json"),nodes);assert(nodes);assert(quiz);assert.equal(Object.keys(quiz).length,item.quiz_topic_count);return C.snapshot(item,nodes,quiz,progress,best,latest,S,now)}
-test("all 410 topics and 212 quiz topic IDs resolve; every graph relation references valid topics",()=>{
- const all=C.summarize(catalog.map(i=>load(i)));assert.equal(all.topics.length,410);assert.equal(all.progressTotal,410);assert.equal(all.pending,410);assert.equal(all.covered,212);assert.equal(all.scoreTotal,212);assert.equal(all.attempted,0);
+test("all 410 topics and 220 quiz topic IDs resolve; every graph relation references valid topics",()=>{
+ const all=C.summarize(catalog.map(i=>load(i)));assert.equal(all.topics.length,410);assert.equal(all.progressTotal,410);assert.equal(all.pending,410);assert.equal(all.covered,220);assert.equal(all.scoreTotal,220);assert.equal(all.attempted,0);
  assert.equal(C.paths.length,6);assert.equal(C.projects.length,6);
  for(const p of C.paths){const nodes=C.graph(p,all.topics);assert.equal(nodes.length,6);assert(nodes.every(n=>n.trackName));assert.equal(new Set(p.nodes).size,6);assert(p.edges.every(([a,b])=>Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&a<b&&b<6));assert(C.projects.some(x=>x.id===p.project));}
 });
