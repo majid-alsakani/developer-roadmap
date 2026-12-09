@@ -1040,6 +1040,494 @@
           "explanation_ar": "تتحقق تمارين الاستعادة من قدرة بيانات النسخ على دعم التعافي."
         }
       ]
+    },
+    "devops-reverse": {
+      "topic_id": "devops-reverse",
+      "questions": [
+        {
+          "id": "v13-devops-reverse-1",
+          "type": "single",
+          "question_en": "One upstream is unhealthy. What should a health-aware reverse proxy do?",
+          "question_ar": "إحدى الخدمات الخلفية غير سليمة. ماذا يفعل وكيل واعٍ بالصحة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Avoid routing new requests to that upstream under the configured policy",
+              "ar": "يتجنب توجيه طلبات جديدة إليها وفق السياسة"
+            },
+            {
+              "id": "b",
+              "en": "Declare all upstreams healthy",
+              "ar": "يعلن كل الخدمات سليمة"
+            },
+            {
+              "id": "c",
+              "en": "Bypass resource authorization",
+              "ar": "يتجاوز تفويض الموارد"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Health-aware routing limits traffic sent to unavailable backends; remaining capacity still matters.",
+          "explanation_ar": "يحد التوجيه الواعي بالصحة الحركة نحو الخدمات غير المتاحة؛ وتظل السعة المتبقية مهمة."
+        },
+        {
+          "id": "v13-devops-reverse-2",
+          "type": "single",
+          "question_en": "Can an application blindly trust client-supplied forwarding headers?",
+          "question_ar": "هل يثق التطبيق عشوائيًا بترويسات التمرير الواردة من العميل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if a proxy exists",
+              "ar": "نعم إذا وجد وكيل"
+            },
+            {
+              "id": "b",
+              "en": "No, establish trusted proxy boundaries and header handling",
+              "ar": "لا، حدد حدود الوكلاء الموثوقين ومعالجة الترويسات"
+            },
+            {
+              "id": "c",
+              "en": "Yes, every forwarded header is authenticated",
+              "ar": "نعم كل ترويسة ممررة مصادق عليها"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Headers are untrusted unless the deployment establishes their provenance.",
+          "explanation_ar": "الترويسات غير موثوقة ما لم يثبت النشر مصدرها."
+        }
+      ]
+    },
+    "devops-cache-server": {
+      "topic_id": "devops-cache-server",
+      "questions": [
+        {
+          "id": "v13-devops-cache-server-1",
+          "type": "single",
+          "question_en": "A cache serves 80% of eligible reads. Which traffic is reduced in a simple read-through model?",
+          "question_ar": "يخدم الكاش 80% من القراءات المؤهلة. أي حركة تنخفض في نموذج قراءة بسيط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "All writes automatically",
+              "ar": "كل الكتابات تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "Every network operation",
+              "ar": "كل عملية شبكة"
+            },
+            {
+              "id": "c",
+              "en": "Origin reads for cache hits, not all writes or all requests",
+              "ar": "قراءات المصدر عند الإصابة لا كل الكتابات أو الطلبات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A hit rate applies to its eligible population, not unrelated traffic.",
+          "explanation_ar": "ينطبق معدل الإصابة على المجتمع المؤهل لا الحركة غير المرتبطة."
+        },
+        {
+          "id": "v13-devops-cache-server-2",
+          "type": "single",
+          "question_en": "Why test capacity with the cache unavailable?",
+          "question_ar": "لماذا نختبر السعة والكاش غير متاح؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Origin read demand can rise sharply when hits disappear",
+              "ar": "قد يرتفع طلب القراءة على المصدر بشدة عند اختفاء الإصابات"
+            },
+            {
+              "id": "b",
+              "en": "Cache failure guarantees lower origin load",
+              "ar": "يضمن فشل الكاش خفض حمل المصدر"
+            },
+            {
+              "id": "c",
+              "en": "A cache makes database capacity irrelevant",
+              "ar": "يجعل الكاش سعة القاعدة غير مهمة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A degraded-mode test exposes origin bottlenecks hidden by normal cache hits.",
+          "explanation_ar": "يكشف اختبار التدهور اختناقات المصدر المخفية بالإصابات العادية."
+        }
+      ]
+    },
+    "devops-availability": {
+      "topic_id": "devops-availability",
+      "questions": [
+        {
+          "id": "v13-devops-availability-1",
+          "type": "single",
+          "question_en": "Three identical instances each handle 100 requests/s. One fails. What is the modeled remaining capacity?",
+          "question_ar": "ثلاث نسخ متطابقة كل منها تعالج 100 طلب/ث. تفشل واحدة. ما السعة المتبقية في النموذج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A guaranteed 99.99% uptime",
+              "ar": "توفر مضمون 99.99%"
+            },
+            {
+              "id": "b",
+              "en": "200 requests/s before other constraints",
+              "ar": "200 طلب/ث قبل القيود الأخرى"
+            },
+            {
+              "id": "c",
+              "en": "300 requests/s regardless of failure",
+              "ar": "300 طلب/ث بغض النظر عن الفشل"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Remaining capacity is distinct from measured availability.",
+          "explanation_ar": "السعة المتبقية تختلف عن التوفر المقاس."
+        },
+        {
+          "id": "v13-devops-availability-2",
+          "type": "single",
+          "question_en": "Why examine shared dependencies when adding replicas?",
+          "question_ar": "لماذا نفحص الاعتماديات المشتركة عند إضافة نسخ؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Replicas eliminate every failure domain",
+              "ar": "تلغي النسخ كل نطاقات الفشل"
+            },
+            {
+              "id": "b",
+              "en": "Database failures never affect APIs",
+              "ar": "لا تؤثر أعطال القاعدة في الواجهات"
+            },
+            {
+              "id": "c",
+              "en": "A shared dependency can still fail all replicas",
+              "ar": "قد تفشل اعتمادية مشتركة كل النسخ"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Redundancy is only as useful as the failure modes it addresses.",
+          "explanation_ar": "يفيد التكرار بقدر أنماط الفشل التي يعالجها."
+        }
+      ]
+    },
+    "devops-data-mgmt": {
+      "topic_id": "devops-data-mgmt",
+      "questions": [
+        {
+          "id": "v13-devops-data-mgmt-1",
+          "type": "single",
+          "question_en": "A deletion is replicated to all live replicas. What might recover an earlier valid state?",
+          "question_ar": "يتكرر حذف إلى كل النسخ الحية. ما الذي قد يستعيد حالة سابقة صالحة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An appropriate backup and tested point-in-time recovery process",
+              "ar": "نسخة احتياطية مناسبة وعملية استعادة زمنية مختبرة"
+            },
+            {
+              "id": "b",
+              "en": "Another replica with the same deletion",
+              "ar": "نسخة أخرى بالحذف نفسه"
+            },
+            {
+              "id": "c",
+              "en": "A longer cache TTL as the only backup",
+              "ar": "مدة كاش أطول كنسخة وحيدة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Replication and historical recovery address different failure modes.",
+          "explanation_ar": "يعالج النسخ الحي والاستعادة التاريخية أنماط فشل مختلفة."
+        },
+        {
+          "id": "v13-devops-data-mgmt-2",
+          "type": "single",
+          "question_en": "What should a recovery plan define besides backup frequency?",
+          "question_ar": "ماذا تحدد خطة الاستعادة إضافة إلى تكرار النسخ؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A claim that loss is impossible",
+              "ar": "ادعاء استحالة الفقد"
+            },
+            {
+              "id": "b",
+              "en": "Recovery objectives and evidence from restore tests",
+              "ar": "أهداف الاستعادة ودليل اختبارات الاسترجاع"
+            },
+            {
+              "id": "c",
+              "en": "Only the dashboard color",
+              "ar": "لون اللوحة فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Recovery must be verified against time and data-loss objectives.",
+          "explanation_ar": "يجب التحقق من الاستعادة مقابل أهداف الزمن وفقد البيانات."
+        }
+      ]
+    },
+    "devops-impl": {
+      "topic_id": "devops-impl",
+      "questions": [
+        {
+          "id": "v13-devops-impl-1",
+          "type": "single",
+          "question_en": "An empty queue receives 80 jobs/s and drains 50 jobs/s for 60 seconds. How many jobs accumulate in the idealized model?",
+          "question_ar": "طابور فارغ يستقبل 80 مهمة/ث ويصرف 50 لمدة 60 ثانية. كم مهمة تتراكم في النموذج المثالي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "30 jobs",
+              "ar": "30 مهمة"
+            },
+            {
+              "id": "b",
+              "en": "Zero jobs",
+              "ar": "صفر مهمة"
+            },
+            {
+              "id": "c",
+              "en": "1,800 jobs",
+              "ar": "1800 مهمة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "The difference of 30 jobs/s persists for 60 seconds.",
+          "explanation_ar": "يستمر الفرق 30 مهمة/ث لمدة 60 ثانية."
+        },
+        {
+          "id": "v13-devops-impl-2",
+          "type": "single",
+          "question_en": "Does accepting a job into a queue prove its business operation completed?",
+          "question_ar": "هل يثبت قبول مهمة في طابور اكتمال عملية العمل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, acceptance and committed outcome must be distinguished",
+              "ar": "لا، يجب التمييز بين القبول والنتيجة المثبتة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, a queue guarantees instant processing",
+              "ar": "نعم يضمن الطابور معالجة فورية"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the queue name is unique",
+              "ar": "نعم إذا كان اسم الطابور فريدًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Queued work can remain pending or fail before a durable outcome.",
+          "explanation_ar": "قد يظل العمل المنتظر معلقًا أو يفشل قبل نتيجة دائمة."
+        }
+      ]
+    },
+    "devops-mgmt-mon": {
+      "topic_id": "devops-mgmt-mon",
+      "questions": [
+        {
+          "id": "v13-devops-mgmt-mon-1",
+          "type": "single",
+          "question_en": "Why distinguish accepted asynchronous writes from committed writes?",
+          "question_ar": "لماذا نميز الكتابات غير المتزامنة المقبولة عن المثبتة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The two rates are identical by definition",
+              "ar": "المعدلان متطابقان بالتعريف"
+            },
+            {
+              "id": "b",
+              "en": "An acknowledgment of queue admission is not proof of durable business completion",
+              "ar": "تأكيد دخول الطابور ليس إثبات اكتمال العمل الدائم"
+            },
+            {
+              "id": "c",
+              "en": "Every accepted write must already be committed",
+              "ar": "كل كتابة مقبولة مثبتة أصلًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Separate counters prevent a backlog from being mistaken for completed work.",
+          "explanation_ar": "تمنع العدادات المنفصلة اعتبار التراكم عملًا مكتملًا."
+        },
+        {
+          "id": "v13-devops-mgmt-mon-2",
+          "type": "single",
+          "question_en": "Does a capacity estimate alone determine p99 response latency?",
+          "question_ar": "هل يحدد تقدير السعة وحده زمن الاستجابة p99؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, take the inverse of throughput",
+              "ar": "نعم خذ مقلوب الإنتاجية"
+            },
+            {
+              "id": "b",
+              "en": "Yes, only instance count is needed",
+              "ar": "نعم يكفي عدد النسخ"
+            },
+            {
+              "id": "c",
+              "en": "No, measure latency under representative workload and contention",
+              "ar": "لا، قس الزمن تحت حمل وتنافس ممثلين"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Tail latency depends on service-time variation, queues and dependencies.",
+          "explanation_ar": "يعتمد زمن الذيل على تباين الخدمة والطوابير والاعتماديات."
+        }
+      ]
+    },
+    "devops-artifacts": {
+      "topic_id": "devops-artifacts",
+      "questions": [
+        {
+          "id": "v13-devops-artifacts-1",
+          "type": "single",
+          "question_en": "Why use an immutable artifact digest rather than only a mutable tag?",
+          "question_ar": "لماذا نستخدم بصمة حزمة ثابتة بدل وسم قابل للتغيير فقط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To identify the exact content being reviewed and promoted",
+              "ar": "لتحديد المحتوى الدقيق المراجع والمرقى"
+            },
+            {
+              "id": "b",
+              "en": "To guarantee every build is secure",
+              "ar": "لضمان أمن كل بناء"
+            },
+            {
+              "id": "c",
+              "en": "To remove the need for permissions",
+              "ar": "لإلغاء الحاجة للصلاحيات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Content identity supports traceability, not automatic trust in all content.",
+          "explanation_ar": "تدعم هوية المحتوى التتبع لا الثقة التلقائية بكل المحتوى."
+        },
+        {
+          "id": "v13-devops-artifacts-2",
+          "type": "single",
+          "question_en": "Should a public build artifact contain deployment credentials?",
+          "question_ar": "هل تحتوي حزمة بناء عامة بيانات اعتماد نشر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the archive is compressed",
+              "ar": "نعم إذا ضغط الأرشيف"
+            },
+            {
+              "id": "b",
+              "en": "No, separate secrets from distributed artifacts",
+              "ar": "لا، افصل الأسرار عن الحزم الموزعة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if retained for only one day",
+              "ar": "نعم إذا احتفظ بها يومًا فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Retention and compression are not secret protection boundaries.",
+          "explanation_ar": "الاحتفاظ والضغط ليسا حدود حماية للأسرار."
+        }
+      ]
+    },
+    "devops-argocd": {
+      "topic_id": "devops-argocd",
+      "questions": [
+        {
+          "id": "v13-devops-argocd-1",
+          "type": "single",
+          "question_en": "A deployment is synchronized to its declared manifest. What else should be checked?",
+          "question_ar": "يتطابق نشر مع البيان المعلن. ماذا يفحص أيضًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Nothing; sync guarantees all business behavior",
+              "ar": "لا شيء؛ تضمن المزامنة كل السلوك"
+            },
+            {
+              "id": "b",
+              "en": "Only repository star count",
+              "ar": "عدد نجوم المستودع فقط"
+            },
+            {
+              "id": "c",
+              "en": "Application health, critical journeys and required acceptance evidence",
+              "ar": "صحة التطبيق والرحلات الحرجة وأدلة القبول المطلوبة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Desired-state convergence is different from verified business behavior.",
+          "explanation_ar": "تقارب الحالة المطلوبة يختلف عن سلوك العمل المتحقق."
+        },
+        {
+          "id": "v13-devops-argocd-2",
+          "type": "single",
+          "question_en": "Why plan rollback compatibility before a schema-changing release?",
+          "question_ar": "لماذا نخطط لتوافق التراجع قبل إصدار يغير المخطط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An older application may not work with the changed database schema",
+              "ar": "قد لا يعمل تطبيق أقدم مع مخطط القاعدة المتغير"
+            },
+            {
+              "id": "b",
+              "en": "Rollback always restores all data automatically",
+              "ar": "يستعيد التراجع كل البيانات تلقائيًا دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Git history removes every operational risk",
+              "ar": "يزيل تاريخ Git كل خطر تشغيلي"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Application and data changes may need a coordinated migration and recovery plan.",
+          "explanation_ar": "قد تحتاج تغييرات التطبيق والبيانات خطة ترحيل واستعادة منسقة."
+        }
+      ]
     }
   }
 }
