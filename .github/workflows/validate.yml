@@ -59,7 +59,9 @@ jobs:
           node --check docs/assets/workspace.js
           node --check docs/assets/mission-core.js
           node --check docs/assets/missions.js
-          node --test tools/test-hub.cjs tools/test-track.cjs tools/test-lab.cjs tools/test-career.cjs tools/test-study.cjs tools/test-academy.cjs tools/test-reliability.cjs tools/test-studio.cjs tools/test-workspace.cjs tools/test-missions.cjs
+          node --check docs/assets/architecture-core.js
+          node --check docs/assets/architecture.js
+          node --test tools/test-hub.cjs tools/test-track.cjs tools/test-lab.cjs tools/test-career.cjs tools/test-study.cjs tools/test-academy.cjs tools/test-reliability.cjs tools/test-studio.cjs tools/test-workspace.cjs tools/test-missions.cjs tools/test-architecture.cjs
       - name: Python practice reference solutions (18 tests)
         run: python3 -B docs/labs/python/python_reference.py
       - name: SQL practice reference solutions (14 tests)
