@@ -373,9 +373,14 @@
           "en": "Reverse proxy",
           "ar": "الوكيل العكسي",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A reverse proxy routes inbound requests to upstream services. Define trusted forwarding headers, request limits, timeouts and health behavior; routing does not replace application authorization.\n\nPractice: Model two upstream instances and one failed instance; verify health-aware routing and the behavior of an unavailable upstream.",
+          "note_ar": "يوجه الوكيل العكسي الطلبات الواردة إلى الخدمات الخلفية. حدد ترويسات التمرير الموثوقة والحدود والمهل وسلوك الصحة؛ لا يستبدل التوجيه تفويض التطبيق.\n\nتطبيق: نمذج نسختين خلفيتين ونسخة معطلة؛ تحقق من التوجيه الواعي بالصحة وسلوك عدم توفر الخدمة.",
+          "resources": [
+            {
+              "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-forward",
@@ -405,9 +410,14 @@
           "en": "Caching server",
           "ar": "خادم الكاش",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Caches can reduce origin work for eligible hits, but cold caches, invalidation and outages change origin load. Model hit rate separately from total traffic and preserve access boundaries.\n\nPractice: Compare database read demand at 0%, 50% and 90% read-cache hit rates, then test a cache outage against origin capacity.",
+          "note_ar": "قد تقلل الذاكرة المؤقتة حمل المصدر عند الإصابات المؤهلة، لكن البرودة والإبطال والانقطاع تغير الحمل. نمذج معدل الإصابة منفصلًا عن إجمالي الحركة واحفظ حدود الوصول.\n\nتطبيق: قارن طلب القراءة على القاعدة عند إصابة 0% و50% و90% ثم اختبر انقطاع الكاش مقابل سعة المصدر.",
+          "resources": [
+            {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-firewall",
@@ -678,9 +688,14 @@
           "en": "ArgoCD",
           "ar": "أرجو سي دي",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "GitOps reconciliation compares declared desired state with observed cluster state. Review changes, control permissions, monitor sync health and plan compatible rollback; successful sync alone does not prove application correctness.\n\nPractice: Describe desired deployment state and an out-of-sync observation; decide whether to reconcile after validating the intended change and application health.",
+          "note_ar": "تقارن مطابقة GitOps الحالة المطلوبة المعلنة بالحالة المرصودة. راجع التغييرات واضبط الصلاحيات وراقب صحة المزامنة وخطط لتراجع متوافق؛ نجاح المزامنة وحده لا يثبت صحة التطبيق.\n\nتطبيق: صف حالة نشر مطلوبة وملاحظة عدم تطابق وحدد قرار المطابقة بعد تحقق التغيير المقصود وصحة التطبيق.",
+          "resources": [
+            {
+              "url": "https://argo-cd.readthedocs.io/en/stable/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-fluxcd",
@@ -696,9 +711,14 @@
           "en": "Artifactory / Nexus / Cloudsmith",
           "ar": "إدارة الحزم: Artifactory و Nexus",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Artifacts preserve build outputs and test evidence. Identify immutable content by digest where appropriate, control access and retention, and verify the exact reviewed artifact before promotion.\n\nPractice: Create a manifest of synthetic release artifact digests and test rejection of a mismatched reviewed digest.",
+          "note_ar": "تحفظ الحزم مخرجات البناء وأدلة الاختبار. عرّف المحتوى الثابت بالبصمة عند الحاجة واضبط الوصول والاحتفاظ وتحقق من الحزمة المراجعة قبل الترقية.\n\nتطبيق: أنشئ بيان بصمات حزم إصدار اصطناعية واختبر رفض بصمة مختلفة عن المراجعة.",
+          "resources": [
+            {
+              "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         }
       ]
     },
@@ -891,36 +911,56 @@
           "en": "Availability patterns",
           "ar": "أنماط التوافرية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Redundancy needs failure-domain awareness, health checks and adequate surviving capacity. Extra instances alone do not prove availability or a numerical uptime target.\n\nPractice: Calculate surviving capacity after one instance fails at peak load; document shared dependencies and admission behavior.",
+          "note_ar": "يتطلب التكرار مراعاة نطاقات الفشل وفحوص الصحة وسعة متبقية كافية. لا تثبت النسخ الإضافية وحدها التوفر أو هدفًا زمنيًا رقميًا.\n\nتطبيق: احسب السعة الباقية بعد فشل نسخة عند الذروة ووثق الاعتماديات المشتركة وسلوك قبول الطلبات.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/handling-overload/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-data-mgmt",
           "en": "Data management patterns",
           "ar": "أنماط إدارة البيانات",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Separate the authoritative store, caches, queues and backups. Specify consistency, retention, recovery objectives and tested restore procedures; a replica is not a substitute for recoverable backups.\n\nPractice: Draw data ownership and restore paths for a synthetic orders system; simulate a deleted record and identify recoverable evidence.",
+          "note_ar": "افصل المخزن المرجعي والكاش والطوابير والنسخ الاحتياطية. حدد الاتساق والاحتفاظ وأهداف الاستعادة وإجراءات الاسترجاع المختبرة؛ النسخة المكررة لا تستبدل النسخ القابلة للاستعادة.\n\nتطبيق: ارسم ملكية البيانات ومسارات الاستعادة لنظام طلبات صوري وحاك حذف سجل وحدد دليل الاستعادة.",
+          "resources": [
+            {
+              "url": "https://www.postgresql.org/docs/current/backup.html",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-impl",
           "en": "Design & implementation patterns",
           "ar": "أنماط التصميم والتنفيذ",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Queues can decouple arrival and processing rates, but a sustained arrival rate above drain capacity grows backlog. Bound retries and define durability, ordering and idempotency contracts.\n\nPractice: Model 80 incoming jobs/s and 50 processed jobs/s for 60 seconds, then calculate backlog growth and discuss recovery after the burst.",
+          "note_ar": "قد تفصل الطوابير معدلات الوصول والمعالجة، لكن وصولًا مستمرًا يتجاوز معدل التصريف يزيد التراكم. حد التكرار وحدد عقود الديمومة والترتيب وعدم تكرار الأثر.\n\nتطبيق: نمذج 80 مهمة واردة/ث و50 معالجة/ث لمدة 60 ثانية ثم احسب نمو التراكم وناقش التعافي بعد الذروة.",
+          "resources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-mgmt-mon",
           "en": "Management & monitoring patterns",
           "ar": "أنماط الإدارة والمراقبة",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Monitor offered and completed traffic, errors, saturation and latency distributions. Use meaningful denominators and queue age; missing observations do not prove health.\n\nPractice: Create a dashboard that separates admitted requests, committed writes, rejected work and queued jobs for a synthetic workload.",
+          "note_ar": "راقب الحركة الواردة والمكتملة والأخطاء والتشبع وتوزيع الزمن. استخدم مقامات ذات معنى وعمر الطابور؛ غياب المشاهدات لا يثبت الصحة.\n\nتطبيق: أنشئ لوحة تفصل الطلبات المقبولة والكتابات المثبتة والعمل المرفوض والمهام المنتظرة لحمل اصطناعي.",
+          "resources": [
+            {
+              "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+              "title": "Technical reference / مرجع تقني"
+            }
+          ]
         },
         {
           "id": "devops-incident",
