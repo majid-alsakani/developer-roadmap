@@ -270,13 +270,13 @@ async function main(){
   await knowledgeField("query",60);assert.deepEqual(await values(),["B","B","Cache miss"]);
   await knowledgeField("ttl","");assert.equal(await ev("document.getElementById('visual').dataset.state"),"invalid");assert.equal(await ev("document.querySelectorAll('#metrics .metric').length"),0);
   await ev("document.getElementById('reset').click()");assert.deepEqual(await values(),["A","B","Cache hit"]);
-  await ev("document.querySelector('#options input[value=\\"1\\"]').click();document.getElementById('check').click()");assert.equal(await ev("document.getElementById('feedback').dataset.state"),"incorrect");
-  await ev("document.getElementById('retry').click();document.querySelector('#options input[value=\\"0\\"]').click();document.getElementById('check').click()");assert.equal(await ev("document.getElementById('feedback').dataset.state"),"correct");
+  await ev("document.querySelector('#options input[value=\"1\"]').click();document.getElementById('check').click()");assert.equal(await ev("document.getElementById('feedback').dataset.state"),"incorrect");
+  await ev("document.getElementById('retry').click();document.querySelector('#options input[value=\"0\"]').click();document.getElementById('check').click()");assert.equal(await ev("document.getElementById('feedback').dataset.state"),"correct");
   await call("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await capture("knowledge-dns-desktop-en","document.getElementById('lessonWorkspace').scrollIntoView({behavior:'instant'})");
   await ev("document.querySelector('[data-lesson=replay]').click()");assert.deepEqual(await values(),["5","0","Resync required"]);assert.equal(await ev("document.querySelectorAll('.event-cell[data-state=missing]').length"),1);
-  await ev("document.querySelector('[data-preset=\\"1\\"]').click()");assert.deepEqual(await values(),["5","3","Replay available"]);assert.equal(await ev("document.querySelectorAll('.event-cell[data-state=replay]').length"),3);
+  await ev("document.querySelector('[data-preset=\"1\"]').click()");assert.deepEqual(await values(),["5","3","Replay available"]);assert.equal(await ev("document.querySelectorAll('.event-cell[data-state=replay]').length"),3);
   await knowledgeField("cursor",8);assert.equal((await values())[2],"Invalid cursor");
-  await ev("document.querySelector('[data-preset=\\"2\\"]').click()");assert.equal((await values())[2],"Caught up");
+  await ev("document.querySelector('[data-preset=\"2\"]').click()");assert.equal((await values())[2],"Caught up");
   await capture("knowledge-replay-desktop-en","document.querySelector('.experiment').scrollIntoView({behavior:'instant'})");
   await ev("document.querySelector('[data-lesson=version]').click()");assert.deepEqual(await values(),["13","15","18"]);assert.match(await ev("document.getElementById('topicLink').href"),/topic=backend-acid/);assert.match(await ev("document.getElementById('code').textContent"),/AND version = :expected_version/);
   await knowledgeField("a",-4);assert.deepEqual(await values(),["13","6","9"]);
