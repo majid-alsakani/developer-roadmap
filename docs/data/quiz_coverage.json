@@ -9,9 +9,9 @@
   "totals": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 306,
-    "quiz_question_count": 612,
-    "coverage_percent": 74.6
+    "quiz_topic_count": 322,
+    "quiz_question_count": 644,
+    "coverage_percent": 78.5
   },
   "roadmaps": [
     {
@@ -49,9 +49,9 @@
     {
       "slug": "devops",
       "topic_count": 86,
-      "quiz_topic_count": 33,
-      "quiz_question_count": 66,
-      "coverage_percent": 38.4,
+      "quiz_topic_count": 49,
+      "quiz_question_count": 98,
+      "coverage_percent": 57,
       "invalid_or_empty_entries": []
     },
     {

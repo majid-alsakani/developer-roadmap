@@ -505,18 +505,28 @@
           "en": "GKE / EKS / AKS",
           "ar": "الخدمات المُدارة GKE و EKS و AKS",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Managed Kubernetes transfers some control-plane responsibilities to the provider, not all workload responsibilities. Plan node or compute capacity, access, resource requests, upgrades and recovery.\n\nPractice: List provider-managed responsibilities and team-managed workload checks for a sample cluster; verify availability after a test disruption.",
+          "note_ar": "ينقل Kubernetes المُدار بعض مسؤوليات مستوى التحكم إلى المورد لا كل مسؤوليات الحمل. خطط للسعة والوصول وطلبات الموارد والترقيات والتعافي.\n\nتطبيق: اذكر مسؤوليات المورد وفحوص الحمل التي يديرها الفريق لعنقود تجريبي وتحقق من التوفر بعد اضطراب اختباري.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://kubernetes.io/docs/concepts/"
+            }
+          ]
         },
         {
           "id": "devops-ecs",
           "en": "AWS ECS / Fargate",
           "ar": "AWS ECS و Fargate",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A task definition describes container execution; service scheduling maintains desired tasks. Serverless compute abstracts host management but not application configuration, identity, health checks or cost.\n\nPractice: Design a task with scoped identity and health checks; specify how to verify the new deployment before removing old capacity.",
+          "note_ar": "يصف تعريف المهمة تنفيذ الحاوية؛ تحافظ جدولة الخدمة على المهام المنشودة. تجرد الحوسبة دون خوادم إدارة المضيف لا إعداد التطبيق والهوية والصحة والكلفة.\n\nتطبيق: صمم مهمة بهوية محددة وفحوص صحة وحدد كيفية التحقق من نشر جديد قبل إزالة السعة القديمة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+            }
+          ]
         },
         {
           "id": "devops-swarm",
@@ -691,27 +701,42 @@
           "en": "GitLab CI",
           "ar": "GitLab CI",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Test, package and deploy a specific revision. Pass immutable artifacts between jobs and restrict deployment credentials to approved environments.\n\nPractice: Build once in CI, run a smoke test on the same artifact, and record its digest before deployment.",
+          "note_ar": "اختبر نسخة محددة وحزّمها وانشرها. مرر الحزم ثابتة الهوية بين المهام وقيد اعتماديات النشر بالبيئات المصرح بها.\n\nتطبيق: ابن الحزمة مرة في CI واختبر الحزمة نفسها وسجل بصمتها قبل النشر.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.gitlab.com/ci/"
+            }
+          ]
         },
         {
           "id": "devops-jenkins",
           "en": "Jenkins",
           "ar": "جِنكِنز",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A pipeline defines jobs, dependencies and outcomes. Treat build agents as bounded trust domains; pin dependencies where possible and keep secrets out of console logs.\n\nPractice: Model a pipeline with a test failure, a skipped release and a sanitized diagnostic report.",
+          "note_ar": "يحدد خط العمل المهام والاعتماديات والنتائج. عامل وكلاء البناء كحدود ثقة محددة وثبّت الاعتماديات عند الإمكان وأبعد الأسرار عن سجلات التنفيذ.\n\nتطبيق: نمذج خط عمل بفشل اختبار وإصدار متخطى وتقرير تشخيص خالٍ من الأسرار.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.jenkins.io/doc/book/pipeline/"
+            }
+          ]
         },
         {
           "id": "devops-circleci",
           "en": "Circle CI / TeamCity / Buildkite",
           "ar": "Circle CI و TeamCity و Buildkite",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "CI workflows can orchestrate independent jobs concurrently. Explicit dependencies, artifact identities, cache correctness and approval boundaries matter more than the vendor.\n\nPractice: Sketch parallel unit and lint jobs followed by an integration test and an approved deploy job.",
+          "note_ar": "يمكن لخطوط CI تنسيق مهام مستقلة بالتوازي. تهم الاعتماديات الصريحة وهوية الحزم وصحة الكاش وحدود الموافقة أكثر من اسم المورد.\n\nتطبيق: ارسم مهمتي اختبارات وحدات وفحص أسلوب متوازيتين ثم اختبار دمج ونشر بموافقة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://circleci.com/docs/"
+            }
+          ]
         },
         {
           "id": "devops-argocd",
@@ -732,9 +757,14 @@
           "en": "FluxCD",
           "ar": "فلَكس سي دي",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "GitOps controllers reconcile declared desired state with observed cluster state. A repository change is not proof of convergence; inspect reconciliation and health.\n\nPractice: Describe a desired revision, a failed reconciliation, and the evidence needed before claiming it is live.",
+          "note_ar": "تطابق متحكمات GitOps الحالة المنشودة المعلنة مع الحالة المرصودة في العنقود. لا يثبت تغيير المستودع التقارب؛ افحص المطابقة والصحة.\n\nتطبيق: صف نسخة منشودة ومطابقة فاشلة والدليل المطلوب قبل إعلان تشغيلها.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://fluxcd.io/flux/"
+            }
+          ]
         },
         {
           "id": "devops-artifacts",
@@ -775,27 +805,42 @@
           "en": "Sealed Secrets / ESO",
           "ar": "Sealed Secrets و ESO",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Encrypted declarations can reduce plaintext exposure in version control; controller keys, scopes and runtime secret access still require protection. External secret synchronization is a separate mechanism.\n\nPractice: Draw the flow from encrypted declaration or external store to a workload; identify each trust boundary.",
+          "note_ar": "تقلل التصريحات المشفرة تعرض النص الصريح في التحكم بالنسخ؛ تظل مفاتيح المتحكم والنطاقات والوصول أثناء التشغيل بحاجة للحماية. مزامنة الأسرار الخارجية آلية منفصلة.\n\nتطبيق: ارسم المسار من التصريح المشفر أو المخزن الخارجي إلى الحمل وحدد كل حد ثقة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://github.com/bitnami-labs/sealed-secrets"
+            }
+          ]
         },
         {
           "id": "devops-sops",
           "en": "SOPS",
           "ar": "سوبس SOPS",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "SOPS protects selected data in structured files using configured encryption recipients. Protect the decryption path, minimize plaintext lifetime and review what metadata remains visible.\n\nPractice: Describe a CI decrypt-and-use flow without printing decrypted values or storing them as public artifacts.",
+          "note_ar": "يحمي SOPS بيانات مختارة في ملفات منظمة بمستلمي تشفير مضبوطين. احم مسار فك التشفير وقلل عمر النص الصريح وراجع البيانات الوصفية الظاهرة.\n\nتطبيق: صف مسار فك التشفير والاستخدام في CI دون طباعة القيم أو حفظها كحزم عامة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://getsops.io/docs/"
+            }
+          ]
         },
         {
           "id": "devops-cloud-secrets",
           "en": "Cloud-native secret managers",
           "ar": "مديرو الأسرار السحابيون",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use workload identity and narrowly scoped permissions to obtain secrets. Plan rotation, caching, availability and audit without exposing values.\n\nPractice: Design a rotation sequence that updates a test credential and validates the consumer before retiring the old one.",
+          "note_ar": "استخدم هوية الحمل وصلاحيات محدودة لجلب الأسرار. خطط للتدوير والكاش والتوفر والتدقيق دون كشف القيم.\n\nتطبيق: صمم تسلسل تدوير يحدث اعتمادًا اختباريًا ويتحقق من المستهلك قبل إيقاف القديم.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+            }
+          ]
         },
         {
           "id": "devops-least-priv",
@@ -864,54 +909,84 @@
           "en": "Jaeger tracing",
           "ar": "تتبع Jaeger",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Distributed traces describe operations and their timing relationships. Parallel spans may overlap; summing every span duration can overstate end-to-end latency. Sampling and missing spans limit conclusions.\n\nPractice: Draw a timeline to compare serial and parallel dependencies; explain why overlapping spans are not additive.",
+          "note_ar": "تصف التتبعات الموزعة العمليات وعلاقات توقيتها. قد تتداخل المقاطع المتوازية؛ قد يبالغ جمع مدد المقاطع في زمن الطلب الكلي. يحد أخذ العينات والمقاطع المفقودة من الاستنتاجات.\n\nتطبيق: ارسم خطًا زمنيًا لمقارنة الاعتماديات المتسلسلة والمتوازية واشرح لماذا لا تجمع المقاطع المتداخلة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.jaegertracing.io/docs/"
+            }
+          ]
         },
         {
           "id": "devops-loki",
           "en": "Loki",
           "ar": "لوكي",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Use logs for contextual event evidence with bounded labels. High-cardinality identifiers are generally better stored as log fields than unbounded stream labels. Redact sensitive data.\n\nPractice: Choose bounded environment and service labels and keep individual request IDs as structured fields.",
+          "note_ar": "استخدم السجلات كدليل سياقي مع تسميات محدودة. المعرفات عالية التعدد أنسب عادة كحقول سجلات من تسميات تدفق غير محدودة. احجب البيانات الحساسة.\n\nتطبيق: اختر تسميات محدودة للبيئة والخدمة واحتفظ بمعرفات الطلبات كحقول منظمة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://grafana.com/docs/loki/latest/"
+            }
+          ]
         },
         {
           "id": "devops-elk",
           "en": "Elastic Stack / Graylog",
           "ar": "Elastic Stack و Graylog",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Centralized log search requires explicit field types, retention, time synchronization and access policy. Ingestion failures or missing sources affect the completeness of queries.\n\nPractice: Define an event schema with event time, service and severity; test missing fields and delayed delivery.",
+          "note_ar": "يتطلب بحث السجلات المركزي أنواع حقول واحتفاظًا وتزامن وقت وسياسة وصول صريحة. تؤثر إخفاقات الإدخال أو غياب المصادر في اكتمال الاستعلامات.\n\nتطبيق: حدد مخطط حدث بزمن الحدث والخدمة والشدة واختبر الحقول المفقودة وتأخر التسليم.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.elastic.co/guide/index.html"
+            }
+          ]
         },
         {
           "id": "devops-splunk",
           "en": "Splunk / Papertrail",
           "ar": "Splunk و Papertrail",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Search and correlation depend on parsed fields, time windows and source coverage. Restrict access and manage retention and ingestion costs according to the data's sensitivity.\n\nPractice: Correlate a synthetic request ID across two log sources and explicitly report when either source is missing.",
+          "note_ar": "يعتمد البحث والربط على الحقول المحللة والنوافذ الزمنية وتغطية المصادر. قيد الوصول وأدر الاحتفاظ وكلفة الإدخال وفق حساسية البيانات.\n\nتطبيق: اربط معرف طلب اصطناعيًا عبر مصدري سجلات واذكر صراحة غياب أي منهما.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://help.splunk.com/"
+            }
+          ]
         },
         {
           "id": "devops-datadog",
           "en": "Datadog / New Relic / Dynatrace",
           "ar": "Datadog و New Relic و Dynatrace",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Application performance monitoring combines telemetry such as metrics, traces and logs. Compare like-for-like populations and use user-facing indicators alongside resource measurements.\n\nPractice: Compare latency distributions by deployed version using the same endpoint and observation window.",
+          "note_ar": "تجمع مراقبة أداء التطبيق قياسات مثل المؤشرات والتتبعات والسجلات. قارن مجموعات متجانسة واستخدم مؤشرات المستخدم بجانب قياسات الموارد.\n\nتطبيق: قارن توزيعات زمن الاستجابة حسب النسخة المنشورة لنقطة نهاية ونافذة رصد متماثلتين.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.datadoghq.com/"
+            }
+          ]
         },
         {
           "id": "devops-zabbix",
           "en": "Zabbix",
           "ar": "زابكس",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Monitoring agents and checks collect observations over intervals. Alert conditions need units, duration, missing-data behavior and a response plan to be actionable.\n\nPractice: Define an alert for sustained disk pressure and a distinct missing-agent-data condition; document the operator response.",
+          "note_ar": "تجمع وكلاء المراقبة والفحوص مشاهدات عبر فترات. تحتاج شروط التنبيه وحدات ومدة وسلوك غياب البيانات وخطة استجابة لكي تكون قابلة للتنفيذ.\n\nتطبيق: حدد تنبيهًا لضغط قرص مستمر وحالة منفصلة لغياب بيانات الوكيل ووثق استجابة المشغل.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.zabbix.com/documentation/current/en/manual"
+            }
+          ]
         },
         {
           "id": "devops-slo",
@@ -942,9 +1017,14 @@
           "en": "Service mesh: Istio, Linkerd, Consul, Envoy",
           "ar": "شبكة الخدمات: Istio و Linkerd و Consul",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A service mesh can provide traffic policy, identity-based transport security and telemetry, but adds operational components and failure modes. Retries need bounded budgets and operation-specific safety.\n\nPractice: Compare a bounded retry policy for a read with an uncertain non-idempotent write; identify the risk of load amplification.",
+          "note_ar": "قد توفر شبكة الخدمات سياسة مرور وأمن نقل قائمًا على الهوية وقياسات، لكنها تضيف مكونات تشغيلية وأنماط فشل. تحتاج الإعادات ميزانيات محدودة وسلامة خاصة بالعملية.\n\nتطبيق: قارن سياسة إعادة محدودة لقراءة بكتابة غير عديمة تكرار الأثر غير مؤكدة وحدد خطر تضخيم الحمل.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://istio.io/latest/docs/concepts/what-is-istio/"
+            }
+          ]
         },
         {
           "id": "devops-availability",
