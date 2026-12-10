@@ -260,5 +260,93 @@
       "A failed condition means B did not apply in this model. A fresh read and recomputation preserve both deltas if no new conflict occurs."
     ],
     "reference": "https://www.postgresql.org/docs/current/transaction-iso.html"
-  }
+  },
+{
+  "id": "canary",
+  "topic": "devops-datadog",
+  "track": "devops",
+  "number": "04",
+  "name": [
+    "النشر التدريجي وقرار الإصدار",
+    "Canary deployment decisions"
+  ],
+  "tag": [
+    "التشغيل والموثوقية",
+    "Operations & reliability"
+  ],
+  "minutes": 15,
+  "description": [
+    "قارن النسخة المرشحة بالنسخة المرجعية قبل توسيع النشر.",
+    "Compare a candidate release with its control before expanding rollout."
+  ],
+  "concept": [
+    "نقارن معدلي الخطأ في عينتين متساويتين. هذه السياسة التعليمية تنتظر 500 طلب لكل مجموعة، وتوصي بالتراجع إذا زاد معدل المرشح عن المرجع بأكثر من نقطة مئوية أو تجاوز 5%.",
+    "Compare error rates in equal-sized cohorts. This teaching policy waits for 500 requests per cohort and recommends rollback if candidate errors exceed control by more than one percentage point or exceed 5%."
+  ],
+  "task": [
+    "جرّب زيادة أخطاء المرشح، ثم خفّض حجم العينة ولاحظ الفرق بين الانتظار والتراجع.",
+    "Increase candidate errors, then reduce the sample and compare hold with rollback."
+  ],
+  "limits": [
+    "سياسة افتراضية مبسطة وليست اختبار دلالة إحصائية أو توصية إنتاجية. لا تتضمن زمن الاستجابة أو اختلاف توزيع الحمل أو مدة الرصد. قرار التقدم يعني اجتياز هذه القاعدة فقط.",
+    "Illustrative policy, not a statistical significance test or production recommendation. It excludes latency, workload mix and observation duration. Advance only means this rule passed."
+  ],
+  "fields": {
+    "control": [
+      "أخطاء النسخة المرجعية",
+      "Control errors"
+    ],
+    "candidate": [
+      "أخطاء النسخة المرشحة",
+      "Candidate errors"
+    ],
+    "sample": [
+      "عدد الطلبات لكل مجموعة",
+      "Requests per cohort"
+    ]
+  },
+  "presets": [
+    [
+      "تراجع واضح",
+      "Regression"
+    ],
+    [
+      "اجتياز القاعدة",
+      "Rule passes"
+    ],
+    [
+      "عينة صغيرة",
+      "Small sample"
+    ]
+  ],
+  "code": "// Equal cohorts; validated integer counts\nif (sample < 500) return 'hold';\nif ((candidate - control) * 100 > sample ||\n    candidate * 100 > sample * 5) return 'rollback';\nreturn 'advance';",
+  "codeNote": [
+    "لا ينفذ هذا المثال نشرًا أو تراجعًا حقيقيًا.",
+    "This example does not execute a deployment or rollback."
+  ],
+  "question": [
+    "في عينة من 1000 طلب لكل مجموعة، أخفق 10 طلبات مرجعية و40 طلبًا مرشحًا. ماذا تقرر القاعدة؟",
+    "With 1,000 requests in each cohort, 10 control errors and 40 candidate errors, what does the rule decide?"
+  ],
+  "options": [
+    [
+      "توسيع النشر",
+      "Advance"
+    ],
+    [
+      "التراجع",
+      "Rollback"
+    ],
+    [
+      "لا توجد أخطاء",
+      "No errors"
+    ]
+  ],
+  "answer": 1,
+  "explanation": [
+    "ارتفع المعدل من 1% إلى 4%، بفارق 3 نقاط مئوية يتجاوز حد نقطة واحدة.",
+    "The rate rose from 1% to 4%, a 3-percentage-point increase beyond the 1-point limit."
+  ],
+  "reference": "https://sre.google/workbook/canarying-releases/"
+}
 ];if(typeof module==='object'&&module.exports)module.exports=lessons;else root.RoadmapKnowledgeLessons=lessons;})(typeof globalThis==='object'?globalThis:this);
