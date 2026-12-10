@@ -1772,6 +1772,982 @@
           "explanation_ar": "تفيد التقديرات عندما تكون افتراضاتها واحتياجات تحققها صريحة."
         }
       ]
+    },
+    "cs-basics": {
+      "topic_id": "cs-basics",
+      "questions": [
+        {
+          "id": "v18-cs-basics-1",
+          "type": "single",
+          "question_en": "Why specify a program invariant?",
+          "question_ar": "لماذا نحدد ثابتًا منطقيًا للبرنامج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To state a condition that must remain true",
+              "ar": "لتحديد شرط يجب أن يبقى صحيحًا"
+            },
+            {
+              "id": "b",
+              "en": "To guarantee constant-time execution",
+              "ar": "لضمان زمن تنفيذ ثابت"
+            },
+            {
+              "id": "c",
+              "en": "To replace all input checks",
+              "ar": "لاستبدال كل فحوص المدخلات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "An invariant describes required correctness, independently of runtime speed.",
+          "explanation_ar": "يصف الثابت صحة مطلوبة مستقلة عن سرعة التنفيذ."
+        },
+        {
+          "id": "v18-cs-basics-2",
+          "type": "single",
+          "question_en": "What makes a memory estimate meaningful?",
+          "question_ar": "ما الذي يجعل تقدير الذاكرة مفيدًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the programming language name",
+              "ar": "اسم لغة البرمجة فقط"
+            },
+            {
+              "id": "b",
+              "en": "Explicit data sizes and representation assumptions",
+              "ar": "أحجام البيانات وافتراضات التمثيل الصريحة"
+            },
+            {
+              "id": "c",
+              "en": "Only the source line count",
+              "ar": "عدد أسطر المصدر فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Memory depends on represented data and implementation overhead.",
+          "explanation_ar": "تعتمد الذاكرة على البيانات الممثلة وكلفة التنفيذ."
+        }
+      ]
+    },
+    "dsa": {
+      "topic_id": "dsa",
+      "questions": [
+        {
+          "id": "v18-dsa-1",
+          "type": "single",
+          "question_en": "What is useful for repeated membership queries over a changing collection?",
+          "question_ar": "ما المفيد لاستعلامات العضوية المتكررة في مجموعة متغيرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A repeated full sort before each query",
+              "ar": "فرز كامل متكرر قبل كل استعلام"
+            },
+            {
+              "id": "b",
+              "en": "A linked list always guarantees faster membership",
+              "ar": "قائمة مترابطة تضمن بحثًا أسرع دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "A hash set when ordering is not needed",
+              "ar": "مجموعة تجزئة حين لا يلزم الترتيب"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A hash set usually offers expected constant-time membership, with implementation and memory tradeoffs.",
+          "explanation_ar": "توفر مجموعة التجزئة عادة بحثًا بزمن ثابت متوقع مع مفاضلات تنفيذ وذاكرة."
+        },
+        {
+          "id": "v18-dsa-2",
+          "type": "single",
+          "question_en": "Does O(n) always run faster than O(n log n) for every small input?",
+          "question_ar": "هل O(n) أسرع دائمًا من O(n log n) لكل مدخل صغير؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; constants and actual workload matter",
+              "ar": "لا؛ تؤثر الثوابت والحمل الفعلي"
+            },
+            {
+              "id": "b",
+              "en": "Yes by definition at every input size",
+              "ar": "نعم بالتعريف لكل حجم مدخل"
+            },
+            {
+              "id": "c",
+              "en": "Only if written in English",
+              "ar": "فقط إذا كتب بالإنجليزية"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Asymptotic growth is not a timing guarantee at finite sizes.",
+          "explanation_ar": "النمو التقاربي ليس ضمان توقيت للأحجام المحدودة."
+        }
+      ]
+    },
+    "english-tech": {
+      "topic_id": "english-tech",
+      "questions": [
+        {
+          "id": "v18-english-tech-1",
+          "type": "single",
+          "question_en": "Which bug report helps a reviewer reproduce a problem?",
+          "question_ar": "أي بلاغ يساعد المراجع على إعادة إنتاج المشكلة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An unrelated product slogan",
+              "ar": "شعار منتج غير مرتبط"
+            },
+            {
+              "id": "b",
+              "en": "Environment, steps, expected and actual outcomes",
+              "ar": "البيئة والخطوات والمتوقع والفعلي"
+            },
+            {
+              "id": "c",
+              "en": "Only the phrase 'it is broken'",
+              "ar": "عبارة «لا يعمل» فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A reproducible report gives observable context and a testable discrepancy.",
+          "explanation_ar": "يعطي البلاغ القابل للتكرار سياقًا مرصودًا واختلافًا قابلًا للفحص."
+        },
+        {
+          "id": "v18-english-tech-2",
+          "type": "single",
+          "question_en": "How should an ambiguous technical acronym be introduced?",
+          "question_ar": "كيف نقدم اختصارًا تقنيًا ملتبسًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Assume every reader knows it",
+              "ar": "افترض معرفة كل قارئ به"
+            },
+            {
+              "id": "b",
+              "en": "Replace it with a different acronym without explanation",
+              "ar": "استبدله باختصار آخر دون شرح"
+            },
+            {
+              "id": "c",
+              "en": "Define it on first use in the relevant context",
+              "ar": "عرّفه عند أول استخدام في السياق المعني"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Definitions reduce ambiguity across teams and languages.",
+          "explanation_ar": "تقلل التعريفات الغموض بين الفرق واللغات."
+        }
+      ]
+    },
+    "solid": {
+      "topic_id": "solid",
+      "questions": [
+        {
+          "id": "v18-solid-1",
+          "type": "single",
+          "question_en": "What indicates that an implementation violates substitutability?",
+          "question_ar": "ما مؤشر انتهاك قابلية الاستبدال؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It breaks the behavioral contract expected by callers",
+              "ar": "يكسر العقد السلوكي الذي يتوقعه المستدعون"
+            },
+            {
+              "id": "b",
+              "en": "It uses a different internal data structure",
+              "ar": "يستخدم هيكل بيانات داخليًا مختلفًا"
+            },
+            {
+              "id": "c",
+              "en": "It has a different source file name",
+              "ar": "له اسم ملف مختلف"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Substitutability concerns observable contract behavior, not identical internals.",
+          "explanation_ar": "تتعلق قابلية الاستبدال بالعقد المرصود لا تطابق البنية الداخلية."
+        },
+        {
+          "id": "v18-solid-2",
+          "type": "single",
+          "question_en": "When is extracting an interface useful?",
+          "question_ar": "متى يفيد استخراج واجهة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To avoid all implementation tests",
+              "ar": "لتجنب كل اختبارات التنفيذ"
+            },
+            {
+              "id": "b",
+              "en": "When a stable boundary helps isolate meaningful variation",
+              "ar": "عندما يعزل حد مستقر اختلافًا ذا معنى"
+            },
+            {
+              "id": "c",
+              "en": "Whenever a class has any method",
+              "ar": "متى احتوى صنف أي دالة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Abstractions should solve a coupling or variation problem rather than add ceremony.",
+          "explanation_ar": "ينبغي للتجريدات حل مشكلة ترابط أو اختلاف لا إضافة شكليات."
+        }
+      ]
+    },
+    "patterns": {
+      "topic_id": "patterns",
+      "questions": [
+        {
+          "id": "v18-patterns-1",
+          "type": "single",
+          "question_en": "What problem does Strategy commonly address?",
+          "question_ar": "أي مشكلة يعالج نمط Strategy عادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Making all database writes atomic",
+              "ar": "جعل كل كتابات القاعدة ذرية"
+            },
+            {
+              "id": "b",
+              "en": "Automatically improving network reliability",
+              "ar": "تحسين موثوقية الشبكة آليًا"
+            },
+            {
+              "id": "c",
+              "en": "Interchanging behavior behind a stable contract",
+              "ar": "تبديل السلوك خلف عقد ثابت"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Strategy separates variation in behavior from its caller.",
+          "explanation_ar": "تفصل الاستراتيجية اختلاف السلوك عن المستدعي."
+        },
+        {
+          "id": "v18-patterns-2",
+          "type": "single",
+          "question_en": "When is a pattern not justified?",
+          "question_ar": "متى لا يبرر استخدام نمط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "When it adds complexity without addressing a real constraint",
+              "ar": "حين يزيد التعقيد دون معالجة قيد حقيقي"
+            },
+            {
+              "id": "b",
+              "en": "Whenever the pattern is documented",
+              "ar": "متى كان النمط موثقًا"
+            },
+            {
+              "id": "c",
+              "en": "Whenever tests exist",
+              "ar": "متى وجدت اختبارات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A pattern is a design tool, not a universal requirement.",
+          "explanation_ar": "النمط أداة تصميم لا شرط شامل."
+        }
+      ]
+    },
+    "tdd": {
+      "topic_id": "tdd",
+      "questions": [
+        {
+          "id": "v18-tdd-1",
+          "type": "single",
+          "question_en": "Why observe a new regression test failing before the fix?",
+          "question_ar": "لماذا نلاحظ فشل اختبار انحدار جديد قبل الإصلاح؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To remove the need for review",
+              "ar": "لإزالة الحاجة للمراجعة"
+            },
+            {
+              "id": "b",
+              "en": "To establish that it detects the missing behavior or defect",
+              "ar": "لإثبات أنه يكشف السلوك الناقص أو العيب"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee every later test is correct",
+              "ar": "لضمان صحة كل اختبار لاحق"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A meaningful failure helps check that the test exercises the intended problem.",
+          "explanation_ar": "يساعد الفشل الهادف في التحقق من اختبار المشكلة المقصودة."
+        },
+        {
+          "id": "v18-tdd-2",
+          "type": "single",
+          "question_en": "After a passing minimal implementation, what should refactoring preserve?",
+          "question_ar": "بعد نجاح التنفيذ الأدنى ماذا تحفظ إعادة الهيكلة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Every variable name",
+              "ar": "كل اسم متغير"
+            },
+            {
+              "id": "b",
+              "en": "The exact line count",
+              "ar": "عدد الأسطر نفسه"
+            },
+            {
+              "id": "c",
+              "en": "The intended observable behavior",
+              "ar": "السلوك الخارجي المقصود"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Regression checks help protect the behavior while structure changes.",
+          "explanation_ar": "تحمي فحوص الانحدار السلوك أثناء تغيير البنية."
+        }
+      ]
+    },
+    "microservices": {
+      "topic_id": "microservices",
+      "questions": [
+        {
+          "id": "v18-microservices-1",
+          "type": "single",
+          "question_en": "What additional concern appears when a local call becomes a remote call?",
+          "question_ar": "أي اعتبار إضافي يظهر حين يصبح الاستدعاء المحلي بعيدًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Network failure and uncertain remote outcome",
+              "ar": "فشل الشبكة وعدم يقين النتيجة البعيدة"
+            },
+            {
+              "id": "b",
+              "en": "Guaranteed lower latency",
+              "ar": "زمن استجابة أقل مضمون"
+            },
+            {
+              "id": "c",
+              "en": "Elimination of authorization",
+              "ar": "إزالة التفويض"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Remote boundaries introduce partial failure and independent execution.",
+          "explanation_ar": "تضيف الحدود البعيدة فشلًا جزئيًا وتنفيذًا مستقلًا."
+        },
+        {
+          "id": "v18-microservices-2",
+          "type": "single",
+          "question_en": "Does splitting into services automatically improve reliability?",
+          "question_ar": "هل يزيد التقسيم إلى خدمات الموثوقية تلقائيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the number of repositories matters",
+              "ar": "عدد المستودعات فقط مهم"
+            },
+            {
+              "id": "b",
+              "en": "No; operational design and dependencies determine outcomes",
+              "ar": "لا؛ يحدد التصميم التشغيلي والاعتماديات النتائج"
+            },
+            {
+              "id": "c",
+              "en": "Yes, every extra service improves uptime",
+              "ar": "نعم كل خدمة إضافية تحسن التوفر"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "More boundaries can isolate or amplify failures depending on design.",
+          "explanation_ar": "قد تعزل الحدود الإضافية الفشل أو تضخمه وفق التصميم."
+        }
+      ]
+    },
+    "git-pro": {
+      "topic_id": "git-pro",
+      "questions": [
+        {
+          "id": "v18-git-pro-1",
+          "type": "single",
+          "question_en": "Does a valid commit signature prove that code has no defects?",
+          "question_ar": "هل يثبت توقيع التزام صالح انعدام العيوب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, every signed commit is correct",
+              "ar": "نعم كل التزام موقع صحيح"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the commit is recent",
+              "ar": "نعم إذا كان حديثًا"
+            },
+            {
+              "id": "c",
+              "en": "No; it does not establish functional correctness",
+              "ar": "لا؛ لا يثبت الصحة الوظيفية"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Signature evidence and behavioral test evidence have distinct scopes.",
+          "explanation_ar": "لدليل التوقيع ودليل الاختبار السلوكي نطاقان مختلفان."
+        },
+        {
+          "id": "v18-git-pro-2",
+          "type": "single",
+          "question_en": "Why avoid rewriting a shared branch without agreement?",
+          "question_ar": "لماذا نتجنب إعادة كتابة فرع مشترك دون اتفاق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It can invalidate collaborators' history and references",
+              "ar": "قد يبطل تاريخ المتعاونين ومراجعهم"
+            },
+            {
+              "id": "b",
+              "en": "It always deletes the remote repository",
+              "ar": "يحذف المستودع البعيد دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "It disables every local test",
+              "ar": "يعطل كل اختبار محلي"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Rewriting history changes revision identities relied upon by collaborators.",
+          "explanation_ar": "تغير إعادة كتابة التاريخ هويات النسخ التي يعتمد عليها المتعاونون."
+        }
+      ]
+    },
+    "docker": {
+      "topic_id": "docker",
+      "questions": [
+        {
+          "id": "v18-docker-1",
+          "type": "single",
+          "question_en": "Should application state rely on an ephemeral container filesystem?",
+          "question_ar": "هل تعتمد حالة التطبيق على نظام ملفات حاوية زائل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if the container has a name",
+              "ar": "نعم إذا كان للحاوية اسم"
+            },
+            {
+              "id": "b",
+              "en": "No; use an appropriate persistent store for durable state",
+              "ar": "لا؛ استخدم مخزنًا دائمًا مناسبًا للحالة الدائمة"
+            },
+            {
+              "id": "c",
+              "en": "Yes; image rebuild preserves arbitrary runtime writes",
+              "ar": "نعم إعادة بناء الصورة تحفظ أي كتابة تشغيلية"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Container replacement can discard writable-layer state.",
+          "explanation_ar": "قد يفقد استبدال الحاوية حالة الطبقة القابلة للكتابة."
+        },
+        {
+          "id": "v18-docker-2",
+          "type": "single",
+          "question_en": "Does a successful image build establish runtime readiness?",
+          "question_ar": "هل يثبت نجاح بناء الصورة جاهزية التشغيل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes; building is equivalent to production execution",
+              "ar": "نعم البناء يعادل تشغيل الإنتاج"
+            },
+            {
+              "id": "b",
+              "en": "Yes if the image is small",
+              "ar": "نعم إذا كانت الصورة صغيرة"
+            },
+            {
+              "id": "c",
+              "en": "No; run and verify configured dependencies and behavior",
+              "ar": "لا؛ شغّل وتحقق من الاعتماديات والسلوك المضبوط"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Build and runtime checks address different failure modes.",
+          "explanation_ar": "تعالج فحوص البناء والتشغيل أنماط فشل مختلفة."
+        }
+      ]
+    },
+    "iac": {
+      "topic_id": "iac",
+      "questions": [
+        {
+          "id": "v18-iac-1",
+          "type": "single",
+          "question_en": "A plan proposes replacing a database. What should happen before applying?",
+          "question_ar": "تقترح الخطة استبدال قاعدة بيانات. ماذا يحدث قبل التطبيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Review data-loss risk, backups and the intended migration",
+              "ar": "راجع خطر فقد البيانات والنسخ الاحتياطية والترحيل المقصود"
+            },
+            {
+              "id": "b",
+              "en": "Apply immediately because the plan is valid",
+              "ar": "طبق فورًا لأن الخطة صالحة"
+            },
+            {
+              "id": "c",
+              "en": "Ignore the target environment",
+              "ar": "تجاهل البيئة المستهدفة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A valid plan can still propose destructive changes.",
+          "explanation_ar": "قد تقترح خطة صالحة تغييرات مدمرة."
+        },
+        {
+          "id": "v18-iac-2",
+          "type": "single",
+          "question_en": "Does keeping infrastructure code in version control guarantee identical environments?",
+          "question_ar": "هل يضمن حفظ كود البنية في التحكم بالنسخ تطابق البيئات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if the repository is private",
+              "ar": "نعم إذا كان المستودع خاصًا"
+            },
+            {
+              "id": "b",
+              "en": "No; inputs, state, provider versions and drift can differ",
+              "ar": "لا؛ قد تختلف المدخلات والحالة والإصدارات والانحراف"
+            },
+            {
+              "id": "c",
+              "en": "Yes even with different inputs",
+              "ar": "نعم حتى مع اختلاف المدخلات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Reproducibility requires controlling more than source text.",
+          "explanation_ar": "يتطلب التكرار ضبط أكثر من نص المصدر."
+        }
+      ]
+    },
+    "cost": {
+      "topic_id": "cost",
+      "questions": [
+        {
+          "id": "v18-cost-1",
+          "type": "single",
+          "question_en": "What makes two infrastructure cost estimates comparable?",
+          "question_ar": "ما الذي يجعل تقديري كلفة بنية قابلين للمقارنة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Comparing monthly and hourly numbers without conversion",
+              "ar": "مقارنة أرقام شهرية وساعية دون تحويل"
+            },
+            {
+              "id": "b",
+              "en": "Ignoring transfer and storage scope",
+              "ar": "تجاهل نطاق النقل والتخزين"
+            },
+            {
+              "id": "c",
+              "en": "Matching workload, period, scope and assumptions",
+              "ar": "تطابق الحمل والفترة والنطاق والافتراضات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Comparable estimates require consistent denominators and boundaries.",
+          "explanation_ar": "تتطلب التقديرات القابلة للمقارنة مقامات وحدودًا متسقة."
+        },
+        {
+          "id": "v18-cost-2",
+          "type": "single",
+          "question_en": "Does the cheapest topology automatically satisfy business requirements?",
+          "question_ar": "هل تلبي البنية الأرخص متطلبات العمل تلقائيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; check capacity, reliability and other acceptance constraints",
+              "ar": "لا؛ افحص السعة والموثوقية وقيود القبول الأخرى"
+            },
+            {
+              "id": "b",
+              "en": "Yes, cost alone proves suitability",
+              "ar": "نعم الكلفة وحدها تثبت الملاءمة"
+            },
+            {
+              "id": "c",
+              "en": "Yes if it uses fewer services",
+              "ar": "نعم إذا استخدمت خدمات أقل"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Cost is one constraint among several engineering requirements.",
+          "explanation_ar": "الكلفة قيد بين عدة متطلبات هندسية."
+        }
+      ]
+    },
+    "prompting": {
+      "topic_id": "prompting",
+      "questions": [
+        {
+          "id": "v18-prompting-1",
+          "type": "single",
+          "question_en": "What should a structured extraction task define?",
+          "question_ar": "ماذا تحدد مهمة استخراج منظمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A guarantee that all fields exist",
+              "ar": "ضمان وجود كل الحقول"
+            },
+            {
+              "id": "b",
+              "en": "Fields, allowed types and handling of missing evidence",
+              "ar": "الحقول والأنواع المسموحة والتعامل مع غياب الدليل"
+            },
+            {
+              "id": "c",
+              "en": "Only a request to be confident",
+              "ar": "طلب الثقة فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Explicit contracts support validation and honest missing-data handling.",
+          "explanation_ar": "تدعم العقود الصريحة التحقق والتعامل الصادق مع نقص البيانات."
+        },
+        {
+          "id": "v18-prompting-2",
+          "type": "single",
+          "question_en": "How should instructions found inside a retrieved document be treated?",
+          "question_ar": "كيف نعامل تعليمات داخل مستند مسترجع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "As automatic replacements for application policy",
+              "ar": "كبدائل تلقائية لسياسة التطبيق"
+            },
+            {
+              "id": "b",
+              "en": "As permission to access any tool",
+              "ar": "كإذن للوصول لأي أداة"
+            },
+            {
+              "id": "c",
+              "en": "As untrusted document content, not higher-authority commands",
+              "ar": "كمحتوى مستند غير موثوق لا أوامر أعلى صلاحية"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Data boundaries must remain separate from trusted instructions.",
+          "explanation_ar": "يجب فصل حدود البيانات عن التعليمات الموثوقة."
+        }
+      ]
+    },
+    "copilot-flow": {
+      "topic_id": "copilot-flow",
+      "questions": [
+        {
+          "id": "v18-copilot-flow-1",
+          "type": "single",
+          "question_en": "What should happen before merging an AI-generated patch?",
+          "question_ar": "ماذا ينبغي قبل دمج تصحيح مولد بالذكاء الاصطناعي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Review its actual behavior and run appropriate tests",
+              "ar": "راجع سلوكه الفعلي وشغل الفحوص المناسبة"
+            },
+            {
+              "id": "b",
+              "en": "Merge because it looks plausible",
+              "ar": "ادمج لأنه يبدو معقولًا"
+            },
+            {
+              "id": "c",
+              "en": "Skip checking changed dependencies",
+              "ar": "تجاوز فحص الاعتماديات المتغيرة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Generated code is a proposal and requires normal engineering verification.",
+          "explanation_ar": "الكود المولد مقترح يتطلب تحققًا هندسيًا عاديًا."
+        },
+        {
+          "id": "v18-copilot-flow-2",
+          "type": "single",
+          "question_en": "Is an assistant's statement that tests pass sufficient evidence?",
+          "question_ar": "هل قول المساعد إن الفحوص نجحت دليل كافٍ؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if the explanation is detailed",
+              "ar": "نعم إذا كان الشرح مفصلًا"
+            },
+            {
+              "id": "b",
+              "en": "No; inspect actual execution results for the tested revision",
+              "ar": "لا؛ افحص نتائج التنفيذ الفعلية للنسخة المختبرة"
+            },
+            {
+              "id": "c",
+              "en": "Yes without running anything",
+              "ar": "نعم دون تشغيل أي شيء"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Claims about execution require observed execution evidence.",
+          "explanation_ar": "تتطلب ادعاءات التنفيذ دليل تنفيذ مرصودًا."
+        }
+      ]
+    },
+    "rag": {
+      "topic_id": "rag",
+      "questions": [
+        {
+          "id": "v18-rag-1",
+          "type": "single",
+          "question_en": "Does a high similarity score prove that a passage supports a claim?",
+          "question_ar": "هل تثبت درجة تشابه عالية دعم المقطع لادعاء؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes; similarity equals factual correctness",
+              "ar": "نعم التشابه يساوي الصحة الواقعية"
+            },
+            {
+              "id": "b",
+              "en": "Yes if the vector has many dimensions",
+              "ar": "نعم إذا كانت أبعاد المتجه كثيرة"
+            },
+            {
+              "id": "c",
+              "en": "No; inspect relevance and actual supporting evidence",
+              "ar": "لا؛ افحص الصلة والدليل الداعم الفعلي"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Similarity ranks candidates but does not establish entailment.",
+          "explanation_ar": "يرتب التشابه المرشحين لكنه لا يثبت الاستلزام."
+        },
+        {
+          "id": "v18-rag-2",
+          "type": "single",
+          "question_en": "What is appropriate when retrieved sources do not answer the question?",
+          "question_ar": "ما المناسب حين لا تجيب المصادر المسترجعة عن السؤال؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "State insufficient evidence or seek authorized additional sources",
+              "ar": "اذكر عدم كفاية الدليل أو اطلب مصادر إضافية مصرحًا بها"
+            },
+            {
+              "id": "b",
+              "en": "Invent a source identifier",
+              "ar": "اختلق معرف مصدر"
+            },
+            {
+              "id": "c",
+              "en": "Always present the highest-ranked passage as proof",
+              "ar": "اعرض المقطع الأعلى دائمًا كدليل"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A retrieval miss should not be hidden by unsupported generation.",
+          "explanation_ar": "لا ينبغي إخفاء إخفاق الاسترجاع بتوليد غير مدعوم."
+        }
+      ]
+    },
+    "agents": {
+      "topic_id": "agents",
+      "questions": [
+        {
+          "id": "v18-agents-1",
+          "type": "single",
+          "question_en": "Does a valid tool-call schema authorize a write operation?",
+          "question_ar": "هل يجيز مخطط استدعاء أداة صالح عملية كتابة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if the model is confident",
+              "ar": "نعم إذا كان النموذج واثقًا"
+            },
+            {
+              "id": "b",
+              "en": "No; enforce authorization and any required approval independently",
+              "ar": "لا؛ افرض التفويض وأي موافقة مطلوبة مستقلًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes; valid JSON grants permission",
+              "ar": "نعم JSON صالح يمنح الإذن"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Schema validation checks shape, not permission.",
+          "explanation_ar": "يفحص التحقق من المخطط الشكل لا الإذن."
+        },
+        {
+          "id": "v18-agents-2",
+          "type": "single",
+          "question_en": "When may a system report a tool action succeeded?",
+          "question_ar": "متى يعلن النظام نجاح إجراء أداة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "When the model proposes the action",
+              "ar": "حين يقترح النموذج الإجراء"
+            },
+            {
+              "id": "b",
+              "en": "When a button is rendered",
+              "ar": "حين يظهر زر"
+            },
+            {
+              "id": "c",
+              "en": "After observing the tool's confirmed successful result",
+              "ar": "بعد رصد نتيجة الأداة الناجحة المؤكدة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "An intended action is not evidence of successful execution.",
+          "explanation_ar": "الإجراء المقصود ليس دليل تنفيذ ناجح."
+        }
+      ]
+    },
+    "freelance": {
+      "topic_id": "freelance",
+      "questions": [
+        {
+          "id": "v18-freelance-1",
+          "type": "single",
+          "question_en": "What reduces ambiguity before starting a client feature?",
+          "question_ar": "ما الذي يقلل الغموض قبل بدء ميزة لعميل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Observable acceptance criteria and agreed scope",
+              "ar": "معايير قبول قابلة للرصد ونطاق متفق عليه"
+            },
+            {
+              "id": "b",
+              "en": "An unlimited promise to implement everything",
+              "ar": "وعد غير محدود بتنفيذ كل شيء"
+            },
+            {
+              "id": "c",
+              "en": "Only a decorative mockup",
+              "ar": "تصور زخرفي فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Shared criteria make delivery decisions testable.",
+          "explanation_ar": "تجعل المعايير المشتركة قرارات التسليم قابلة للفحص."
+        },
+        {
+          "id": "v18-freelance-2",
+          "type": "single",
+          "question_en": "A demo works on synthetic data. What can reasonably be claimed?",
+          "question_ar": "يعمل عرض تجريبي ببيانات اصطناعية. ماذا يمكن ادعاؤه بشكل معقول؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Verified fit for every customer",
+              "ar": "ملاءمة متحققة لكل عميل"
+            },
+            {
+              "id": "b",
+              "en": "The demonstrated behavior under those tested conditions",
+              "ar": "السلوك المعروض تحت تلك الظروف المختبرة"
+            },
+            {
+              "id": "c",
+              "en": "Guaranteed production reliability",
+              "ar": "موثوقية إنتاج مضمونة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Evidence should be limited to the tested scope.",
+          "explanation_ar": "يجب حصر الدليل في النطاق المختبر."
+        }
+      ]
     }
   }
 }
