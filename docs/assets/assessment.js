@@ -8,6 +8,7 @@ function pref(k,f){try{return localStorage.getItem(k)||f}catch(_){return f}}
 function save(k,v){try{localStorage.setItem(k,v)}catch(_){}}
 let lang=pref("rm_lang","ar")==="en"?"en":"ar",theme=pref("rm_theme","dark")==="light"?"light":"dark",banks=[],phase="loading",scope=new URLSearchParams(location.search).get("r")||"all",count=10,session=null,answers=Object.create(null),position=0,report=null,filter="",exportNotice="",request=0;
 const t=k=>D[k]?.[lang==="ar"?0:1]||k,fmt=(n,d=0)=>n===null||n===undefined?"—":new Intl.NumberFormat(lang==="ar"?"ar":"en",{maximumFractionDigits:d}).format(n),ratio=(a,b)=>fmt(a)+" / "+fmt(b),pct=n=>n===null||n===undefined?"—":fmt(n,1)+"%",el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n},option=(v,label)=>{const n=el("option",label);n.value=v;return n};
+function isolated(value){const n=el("bdi",value);n.dir="ltr";return n}
 const title=b=>b?.[lang]||t("unavailable"),qText=q=>lang==="ar"?q.questionAr:q.question,topic=q=>lang==="ar"?q.topicAr:q.topicEn,track=q=>lang==="ar"?q.trackAr:q.trackEn,stage=q=>lang==="ar"?q.stageAr:q.stageEn;
 const topicHref=q=>"./roadmap.html?r="+encodeURIComponent(q.slug)+"&topic="+encodeURIComponent(q.topic);
 function scopeTitle(){return scope==="all"?t("all"):title(banks.find(b=>b.slug===scope))}
@@ -15,18 +16,18 @@ function renderSetup(){
  $("loadStatus").dataset.state=phase;$("loadStatus").textContent=t(phase);$("retry").hidden=phase==="loaded"||phase==="loading"||!!session;
  $("bankQuestions").textContent=phase==="loading"?"—":fmt(banks.reduce((n,b)=>n+b.questionCount,0));$("bankTopics").textContent=phase==="loading"?"—":fmt(banks.reduce((n,b)=>n+b.covered,0));$("bankTracks").textContent=phase==="loading"?"—":fmt(banks.length);
  const choices=[...(banks.length===10?[option("all",t("all"))]:[]),...banks.map(b=>option(b.slug,title(b)))];
- if(!choices.some(o=>o.value===scope))scope=choices[0]?.value||"";
+ if(choices.length&&!choices.some(o=>o.value===scope))scope=choices[0].value;
  $("scope").replaceChildren(...choices);$("scope").value=scope;
  const group=scope==="all"?banks:banks.filter(b=>b.slug===scope),available=group.reduce((n,b)=>n+b.covered,0),total=group.reduce((n,b)=>n+b.total,0),sizes=C.allowed.filter(n=>n<=available&&(scope!=="all"||n>=10));
- if(!sizes.includes(count))count=sizes[0]||0;
+ if(sizes.length&&!sizes.includes(count))count=sizes[0];
  $("count").replaceChildren(...sizes.map(n=>option(String(n),fmt(n))));$("count").value=String(count);
  $("scopeTopics").textContent=total?ratio(available,total):"—";$("scopeCoverage").textContent=total?t("coverage")+" · "+pct(100*available/total):"";
- const ready=phase!=="loading"&&choices.length>0&&sizes.length>0;$("scope").disabled=!choices.length||phase==="loading";$("count").disabled=!ready;$("begin").disabled=!ready;$("setupNotice").textContent=!ready?t("emptyNotice"):scope==="all"?t("generalNotice"):t("sampleNotice");
+ const ready=phase!=="loading"&&choices.length>0&&sizes.length>0;$("scope").disabled=!choices.length||phase==="loading";$("count").disabled=!ready;$("begin").disabled=!ready;$("setupNotice").textContent=phase==="loading"?t("loading"):!ready?t("emptyNotice"):scope==="all"?t("generalNotice"):t("sampleNotice");
 }
 function renderNav(){
  const done=session.items.filter(q=>Object.hasOwn(answers,q.key)).length;$("answerCount").textContent=ratio(done,session.count);$("answerProgress").max=session.count;$("answerProgress").value=done;$("answerProgress").setAttribute("aria-label",t("answered"));$("questionNav").setAttribute("aria-label",t("questionNav"));
  $("questionNav").replaceChildren(...session.items.map((q,i)=>{const b=el("button",fmt(i+1),"qnav"),answered=Object.hasOwn(answers,q.key);b.type="button";b.dataset.index=String(i);b.dataset.answered=String(answered);if(i===position)b.setAttribute("aria-current","step");b.setAttribute("aria-label",t("question")+" "+fmt(i+1)+" · "+t(answered?"answered":"notAnswered"));b.onclick=()=>navigate(i);return b}));
- $("finish").textContent=t("finish")+" · "+ratio(done,session.count);$("finish").dir=lang==="ar"?"rtl":"ltr";
+ $("finish").replaceChildren(document.createTextNode(t("finish")+" · "),isolated(ratio(done,session.count)));$("finish").dir=lang==="ar"?"rtl":"ltr";
 }
 function renderQuestion(){
  if(!session||report)return;const q=session.items[position];$("sessionScope").textContent=scopeTitle()+" · "+fmt(session.count)+" "+t("count");$("questionIndex").textContent=ratio(position+1,session.count);$("questionTopic").textContent=track(q)+" · "+stage(q)+" · "+topic(q);$("questionText").textContent=qText(q);
@@ -40,7 +41,7 @@ function reset(){session=null;report=null;answers=Object.create(null);position=0
 function reviewLink(q){const a=el("a",t("openTopic"));a.href=topicHref(q);return a}
 function renderReport(){
  if(!report)return;const m=report.overall;$("reportScope").textContent=scopeTitle()+" · "+fmt(m.total)+" "+t("sampled");$("score").textContent=pct(m.score);$("ring").style.setProperty("--score",m.score+"%");for(const k of ["correct","incorrect","unanswered"])$(k).textContent=fmt(m[k]);$("accuracy").textContent=pct(m.accuracy);
- $("trackResults").replaceChildren(...report.tracks.map(b=>{const n=el("div",undefined,"track-row"),head=el("div"),value=el("b",ratio(b.correct,b.total)),bar=el("div",undefined,"track-bar");value.dir="ltr";head.append(el("strong",title(b)),value);bar.setAttribute("aria-hidden","true");for(const k of ["correct","incorrect","unanswered"]){const i=el("i");i.style.width=(b.total?100*b[k]/b.total:0)+"%";bar.append(i)}n.append(head,bar,el("small",t("correct")+" "+fmt(b.correct)+" · "+t("incorrect")+" "+fmt(b.incorrect)+" · "+t("unanswered")+" "+fmt(b.unanswered)),el("small",t("sampled")+" "+ratio(b.total,b.total===0?0:b.covered)+" · "+t("eligible")+" "+ratio(b.covered,session.banks.find(x=>x.slug===b.slug).total)));return n}));
+ $("trackResults").replaceChildren(...report.tracks.map(b=>{const n=el("div",undefined,"track-row"),head=el("div"),value=el("b",ratio(b.correct,b.total)),bar=el("div",undefined,"track-bar");value.dir="ltr";head.append(el("strong",title(b)),value);bar.setAttribute("aria-hidden","true");for(const k of ["correct","incorrect","unanswered"]){const i=el("i");i.style.width=(b.total?100*b[k]/b.total:0)+"%";bar.append(i)}n.append(head,bar,el("small",t("correct")+" "+fmt(b.correct)+" · "+t("incorrect")+" "+fmt(b.incorrect)+" · "+t("unanswered")+" "+fmt(b.unanswered)),(()=>{const line=el("small");line.append(document.createTextNode(t("sampled")+" "),isolated(ratio(b.total,b.curriculumTotal)),document.createTextNode(" · "+t("eligible")+" "),isolated(ratio(b.covered,b.curriculumTotal)));return line})());return n}));
  const gaps=report.rows.filter(q=>q.state!=="correct").sort((a,b)=>Number(a.state==="unanswered")-Number(b.state==="unanswered"));$("recommendations").replaceChildren(...(gaps.length?gaps.map(q=>{const n=el("div",undefined,"recommendation"),a=el("a",topic(q));a.href=topicHref(q);n.append(el("small",track(q)+" · "+t(q.state)),a);return n}):[el("p",t("noneReview"),"muted")]));
  $("reviewFilter").replaceChildren(...["","incorrect","unanswered","correct"].map(v=>option(v,t(v||"allAnswers"))));$("reviewFilter").value=filter;renderReview();$("exportStatus").textContent=exportNotice?t(exportNotice):"";
 }
