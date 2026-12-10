@@ -45,9 +45,9 @@ async function main(){
   assert.equal(await ev("document.querySelectorAll('.day-card').length"),0);
   await ev("document.getElementById('track').value='frontend';document.getElementById('track').dispatchEvent(new Event('change'))");await until(()=>ev("document.querySelectorAll('.day-card').length===3"));
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
-  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"74.6%");
-  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/306 \/ 410/);
-  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/612/);
+  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"78.5%");
+  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/322 \/ 410/);
+  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/644/);
   assert.match(await ev("document.getElementById('curriculumPython').textContent"),/19 \/ 19/);
   await call("Page.navigate",{url:base+"/roadmap.html?r=python"});await until(()=>ev("document.querySelectorAll('.node').length===19"));
   assert(await ev("document.getElementById('trackLab').href.endsWith('/python-lab.html')"));
@@ -73,7 +73,7 @@ async function main(){
   assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Academy mobile overflow");
   assert(await ev("fetch('./labs/sql/sql_practice.py').then(r=>r.ok)"));assert(await ev("fetch('./labs/sql/sql_reference.py').then(r=>r.ok)"));
   console.log("V8 browser checks passed: curriculum, capacity math, invalid input, bilingual RTL, downloads and mobile layout.");
-  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.getElementById('curriculumDevops')?.textContent.includes('33 / 86')"));
+  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.getElementById('curriculumDevops')?.textContent.includes('49 / 86')"));
   assert.match(await ev("document.getElementById('curriculumProfessional').textContent"),/45 \/ 45/);
   await call("Page.navigate",{url:base+"/roadmap.html?r=devops"});await until(()=>ev("document.querySelectorAll('.node').length===86"));
   assert(await ev("!document.getElementById('trackReliability').hidden&&document.getElementById('trackReliability').href.endsWith('reliability.html#slo')"));
@@ -111,7 +111,7 @@ async function main(){
   console.log("V9 browser checks passed: SLO boundaries, incident choices, permissions, RTL and mobile layout.");
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
   assert.equal(await ev("document.querySelectorAll('.coverage-track').length"),10);assert.equal(await ev("document.querySelectorAll('.tool-card').length"),16);
-  assert.equal(await ev("document.getElementById('completeTracks').textContent"),"8 / 10");assert.equal(await ev("document.getElementById('heroQuestions').textContent"),"612");assert.equal(await ev("document.getElementById('coverageBarData').value"),18);assert.equal(await ev("document.getElementById('coverageBarAndroid').value"),17);
+  assert.equal(await ev("document.getElementById('completeTracks').textContent"),"8 / 10");assert.equal(await ev("document.getElementById('heroQuestions').textContent"),"644");assert.equal(await ev("document.getElementById('coverageBarData').value"),18);assert.equal(await ev("document.getElementById('coverageBarAndroid').value"),17);
   assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"V10 home mobile overflow");
   await call("Page.navigate",{url:base+"/roadmap.html?r=android"});await until(()=>ev("document.querySelectorAll('.node').length===68"));assert(await ev("!document.getElementById('trackVisualStudio').hidden&&document.getElementById('trackVisualStudio').href.endsWith('studio.html#sync')"));
   await call("Page.navigate",{url:base+"/studio.html"});await until(()=>ev("document.querySelectorAll('#rowList tr').length===9"));await ev("if(document.documentElement.lang==='ar')document.getElementById('lang').click()");
@@ -137,7 +137,7 @@ async function main(){
   console.log("V10 visual studio checks passed: coverage, pipeline, idempotency, RTL, themes, responsive layout and screenshots.");
   await ev("for(const slug of ['professional','frontend','backend','ai-engineer','python','devops','fullstack','mobile','data','android'])for(const prefix of ['rm_progress_','rm_quiz_','rm_study_attempts_'])localStorage.removeItem(prefix+slug);localStorage.setItem('rm_progress_frontend',JSON.stringify({http:'done','html-basics':'learning',obsolete:'done'}));localStorage.setItem('rm_progress_python',JSON.stringify({syntax:'done'}));localStorage.setItem('rm_quiz_frontend',JSON.stringify({http:{bestScore:100}}));localStorage.setItem('rm_study_attempts_frontend',JSON.stringify({http:{score:50,at:new Date().toISOString()}}));localStorage.setItem('rm_lang','en');localStorage.setItem('rm_theme','light')");
   await call("Page.navigate",{url:base+"/workspace.html?path=web"});await until(()=>ev("document.getElementById('content')?.hidden===false&&document.querySelectorAll('.skill-node').length===6"));
-  assert.equal(await ev("document.getElementById('loadStatus').dataset.state"),"loaded");assert.equal(await ev("document.getElementById('doneCount').textContent"),"2 / 410");assert.equal(await ev("document.getElementById('progressPct').textContent"),"0.5%");assert.equal(await ev("document.getElementById('attemptedCount').textContent"),"1 / 306");assert.equal(await ev("document.getElementById('passingCount').textContent"),"0 / 1");assert.equal(await ev("document.getElementById('reviewTotal').textContent"),"2");
+  assert.equal(await ev("document.getElementById('loadStatus').dataset.state"),"loaded");assert.equal(await ev("document.getElementById('doneCount').textContent"),"2 / 410");assert.equal(await ev("document.getElementById('progressPct').textContent"),"0.5%");assert.equal(await ev("document.getElementById('attemptedCount').textContent"),"1 / 322");assert.equal(await ev("document.getElementById('passingCount').textContent"),"0 / 1");assert.equal(await ev("document.getElementById('reviewTotal').textContent"),"2");
   assert.match(await ev("document.querySelector('#priorityList .review-item').textContent"),/50%/);assert.equal(await ev("document.querySelectorAll('.topic-item').length"),24);assert.equal(await ev("document.querySelectorAll('.project-card').length"),6);
   await ev("document.getElementById('more').click()");assert.equal(await ev("document.querySelectorAll('.topic-item').length"),48);
   await ev("document.getElementById('query').value='HTTP';document.getElementById('query').dispatchEvent(new Event('input'));document.getElementById('trackFilter').value='frontend';document.getElementById('trackFilter').dispatchEvent(new Event('change'))");
@@ -202,11 +202,11 @@ async function main(){
   await capture("architecture-topology-mobile-ar","document.querySelector('.diagram-panel').scrollIntoView({behavior:'instant'})");
   await ev("document.getElementById('theme').click();document.getElementById('lang').click()");await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:true});await delay(200);assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Architecture narrow English overflow");
   assert.equal(await ev("JSON.parse(localStorage.getItem('rm_progress_frontend')).obsolete"),"done");
-  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));assert.match(await ev("document.getElementById('archSpotLink').href"),/architecture.html$/);assert.equal(await ev("document.getElementById('coverageBarDevops').value"),33);
+  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));assert.match(await ev("document.getElementById('archSpotLink').href"),/architecture.html$/);assert.equal(await ev("document.getElementById('coverageBarDevops').value"),49);
   console.log("V13 architecture checks passed: conservation, live inputs, failures, invalid state, baseline/export, locales and responsive screenshots.");
   await ev("localStorage.setItem('rm_lang','en');localStorage.setItem('rm_theme','dark')");
   await call("Page.navigate",{url:base+"/assessment.html?r=android"});await until(()=>ev("document.getElementById('loadStatus').dataset.state==='loaded'"));
-  assert.equal(await ev("document.getElementById('scope').value"),"android");assert.equal(await ev("document.getElementById('bankQuestions').textContent"),"612");assert.equal(await ev("document.getElementById('scopeTopics').textContent"),"17 / 68");
+  assert.equal(await ev("document.getElementById('scope').value"),"android");assert.equal(await ev("document.getElementById('bankQuestions').textContent"),"644");assert.equal(await ev("document.getElementById('scopeTopics').textContent"),"17 / 68");
   assert.deepEqual(await ev("Array.from(document.getElementById('count').options,o=>o.value)"),["5","10"]);
   await ev("document.getElementById('scope').value='all';document.getElementById('scope').dispatchEvent(new Event('change'))");
   assert.deepEqual(await ev("Array.from(document.getElementById('count').options,o=>o.value)"),["10","20"]);
@@ -263,7 +263,7 @@ async function main(){
   await ev("document.querySelector('.platform-nav summary').click()");assert.equal(await ev("document.querySelectorAll('.platform-nav a').length"),17);assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Home tools narrow overflow");
   console.log("V15 portfolio checks passed: selection, escaped preview, export privacy, draft persistence, corruption, navigation, locales and responsive screenshots.");
   await ev("localStorage.setItem('rm_lang','en');localStorage.setItem('rm_theme','dark')");
-  await call("Page.navigate",{url:base+"/learn.html?lesson=dns"});await until(()=>ev("document.querySelectorAll('.lesson-choice').length===3&&document.getElementById('visual').dataset.state==='ready'"));
+  await call("Page.navigate",{url:base+"/learn.html?lesson=dns"});await until(()=>ev("document.querySelectorAll('.lesson-choice').length===4&&document.getElementById('visual').dataset.state==='ready'"));
   const values=()=>ev("Array.from(document.querySelectorAll('#metrics .metric b'),x=>x.textContent)");
   const knowledgeField=(key,value)=>ev("document.getElementById('field-"+key+"').value="+JSON.stringify(String(value))+";document.getElementById('field-"+key+"').dispatchEvent(new Event('input'))");
   assert.deepEqual(await values(),["A","B","Cache hit"]);assert.equal(await ev("document.querySelectorAll('.event-note').length"),4);assert.equal(await ev("document.querySelectorAll('.library-card').length"),6);
@@ -314,14 +314,14 @@ async function main(){
   assert.equal(await ev("document.getElementById('gateScore').textContent"),"5 / 6");assert.equal(await ev("document.querySelector('.gate[data-gate=budget]').dataset.pass"),"false");
   await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:true});await delay(200);assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Project narrow overflow");
   assert.equal(await ev("JSON.parse(localStorage.getItem('rm_progress_frontend')).obsolete"),"done");assert.equal(await ev("JSON.parse(localStorage.getItem('rm_lab_v1')).orders.code"),"SECRET_CODE_SENTINEL");
-  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));assert.match(await ev("document.getElementById('projectSpotLink').href"),/project.html$/);assert.equal(await ev("document.getElementById('coverageBarDevops').value"),33);assert.equal(await ev("document.querySelectorAll('.platform-nav a').length"),17);
+  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));assert.match(await ev("document.getElementById('projectSpotLink').href"),/project.html$/);assert.equal(await ev("document.getElementById('coverageBarDevops').value"),49);assert.equal(await ev("document.querySelectorAll('.platform-nav a').length"),17);
   console.log("V17 project checks passed: failed and accepted gates, report invalidation, two briefs, cost constraint, export, locale and responsive widths.");
   await ev("localStorage.setItem('rm_lang','en');localStorage.setItem('rm_theme','dark')");
   await call("Page.navigate",{url:base+"/atlas.html?r=professional"});await until(()=>ev("document.getElementById('loadStatus').dataset.state==='ready'"));
   assert.equal(await ev("document.getElementById('heroTopics').textContent"),"410");assert.equal(await ev("document.getElementById('heroStages').textContent"),"70");assert.equal(await ev("document.querySelectorAll('.track-card').length"),10);assert.equal(await ev("document.querySelectorAll('.topic-node').length"),45);assert.equal(await ev("document.querySelectorAll('.topic-node .quiz-marker').length"),45);
   await call("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await capture("atlas-landscape-desktop-en","window.scrollTo(0,0)");
-  await ev("document.getElementById('clear').click()");assert.equal(await ev("document.querySelectorAll('.topic-node').length"),410);assert.equal(await ev("document.querySelectorAll('.topic-node .quiz-marker').length"),306);
-  await ev("document.getElementById('quizFilter').value='missing';document.getElementById('quizFilter').dispatchEvent(new Event('change'))");assert.equal(await ev("document.querySelectorAll('.topic-node').length"),104);
+  await ev("document.getElementById('clear').click()");assert.equal(await ev("document.querySelectorAll('.topic-node').length"),410);assert.equal(await ev("document.querySelectorAll('.topic-node .quiz-marker').length"),322);
+  await ev("document.getElementById('quizFilter').value='missing';document.getElementById('quizFilter').dispatchEvent(new Event('change'))");assert.equal(await ev("document.querySelectorAll('.topic-node').length"),88);
   await ev("document.getElementById('clear').click();document.getElementById('scope').value='professional';document.getElementById('scope').dispatchEvent(new Event('change'))");
   await ev("document.getElementById('query').value='system design';document.getElementById('query').dispatchEvent(new Event('input'))");assert((await ev("document.querySelectorAll('.topic-node').length"))>0);
   await ev("document.getElementById('clear').click()");
@@ -359,6 +359,19 @@ async function main(){
   await ev("document.querySelector('.platform-nav summary').focus();document.querySelector('.platform-nav summary').click()");assert.equal(await ev("document.querySelector('.platform-nav details').open"),true);await ev("document.querySelector('.platform-nav summary').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");assert.equal(await ev("document.querySelector('.platform-nav details').open"),false);
   assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Python navigation narrow overflow");assert.equal(await ev("JSON.parse(localStorage.getItem('rm_progress_frontend')).obsolete"),"done");
   console.log("V19 checks passed: compact tool directory, all destinations, locale, layout, keyboard focus and Python integration.");
+  await ev("localStorage.setItem('rm_lang','en');localStorage.setItem('rm_theme','dark')");
+  await call("Page.navigate",{url:base+"/learn.html?lesson=canary"});await until(()=>ev("document.querySelectorAll('.lesson-choice').length===4&&!!document.querySelector('.canary-compare')"));
+  assert.deepEqual(await values(),["1%","4%","Rollback"]);assert.match(await ev("document.getElementById('topicLink').href"),/r=devops&topic=devops-datadog/);
+  await call("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await capture("canary-rollback-desktop-en","document.querySelector('.experiment').scrollIntoView({behavior:'instant'})");
+  await knowledgeField("candidate",20);assert.deepEqual(await values(),["1%","2%","Advance"]);
+  await knowledgeField("candidate",21);assert.equal((await values())[2],"Rollback");
+  await knowledgeField("sample",0);assert.equal(await ev("document.getElementById('visual').dataset.state"),"invalid");assert.equal(await ev("document.getElementById('field-candidate').getAttribute('aria-invalid')"),"true");assert.equal(await ev("document.querySelectorAll('#metrics .metric').length"),0);
+  await knowledgeField("control",0);await knowledgeField("candidate",0);assert.deepEqual(await values(),["—","—","Hold"]);
+  await ev("document.getElementById('reset').click()");assert.deepEqual(await values(),["1%","4%","Rollback"]);
+  await ev("document.getElementById('lang').click()");assert.equal(await ev("document.documentElement.dir"),"rtl");await capture("canary-desktop-ar","document.querySelector('.experiment').scrollIntoView({behavior:'instant'})");
+  await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});await capture("canary-mobile-ar","document.querySelector('.experiment').scrollIntoView({behavior:'instant'})");assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Canary mobile overflow");
+  await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:true});await ev("document.getElementById('theme').click()");assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Canary narrow overflow");
+  console.log("V20 checks passed: rollout decisions, threshold boundaries, invalid and empty samples, deep link, locale and layout.");
   console.log("Study browser smoke passed: priority review, stable per-track plan, real quiz attempt, topic deep link, mobile width and persistence.");
  }finally{if(ws)ws.close();child.kill();await delay(300);}
 }
