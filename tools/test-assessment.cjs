@@ -2,7 +2,7 @@ const {test}=require("node:test"),assert=require("node:assert/strict"),fs=requir
 const root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),catalog=read("roadmaps.json").roadmaps;
 const banks=catalog.map(i=>C.bank(i,read(i.slug+".json"),read("quizzes/"+i.slug+".json")));
 test("actual bilingual banks match every catalog count and topic identity",()=>{
- assert(banks.every(Boolean));assert.equal(banks.reduce((n,b)=>n+b.covered,0),228);assert.equal(banks.reduce((n,b)=>n+b.questionCount,0),456);assert.equal(banks.reduce((n,b)=>n+b.total,0),410);
+ assert(banks.every(Boolean));assert.equal(banks.reduce((n,b)=>n+b.covered,0),236);assert.equal(banks.reduce((n,b)=>n+b.questionCount,0),472);assert.equal(banks.reduce((n,b)=>n+b.total,0),410);
 });
 test("cross-track samples are balanced, reproducible, unique and preserve answer identity after shuffle",()=>{
  for(const seed of [0,1,42,12345,4294967295])for(const count of [10,20]){
