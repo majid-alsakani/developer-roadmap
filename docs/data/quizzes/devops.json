@@ -2016,6 +2016,982 @@
           "explanation_ar": "قد تضخم الأتمتة الأخطاء حين يغيب وضوح النطاق أو التعافي."
         }
       ]
+    },
+    "devops-gitlabci": {
+      "topic_id": "devops-gitlabci",
+      "questions": [
+        {
+          "id": "v20-devops-gitlabci-1",
+          "type": "single",
+          "question_en": "What should a release job deploy after a successful test?",
+          "question_ar": "ماذا ينبغي أن تنشر مهمة الإصدار بعد نجاح الاختبار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The exact tested artifact",
+              "ar": "الحزمة المختبرة نفسها"
+            },
+            {
+              "id": "b",
+              "en": "An unrelated latest build",
+              "ar": "بناء أحدث غير مرتبط"
+            },
+            {
+              "id": "c",
+              "en": "Any image with the same name",
+              "ar": "أي صورة تحمل الاسم نفسه"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A release should preserve the identity of tested output.",
+          "explanation_ar": "ينبغي أن يحفظ الإصدار هوية الناتج المختبر."
+        },
+        {
+          "id": "v20-devops-gitlabci-2",
+          "type": "single",
+          "question_en": "What is the role of protected deployment variables?",
+          "question_ar": "ما دور متغيرات النشر المحمية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Replace deployment verification",
+              "ar": "استبدال التحقق من النشر"
+            },
+            {
+              "id": "b",
+              "en": "Limit credential access according to deployment policy",
+              "ar": "تقييد الوصول للاعتماديات وفق سياسة النشر"
+            },
+            {
+              "id": "c",
+              "en": "Make every branch production-ready",
+              "ar": "جعل كل فرع جاهزًا للإنتاج"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Credential restrictions complement review and release checks.",
+          "explanation_ar": "تكمل قيود الاعتماديات المراجعة وفحوص الإصدار."
+        }
+      ]
+    },
+    "devops-jenkins": {
+      "topic_id": "devops-jenkins",
+      "questions": [
+        {
+          "id": "v20-devops-jenkins-1",
+          "type": "single",
+          "question_en": "A required test stage fails. What should an ordinary release gate do?",
+          "question_ar": "تفشل مرحلة اختبار مطلوبة. ماذا ينبغي أن تفعل بوابة الإصدار المعتادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Ignore the result because the build started",
+              "ar": "تتجاهل النتيجة لأن البناء بدأ"
+            },
+            {
+              "id": "b",
+              "en": "Block release until the failure is resolved",
+              "ar": "تمنع الإصدار حتى معالجة الفشل"
+            },
+            {
+              "id": "c",
+              "en": "Mark the deployment successful",
+              "ar": "تعلن نجاح النشر"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A release gate evaluates required outcomes, not job initiation.",
+          "explanation_ar": "تقيّم البوابة النتائج المطلوبة لا بدء المهام."
+        },
+        {
+          "id": "v20-devops-jenkins-2",
+          "type": "single",
+          "question_en": "Why isolate an untrusted pull-request build from production credentials?",
+          "question_ar": "لماذا نعزل بناء طلب دمج غير موثوق عن اعتماديات الإنتاج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Builds cannot execute code",
+              "ar": "لا تنفذ عمليات البناء كودًا"
+            },
+            {
+              "id": "b",
+              "en": "All agents are inherently trusted",
+              "ar": "كل الوكلاء موثوقون بطبيعتهم"
+            },
+            {
+              "id": "c",
+              "en": "Build code can execute with the agent's available permissions",
+              "ar": "قد ينفذ كود البناء بصلاحيات الوكيل المتاحة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A build is executable work and needs a defined trust boundary.",
+          "explanation_ar": "البناء عمل قابل للتنفيذ ويتطلب حدود ثقة."
+        }
+      ]
+    },
+    "devops-circleci": {
+      "topic_id": "devops-circleci",
+      "questions": [
+        {
+          "id": "v20-devops-circleci-1",
+          "type": "single",
+          "question_en": "When can two CI jobs safely run in parallel?",
+          "question_ar": "متى يمكن تشغيل مهمتي CI بالتوازي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "When they both edit one shared artifact without coordination",
+              "ar": "حين تعدلان حزمة مشتركة دون تنسيق"
+            },
+            {
+              "id": "b",
+              "en": "Whenever both have the same name",
+              "ar": "حين تحملان الاسم نفسه"
+            },
+            {
+              "id": "c",
+              "en": "When neither depends on the other's unfinished output",
+              "ar": "حين لا تعتمد إحداهما على ناتج الأخرى غير المكتمل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Parallel execution requires respecting data dependencies.",
+          "explanation_ar": "يتطلب التنفيذ المتوازي احترام اعتماديات البيانات."
+        },
+        {
+          "id": "v20-devops-circleci-2",
+          "type": "single",
+          "question_en": "What should a dependency cache key include?",
+          "question_ar": "ماذا يتضمن مفتاح كاش الاعتماديات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Relevant lockfile and environment identity",
+              "ar": "ملف القفل وهوية البيئة المعنيان"
+            },
+            {
+              "id": "b",
+              "en": "Only the date of the last login",
+              "ar": "تاريخ آخر تسجيل دخول فقط"
+            },
+            {
+              "id": "c",
+              "en": "A production secret value",
+              "ar": "قيمة سر إنتاجي"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Cache reuse must preserve compatibility and exclude secrets.",
+          "explanation_ar": "يجب أن يحفظ استخدام الكاش التوافق ويستبعد الأسرار."
+        }
+      ]
+    },
+    "devops-fluxcd": {
+      "topic_id": "devops-fluxcd",
+      "questions": [
+        {
+          "id": "v20-devops-fluxcd-1",
+          "type": "single",
+          "question_en": "A Git change is merged but reconciliation reports an error. Is the desired state confirmed live?",
+          "question_ar": "دُمج تغيير Git لكن المطابقة تبلغ عن خطأ. هل ثبت تشغيل الحالة المنشودة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; inspect observed state and reconciliation outcome",
+              "ar": "لا؛ افحص الحالة المرصودة ونتيجة المطابقة"
+            },
+            {
+              "id": "b",
+              "en": "Yes; merge guarantees convergence",
+              "ar": "نعم؛ الدمج يضمن التقارب"
+            },
+            {
+              "id": "c",
+              "en": "Yes if the manifest is YAML",
+              "ar": "نعم إذا كان البيان YAML"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Desired state and observed state can differ.",
+          "explanation_ar": "قد تختلف الحالة المنشودة عن المرصودة."
+        },
+        {
+          "id": "v20-devops-fluxcd-2",
+          "type": "single",
+          "question_en": "What does a reconciler normally compare?",
+          "question_ar": "ماذا يقارن متحكم المطابقة عادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only usernames",
+              "ar": "أسماء المستخدمين فقط"
+            },
+            {
+              "id": "b",
+              "en": "Declared desired state and observed state",
+              "ar": "الحالة المنشودة المعلنة والحالة المرصودة"
+            },
+            {
+              "id": "c",
+              "en": "Only repository star counts",
+              "ar": "عدد نجوم المستودع فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Reconciliation attempts to bring observed state toward desired state.",
+          "explanation_ar": "تحاول المطابقة تقريب الحالة المرصودة من المنشودة."
+        }
+      ]
+    },
+    "devops-sealed": {
+      "topic_id": "devops-sealed",
+      "questions": [
+        {
+          "id": "v20-devops-sealed-1",
+          "type": "single",
+          "question_en": "Does encrypting a secret in Git remove the need to control its decrypted runtime access?",
+          "question_ar": "هل يلغي تشفير سر في Git الحاجة لضبط الوصول إليه بعد فك التشفير؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if the repo is public",
+              "ar": "نعم إذا كان المستودع عامًا"
+            },
+            {
+              "id": "b",
+              "en": "No; enforce runtime access separately",
+              "ar": "لا؛ افرض ضبط الوصول أثناء التشغيل مستقلًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes; encryption makes every workload authorized",
+              "ar": "نعم؛ التشفير يصرح لكل حمل"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Storage encryption does not authorize runtime consumers.",
+          "explanation_ar": "تشفير التخزين لا يمنح التفويض للمستهلكين."
+        },
+        {
+          "id": "v20-devops-sealed-2",
+          "type": "single",
+          "question_en": "What must be considered when restoring an encrypted-secret controller?",
+          "question_ar": "ما الذي يجب مراعاته عند استعادة متحكم الأسرار المشفرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the dashboard layout",
+              "ar": "تخطيط لوحة التحكم فقط"
+            },
+            {
+              "id": "b",
+              "en": "Publishing all plaintext secrets",
+              "ar": "نشر كل الأسرار بنص صريح"
+            },
+            {
+              "id": "c",
+              "en": "Authorized access to the needed decryption keys and tested recovery",
+              "ar": "الوصول المصرح إلى مفاتيح فك التشفير اللازمة وتعافٍ مختبر"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Recovery depends on protected key material and compatible configuration.",
+          "explanation_ar": "يعتمد التعافي على مفاتيح محمية وإعداد متوافق."
+        }
+      ]
+    },
+    "devops-sops": {
+      "topic_id": "devops-sops",
+      "questions": [
+        {
+          "id": "v20-devops-sops-1",
+          "type": "single",
+          "question_en": "Is it safe to log a decrypted configuration merely because the source file was encrypted?",
+          "question_ar": "هل تسجيل إعداد مفكوك التشفير آمن لمجرد أن ملف المصدر مشفر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes; encryption follows every copy automatically",
+              "ar": "نعم؛ يتبع التشفير كل نسخة تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes if the file extension is YAML",
+              "ar": "نعم إذا كان امتداد الملف YAML"
+            },
+            {
+              "id": "c",
+              "en": "No; the log can expose plaintext",
+              "ar": "لا؛ قد يكشف السجل النص الصريح"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Decryption creates a new plaintext exposure boundary.",
+          "explanation_ar": "ينشئ فك التشفير حد تعرض جديد للنص الصريح."
+        },
+        {
+          "id": "v20-devops-sops-2",
+          "type": "single",
+          "question_en": "What should a recipient change be accompanied by?",
+          "question_ar": "بماذا ينبغي مصاحبة تغيير مستلمي التشفير؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A review of who can decrypt and a recovery test",
+              "ar": "مراجعة من يمكنه فك التشفير واختبار التعافي"
+            },
+            {
+              "id": "b",
+              "en": "Deletion of all access records",
+              "ar": "حذف كل سجلات الوصول"
+            },
+            {
+              "id": "c",
+              "en": "A public copy of the key",
+              "ar": "نسخة عامة من المفتاح"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Encryption access and recovery must remain deliberate.",
+          "explanation_ar": "يجب أن يظل الوصول المشفر والتعافي مقصودين."
+        }
+      ]
+    },
+    "devops-cloud-secrets": {
+      "topic_id": "devops-cloud-secrets",
+      "questions": [
+        {
+          "id": "v20-devops-cloud-secrets-1",
+          "type": "single",
+          "question_en": "What should a rotation test verify?",
+          "question_ar": "ماذا ينبغي أن يتحقق اختبار التدوير؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "That authorized consumers can use the new credential under the intended policy",
+              "ar": "أن المستهلكين المصرح لهم يستخدمون الاعتماد الجديد وفق السياسة"
+            },
+            {
+              "id": "b",
+              "en": "Only that a new string exists",
+              "ar": "وجود سلسلة جديدة فقط"
+            },
+            {
+              "id": "c",
+              "en": "That secrets appear in logs",
+              "ar": "ظهور الأسرار في السجلات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Rotation is an end-to-end lifecycle operation.",
+          "explanation_ar": "التدوير عملية دورة حياة متكاملة."
+        },
+        {
+          "id": "v20-devops-cloud-secrets-2",
+          "type": "single",
+          "question_en": "What is preferable to embedding a permanent broad-access cloud key in a service?",
+          "question_ar": "ما الأفضل من تضمين مفتاح سحابي دائم واسع الصلاحية في خدمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An unrestricted public credential",
+              "ar": "اعتماد عام غير مقيد"
+            },
+            {
+              "id": "b",
+              "en": "A scoped workload identity and short-lived authorization where supported",
+              "ar": "هوية حمل محددة وتفويض قصير العمر حيث يدعم"
+            },
+            {
+              "id": "c",
+              "en": "The same key in every repository",
+              "ar": "المفتاح نفسه في كل مستودع"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Minimize the duration and scope of reusable credentials.",
+          "explanation_ar": "قلل مدة ونطاق الاعتماديات القابلة لإعادة الاستخدام."
+        }
+      ]
+    },
+    "devops-jaeger": {
+      "topic_id": "devops-jaeger",
+      "questions": [
+        {
+          "id": "v20-devops-jaeger-1",
+          "type": "single",
+          "question_en": "Two independent calls start together and take 80 ms and 120 ms. With no other work, when can both finish?",
+          "question_ar": "يبدأ استدعاءان مستقلان معًا ويستغرقان 80 و120 مللي ثانية. دون عمل آخر متى يمكن اكتمالهما؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "After 80 ms",
+              "ar": "بعد 80 مللي ثانية"
+            },
+            {
+              "id": "b",
+              "en": "After 120 ms",
+              "ar": "بعد 120 مللي ثانية"
+            },
+            {
+              "id": "c",
+              "en": "After 200 ms",
+              "ar": "بعد 200 مللي ثانية"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Parallel work ends when its slower required branch completes.",
+          "explanation_ar": "ينتهي العمل المتوازي باكتمال الفرع المطلوب الأبطأ."
+        },
+        {
+          "id": "v20-devops-jaeger-2",
+          "type": "single",
+          "question_en": "Does an absent trace prove a request never occurred?",
+          "question_ar": "هل يثبت غياب تتبع أن الطلب لم يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes; trace storage records everything",
+              "ar": "نعم؛ مخزن التتبع يسجل كل شيء"
+            },
+            {
+              "id": "b",
+              "en": "Yes when a service has a name",
+              "ar": "نعم عندما يكون للخدمة اسم"
+            },
+            {
+              "id": "c",
+              "en": "No; sampling, instrumentation or export may omit it",
+              "ar": "لا؛ قد تستبعده العينات أو القياس أو التصدير"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Trace coverage depends on the collection pipeline.",
+          "explanation_ar": "تعتمد تغطية التتبعات على مسار الجمع."
+        }
+      ]
+    },
+    "devops-loki": {
+      "topic_id": "devops-loki",
+      "questions": [
+        {
+          "id": "v20-devops-loki-1",
+          "type": "single",
+          "question_en": "Why avoid a unique request ID as a stream label for every request?",
+          "question_ar": "لماذا نتجنب معرف طلب فريد كتسمية تدفق لكل طلب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It makes timestamps inaccurate",
+              "ar": "يجعل الطوابع الزمنية غير دقيقة"
+            },
+            {
+              "id": "b",
+              "en": "It prevents all log search",
+              "ar": "يمنع كل بحث في السجلات"
+            },
+            {
+              "id": "c",
+              "en": "It can create excessive label cardinality",
+              "ar": "قد يسبب تعددًا مفرطًا للتسميات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "High cardinality can increase stream and indexing overhead.",
+          "explanation_ar": "قد يزيد التعدد العالي كلفة التدفقات والفهرسة."
+        },
+        {
+          "id": "v20-devops-loki-2",
+          "type": "single",
+          "question_en": "What should an application log avoid recording?",
+          "question_ar": "ما الذي ينبغي أن يتجنب سجل التطبيق تسجيله؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Raw credentials and unnecessary sensitive data",
+              "ar": "الاعتماديات الخام والبيانات الحساسة غير اللازمة"
+            },
+            {
+              "id": "b",
+              "en": "A nonsecret event type",
+              "ar": "نوع حدث غير سري"
+            },
+            {
+              "id": "c",
+              "en": "An approved service identifier",
+              "ar": "معرف خدمة مصرح به"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Logs often persist and have wider access than request memory.",
+          "explanation_ar": "تستمر السجلات غالبًا ويكون الوصول إليها أوسع من ذاكرة الطلب."
+        }
+      ]
+    },
+    "devops-elk": {
+      "topic_id": "devops-elk",
+      "questions": [
+        {
+          "id": "v20-devops-elk-1",
+          "type": "single",
+          "question_en": "A query returns no error records while one source stopped sending logs. What is justified?",
+          "question_ar": "لا يرجع استعلام سجلات خطأ بينما توقف مصدر عن الإرسال. ما الاستنتاج المبرر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No errors were found in available data; coverage is incomplete",
+              "ar": "لم توجد أخطاء في البيانات المتاحة؛ التغطية ناقصة"
+            },
+            {
+              "id": "b",
+              "en": "The service had no errors",
+              "ar": "لم يحدث أي خطأ بالخدمة"
+            },
+            {
+              "id": "c",
+              "en": "All sources are healthy",
+              "ar": "كل المصادر سليمة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A missing source invalidates a complete-health claim.",
+          "explanation_ar": "يبطل غياب مصدر ادعاء الصحة الكاملة."
+        },
+        {
+          "id": "v20-devops-elk-2",
+          "type": "single",
+          "question_en": "Why distinguish event time from ingestion time?",
+          "question_ar": "لماذا نميز وقت الحدث عن وقت الإدخال؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It removes the need for retention",
+              "ar": "يلغي الحاجة للاحتفاظ"
+            },
+            {
+              "id": "b",
+              "en": "Delayed delivery can shift when a record appears in storage",
+              "ar": "قد يغير تأخر التسليم وقت ظهور السجل في المخزن"
+            },
+            {
+              "id": "c",
+              "en": "They are always identical",
+              "ar": "هما متطابقان دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "The two timestamps answer different operational questions.",
+          "explanation_ar": "يجيب الزمنان عن أسئلة تشغيلية مختلفة."
+        }
+      ]
+    },
+    "devops-splunk": {
+      "topic_id": "devops-splunk",
+      "questions": [
+        {
+          "id": "v20-devops-splunk-1",
+          "type": "single",
+          "question_en": "What enables reliable correlation across multiple services?",
+          "question_ar": "ما الذي يتيح الربط الموثوق عبر خدمات متعددة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Identical message length",
+              "ar": "طول رسالة متطابق"
+            },
+            {
+              "id": "b",
+              "en": "A propagated correlation identifier and consistent time context",
+              "ar": "معرف ربط ممرر وسياق زمني متسق"
+            },
+            {
+              "id": "c",
+              "en": "A shared font in dashboards",
+              "ar": "خط مشترك في اللوحات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Correlation requires evidence linking the same operation across sources.",
+          "explanation_ar": "يتطلب الربط دليلًا يصل العملية نفسها عبر المصادر."
+        },
+        {
+          "id": "v20-devops-splunk-2",
+          "type": "single",
+          "question_en": "Should all production users automatically see every ingested log?",
+          "question_ar": "هل ينبغي أن يرى كل مستخدمي الإنتاج كل سجل مدخل تلقائيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes because logs are read-only",
+              "ar": "نعم لأن السجلات للقراءة فقط"
+            },
+            {
+              "id": "b",
+              "en": "Yes because retention is finite",
+              "ar": "نعم لأن الاحتفاظ محدود"
+            },
+            {
+              "id": "c",
+              "en": "No; apply appropriate access controls and redaction",
+              "ar": "لا؛ طبق ضوابط وصول وحجب مناسبة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Read-only access can still expose private information.",
+          "explanation_ar": "قد يكشف الوصول للقراءة فقط معلومات خاصة."
+        }
+      ]
+    },
+    "devops-datadog": {
+      "topic_id": "devops-datadog",
+      "questions": [
+        {
+          "id": "v20-devops-datadog-1",
+          "type": "single",
+          "question_en": "Why separate canary and control telemetry by version?",
+          "question_ar": "لماذا نفصل قياسات النسخة التجريبية والمرجعية حسب الإصدار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It guarantees both populations are identical",
+              "ar": "يضمن تطابق المجموعتين"
+            },
+            {
+              "id": "b",
+              "en": "It makes errors impossible",
+              "ar": "يجعل الأخطاء مستحيلة"
+            },
+            {
+              "id": "c",
+              "en": "An aggregate can hide a regression in the smaller population",
+              "ar": "قد يخفي الإجمالي تراجعًا في المجموعة الأصغر"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Per-cohort metrics expose changes that aggregate metrics may dilute.",
+          "explanation_ar": "تكشف قياسات المجموعة تغييرات قد تخففها القياسات الإجمالية."
+        },
+        {
+          "id": "v20-devops-datadog-2",
+          "type": "single",
+          "question_en": "Does low CPU utilization establish that users receive correct results?",
+          "question_ar": "هل يثبت انخفاض استخدام المعالج أن المستخدمين يتلقون نتائج صحيحة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; check user-facing behavior and relevant dependencies",
+              "ar": "لا؛ افحص سلوك المستخدم والاعتماديات المعنية"
+            },
+            {
+              "id": "b",
+              "en": "Yes for every service",
+              "ar": "نعم لكل خدمة"
+            },
+            {
+              "id": "c",
+              "en": "Yes if a dashboard is green",
+              "ar": "نعم إذا كانت اللوحة خضراء"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Resource utilization and functional outcomes are different signals.",
+          "explanation_ar": "استخدام الموارد والنتائج الوظيفية إشارتان مختلفتان."
+        }
+      ]
+    },
+    "devops-zabbix": {
+      "topic_id": "devops-zabbix",
+      "questions": [
+        {
+          "id": "v20-devops-zabbix-1",
+          "type": "single",
+          "question_en": "What should missing agent data usually mean before investigation?",
+          "question_ar": "ماذا يعني غياب بيانات الوكيل عادة قبل التحقيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Unknown observation status, not confirmed healthy",
+              "ar": "حالة رصد مجهولة لا صحة مؤكدة"
+            },
+            {
+              "id": "b",
+              "en": "Guaranteed free disk space",
+              "ar": "مساحة قرص حرة مضمونة"
+            },
+            {
+              "id": "c",
+              "en": "Zero latency",
+              "ar": "زمن استجابة صفري"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Missing telemetry and healthy telemetry are distinct states.",
+          "explanation_ar": "القياسات الغائبة والسليمة حالتان مختلفتان."
+        },
+        {
+          "id": "v20-devops-zabbix-2",
+          "type": "single",
+          "question_en": "Why define an alert duration for noisy measurements?",
+          "question_ar": "لماذا نحدد مدة للتنبيه لقياسات متذبذبة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee no outage occurs",
+              "ar": "لضمان عدم حدوث انقطاع"
+            },
+            {
+              "id": "b",
+              "en": "To distinguish sustained conditions from brief transients under a policy",
+              "ar": "لتمييز الحالات المستمرة عن العابر وفق سياسة"
+            },
+            {
+              "id": "c",
+              "en": "To remove the need to respond",
+              "ar": "لإلغاء الحاجة للاستجابة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Duration is a trade-off between sensitivity and noise.",
+          "explanation_ar": "المدة مفاضلة بين الحساسية والضوضاء."
+        }
+      ]
+    },
+    "devops-mesh": {
+      "topic_id": "devops-mesh",
+      "questions": [
+        {
+          "id": "v20-devops-mesh-1",
+          "type": "single",
+          "question_en": "Can retries at multiple layers amplify dependency traffic during failure?",
+          "question_ar": "هل قد تضخم الإعادات في طبقات متعددة مرور الاعتمادية أثناء الفشل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only if the transport is encrypted",
+              "ar": "فقط إذا كان النقل مشفرًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes; coordinate limits and budgets across layers",
+              "ar": "نعم؛ نسّق الحدود والميزانيات بين الطبقات"
+            },
+            {
+              "id": "c",
+              "en": "No; retries always reduce load",
+              "ar": "لا؛ تخفض الإعادات الحمل دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Independent retry loops can multiply attempts.",
+          "explanation_ar": "قد تضاعف حلقات الإعادة المستقلة المحاولات."
+        },
+        {
+          "id": "v20-devops-mesh-2",
+          "type": "single",
+          "question_en": "Does mutual TLS alone authorize every business action?",
+          "question_ar": "هل يصرح TLS المتبادل وحده بكل إجراء أعمال؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes; encrypted connections grant every permission",
+              "ar": "نعم؛ تمنح الاتصالات المشفرة كل صلاحية"
+            },
+            {
+              "id": "b",
+              "en": "Yes if both services run in a mesh",
+              "ar": "نعم إذا عملتا في شبكة خدمات"
+            },
+            {
+              "id": "c",
+              "en": "No; apply resource and operation authorization too",
+              "ar": "لا؛ طبق تفويض الموارد والعمليات أيضًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Transport identity and application permissions have separate scopes.",
+          "explanation_ar": "لهوية النقل وصلاحيات التطبيق نطاقان منفصلان."
+        }
+      ]
+    },
+    "devops-eks": {
+      "topic_id": "devops-eks",
+      "questions": [
+        {
+          "id": "v20-devops-eks-1",
+          "type": "single",
+          "question_en": "Does a managed Kubernetes control plane guarantee application uptime?",
+          "question_ar": "هل يضمن مستوى تحكم Kubernetes مُدار توفر التطبيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes for any replica count",
+              "ar": "نعم لأي عدد نسخ"
+            },
+            {
+              "id": "b",
+              "en": "Yes without configuring workloads",
+              "ar": "نعم دون ضبط الأحمال"
+            },
+            {
+              "id": "c",
+              "en": "No; workload topology, dependencies and recovery still matter",
+              "ar": "لا؛ تظل بنية الحمل والاعتماديات والتعافي مهمة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Control-plane management is not end-to-end application reliability.",
+          "explanation_ar": "إدارة مستوى التحكم ليست موثوقية التطبيق كاملة."
+        },
+        {
+          "id": "v20-devops-eks-2",
+          "type": "single",
+          "question_en": "What does a pod resource request help the scheduler determine?",
+          "question_ar": "ماذا يساعد طلب موارد الحاوية المجدول على تحديده؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Whether a node has allocatable capacity for the pod",
+              "ar": "ما إذا كانت للعقدة سعة متاحة للحاوية"
+            },
+            {
+              "id": "b",
+              "en": "Whether application business logic is correct",
+              "ar": "ما إذا كان منطق التطبيق صحيحًا"
+            },
+            {
+              "id": "c",
+              "en": "The application's future revenue",
+              "ar": "إيراد التطبيق المستقبلي"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Scheduling considers declared resource requirements and other constraints.",
+          "explanation_ar": "يراعي الجدولة متطلبات الموارد المعلنة وقيودًا أخرى."
+        }
+      ]
+    },
+    "devops-ecs": {
+      "topic_id": "devops-ecs",
+      "questions": [
+        {
+          "id": "v20-devops-ecs-1",
+          "type": "single",
+          "question_en": "What should a rollout verify beyond the desired number of running tasks?",
+          "question_ar": "ماذا ينبغي أن يتحقق منه النشر إلى جانب عدد المهام العاملة المطلوب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Representative service health and user-facing behavior",
+              "ar": "صحة خدمة ممثلة وسلوك المستخدم"
+            },
+            {
+              "id": "b",
+              "en": "Only the task name",
+              "ar": "اسم المهمة فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only that the container image has a tag",
+              "ar": "وجود وسم لصورة الحاوية فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Running processes can still be unable to serve correctly.",
+          "explanation_ar": "قد تعجز العمليات العاملة عن الخدمة الصحيحة."
+        },
+        {
+          "id": "v20-devops-ecs-2",
+          "type": "single",
+          "question_en": "Does using Fargate eliminate the need for task-level permissions?",
+          "question_ar": "هل يلغي استخدام Fargate الحاجة لصلاحيات مستوى المهمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes when tasks have health checks",
+              "ar": "نعم حين تمتلك المهام فحوص صحة"
+            },
+            {
+              "id": "b",
+              "en": "No; workloads still need scoped authorization",
+              "ar": "لا؛ تظل الأحمال بحاجة لتفويض محدد"
+            },
+            {
+              "id": "c",
+              "en": "Yes; every task gets implicit full authorization",
+              "ar": "نعم؛ تحصل كل مهمة على تفويض كامل ضمني"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Compute abstraction does not grant business or cloud permissions.",
+          "explanation_ar": "تجريد الحوسبة لا يمنح صلاحيات أعمال أو سحابة."
+        }
+      ]
     }
   }
 }
