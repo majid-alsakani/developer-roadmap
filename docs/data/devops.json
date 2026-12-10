@@ -909,8 +909,8 @@
           "en": "Jaeger tracing",
           "ar": "تتبع Jaeger",
           "type": "secondary",
-          "note_en": "Distributed traces describe operations and their timing relationships. Parallel spans may overlap; summing every span duration can overstate end-to-end latency. Sampling and missing spans limit conclusions.\n\nPractice: Use the trace timing lesson to compare serial and parallel dependencies; explain why overlapping spans are not additive.",
-          "note_ar": "تصف التتبعات الموزعة العمليات وعلاقات توقيتها. قد تتداخل المقاطع المتوازية؛ قد يبالغ جمع مدد المقاطع في زمن الطلب الكلي. يحد أخذ العينات والمقاطع المفقودة من الاستنتاجات.\n\nتطبيق: استخدم درس توقيت التتبع لمقارنة الاعتماديات المتسلسلة والمتوازية واشرح لماذا لا تجمع المقاطع المتداخلة.",
+          "note_en": "Distributed traces describe operations and their timing relationships. Parallel spans may overlap; summing every span duration can overstate end-to-end latency. Sampling and missing spans limit conclusions.\n\nPractice: Draw a timeline to compare serial and parallel dependencies; explain why overlapping spans are not additive.",
+          "note_ar": "تصف التتبعات الموزعة العمليات وعلاقات توقيتها. قد تتداخل المقاطع المتوازية؛ قد يبالغ جمع مدد المقاطع في زمن الطلب الكلي. يحد أخذ العينات والمقاطع المفقودة من الاستنتاجات.\n\nتطبيق: ارسم خطًا زمنيًا لمقارنة الاعتماديات المتسلسلة والمتوازية واشرح لماذا لا تجمع المقاطع المتداخلة.",
           "resources": [
             {
               "title": "Technical reference / مرجع تقني",
