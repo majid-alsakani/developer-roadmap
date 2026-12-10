@@ -67,9 +67,14 @@
           "en": "Reading Other People's Code",
           "ar": "قراءة كود الآخرين",
           "type": "secondary",
-          "note_en": "Read open-source repos weekly and analyse their decisions.",
-          "note_ar": "اقرأ مستودعات مفتوحة المصدر أسبوعيًا وحلّل قراراتها.",
-          "resources": []
+          "note_en": "Read open-source repos weekly and analyse their decisions.\n\nTrace inputs, outputs, dependencies and failure paths before changing unfamiliar code. Use tests and small observations to confirm hypotheses.\n\nPractice: Trace a request through a small service and identify where validation, authorization and persistence occur.",
+          "note_ar": "اقرأ مستودعات مفتوحة المصدر أسبوعيًا وحلّل قراراتها.\n\nتتبع المدخلات والمخرجات والاعتماديات ومسارات الفشل قبل تغيير كود غير مألوف. استخدم الاختبارات والملاحظات الصغيرة لتأكيد الفرضيات.\n\nتطبيق: تتبع طلبًا عبر خدمة صغيرة وحدد مواضع التحقق والتفويض والحفظ.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html"
+            }
+          ]
         }
       ]
     },
@@ -119,9 +124,14 @@
           "en": "Refactoring",
           "ar": "إعادة الهيكلة",
           "type": "primary",
-          "note_en": "Improve structure without changing behaviour, guarded by tests.",
-          "note_ar": "حسّن البنية دون تغيير السلوك، وبخطوات صغيرة محمية بالاختبارات.",
-          "resources": []
+          "note_en": "Improve structure without changing behaviour, guarded by tests.\n\nRefactoring changes internal structure while preserving intended observable behavior. Make small changes with regression checks and separate intentional behavior changes.\n\nPractice: Extract a duplicated calculation behind one function and compare boundary-case tests before and after.",
+          "note_ar": "حسّن البنية دون تغيير السلوك، وبخطوات صغيرة محمية بالاختبارات.\n\nتغير إعادة الهيكلة البنية الداخلية مع حفظ السلوك الخارجي المقصود. نفذ تغييرات صغيرة بفحوص انحدار وافصل تغييرات السلوك المقصودة.\n\nتطبيق: استخرج حسابًا مكررًا خلف دالة واحدة وقارن اختبارات الحالات الحدية قبل وبعد.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://refactoring.com/"
+            }
+          ]
         },
         {
           "id": "code-review",
@@ -142,9 +152,14 @@
           "en": "Managing Technical Debt",
           "ar": "إدارة الدَّين التقني",
           "type": "secondary",
-          "note_en": "Track tech debt as visible tasks.",
-          "note_ar": "سجّل الدَّين التقني كمهام مرئية بدل تركه مخفيًا.",
-          "resources": []
+          "note_en": "Track tech debt as visible tasks.\n\nTechnical debt describes trade-offs that can make future changes more expensive. Record impact, risk, owner and repayment conditions rather than treating every imperfection as urgent.\n\nPractice: Identify one recurring maintenance problem and propose a scoped remediation with a measurable improvement.",
+          "note_ar": "سجّل الدَّين التقني كمهام مرئية بدل تركه مخفيًا.\n\nيصف الدين التقني مفاضلات قد تزيد تكلفة التغييرات المستقبلية. سجل الأثر والمخاطر والمسؤول وشروط المعالجة بدل اعتبار كل نقص عاجلًا.\n\nتطبيق: حدد مشكلة صيانة متكررة واقترح معالجة محددة بتحسن قابل للقياس.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://martinfowler.com/bliki/TechnicalDebt.html"
+            }
+          ]
         }
       ]
     },
@@ -577,45 +592,70 @@
           "en": "Portfolio & GitHub Profile",
           "ar": "معرض الأعمال وملف GitHub",
           "type": "primary",
-          "note_en": "Three deep projects beat thirty shallow ones.",
-          "note_ar": "ثلاثة مشاريع عميقة أقوى من ثلاثين مشروعًا سطحيًا.",
-          "resources": []
+          "note_en": "Three deep projects beat thirty shallow ones.\n\nDescribe the problem, your contribution, reproducible setup, test evidence and limitations. Distinguish a public link from independent verification.\n\nPractice: Write a one-page project case study with a public repository link and a reproducible acceptance check.",
+          "note_ar": "ثلاثة مشاريع عميقة أقوى من ثلاثين مشروعًا سطحيًا.\n\nصف المشكلة ومساهمتك وإعدادًا قابلًا للتكرار وأدلة الاختبار والقيود. ميّز الرابط العام عن التحقق المستقل.\n\nتطبيق: اكتب دراسة حالة من صفحة واحدة مع رابط مستودع عام وفحص قبول قابل للتكرار.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+            }
+          ]
         },
         {
           "id": "open-source",
           "en": "Open Source Contribution",
           "ar": "المساهمة في المصادر المفتوحة",
           "type": "primary",
-          "note_en": "Start with docs or a small bug in a tool you use.",
-          "note_ar": "ابدأ بإصلاح توثيق أو خطأ صغير في مشروع تستخدمه.",
-          "resources": []
+          "note_en": "Start with docs or a small bug in a tool you use.\n\nRead contribution guidelines, license and issue context. Keep changes scoped and explain the observed behavior, test results and remaining limitations.\n\nPractice: Prepare a small contribution proposal with reproduction steps, an expected outcome and regression coverage.",
+          "note_ar": "ابدأ بإصلاح توثيق أو خطأ صغير في مشروع تستخدمه.\n\nاقرأ إرشادات المساهمة والترخيص وسياق المشكلة. حدد نطاق التغييرات واشرح السلوك المرصود ونتائج الاختبار والقيود المتبقية.\n\nتطبيق: أعد اقتراح مساهمة صغيرًا بخطوات إعادة الإنتاج والنتيجة المتوقعة وتغطية الانحدار.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://opensource.guide/how-to-contribute/"
+            }
+          ]
         },
         {
           "id": "writing",
           "en": "Technical Writing",
           "ar": "الكتابة التقنية",
           "type": "secondary",
-          "note_en": "Explaining what you learn builds both mastery and reputation.",
-          "note_ar": "اشرح ما تعلّمته؛ الشرح يثبّت الفهم ويبني السمعة.",
-          "resources": []
+          "note_en": "Explaining what you learn builds both mastery and reputation.\n\nWrite for a defined reader and task. Explain prerequisites, steps, expected outcomes, failure recovery and assumptions; distinguish tested facts from proposals.\n\nPractice: Ask another developer to follow a setup guide in a fresh environment; record and fix ambiguous steps.",
+          "note_ar": "اشرح ما تعلّمته؛ الشرح يثبّت الفهم ويبني السمعة.\n\nاكتب لقارئ ومهمة محددين. اشرح المتطلبات والخطوات والنتائج المتوقعة والتعافي والافتراضات؛ ميز الحقائق المختبرة عن المقترحات.\n\nتطبيق: اطلب من مطور آخر اتباع دليل الإعداد في بيئة جديدة وسجل وأصلح الخطوات الغامضة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developers.google.com/tech-writing"
+            }
+          ]
         },
         {
           "id": "mentoring",
           "en": "Mentoring & Leadership",
           "ar": "الإرشاد والقيادة",
           "type": "secondary",
-          "note_en": "Senior engineers lift the people around them.",
-          "note_ar": "المهندس الكبير يرفع من حوله لا نفسه فقط.",
-          "resources": []
+          "note_en": "Senior engineers lift the people around them.\n\nGive specific, respectful feedback with reasoning and observable acceptance criteria. Separate requirements from preferences, and help others build independent understanding.\n\nPractice: Review a sample change and write one actionable blocker and one optional suggestion with explanations.",
+          "note_ar": "المهندس الكبير يرفع من حوله لا نفسه فقط.\n\nقدم ملاحظات محددة ومحترمة مع الأسباب ومعايير قبول قابلة للرصد. افصل المتطلبات عن التفضيلات وساعد الآخرين على الفهم المستقل.\n\nتطبيق: راجع تغييرًا صوريًا واكتب ملاحظة مانعة قابلة للتنفيذ واقتراحًا اختياريًا مع التفسير.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://google.github.io/eng-practices/review/reviewer/standard.html"
+            }
+          ]
         },
         {
           "id": "interview",
           "en": "System Design Interviews",
           "ar": "مقابلات تصميم الأنظمة",
           "type": "optional",
-          "note_en": "Practise explaining trade-offs out loud.",
-          "note_ar": "تدرّب بصوت عالٍ على شرح المقايضات.",
-          "resources": []
+          "note_en": "Practise explaining trade-offs out loud.\n\nIn design discussions, clarify requirements, scale, constraints and trade-offs. State assumptions and explain how to measure or test a proposed design rather than inventing availability or latency guarantees.\n\nPractice: Explain a small order-processing architecture with capacity assumptions, an overload path and a validation plan.",
+          "note_ar": "تدرّب بصوت عالٍ على شرح المقايضات.\n\nفي مناقشات التصميم وضح المتطلبات والحجم والقيود والمفاضلات. اذكر الافتراضات واشرح قياس أو اختبار التصميم بدل اختلاق ضمانات توفر أو زمن استجابة.\n\nتطبيق: اشرح معمارية معالجة طلبات صغيرة بافتراضات السعة ومسار الحمل الزائد وخطة تحقق.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://sre.google/sre-book/handling-overload/"
+            }
+          ]
         },
         {
           "id": "freelance",
