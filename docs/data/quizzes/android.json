@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "android",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "topics": {
     "android-kotlin": {
       "topic_id": "android-kotlin",
@@ -550,6 +550,494 @@
           ],
           "explanation_en": "Host and device tests provide different evidence.",
           "explanation_ar": "توفر اختبارات المضيف والجهاز أدلة مختلفة."
+        }
+      ]
+    },
+    "android-nav": {
+      "topic_id": "android-nav",
+      "questions": [
+        {
+          "id": "v14-android-nav-1",
+          "type": "single",
+          "question_en": "A detail screen receives an ID for a deleted record. What should it do?",
+          "question_ar": "تستقبل شاشة تفاصيل معرف سجل محذوف. ماذا تفعل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Show an appropriate unavailable state after checking the source",
+              "ar": "اعرض حالة عدم توفر مناسبة بعد فحص المصدر"
+            },
+            {
+              "id": "b",
+              "en": "Assume the record still exists",
+              "ar": "افترض استمرار وجود السجل"
+            },
+            {
+              "id": "c",
+              "en": "Crash intentionally",
+              "ar": "تعطل عمدًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A route identifier is not evidence that a record still exists.",
+          "explanation_ar": "معرف المسار ليس دليل استمرار وجود السجل."
+        },
+        {
+          "id": "v14-android-nav-2",
+          "type": "single",
+          "question_en": "What is an advantage of passing a record ID instead of a full mutable record through navigation?",
+          "question_ar": "ما ميزة تمرير معرف سجل بدل كائن سجل قابل للتغيير كاملًا عبر التنقل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It prevents every navigation bug",
+              "ar": "يمنع كل أخطاء التنقل"
+            },
+            {
+              "id": "b",
+              "en": "The destination can resolve current authoritative state",
+              "ar": "يمكن للوجهة تحميل الحالة المرجعية الحالية"
+            },
+            {
+              "id": "c",
+              "en": "It guarantees authentication",
+              "ar": "يضمن المصادقة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Small route arguments reduce duplicated state but do not replace authorization.",
+          "explanation_ar": "تقلل معاملات المسار الصغيرة تكرار الحالة لكنها لا تستبدل التفويض."
+        }
+      ]
+    },
+    "android-mvvm": {
+      "topic_id": "android-mvvm",
+      "questions": [
+        {
+          "id": "v14-android-mvvm-1",
+          "type": "single",
+          "question_en": "Where should a screen's loading and error state be exposed in a typical ViewModel design?",
+          "question_ar": "أين تعرض حالة تحميل وخطأ الشاشة في تصميم ViewModel معتاد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only as log messages",
+              "ar": "كرسائل سجل فقط"
+            },
+            {
+              "id": "b",
+              "en": "As arbitrary layout colors",
+              "ar": "كألوان تخطيط اعتباطية"
+            },
+            {
+              "id": "c",
+              "en": "As observable UI state consumed by the view",
+              "ar": "كحالة واجهة قابلة للمراقبة تستهلكها الشاشة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Explicit UI state allows predictable rendering and tests.",
+          "explanation_ar": "تتيح حالة الواجهة الصريحة عرضًا واختبارات متوقعة."
+        },
+        {
+          "id": "v14-android-mvvm-2",
+          "type": "single",
+          "question_en": "Why inject a fake repository in a ViewModel test?",
+          "question_ar": "لماذا نحقن مستودعًا صوريًا في اختبار ViewModel؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Control data outcomes and verify state transitions reproducibly",
+              "ar": "لضبط نتائج البيانات والتحقق المتكرر من الانتقالات"
+            },
+            {
+              "id": "b",
+              "en": "Require a real production account",
+              "ar": "لفرض حساب إنتاج حقيقي"
+            },
+            {
+              "id": "c",
+              "en": "Avoid checking any errors",
+              "ar": "لتجنب فحص الأخطاء"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Controlled dependencies make isolated behavior easier to verify.",
+          "explanation_ar": "تسهل الاعتماديات المضبوطة التحقق من السلوك المعزول."
+        }
+      ]
+    },
+    "android-repo": {
+      "topic_id": "android-repo",
+      "questions": [
+        {
+          "id": "v14-android-repo-1",
+          "type": "single",
+          "question_en": "A cached task is shown before synchronization. What should the app communicate?",
+          "question_ar": "تعرض مهمة مخزنة قبل المزامنة. ماذا يوضح التطبيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "That the network is always online",
+              "ar": "أن الشبكة متصلة دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "Its local or pending status when relevant",
+              "ar": "حالتها المحلية أو المعلقة عند الحاجة"
+            },
+            {
+              "id": "c",
+              "en": "That the server definitely committed it",
+              "ar": "أن الخادم ثبتها حتمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Local availability and remote confirmation are distinct evidence.",
+          "explanation_ar": "التوفر المحلي والتأكيد البعيد دليلان مختلفان."
+        },
+        {
+          "id": "v14-android-repo-2",
+          "type": "single",
+          "question_en": "Why put data-source coordination behind a repository?",
+          "question_ar": "لماذا نضع تنسيق مصادر البيانات خلف مستودع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee there are no data conflicts",
+              "ar": "لضمان انعدام تعارضات البيانات"
+            },
+            {
+              "id": "b",
+              "en": "To make every request run on the UI thread",
+              "ar": "لتشغيل كل طلب على خيط الواجهة"
+            },
+            {
+              "id": "c",
+              "en": "To centralize data policy and expose a stable contract",
+              "ar": "لتوحيد سياسة البيانات وعرض عقد مستقر"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A repository can express policy, but correctness still requires implementation and tests.",
+          "explanation_ar": "يمكن للمستودع التعبير عن السياسة لكن الصحة تحتاج تنفيذًا واختبارات."
+        }
+      ]
+    },
+    "android-di": {
+      "topic_id": "android-di",
+      "questions": [
+        {
+          "id": "v14-android-di-1",
+          "type": "single",
+          "question_en": "Which design makes a service easier to test without contacting a real API?",
+          "question_ar": "أي تصميم يسهل اختبار خدمة دون الاتصال بواجهة API حقيقية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Accept the API interface as a constructor dependency",
+              "ar": "قبول واجهة API كاعتمادية في المنشئ"
+            },
+            {
+              "id": "b",
+              "en": "Construct a hidden production client in every method",
+              "ar": "إنشاء عميل إنتاج مخفي في كل دالة"
+            },
+            {
+              "id": "c",
+              "en": "Hard-code the network response",
+              "ar": "ترميز استجابة الشبكة ثابتًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Injected interfaces allow test doubles and explicit dependencies.",
+          "explanation_ar": "تتيح الواجهات المحقونة بدائل اختبار واعتماديات صريحة."
+        },
+        {
+          "id": "v14-android-di-2",
+          "type": "single",
+          "question_en": "Why consider the lifetime scope of an injected object?",
+          "question_ar": "لماذا نراعي نطاق عمر الكائن المحقون؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To make garbage collection impossible",
+              "ar": "لجعل جمع القمامة مستحيلًا"
+            },
+            {
+              "id": "b",
+              "en": "To avoid retaining shorter-lived resources or sharing inappropriate state",
+              "ar": "لتجنب الاحتفاظ بموارد أقصر عمرًا أو مشاركة حالة غير مناسبة"
+            },
+            {
+              "id": "c",
+              "en": "Because every object must live forever",
+              "ar": "لأن كل كائن يجب أن يعيش للأبد"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Scope controls reuse and lifetime; inappropriate scopes can cause leaks or state errors.",
+          "explanation_ar": "يضبط النطاق إعادة الاستخدام والعمر وقد تسبب النطاقات الخاطئة تسربًا أو أخطاء حالة."
+        }
+      ]
+    },
+    "android-flow": {
+      "topic_id": "android-flow",
+      "questions": [
+        {
+          "id": "v14-android-flow-1",
+          "type": "single",
+          "question_en": "Why collect UI state using lifecycle-aware collection?",
+          "question_ar": "لماذا نجمع حالة الواجهة بطريقة تراعي دورة الحياة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To make every network request succeed",
+              "ar": "لإنجاح كل طلب شبكة"
+            },
+            {
+              "id": "b",
+              "en": "To permanently disable cancellation",
+              "ar": "لتعطيل الإلغاء دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "To avoid unnecessary work and updates while the UI is not active",
+              "ar": "لتجنب العمل والتحديثات غير اللازمة حين لا تكون الواجهة نشطة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Lifecycle-aware collection aligns observation with UI visibility and lifecycle.",
+          "explanation_ar": "يوائم الجمع الواعي بدورة الحياة المراقبة مع ظهور الواجهة ودورة حياتها."
+        },
+        {
+          "id": "v14-android-flow-2",
+          "type": "single",
+          "question_en": "What should a stream consumer do when an upstream operation fails?",
+          "question_ar": "ماذا يفعل مستهلك التدفق عند فشل عملية من المصدر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Handle failure according to the contract and preserve cancellation semantics",
+              "ar": "يعالج الفشل وفق العقد ويحفظ دلالات الإلغاء"
+            },
+            {
+              "id": "b",
+              "en": "Always emit a fabricated success",
+              "ar": "يبث نجاحًا مختلقًا دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Ignore all exceptions indefinitely",
+              "ar": "يتجاهل كل الاستثناءات إلى الأبد"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Errors and cancellation need distinct, explicit handling.",
+          "explanation_ar": "تحتاج الأخطاء والإلغاء معالجة صريحة ومتميزة."
+        }
+      ]
+    },
+    "android-datastore": {
+      "topic_id": "android-datastore",
+      "questions": [
+        {
+          "id": "v14-android-datastore-1",
+          "type": "single",
+          "question_en": "Which data is a natural fit for a small preferences store?",
+          "question_ar": "أي بيانات تلائم مخزن تفضيلات صغيرًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "An unencrypted production secret archive",
+              "ar": "أرشيف أسرار إنتاج غير مشفر"
+            },
+            {
+              "id": "b",
+              "en": "A user's light or dark theme choice",
+              "ar": "اختيار المستخدم للمظهر النهاري أو الليلي"
+            },
+            {
+              "id": "c",
+              "en": "Millions of relational order lines requiring joins",
+              "ar": "ملايين بنود الطلبات العلائقية التي تتطلب ربطًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Simple preferences and relational datasets have different storage needs.",
+          "explanation_ar": "للتفضيلات البسيطة ومجموعات البيانات العلائقية احتياجات تخزين مختلفة."
+        },
+        {
+          "id": "v14-android-datastore-2",
+          "type": "single",
+          "question_en": "Does using DataStore alone guarantee confidentiality of stored tokens?",
+          "question_ar": "هل يضمن استخدام DataStore وحده سرية الرموز المخزنة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, all files are automatically end-to-end encrypted",
+              "ar": "نعم كل الملفات مشفرة طرفًا لطرف تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the preference key is long",
+              "ar": "نعم إذا كان مفتاح التفضيل طويلًا"
+            },
+            {
+              "id": "c",
+              "en": "No, assess threat model and appropriate protected storage",
+              "ar": "لا، قيّم نموذج التهديد والتخزين المحمي المناسب"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Storage APIs do not by themselves establish an encryption or access policy.",
+          "explanation_ar": "لا تنشئ واجهات التخزين بذاتها سياسة تشفير أو وصول."
+        }
+      ]
+    },
+    "android-retrofit": {
+      "topic_id": "android-retrofit",
+      "questions": [
+        {
+          "id": "v14-android-retrofit-1",
+          "type": "single",
+          "question_en": "An API returns HTTP 401. What should the client do?",
+          "question_ar": "تعيد API رمز HTTP 401. ماذا يفعل العميل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Handle authentication failure according to its session policy",
+              "ar": "يعالج فشل المصادقة وفق سياسة الجلسة"
+            },
+            {
+              "id": "b",
+              "en": "Treat it as a successful response",
+              "ar": "يعتبرها استجابة ناجحة"
+            },
+            {
+              "id": "c",
+              "en": "Disable all server authentication",
+              "ar": "يعطل مصادقة الخادم كلها"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Typed networking does not turn unsuccessful HTTP statuses into valid business results.",
+          "explanation_ar": "لا تحول الشبكات محددة النوع حالات HTTP غير الناجحة إلى نتائج عمل صحيحة."
+        },
+        {
+          "id": "v14-android-retrofit-2",
+          "type": "single",
+          "question_en": "A create request times out after reaching the server. Is blind retry always safe?",
+          "question_ar": "تنتهي مهلة طلب إنشاء بعد وصوله للخادم. هل إعادة المحاولة العمياء آمنة دائمًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the client uses JSON",
+              "ar": "نعم إذا استخدم العميل JSON"
+            },
+            {
+              "id": "b",
+              "en": "No, use an operation-specific idempotency or reconciliation strategy",
+              "ar": "لا، استخدم استراتيجية عدم تكرار الأثر أو المطابقة الخاصة بالعملية"
+            },
+            {
+              "id": "c",
+              "en": "Yes, timeouts always imply no server effect",
+              "ar": "نعم تعني المهلة دائمًا عدم وجود أثر بالخادم"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A timeout leaves the actual server outcome uncertain.",
+          "explanation_ar": "تترك المهلة النتيجة الفعلية للخادم غير مؤكدة."
+        }
+      ]
+    },
+    "android-benchmark": {
+      "topic_id": "android-benchmark",
+      "questions": [
+        {
+          "id": "v14-android-benchmark-1",
+          "type": "single",
+          "question_en": "Why repeat a startup benchmark under matched conditions?",
+          "question_ar": "لماذا نكرر قياس بدء التشغيل تحت ظروف متطابقة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee every device is equally fast",
+              "ar": "لضمان سرعة كل الأجهزة بالتساوي"
+            },
+            {
+              "id": "b",
+              "en": "To replace functional tests",
+              "ar": "لاستبدال الاختبارات الوظيفية"
+            },
+            {
+              "id": "c",
+              "en": "To observe variability and reduce misleading comparisons",
+              "ar": "لملاحظة التباين وتقليل المقارنات المضللة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Performance observations depend on conditions and variability.",
+          "explanation_ar": "تعتمد مشاهدات الأداء على الظروف والتباين."
+        },
+        {
+          "id": "v14-android-benchmark-2",
+          "type": "single",
+          "question_en": "Does a fast startup measurement establish smooth scrolling in every screen?",
+          "question_ar": "هل يثبت قياس بدء تشغيل سريع سلاسة التمرير في كل الشاشات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, measure the relevant rendering workload separately",
+              "ar": "لا، قس حمل الرسم المعني منفصلًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, all performance metrics are identical",
+              "ar": "نعم كل مؤشرات الأداء متطابقة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the app is native",
+              "ar": "نعم إذا كان التطبيق أصليًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Different performance goals require relevant measurements.",
+          "explanation_ar": "تحتاج أهداف الأداء المختلفة قياسات ملائمة."
         }
       ]
     }
