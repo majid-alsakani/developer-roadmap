@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "professional",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "topics": {
     "problem-solving": {
       "topic_id": "problem-solving",
@@ -1282,6 +1282,494 @@
           ],
           "explanation_en": "Age indicates waiting time while length measures quantity.",
           "explanation_ar": "يشير العمر لزمن الانتظار بينما يقيس الطول الكمية."
+        }
+      ]
+    },
+    "portfolio": {
+      "topic_id": "portfolio",
+      "questions": [
+        {
+          "id": "v15-portfolio-1",
+          "type": "single",
+          "question_en": "What makes a portfolio claim easier to review?",
+          "question_ar": "ما الذي يجعل ادعاء الإنجاز أسهل للمراجعة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A specific contribution linked to reproducible evidence",
+              "ar": "مساهمة محددة مرتبطة بدليل قابل للتكرار"
+            },
+            {
+              "id": "b",
+              "en": "An unexplained percentage of mastery",
+              "ar": "نسبة إتقان غير مفسرة"
+            },
+            {
+              "id": "c",
+              "en": "A logo without context",
+              "ar": "شعار بلا سياق"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A reviewer needs a bounded claim and evidence to evaluate it.",
+          "explanation_ar": "يحتاج المراجع ادعاء محددًا ودليلًا لتقييمه."
+        },
+        {
+          "id": "v15-portfolio-2",
+          "type": "single",
+          "question_en": "Does a repository URL prove that its owner wrote every line?",
+          "question_ar": "هل يثبت رابط مستودع أن مالكه كتب كل سطر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the repository is popular",
+              "ar": "نعم إذا كان المستودع شائعًا"
+            },
+            {
+              "id": "b",
+              "en": "No, describe the actual role and contribution",
+              "ar": "لا، صف الدور والمساهمة الفعلية"
+            },
+            {
+              "id": "c",
+              "en": "Yes, ownership proves authorship of all code",
+              "ar": "نعم الملكية تثبت تأليف كل الكود"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Ownership, authorship and contribution are different claims.",
+          "explanation_ar": "الملكية والتأليف والمساهمة ادعاءات مختلفة."
+        }
+      ]
+    },
+    "open-source": {
+      "topic_id": "open-source",
+      "questions": [
+        {
+          "id": "v15-open-source-1",
+          "type": "single",
+          "question_en": "Before opening a pull request, what is a useful first step?",
+          "question_ar": "قبل فتح طلب دمج، ما الخطوة الأولى المفيدة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Rewrite unrelated modules",
+              "ar": "أعد كتابة وحدات غير مرتبطة"
+            },
+            {
+              "id": "b",
+              "en": "Remove the project license",
+              "ar": "أزل ترخيص المشروع"
+            },
+            {
+              "id": "c",
+              "en": "Read the contribution guidance and understand the issue",
+              "ar": "اقرأ إرشادات المساهمة وافهم المشكلة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Context and project conventions help keep contributions useful and reviewable.",
+          "explanation_ar": "يساعد السياق وأعراف المشروع على مساهمات مفيدة قابلة للمراجعة."
+        },
+        {
+          "id": "v15-open-source-2",
+          "type": "single",
+          "question_en": "What should a bug-fix contribution include when feasible?",
+          "question_ar": "ماذا تتضمن مساهمة إصلاح عيب عندما يكون ذلك ممكنًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Reproduction and regression evidence",
+              "ar": "دليل إعادة الإنتاج والانحدار"
+            },
+            {
+              "id": "b",
+              "en": "An unrelated feature list",
+              "ar": "قائمة ميزات غير مرتبطة"
+            },
+            {
+              "id": "c",
+              "en": "A guarantee no future bugs exist",
+              "ar": "ضمان عدم وجود عيوب مستقبلية"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Regression evidence checks the intended behavior without claiming universal correctness.",
+          "explanation_ar": "يفحص دليل الانحدار السلوك المقصود دون ادعاء صحة شاملة."
+        }
+      ]
+    },
+    "writing": {
+      "topic_id": "writing",
+      "questions": [
+        {
+          "id": "v15-writing-1",
+          "type": "single",
+          "question_en": "What is the strongest check for a setup guide?",
+          "question_ar": "ما أقوى فحص لدليل إعداد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Assuming the author's environment matches everyone's",
+              "ar": "افتراض تطابق بيئة المؤلف مع الجميع"
+            },
+            {
+              "id": "b",
+              "en": "A fresh-environment walkthrough with expected outcomes",
+              "ar": "تجربة في بيئة جديدة مع نتائج متوقعة"
+            },
+            {
+              "id": "c",
+              "en": "Counting adjectives",
+              "ar": "عد الصفات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A reproducible walkthrough tests instructions in context.",
+          "explanation_ar": "تختبر التجربة القابلة للتكرار التعليمات في سياقها."
+        },
+        {
+          "id": "v15-writing-2",
+          "type": "single",
+          "question_en": "How should untested deployment steps be presented?",
+          "question_ar": "كيف تعرض خطوات نشر غير مختبرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Describe them as verified",
+              "ar": "صفها بأنها متحققة"
+            },
+            {
+              "id": "b",
+              "en": "Hide all assumptions",
+              "ar": "أخف كل الافتراضات"
+            },
+            {
+              "id": "c",
+              "en": "Label them as proposed and state verification still needed",
+              "ar": "صنفها مقترحة واذكر أن التحقق مطلوب"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Clear evidence boundaries prevent misleading documentation.",
+          "explanation_ar": "تمنع حدود الأدلة الواضحة التوثيق المضلل."
+        }
+      ]
+    },
+    "reading-code": {
+      "topic_id": "reading-code",
+      "questions": [
+        {
+          "id": "v15-reading-code-1",
+          "type": "single",
+          "question_en": "When reading unfamiliar code, how can you verify an inferred behavior?",
+          "question_ar": "عند قراءة كود غير مألوف كيف تتحقق من سلوك استنتجته؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Run a focused test or controlled example",
+              "ar": "شغّل اختبارًا مركزًا أو مثالًا مضبوطًا"
+            },
+            {
+              "id": "b",
+              "en": "Rely exclusively on method names",
+              "ar": "اعتمد حصريًا على أسماء الدوال"
+            },
+            {
+              "id": "c",
+              "en": "Assume all comments are current",
+              "ar": "افترض حداثة كل التعليقات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Observed behavior can confirm or refute a reading hypothesis.",
+          "explanation_ar": "يمكن للسلوك المرصود تأكيد فرضية القراءة أو دحضها."
+        },
+        {
+          "id": "v15-reading-code-2",
+          "type": "single",
+          "question_en": "Before changing a shared function, what should be identified?",
+          "question_ar": "قبل تغيير دالة مشتركة ما الذي يجب تحديده؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only its line count",
+              "ar": "عدد أسطرها فقط"
+            },
+            {
+              "id": "b",
+              "en": "Its callers, contract and relevant failure paths",
+              "ar": "مستدعوها وعقدها ومسارات الفشل المتعلقة"
+            },
+            {
+              "id": "c",
+              "en": "Only its indentation",
+              "ar": "المسافات البادئة فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Shared functions can affect multiple callers and contracts.",
+          "explanation_ar": "قد تؤثر الدوال المشتركة في مستدعين وعقود متعددة."
+        }
+      ]
+    },
+    "refactoring": {
+      "topic_id": "refactoring",
+      "questions": [
+        {
+          "id": "v15-refactoring-1",
+          "type": "single",
+          "question_en": "What distinguishes a refactoring from a feature change?",
+          "question_ar": "ما الذي يميز إعادة الهيكلة عن تغيير ميزة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A larger file count",
+              "ar": "عدد ملفات أكبر"
+            },
+            {
+              "id": "b",
+              "en": "Removal of all existing tests",
+              "ar": "إزالة كل الاختبارات الحالية"
+            },
+            {
+              "id": "c",
+              "en": "Preservation of intended observable behavior",
+              "ar": "حفظ السلوك الخارجي المقصود"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Refactoring improves structure without intentionally changing behavior.",
+          "explanation_ar": "تحسن إعادة الهيكلة البنية دون تغيير السلوك عمدًا."
+        },
+        {
+          "id": "v15-refactoring-2",
+          "type": "single",
+          "question_en": "What is useful when extracting a shared calculation?",
+          "question_ar": "ما المفيد عند استخراج حساب مشترك؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Run the same regression cases before and after",
+              "ar": "شغّل حالات الانحدار نفسها قبل وبعد"
+            },
+            {
+              "id": "b",
+              "en": "Change all expected outputs arbitrarily",
+              "ar": "غيّر كل النواتج المتوقعة اعتباطيًا"
+            },
+            {
+              "id": "c",
+              "en": "Remove tests that fail",
+              "ar": "أزل الاختبارات الفاشلة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Stable expected outputs help detect unintended behavior changes.",
+          "explanation_ar": "تساعد المخرجات المتوقعة الثابتة على كشف تغييرات السلوك غير المقصودة."
+        }
+      ]
+    },
+    "tech-debt": {
+      "topic_id": "tech-debt",
+      "questions": [
+        {
+          "id": "v15-tech-debt-1",
+          "type": "single",
+          "question_en": "Which debt item deserves priority when resources are limited?",
+          "question_ar": "أي دين تقني يستحق الأولوية عندما تكون الموارد محدودة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The newest file automatically",
+              "ar": "أحدث ملف تلقائيًا"
+            },
+            {
+              "id": "b",
+              "en": "One with demonstrated recurring cost or serious risk",
+              "ar": "عنصر بتكلفة متكررة مثبتة أو خطر جسيم"
+            },
+            {
+              "id": "c",
+              "en": "Every stylistic preference equally",
+              "ar": "كل تفضيل شكلي بالتساوي"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Prioritize based on impact and risk, not aesthetics alone.",
+          "explanation_ar": "رتب الأولويات حسب الأثر والخطر لا المظهر وحده."
+        },
+        {
+          "id": "v15-tech-debt-2",
+          "type": "single",
+          "question_en": "What should an engineering debt record contain?",
+          "question_ar": "ماذا يتضمن سجل الدين الهندسي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only a vague complaint",
+              "ar": "شكوى مبهمة فقط"
+            },
+            {
+              "id": "b",
+              "en": "A promise never to revisit the issue",
+              "ar": "وعد بعدم إعادة النظر"
+            },
+            {
+              "id": "c",
+              "en": "Context, impact and a plausible remediation condition",
+              "ar": "السياق والأثر وشرط معالجة معقول"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Specific records support later engineering decisions.",
+          "explanation_ar": "تدعم السجلات المحددة القرارات الهندسية اللاحقة."
+        }
+      ]
+    },
+    "mentoring": {
+      "topic_id": "mentoring",
+      "questions": [
+        {
+          "id": "v15-mentoring-1",
+          "type": "single",
+          "question_en": "Which code-review feedback is most actionable?",
+          "question_ar": "أي ملاحظة مراجعة كود أكثر قابلية للتنفيذ؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A specific issue, its impact and how to verify a fix",
+              "ar": "مشكلة محددة وأثرها وكيفية التحقق من إصلاحها"
+            },
+            {
+              "id": "b",
+              "en": "A personal judgment about the author",
+              "ar": "حكم شخصي على المؤلف"
+            },
+            {
+              "id": "c",
+              "en": "An unexplained demand to rewrite everything",
+              "ar": "طلب غير مفسر لإعادة كتابة كل شيء"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Actionable feedback concerns the work and provides a path to resolution.",
+          "explanation_ar": "تركز الملاحظة القابلة للتنفيذ على العمل وتوفر مسارًا للحل."
+        },
+        {
+          "id": "v15-mentoring-2",
+          "type": "single",
+          "question_en": "How should a nonblocking style preference be communicated?",
+          "question_ar": "كيف نوضح تفضيلًا شكليًا غير مانع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Never distinguish severity",
+              "ar": "لا تميز الخطورة أبدًا"
+            },
+            {
+              "id": "b",
+              "en": "Label it as optional and explain the preference",
+              "ar": "صنفه اختياريًا واشرح التفضيل"
+            },
+            {
+              "id": "c",
+              "en": "Declare every preference a security defect",
+              "ar": "اعتبر كل تفضيل عيبًا أمنيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Severity distinctions make collaboration clearer.",
+          "explanation_ar": "يجعل تمييز الخطورة التعاون أوضح."
+        }
+      ]
+    },
+    "interview": {
+      "topic_id": "interview",
+      "questions": [
+        {
+          "id": "v15-interview-1",
+          "type": "single",
+          "question_en": "What should come before choosing a database in a design interview?",
+          "question_ar": "ماذا يسبق اختيار قاعدة البيانات في مقابلة تصميم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Choose the most fashionable engine",
+              "ar": "اختر المحرك الأكثر رواجًا"
+            },
+            {
+              "id": "b",
+              "en": "Guarantee exact latency without measurements",
+              "ar": "اضمن زمنًا دقيقًا دون قياسات"
+            },
+            {
+              "id": "c",
+              "en": "Clarify access patterns, consistency and workload requirements",
+              "ar": "وضح أنماط الوصول والاتساق ومتطلبات الحمل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Requirements determine which trade-offs are relevant.",
+          "explanation_ar": "تحدد المتطلبات المفاضلات ذات الصلة."
+        },
+        {
+          "id": "v15-interview-2",
+          "type": "single",
+          "question_en": "How should a proposed capacity estimate be presented?",
+          "question_ar": "كيف يقدم تقدير سعة مقترح؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "With assumptions, limitations and a measurement plan",
+              "ar": "مع الافتراضات والقيود وخطة قياس"
+            },
+            {
+              "id": "b",
+              "en": "As a proven production benchmark",
+              "ar": "كقياس إنتاج مثبت"
+            },
+            {
+              "id": "c",
+              "en": "Without a workload or units",
+              "ar": "دون حمل أو وحدات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Estimates are useful when their assumptions and validation needs are explicit.",
+          "explanation_ar": "تفيد التقديرات عندما تكون افتراضاتها واحتياجات تحققها صريحة."
         }
       ]
     }
