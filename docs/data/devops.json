@@ -216,18 +216,28 @@
           "en": "Git",
           "ar": "جِت",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A commit identifies a snapshot, not a successful release. Review a scoped diff and test the exact commit before merging; avoid rewriting shared history without coordination.\n\nPractice: Create a small branch, review its diff, run a regression test and record its commit ID.",
+          "note_ar": "يحدد الالتزام لقطة من الكود وليس إصدارًا ناجحًا. راجع فرقًا محددًا واختبر الالتزام نفسه قبل الدمج؛ تجنب إعادة كتابة التاريخ المشترك دون تنسيق.\n\nتطبيق: أنشئ فرعًا صغيرًا وراجع الفرق وشغّل اختبار انحدار وسجل معرف الالتزام.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://git-scm.com/book/en/v2"
+            }
+          ]
         },
         {
           "id": "devops-github",
           "en": "GitHub",
           "ar": "جيت هَب",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Pull requests combine changes, review and automated evidence. A green check applies to its tested revision and configured checks, not all future revisions or production behavior.\n\nPractice: Prepare a pull request with scope, test results, limitations and a rollback note.",
+          "note_ar": "تجمع طلبات الدمج التغييرات والمراجعة والأدلة الآلية. ينطبق الفحص الناجح على النسخة المختبرة والفحوص المعدة، لا كل النسخ اللاحقة أو سلوك الإنتاج.\n\nتطبيق: أعد طلب دمج يتضمن النطاق ونتائج الاختبار والقيود وملاحظة التراجع.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.github.com/en/pull-requests"
+            }
+          ]
         },
         {
           "id": "devops-gitlab",
@@ -281,9 +291,14 @@
           "en": "HTTP / HTTPS",
           "ar": "HTTP و HTTPS",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "HTTP distinguishes protocol status and business outcome. Health checks should exercise relevant dependencies and distinguish service readiness from simple process liveness.\n\nPractice: Define a readiness check and a representative request; document what each can establish.",
+          "note_ar": "يميز HTTP حالة البروتوكول ونتيجة الأعمال. ينبغي أن تفحص اختبارات الصحة الاعتماديات المعنية وتميز جاهزية الخدمة عن مجرد حياة العملية.\n\nتطبيق: حدد فحص جاهزية وطلبًا ممثلًا ووثق ما يثبته كل منهما.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.rfc-editor.org/rfc/rfc9110"
+            }
+          ]
         },
         {
           "id": "devops-ssl",
@@ -337,9 +352,14 @@
           "en": "Nginx",
           "ar": "إن جينكس",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A reverse proxy forwards requests to configured upstreams. Define timeout and forwarding behavior; trust forwarded identity headers only from an established proxy boundary.\n\nPractice: Test an unavailable upstream, a slow response and untrusted forwarded headers in a staging configuration.",
+          "note_ar": "يمرر الوكيل العكسي الطلبات للوجهات المضبوطة. حدد المهل وسلوك التمرير؛ لا تثق بترويسات الهوية الممررة إلا من حدود وكيل موثوقة.\n\nتطبيق: اختبر وجهة غير متاحة واستجابة بطيئة وترويسات تمرير غير موثوقة في إعداد تجريبي.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+            }
+          ]
         },
         {
           "id": "devops-caddy",
@@ -424,9 +444,14 @@
           "en": "Firewall",
           "ar": "الجدار الناري",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Network filtering controls permitted connections at a boundary. Use least exposure and explicit service requirements; application authorization is still required.\n\nPractice: Write a staging connectivity matrix for public UI, application and private database; test allowed and denied paths.",
+          "note_ar": "يتحكم ترشيح الشبكة بالاتصالات المسموح بها عند حد معين. استخدم أقل تعرض ومتطلبات خدمة صريحة؛ يظل تفويض التطبيق مطلوبًا.\n\nتطبيق: اكتب مصفوفة اتصال تجريبية للواجهة العامة والتطبيق والقاعدة الخاصة؛ اختبر المسارات المسموحة والمرفوضة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://ubuntu.com/server/docs/security-firewall/"
+            }
+          ]
         }
       ]
     },
@@ -623,9 +648,14 @@
           "en": "Ansible",
           "ar": "أنسِبل",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Configuration automation describes desired changes. Prefer idempotent modules and verify repeated runs, failure behavior, target scope and secret handling; dry runs are not proof of deployment.\n\nPractice: Apply a nonsecret configuration to a test target twice and inspect whether the second run changes state unnecessarily.",
+          "note_ar": "تصف أتمتة الإعداد التغييرات المطلوبة. فضل الوحدات عديمة تكرار الأثر وتحقق من تكرار التشغيل وسلوك الفشل ونطاق الأهداف والأسرار؛ المحاكاة لا تثبت النشر.\n\nتطبيق: طبق إعدادًا غير سري على هدف اختباري مرتين وافحص هل يغير التشغيل الثاني الحالة دون حاجة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.ansible.com/"
+            }
+          ]
         },
         {
           "id": "devops-chef",
@@ -731,9 +761,14 @@
           "en": "HashiCorp Vault",
           "ar": "خزنة Vault",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A secret manager supports controlled access and lifecycle policies for secrets. Use narrowly scoped identities, rotation and audit; do not expose secret values in logs or exports.\n\nPractice: Sketch an application secret retrieval and rotation flow with a failure path and no secret logging.",
+          "note_ar": "يدعم مدير الأسرار الوصول المضبوط وسياسات دورة حياة الأسرار. استخدم هويات ضيقة النطاق والتدوير والتدقيق؛ لا تعرض قيم الأسرار في السجلات أو التصدير.\n\nتطبيق: ارسم مسار جلب سر للتطبيق وتدويره مع مسار فشل دون تسجيل قيم الأسرار.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.hashicorp.com/vault/docs"
+            }
+          ]
         },
         {
           "id": "devops-sealed",
@@ -801,9 +836,14 @@
           "en": "Grafana",
           "ar": "جرافانا",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A dashboard visualizes queried observations with units, time range and aggregation. Missing data is not automatically zero or healthy; display coverage and investigate source quality.\n\nPractice: Design a request dashboard with throughput, failure count, denominator and an explicit no-data state.",
+          "note_ar": "تعرض اللوحة مشاهدات مستعلمًا عنها بوحدات ونطاق زمني وتجميع. لا تعني البيانات المفقودة صفرًا أو صحة تلقائيًا؛ اعرض التغطية وافحص جودة المصدر.\n\nتطبيق: صمم لوحة طلبات تشمل المعدل وعدد الإخفاقات والمقام وحالة غياب البيانات.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://grafana.com/docs/grafana/latest/"
+            }
+          ]
         },
         {
           "id": "devops-otel",
