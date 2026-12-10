@@ -9,7 +9,7 @@ test("catalog and quiz manifest agree with real files",()=>{const fs=require("no
 
 test("V11 fully covered curricula and manifest match topic-level assessments",()=>{
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),catalog=read("roadmaps.json"),manifest=read("quiz_coverage.json");
- assert.deepEqual([catalog.stats.quiz_topic_count,catalog.stats.quiz_question_count,catalog.stats.quiz_coverage_percent],[272,544,66.3]);
+ assert.deepEqual([catalog.stats.quiz_topic_count,catalog.stats.quiz_question_count,catalog.stats.quiz_coverage_percent],[306,612,74.6]);
  for(const [slug,count] of [["ai-engineer",26],["python",19],["frontend",34],["fullstack",17],["data",18],["mobile",15]]){
   const road=read(slug+".json"),quiz=read("quizzes/"+slug+".json"),nodes=road.groups.flatMap(g=>g.nodes);
   assert.equal(nodes.length,count);assert.equal(Object.keys(quiz.topics).length,count);
@@ -24,13 +24,13 @@ test("Backend practice preserves partial coverage and valid topic IDs",()=>{
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data");
  const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),d=read("backend.json"),q=read("quizzes/backend.json"),cat=read("roadmaps.json").roadmaps.find(r=>r.slug==="backend");
  const nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n]));
- assert.equal(nodes.size,82);assert.equal(Object.keys(q.topics).length,48);assert.equal(cat.quiz_coverage_percent,58.5);
+ assert.equal(nodes.size,82);assert.equal(Object.keys(q.topics).length,82);assert.equal(cat.quiz_coverage_percent,100);
  for(const [id,entry] of Object.entries(q.topics)){const n=nodes.get(id);assert(n?.note_en?.includes("Practice:"));assert(n.note_ar.includes("تطبيق:"));assert(n.resources.length);assert.equal(entry.questions.length,2);}
 });
 
 test("V9 operations and professional assessments match real content and stable topic IDs",()=>{
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),catalog=read("roadmaps.json"),manifest=read("quiz_coverage.json");
- for(const [slug,total,covered,added] of [["devops",86,33,14],["professional",45,45,10],["backend",82,48,6]]){
+ for(const [slug,total,covered,added] of [["devops",86,33,14],["professional",45,45,10],["backend",82,82,6]]){
   const d=read(slug+".json"),q=read("quizzes/"+slug+".json"),nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n]));
   assert.equal(nodes.size,total);assert.equal(Object.keys(q.topics).length,covered);let addedTopics=0;
   for(const [id,entry] of Object.entries(q.topics)){assert(nodes.has(id));if(!entry.questions.some(x=>x.id.startsWith("v9-")))continue;addedTopics++;const n=nodes.get(id);
@@ -89,3 +89,5 @@ test("V16 backend networking and API lessons have twelve new bilingual topic ass
 test("V17 DevOps release and infrastructure topics have eight new bilingual assessments",()=>{const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),d=read("devops.json"),q=read("quizzes/devops.json"),nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n])),added=Object.entries(q.topics).filter(([id,e])=>e.questions.some(x=>x.id.startsWith("v17-")));assert.equal(added.length,8);for(const [id,e] of added){const n=nodes.get(id);assert(n.note_en.includes("Practice:")&&n.note_ar.includes("تطبيق:"));assert(n.resources.length);assert.equal(e.questions.length,2);}});
 
 test("V18 professional track completes all 45 topics with sixteen new bilingual assessments",()=>{const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),d=read("professional.json"),q=read("quizzes/professional.json"),nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n])),added=Object.entries(q.topics).filter(([id,e])=>e.questions.some(x=>x.id.startsWith("v18-")));assert.equal(added.length,16);assert.equal(Object.keys(q.topics).length,nodes.size);for(const [id,e] of added){const n=nodes.get(id);assert(n.note_en.includes("Practice:")&&n.note_ar.includes("تطبيق:"));assert(n.resources.length);assert.equal(e.questions.length,2);}});
+
+test("V19 completes backend assessments for all 82 topics, including 34 new bilingual practices",()=>{const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),d=read("backend.json"),q=read("quizzes/backend.json"),nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n])),added=Object.entries(q.topics).filter(([id,e])=>e.questions.some(x=>x.id.startsWith("v19-")));assert.equal(added.length,34);assert.equal(Object.keys(q.topics).length,nodes.size);for(const [id,e] of added){const n=nodes.get(id);assert(n.note_en.includes("Practice:")&&n.note_ar.includes("تطبيق:"));assert(n.resources.length);assert.equal(e.questions.length,2);for(const q of e.questions){assert.equal(q.options.length,3);assert.equal(new Set(q.options.map(o=>o.en)).size,3);assert.equal(new Set(q.options.map(o=>o.ar)).size,3);assert(q.options.some(o=>o.id===q.answer[0]));}}});
