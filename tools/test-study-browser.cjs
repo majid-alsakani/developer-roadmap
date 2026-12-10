@@ -350,8 +350,12 @@ async function main(){
   await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:true});await delay(200);assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Compact directory narrow overflow");
   await call("Page.navigate",{url:base+"/python-lab.html"});await until(()=>ev("document.querySelectorAll('.platform-nav a').length===17"));assert.match(await ev("document.querySelector('.platform-nav [aria-current=page]').href"),/python-lab.html$/);
   assert.equal(await ev("document.querySelector('.platform-skip').getAttribute('href')"),"#platform-main");assert.equal(await ev("document.querySelector('main').tabIndex"),-1);
-  await ev("document.querySelector('.platform-skip').focus()");assert.equal(await ev("document.activeElement.className"),"platform-skip");
-  assert(await ev("getComputedStyle(document.querySelector('.platform-skip')).outlineStyle!=='none'"));
+  await call("Page.bringToFront");await ev("document.activeElement.blur();window.scrollTo(0,0)");
+  await call("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});await call("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+  const skipEvidence=await ev("(()=>{const a=document.querySelector('.platform-skip');const s=getComputedStyle(a),r=a.getBoundingClientRect();return {active:document.activeElement===a,focused:a.matches(':focus'),visible:r.top>=0&&r.bottom<=innerHeight,border:parseFloat(s.borderTopWidth),outline:s.outlineStyle,transform:s.transform,focusVisible:a.matches(':focus-visible')}})()");
+  assert(skipEvidence.active,JSON.stringify(skipEvidence));assert(skipEvidence.visible,JSON.stringify(skipEvidence));assert(skipEvidence.border>=2||skipEvidence.outline!=="none",JSON.stringify(skipEvidence));
+  await call("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});await call("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+  assert.equal(await ev("document.activeElement===document.querySelector('main')"),true);
   await ev("document.querySelector('.platform-nav summary').focus();document.querySelector('.platform-nav summary').click()");assert.equal(await ev("document.querySelector('.platform-nav details').open"),true);await ev("document.querySelector('.platform-nav summary').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");assert.equal(await ev("document.querySelector('.platform-nav details').open"),false);
   assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Python navigation narrow overflow");assert.equal(await ev("JSON.parse(localStorage.getItem('rm_progress_frontend')).obsolete"),"done");
   console.log("V19 checks passed: compact tool directory, all destinations, locale, layout, keyboard focus and Python integration.");
