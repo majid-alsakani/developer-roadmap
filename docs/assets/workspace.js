@@ -2,6 +2,7 @@
 "use strict";
 const C=window.RoadmapWorkspaceCore,S=window.RoadmapStudyCore,$=id=>document.getElementById(id),SLUGS=["professional","frontend","backend","ai-engineer","python","devops","fullstack","mobile","data","android"];
 const D={
+atlas:["الأطلس","Knowledge atlas"],
 project:["المحاكاة","Project simulator"],
 portfolio:["ملف الأعمال","Portfolio"],
 assessment:["التقييم","Assessment"],
