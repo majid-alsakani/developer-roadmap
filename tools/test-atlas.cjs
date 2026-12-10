@@ -2,8 +2,8 @@ const {test}=require("node:test"),assert=require("node:assert/strict"),fs=requir
 const root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),index=read("roadmaps.json"),items=C.catalog(index);
 const road=i=>read(i.slug+".json"),quiz=i=>read("quizzes/"+i.slug+".json"),tracks=items.map(i=>C.track(i,road(i),quiz(i),{})),s=C.snapshot(items,tracks);
 test("V18 validates every curriculum stage and all real quiz banks",()=>{
- assert(items);assert(tracks.every(Boolean));assert.equal(s.nodes.length,410);assert.equal(s.expectedTopics,410);assert.equal(s.expectedStages,70);assert.equal(s.tracks.reduce((n,t)=>n+t.stages.length,0),70);assert.equal(s.summary.covered,306);assert.equal(s.summary.quizKnown,410);assert.equal(s.summary.questions,612);assert.equal(s.summary.pending,410);
- assert.equal(s.tracks.filter(t=>C.metrics(t.nodes).covered===t.nodes.length).length,8);assert.equal(C.filter(s,{slug:"professional",quiz:"covered"}).length,45);assert.equal(C.filter(s,{quiz:"missing"}).length,104);assert.equal(C.filter(s,{quiz:"unknown"}).length,0);
+ assert(items);assert(tracks.every(Boolean));assert.equal(s.nodes.length,410);assert.equal(s.expectedTopics,410);assert.equal(s.expectedStages,70);assert.equal(s.tracks.reduce((n,t)=>n+t.stages.length,0),70);assert.equal(s.summary.covered,322);assert.equal(s.summary.quizKnown,410);assert.equal(s.summary.questions,644);assert.equal(s.summary.pending,410);
+ assert.equal(s.tracks.filter(t=>C.metrics(t.nodes).covered===t.nodes.length).length,8);assert.equal(C.filter(s,{slug:"professional",quiz:"covered"}).length,45);assert.equal(C.filter(s,{quiz:"missing"}).length,88);assert.equal(C.filter(s,{quiz:"unknown"}).length,0);
 });
 test("stage maps preserve every topic exactly once and search uses real bilingual metadata",()=>{
  const groups=C.groups(s,s.nodes);assert.equal(groups.length,70);assert.equal(groups.flatMap(g=>g.nodes).length,410);assert.equal(new Set(groups.flatMap(g=>g.nodes.map(n=>n.key))).size,410);
