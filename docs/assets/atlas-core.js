@@ -1,0 +1,24 @@
+/* Read-only curriculum atlas. Connections reuse existing curated workspace edges; no prerequisite inference. */
+(function(root){const factory=function makeAtlas(A,W,T){
+ const obj=x=>x&&typeof x==="object"&&!Array.isArray(x),str=x=>typeof x==="string"&&x.trim().length>0,id=x=>str(x)&&/^[a-z0-9_-]+$/i.test(x);
+ const statuses=["done","learning","pending","skip","unknown"],slugs=["professional","frontend","backend","ai-engineer","python","devops","fullstack","mobile","data","android"];
+ function catalog(index){const items=index?.roadmaps;if(!Array.isArray(items)||items.length!==slugs.length||new Set(items.map(i=>i?.slug)).size!==slugs.length||items.some(i=>!slugs.includes(i.slug)||!str(i.en)||!str(i.ar)||!Number.isInteger(i.topic_count)||i.topic_count<1||!Number.isInteger(i.stage_count)||i.stage_count<1||!Number.isInteger(i.quiz_topic_count)||i.quiz_topic_count<0||i.quiz_topic_count>i.topic_count||!Number.isInteger(i.quiz_question_count)||i.quiz_question_count<0))return null;return items;}
+ function track(item,road,quiz,progress){
+  if(!item||road?.slug!==item.slug||!Array.isArray(road.groups)||road.groups.length!==item.stage_count)return null;
+  const nodes=[],stages=[],seen=new Set(),bank=A.bank(item,road,quiz),byQuiz=bank?new Map(bank.topics.map(t=>[t.id,t.questions.length])):null,known=!!obj(progress);
+  for(const [stage,g] of road.groups.entries()){if(!str(g?.en)||!str(g.ar)||!Array.isArray(g.nodes)||!g.nodes.length)return null;const keys=[];for(const n of g.nodes){if(!id(n?.id)||seen.has(n.id)||!str(n.en)||!str(n.ar)||!["primary","secondary","optional"].includes(n.type))return null;seen.add(n.id);const key=item.slug+"/"+n.id;keys.push(key);const status=known?(!Object.hasOwn(progress,n.id)?"pending":statuses.slice(0,4).includes(progress[n.id])?progress[n.id]:"unknown"):"unknown";nodes.push({key,slug:item.slug,id:n.id,en:n.en,ar:n.ar,trackEn:item.en,trackAr:item.ar,stage,stageEn:g.en,stageAr:g.ar,type:n.type,status,questionCount:byQuiz?(byQuiz.get(n.id)||0):null,noteEn:typeof n.note_en==="string"?n.note_en:"",noteAr:typeof n.note_ar==="string"?n.note_ar:""});}stages.push({key:item.slug+"/"+stage,slug:item.slug,stage,en:g.en,ar:g.ar,keys});}
+  if(nodes.length!==item.topic_count)return null;return {slug:item.slug,en:item.en,ar:item.ar,nodes,stages,quizKnown:!!bank,progressKnown:known};
+ }
+ function metrics(nodes){const counts=Object.fromEntries(statuses.map(s=>[s,nodes.filter(n=>n.status===s).length]));const quizKnown=nodes.filter(n=>n.questionCount!==null).length;return {total:nodes.length,...counts,quizKnown,covered:nodes.filter(n=>n.questionCount>0).length,questions:nodes.reduce((s,n)=>s+(n.questionCount||0),0)}}
+ function snapshot(items,tracks){
+  if(!Array.isArray(items)||!Array.isArray(tracks)||tracks.length!==items.length)return null;
+  const valid=tracks.filter(Boolean),nodes=valid.flatMap(t=>t.nodes),lookup=new Map(nodes.map(n=>[n.key,n])),relations=new Map(nodes.map(n=>[n.key,new Map()]));
+  for(const path of W.paths){for(const [a,b] of path.edges){const x=path.nodes[a],y=path.nodes[b];if(x===y||!lookup.has(x)||!lookup.has(y))continue;for(const [from,to] of [[x,y],[y,x]]){const m=relations.get(from);if(!m.has(to))m.set(to,[]);const titles=m.get(to);if(!titles.some(p=>p.id===path.id))titles.push({id:path.id,title:path.title});}}}
+  const edgeCount=[...relations.values()].reduce((n,m)=>n+m.size,0)/2;
+  return {tracks:valid,missing:items.filter(x=>!valid.some(t=>t.slug===x.slug)).map(x=>x.slug),nodes,lookup,relations,edgeCount,expectedTopics:items.reduce((n,x)=>n+x.topic_count,0),expectedStages:items.reduce((n,x)=>n+x.stage_count,0),summary:metrics(nodes)};
+ }
+ function filter(s,opts={}){const words=T.normalize(opts.query).split(/\s+/).filter(Boolean);return s.nodes.filter(n=>(!opts.slug||n.slug===opts.slug)&&(!opts.status||n.status===opts.status)&&(!opts.quiz||(opts.quiz==="covered"?n.questionCount>0:opts.quiz==="missing"?n.questionCount===0:n.questionCount===null))&&words.every(w=>T.normalize([n.en,n.ar,n.id,n.trackEn,n.trackAr,n.stageEn,n.stageAr].join(" ")).includes(w)))}
+ function groups(s,nodes){const keys=new Set(nodes.map(n=>n.key));return s.tracks.flatMap(t=>t.stages.map(stage=>({...stage,nodes:stage.keys.filter(k=>keys.has(k)).map(k=>s.lookup.get(k))})).filter(g=>g.nodes.length));}
+ function related(s,key){const n=s.lookup.get(key);if(!n)return null;const curated=[...(s.relations.get(key)||new Map())].map(([k,paths])=>({node:s.lookup.get(k),paths})),peers=s.nodes.filter(x=>x.slug===n.slug&&x.stage===n.stage&&x.key!==key);return {node:n,curated,peers}}
+ return {statuses,slugs,catalog,track,metrics,snapshot,filter,groups,related};
+};if(typeof module==='object'&&module.exports)module.exports=factory(require('./assessment-core.js'),require('./workspace-core.js'),require('./track-core.js'));else root.RoadmapAtlasCore=factory(root.RoadmapAssessmentCore,root.RoadmapWorkspaceCore,root.RoadmapTrackCore);})(typeof globalThis==='object'?globalThis:this);
