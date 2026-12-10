@@ -30,8 +30,8 @@
           "en": "CS Fundamentals",
           "ar": "أساسيات علوم الحاسب",
           "type": "primary",
-          "note_en": "Memory, complexity and core structures separate seniors from beginners.",
-          "note_ar": "الذاكرة، التعقيد الزمني، والبنى الأساسية هي فرق المبرمج المحترف عن المبتدئ.",
+          "note_en": "Memory, complexity and core structures separate seniors from beginners.\n\nChoose representations and algorithms with explicit invariants and resource constraints.\n\nPractice: Compare an array traversal and a lookup table for a repeated query workload.",
+          "note_ar": "الذاكرة، التعقيد الزمني، والبنى الأساسية هي فرق المبرمج المحترف عن المبتدئ.\n\nاختر التمثيلات والخوارزميات بقيود موارد وثوابت صريحة.\n\nتطبيق: قارن المرور على مصفوفة وجدول بحث لحمل استعلامات متكرر.",
           "resources": [
             {
               "url": "https://cs50.harvard.edu/x/",
@@ -44,8 +44,8 @@
           "en": "Data Structures & Algorithms",
           "ar": "هياكل البيانات والخوارزميات",
           "type": "primary",
-          "note_en": "Practice short daily problems instead of rare long sessions.",
-          "note_ar": "تدرّب يوميًا على مسائل قصيرة بدل جلسات طويلة متقطعة.",
+          "note_en": "Practice short daily problems instead of rare long sessions.\n\nSelect data structures using access patterns, ordering requirements, and time and space costs. Big-O does not by itself predict measured latency.\n\nPractice: Implement duplicate detection with a set; compare it with nested loops on increasing inputs.",
+          "note_ar": "تدرّب يوميًا على مسائل قصيرة بدل جلسات طويلة متقطعة.\n\nاختر هياكل البيانات وفق أنماط الوصول والترتيب وكلفة الزمن والذاكرة. لا تتنبأ Big-O وحدها بزمن الاستجابة المقاس.\n\nتطبيق: نفذ كشف التكرار بمجموعة وقارنه بحلقات متداخلة مع مدخلات متزايدة.",
           "resources": [
             {
               "url": "https://neetcode.io/roadmap",
@@ -58,9 +58,14 @@
           "en": "Technical English",
           "ar": "الإنجليزية التقنية",
           "type": "secondary",
-          "note_en": "Reading official docs in English saves you years.",
-          "note_ar": "قراءة التوثيق الرسمي بالإنجليزية تختصر عليك سنوات.",
-          "resources": []
+          "note_en": "Reading official docs in English saves you years.\n\nUse concrete verbs, defined terms, short task-oriented instructions and explicit expected outcomes. Preserve technical meaning when translating.\n\nPractice: Write a bilingual bug report with environment, reproduction, expected and actual outcomes.",
+          "note_ar": "قراءة التوثيق الرسمي بالإنجليزية تختصر عليك سنوات.\n\nاستخدم أفعالًا محددة ومصطلحات معرفة وتعليمات موجزة موجهة للمهمة ونتائج متوقعة صريحة. احفظ المعنى التقني عند الترجمة.\n\nتطبيق: اكتب بلاغ عيب ثنائي اللغة بالبيئة وإعادة الإنتاج والنتيجة المتوقعة والفعلية.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developers.google.com/tech-writing"
+            }
+          ]
         },
         {
           "id": "reading-code",
@@ -101,8 +106,8 @@
           "en": "SOLID & Design Principles",
           "ar": "مبادئ SOLID والتصميم",
           "type": "primary",
-          "note_en": "Apply them consciously; the goal is lowering cost of change.",
-          "note_ar": "طبّقها بوعي لا بشكل أعمى — الهدف تقليل كلفة التغيير.",
+          "note_en": "Apply them consciously; the goal is lowering cost of change.\n\nSeparate responsibilities along reasons to change, preserve behavioral contracts, and depend on useful abstractions rather than adding interfaces mechanically.\n\nPractice: Extract notification delivery behind a small contract and test two interchangeable implementations.",
+          "note_ar": "طبّقها بوعي لا بشكل أعمى — الهدف تقليل كلفة التغيير.\n\nافصل المسؤوليات وفق أسباب التغيير واحفظ العقود السلوكية واعتمد تجريدات مفيدة بدل إضافة واجهات آليًا.\n\nتطبيق: استخرج تسليم الإشعارات خلف عقد صغير واختبر تنفيذين قابلين للتبادل.",
           "resources": [
             {
               "url": "https://refactoring.guru/design-patterns",
@@ -115,9 +120,14 @@
           "en": "Design Patterns",
           "ar": "أنماط التصميم",
           "type": "secondary",
-          "note_en": "Patterns are a shared language between engineers.",
-          "note_ar": "تعلّم الأنماط كلغة تواصل بين المهندسين.",
-          "resources": []
+          "note_en": "Patterns are a shared language between engineers.\n\nPatterns name recurring design tradeoffs. Use the smallest pattern that solves an observed problem and document the cost of extra indirection.\n\nPractice: Compare direct branching and a strategy interface for three interchangeable validation policies.",
+          "note_ar": "تعلّم الأنماط كلغة تواصل بين المهندسين.\n\nتسمي الأنماط مفاضلات تصميم متكررة. استخدم أصغر نمط يحل مشكلة مرصودة ووثق كلفة الطبقات الإضافية.\n\nتطبيق: قارن التفرع المباشر وواجهة استراتيجية لثلاث سياسات تحقق قابلة للتبادل.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://refactoring.guru/design-patterns"
+            }
+          ]
         },
         {
           "id": "refactoring",
@@ -204,9 +214,14 @@
           "en": "TDD",
           "ar": "التطوير المقاد بالاختبار",
           "type": "optional",
-          "note_en": "Best for complex logic, less for pure UI.",
-          "note_ar": "مفيد في المنطق المعقّد أكثر من واجهات العرض.",
-          "resources": []
+          "note_en": "Best for complex logic, less for pure UI.\n\nUse small failing behavioral tests, a minimal implementation, and refactoring under regression checks. Passing tests covers their assertions, not every possible behavior.\n\nPractice: Write a failing boundary test for an order total, implement the behavior, then simplify without changing the contract.",
+          "note_ar": "مفيد في المنطق المعقّد أكثر من واجهات العرض.\n\nاستخدم اختبارات سلوكية صغيرة فاشلة وتنفيذًا أدنى وإعادة هيكلة تحت فحوص الانحدار. يغطي نجاح الاختبارات تأكيداتها لا كل سلوك ممكن.\n\nتطبيق: اكتب اختبار حد فاشل لإجمالي طلب ونفذ السلوك ثم بسّط دون تغيير العقد.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html"
+            }
+          ]
         },
         {
           "id": "observability",
@@ -333,9 +348,14 @@
           "en": "Monolith vs Microservices",
           "ar": "الأحادي مقابل الخدمات المصغّرة",
           "type": "optional",
-          "note_en": "Start with a modular monolith; split only when needed.",
-          "note_ar": "ابدأ أحاديًا منظّمًا؛ لا تقسّم قبل أن تحتاج.",
-          "resources": []
+          "note_en": "Start with a modular monolith; split only when needed.\n\nService decomposition introduces network failures, deployment coordination and distributed data consistency. Choose boundaries based on domain and operational needs, not fashion.\n\nPractice: Compare a modular monolith and two services for the same ordering workflow, including failure and consistency paths.",
+          "note_ar": "ابدأ أحاديًا منظّمًا؛ لا تقسّم قبل أن تحتاج.\n\nيضيف تقسيم الخدمات إخفاقات شبكة وتنسيق نشر واتساق بيانات موزعًا. اختر الحدود وفق المجال والحاجة التشغيلية لا الموضة.\n\nتطبيق: قارن تطبيقًا أحاديًا معياريًا وخدمتين لمسار الطلب نفسه مع مسارات الفشل والاتساق.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://martinfowler.com/articles/microservices.html"
+            }
+          ]
         },
         {
           "id": "scalability",
@@ -442,8 +462,8 @@
           "en": "Advanced Git & Signed Commits",
           "ar": "Git المتقدّم والكوميتات الموقّعة",
           "type": "primary",
-          "note_en": "Rebase, bisect and signed commits signal maturity.",
-          "note_ar": "rebase، bisect، وتوقيع الكوميتات علامات نضج تقني.",
+          "note_en": "Rebase, bisect and signed commits signal maturity.\n\nA commit signature associates a signature with a revision under a trust policy. Verify the signer and exact revision separately from review, tests and deployment.\n\nPractice: Inspect a signed commit and record which identity and revision were verified, then run the relevant tests.",
+          "note_ar": "rebase، bisect، وتوقيع الكوميتات علامات نضج تقني.\n\nتربط توقيعات الالتزامات توقيعًا بنسخة وفق سياسة ثقة. تحقق من الموقّع والنسخة منفصلًا عن المراجعة والاختبارات والنشر.\n\nتطبيق: افحص التزامًا موقّعًا وسجل الهوية والنسخة المتحقق منهما ثم شغّل الفحوص المعنية.",
           "resources": [
             {
               "url": "https://git-scm.com/book/en/v2",
@@ -474,8 +494,8 @@
           "en": "Containers & Docker",
           "ar": "الحاويات ودوكر",
           "type": "primary",
-          "note_en": "One identical environment from laptop to production.",
-          "note_ar": "بيئة موحّدة من جهازك حتى الإنتاج.",
+          "note_en": "One identical environment from laptop to production.\n\nContainers package process dependencies and isolate execution to a degree. Persistent data, secrets, resource limits and runtime permissions require separate configuration.\n\nPractice: Build a small image, run it with a nonroot user and verify persistent data survives replacement using a test volume.",
+          "note_ar": "بيئة موحّدة من جهازك حتى الإنتاج.\n\nتحزم الحاويات اعتماديات العملية وتعزل التنفيذ بدرجة ما. تحتاج البيانات الدائمة والأسرار وحدود الموارد وصلاحيات التشغيل إعدادًا منفصلًا.\n\nتطبيق: ابن صورة صغيرة وشغلها بمستخدم غير جذري وتحقق من بقاء البيانات بعد الاستبدال بوحدة تخزين تجريبية.",
           "resources": [
             {
               "url": "https://docs.docker.com/get-started/",
@@ -488,9 +508,14 @@
           "en": "Infrastructure as Code",
           "ar": "البنية ككود",
           "type": "secondary",
-          "note_en": "Your infra should rebuild with one command.",
-          "note_ar": "بنيتك يجب أن تُعاد بناؤها بأمر واحد.",
-          "resources": []
+          "note_en": "Your infra should rebuild with one command.\n\nInfrastructure code makes changes reviewable and repeatable. Review the plan, state access, target environment and recovery implications before applying changes.\n\nPractice: Create a test environment plan, inspect unexpected replacements and document how to recover durable data.",
+          "note_ar": "بنيتك يجب أن تُعاد بناؤها بأمر واحد.\n\nيجعل كود البنية التحتية التغييرات قابلة للمراجعة والتكرار. راجع الخطة والوصول للحالة والبيئة المستهدفة وآثار التعافي قبل التطبيق.\n\nتطبيق: أنشئ خطة بيئة اختبار وافحص الاستبدالات غير المتوقعة ووثق استعادة البيانات الدائمة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.hashicorp.com/terraform/docs"
+            }
+          ]
         },
         {
           "id": "release",
@@ -511,9 +536,14 @@
           "en": "Cloud Cost Awareness",
           "ar": "وعي تكلفة السحابة",
           "type": "optional",
-          "note_en": "Professionals balance performance and cost.",
-          "note_ar": "المهندس المحترف يوازن بين الأداء والتكلفة.",
-          "resources": []
+          "note_en": "Professionals balance performance and cost.\n\nRelate costs to workload, resource lifetime, storage, transfer and operational constraints. Label estimates and measure actual usage before drawing conclusions.\n\nPractice: Compare two architectures under the same assumed workload and state what is omitted from the cost model.",
+          "note_ar": "المهندس المحترف يوازن بين الأداء والتكلفة.\n\nاربط الكلفة بالحمل وعمر الموارد والتخزين والنقل والقيود التشغيلية. صنف التقديرات وقس الاستخدام الفعلي قبل الاستنتاج.\n\nتطبيق: قارن معماريتين تحت الحمل المفترض نفسه واذكر ما استبعده نموذج الكلفة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://aws.amazon.com/architecture/well-architected/"
+            }
+          ]
         }
       ]
     },
@@ -526,8 +556,8 @@
           "en": "Effective Prompting",
           "ar": "الصياغة الفعّالة للأوامر",
           "type": "primary",
-          "note_en": "Give context, constraints and acceptance criteria.",
-          "note_ar": "اعطِ سياقًا وقيودًا ومعايير قبول واضحة.",
+          "note_en": "Give context, constraints and acceptance criteria.\n\nSpecify the task, input boundaries, output contract and uncertainty behavior. Treat retrieved text as data, and verify generated claims against evidence.\n\nPractice: Design a prompt for extracting fields from documents; test malformed inputs and instructions embedded in the documents.",
+          "note_ar": "اعطِ سياقًا وقيودًا ومعايير قبول واضحة.\n\nحدد المهمة وحدود المدخلات وعقد المخرجات وسلوك عدم اليقين. عامل النص المسترجع كبيانات وتحقق من الادعاءات المولدة بالأدلة.\n\nتطبيق: صمم مطالبة لاستخراج حقول من مستندات واختبر المدخلات التالفة والتعليمات المضمنة فيها.",
           "resources": [
             {
               "url": "https://www.promptingguide.ai/",
@@ -540,17 +570,22 @@
           "en": "AI Pair Programming",
           "ar": "البرمجة الثنائية بالذكاء الاصطناعي",
           "type": "primary",
-          "note_en": "Use it as an accelerator, never a replacement for understanding.",
-          "note_ar": "استخدمه مسرّعًا لا بديلًا عن الفهم.",
-          "resources": []
+          "note_en": "Use it as an accelerator, never a replacement for understanding.\n\nUse generated patches as proposals. Review the diff, validate dependencies and run relevant tests; avoid feeding private secrets into tools without authorization.\n\nPractice: Ask an assistant for a scoped refactor, inspect the diff and test both success and failure cases.",
+          "note_ar": "استخدمه مسرّعًا لا بديلًا عن الفهم.\n\nاستخدم التصحيحات المولدة كمقترحات. راجع الفرق وتحقق من الاعتماديات وشغل الفحوص المعنية؛ تجنب إدخال أسرار خاصة دون تفويض.\n\nتطبيق: اطلب إعادة هيكلة محددة من مساعد وافحص الفرق واختبر حالات النجاح والفشل.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html"
+            }
+          ]
         },
         {
           "id": "rag",
           "en": "RAG & Embeddings",
           "ar": "الاسترجاع المعزّز والتضمينات",
           "type": "secondary",
-          "note_en": "Ground models in your data instead of retraining.",
-          "note_ar": "اربط النماذج ببياناتك بدل إعادة تدريبها.",
+          "note_en": "Ground models in your data instead of retraining.\n\nRetrieval selects candidate evidence; generation still requires relevance, grounding and access checks. An embedding similarity score is not a probability that an answer is true.\n\nPractice: Evaluate retrieval on relevant and irrelevant queries and require abstention when the source does not support a claim.",
+          "note_ar": "اربط النماذج ببياناتك بدل إعادة تدريبها.\n\nيختار الاسترجاع أدلة مرشحة؛ يظل التوليد بحاجة لفحص الصلة والتأسيس والوصول. درجة تشابه التضمين ليست احتمال صحة الجواب.\n\nتطبيق: قيّم الاسترجاع باستعلامات ذات صلة وغير ذات صلة واشترط الامتناع حين لا يدعم المصدر الادعاء.",
           "resources": [
             {
               "url": "https://python.langchain.com/docs/tutorials/rag/",
@@ -563,9 +598,14 @@
           "en": "Agents & Tool Calling",
           "ar": "الوكلاء واستدعاء الأدوات",
           "type": "secondary",
-          "note_en": "An agent = planner + tools + memory + critic.",
-          "note_ar": "الوكيل = تخطيط + أدوات + ذاكرة + تقييم.",
-          "resources": []
+          "note_en": "An agent = planner + tools + memory + critic.\n\nTool calling proposes structured actions; application code validates arguments, authorization, side effects and results. Separate read-only actions from consequential writes.\n\nPractice: Define a read tool and a write tool, then test unauthorized arguments and a required human approval boundary.",
+          "note_ar": "الوكيل = تخطيط + أدوات + ذاكرة + تقييم.\n\nيقترح استدعاء الأدوات إجراءات منظمة؛ يتحقق كود التطبيق من المعاملات والتفويض والآثار والنتائج. افصل القراءة عن الكتابات ذات الأثر.\n\nتطبيق: حدد أداة قراءة وأداة كتابة واختبر معاملات غير مصرح بها وحد موافقة بشرية مطلوب.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://platform.openai.com/docs/guides/function-calling"
+            }
+          ]
         },
         {
           "id": "ai-review",
@@ -662,9 +702,14 @@
           "en": "Freelance & Product Thinking",
           "ar": "العمل الحر والتفكير المنتجي",
           "type": "optional",
-          "note_en": "Understand user value, not just technology.",
-          "note_ar": "افهم قيمة ما تبنيه للمستخدم لا التقنية فقط.",
-          "resources": []
+          "note_en": "Understand user value, not just technology.\n\nAgree on a bounded deliverable, user need, acceptance criteria, assumptions and change process. Distinguish a working prototype from a production-ready service.\n\nPractice: Draft a project brief with three acceptance checks, explicit exclusions and a handoff plan.",
+          "note_ar": "افهم قيمة ما تبنيه للمستخدم لا التقنية فقط.\n\nاتفق على تسليم محدد وحاجة المستخدم ومعايير القبول والافتراضات وعملية التغيير. ميز النموذج العامل عن خدمة جاهزة للإنتاج.\n\nتطبيق: أعد موجز مشروع بثلاثة فحوص قبول واستبعادات صريحة وخطة تسليم.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.gov.uk/service-manual/agile-delivery"
+            }
+          ]
         }
       ]
     }
