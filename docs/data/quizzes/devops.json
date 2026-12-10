@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "devops",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "topics": {
     "devops-python": {
       "topic_id": "devops-python",
@@ -1526,6 +1526,494 @@
           ],
           "explanation_en": "Application and data changes may need a coordinated migration and recovery plan.",
           "explanation_ar": "قد تحتاج تغييرات التطبيق والبيانات خطة ترحيل واستعادة منسقة."
+        }
+      ]
+    },
+    "devops-git": {
+      "topic_id": "devops-git",
+      "questions": [
+        {
+          "id": "v17-devops-git-1",
+          "type": "single",
+          "question_en": "What should a release check identify?",
+          "question_ar": "ماذا ينبغي أن يحدد فحص الإصدار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The exact commit or artifact tested",
+              "ar": "الالتزام أو الحزمة المختبرة بدقة"
+            },
+            {
+              "id": "b",
+              "en": "Only a branch name",
+              "ar": "اسم الفرع فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only the author name",
+              "ar": "اسم المؤلف فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A moving branch name is not an immutable tested identity.",
+          "explanation_ar": "اسم الفرع المتغير ليس هوية ثابتة مختبرة."
+        },
+        {
+          "id": "v17-devops-git-2",
+          "type": "single",
+          "question_en": "Why keep an unrelated refactor out of a bug-fix commit when possible?",
+          "question_ar": "لماذا نفصل إعادة هيكلة غير مرتبطة عن التزام إصلاح عيب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To avoid tests",
+              "ar": "لتجنب الاختبارات"
+            },
+            {
+              "id": "b",
+              "en": "To make review and rollback more focused",
+              "ar": "لتسهيل المراجعة والتراجع المحددين"
+            },
+            {
+              "id": "c",
+              "en": "To guarantee no defects exist",
+              "ar": "لضمان انعدام العيوب"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A scoped change reduces ambiguity about its impact.",
+          "explanation_ar": "يقلل التغيير المحدد غموض أثره."
+        }
+      ]
+    },
+    "devops-github": {
+      "topic_id": "devops-github",
+      "questions": [
+        {
+          "id": "v17-devops-github-1",
+          "type": "single",
+          "question_en": "A new commit is pushed after approval. What should be checked?",
+          "question_ar": "دُفع التزام جديد بعد الموافقة. ماذا ينبغي فحصه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Assume the previous review covers all changes",
+              "ar": "افترض شمول المراجعة السابقة لكل تغيير"
+            },
+            {
+              "id": "b",
+              "en": "Delete check history",
+              "ar": "احذف تاريخ الفحوص"
+            },
+            {
+              "id": "c",
+              "en": "Whether review and checks cover the new revision",
+              "ar": "هل تشمل المراجعة والفحوص النسخة الجديدة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Evidence must correspond to the revision being released.",
+          "explanation_ar": "يجب أن يتطابق الدليل مع النسخة المراد إصدارها."
+        },
+        {
+          "id": "v17-devops-github-2",
+          "type": "single",
+          "question_en": "Does a merged pull request establish production deployment?",
+          "question_ar": "هل يثبت دمج الطلب نشر الإنتاج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; verify the deployment separately",
+              "ar": "لا؛ تحقق من النشر منفصلًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, every merge deploys everywhere",
+              "ar": "نعم كل دمج ينشر في كل مكان"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the PR has a description",
+              "ar": "نعم إذا كان للطلب وصف"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Merge and deployment are different lifecycle events.",
+          "explanation_ar": "الدمج والنشر حدثان مختلفان."
+        }
+      ]
+    },
+    "devops-http": {
+      "topic_id": "devops-http",
+      "questions": [
+        {
+          "id": "v17-devops-http-1",
+          "type": "single",
+          "question_en": "A process is running but cannot reach its required database. What can happen?",
+          "question_ar": "العملية تعمل لكنها لا تصل إلى قاعدة البيانات اللازمة. ماذا قد يحدث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The database must be healthy",
+              "ar": "يجب أن تكون القاعدة سليمة"
+            },
+            {
+              "id": "b",
+              "en": "It can be live but not ready to serve",
+              "ar": "قد تكون حية وغير جاهزة للخدمة"
+            },
+            {
+              "id": "c",
+              "en": "All requests must succeed",
+              "ar": "يجب نجاح كل الطلبات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Liveness and readiness answer different questions.",
+          "explanation_ar": "تجيب الحياة والجاهزية عن سؤالين مختلفين."
+        },
+        {
+          "id": "v17-devops-http-2",
+          "type": "single",
+          "question_en": "A health endpoint returns 200. What does that establish?",
+          "question_ar": "يعيد مسار الصحة 200. ماذا يثبت ذلك؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Every business operation is correct",
+              "ar": "كل عملية أعمال صحيحة"
+            },
+            {
+              "id": "b",
+              "en": "The service cannot fail tomorrow",
+              "ar": "لا يمكن فشل الخدمة غدًا"
+            },
+            {
+              "id": "c",
+              "en": "Only the checks that endpoint actually performed",
+              "ar": "الفحوص التي نفذها المسار فعليًا فقط"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Health evidence has a defined scope and time.",
+          "explanation_ar": "لدليل الصحة نطاق وزمن محددان."
+        }
+      ]
+    },
+    "devops-nginx": {
+      "topic_id": "devops-nginx",
+      "questions": [
+        {
+          "id": "v17-devops-nginx-1",
+          "type": "single",
+          "question_en": "Does a proxy timeout prove a write never occurred upstream?",
+          "question_ar": "هل تثبت مهلة الوكيل عدم حدوث الكتابة في الخادم الخلفي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, the upstream outcome may be uncertain",
+              "ar": "لا، قد تكون النتيجة الخلفية غير مؤكدة"
+            },
+            {
+              "id": "b",
+              "en": "Yes, timeout cancels every committed write",
+              "ar": "نعم، تلغي المهلة كل كتابة مثبتة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, when using HTTPS",
+              "ar": "نعم عند استخدام HTTPS"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A timeout describes the observed wait, not a rollback guarantee.",
+          "explanation_ar": "تصف المهلة الانتظار المرصود لا ضمان التراجع."
+        },
+        {
+          "id": "v17-devops-nginx-2",
+          "type": "single",
+          "question_en": "When should an app trust forwarded client identity headers?",
+          "question_ar": "متى يثق التطبيق بترويسات هوية العميل الممررة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Whenever the header has text",
+              "ar": "حين تحتوي الترويسة نصًا"
+            },
+            {
+              "id": "b",
+              "en": "Only under a configured trusted proxy policy",
+              "ar": "فقط وفق سياسة وكيل موثوقة ومضبوطة"
+            },
+            {
+              "id": "c",
+              "en": "Always from any requester",
+              "ar": "دائمًا من أي مستدع"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Untrusted request headers can be supplied by clients.",
+          "explanation_ar": "قد يرسل العملاء ترويسات غير موثوقة."
+        }
+      ]
+    },
+    "devops-firewall": {
+      "topic_id": "devops-firewall",
+      "questions": [
+        {
+          "id": "v17-devops-firewall-1",
+          "type": "single",
+          "question_en": "Does permitting an app port authorize every operation inside the app?",
+          "question_ar": "هل يسمح فتح منفذ التطبيق بكل عملية داخله؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, network permission implies every role",
+              "ar": "نعم إذن الشبكة يعني كل الأدوار"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if the port is 443",
+              "ar": "نعم إذا كان المنفذ 443"
+            },
+            {
+              "id": "c",
+              "en": "No, application authorization remains necessary",
+              "ar": "لا، يظل تفويض التطبيق لازمًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Network access and resource authorization are separate controls.",
+          "explanation_ar": "الوصول الشبكي وتفويض الموارد ضابطان منفصلان."
+        },
+        {
+          "id": "v17-devops-firewall-2",
+          "type": "single",
+          "question_en": "What belongs in a firewall acceptance test?",
+          "question_ar": "ماذا يتضمن اختبار قبول جدار الحماية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Both required allowed paths and prohibited paths",
+              "ar": "المسارات المسموحة اللازمة والمسارات المحظورة"
+            },
+            {
+              "id": "b",
+              "en": "Only ping to one machine",
+              "ar": "فقط اختبار اتصال بجهاز واحد"
+            },
+            {
+              "id": "c",
+              "en": "Only counting firewall rules",
+              "ar": "فقط عد القواعد"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Testing denial checks that exposure matches policy.",
+          "explanation_ar": "يفحص اختبار الرفض تطابق التعرض مع السياسة."
+        }
+      ]
+    },
+    "devops-grafana": {
+      "topic_id": "devops-grafana",
+      "questions": [
+        {
+          "id": "v17-devops-grafana-1",
+          "type": "single",
+          "question_en": "What should a success-rate panel show for zero eligible requests?",
+          "question_ar": "ماذا تعرض لوحة نسبة النجاح عند صفر طلبات مؤهلة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Automatically 0% failure with certainty",
+              "ar": "صفر إخفاق بيقين تلقائي"
+            },
+            {
+              "id": "b",
+              "en": "An undefined or unknown rate",
+              "ar": "نسبة غير معرفة أو مجهولة"
+            },
+            {
+              "id": "c",
+              "en": "Automatically 100%",
+              "ar": "100% تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A zero denominator cannot establish a measured success fraction.",
+          "explanation_ar": "لا يثبت المقام الصفري نسبة نجاح مقاسة."
+        },
+        {
+          "id": "v17-devops-grafana-2",
+          "type": "single",
+          "question_en": "Why state units and time windows?",
+          "question_ar": "لماذا نذكر الوحدات والنوافذ الزمنية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee alerts never fail",
+              "ar": "لضمان عدم فشل التنبيهات"
+            },
+            {
+              "id": "b",
+              "en": "To replace raw data quality checks",
+              "ar": "لاستبدال فحوص جودة البيانات"
+            },
+            {
+              "id": "c",
+              "en": "To make measurements interpretable and comparable when scope matches",
+              "ar": "لتفسير القياسات ومقارنتها حين يتطابق النطاق"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Aggregation and units influence what a metric means.",
+          "explanation_ar": "يؤثر التجميع والوحدات في معنى المؤشر."
+        }
+      ]
+    },
+    "devops-vault": {
+      "topic_id": "devops-vault",
+      "questions": [
+        {
+          "id": "v17-devops-vault-1",
+          "type": "single",
+          "question_en": "Should a diagnostic report include the actual secret value?",
+          "question_ar": "هل يتضمن تقرير تشخيص قيمة السر الفعلية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; include nonsecret identifiers and outcomes",
+              "ar": "لا؛ أدرج معرفات ونتائج غير سرية"
+            },
+            {
+              "id": "b",
+              "en": "Yes, to prove access",
+              "ar": "نعم لإثبات الوصول"
+            },
+            {
+              "id": "c",
+              "en": "Yes, when encoded as Base64",
+              "ar": "نعم عند ترميزه Base64"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Encoding is not confidentiality; diagnostic evidence should exclude secrets.",
+          "explanation_ar": "الترميز ليس سرية؛ يجب استبعاد الأسرار من أدلة التشخيص."
+        },
+        {
+          "id": "v17-devops-vault-2",
+          "type": "single",
+          "question_en": "Does storing a credential in a secret manager alone prove least privilege?",
+          "question_ar": "هل يثبت تخزين اعتماد في مدير أسرار وحده أقل صلاحية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the key name is long",
+              "ar": "نعم إذا طال اسم المفتاح"
+            },
+            {
+              "id": "b",
+              "en": "No, assess actual access policies and use",
+              "ar": "لا، قيّم سياسات الوصول والاستخدام الفعلية"
+            },
+            {
+              "id": "c",
+              "en": "Yes, every identity is restricted automatically",
+              "ar": "نعم كل هوية مقيدة تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Storage and authorization policy are distinct.",
+          "explanation_ar": "التخزين وسياسة التفويض أمران منفصلان."
+        }
+      ]
+    },
+    "devops-ansible": {
+      "topic_id": "devops-ansible",
+      "questions": [
+        {
+          "id": "v17-devops-ansible-1",
+          "type": "single",
+          "question_en": "What is a useful property of an idempotent configuration action?",
+          "question_ar": "ما خاصية مفيدة لإجراء إعداد عديم تكرار الأثر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It must change the system on every run",
+              "ar": "يجب أن يغير النظام في كل تشغيل"
+            },
+            {
+              "id": "b",
+              "en": "It always succeeds even with no access",
+              "ar": "ينجح دائمًا دون وصول"
+            },
+            {
+              "id": "c",
+              "en": "Repeating it after convergence does not introduce unintended changes",
+              "ar": "تكراره بعد الاستقرار لا يدخل تغييرات غير مقصودة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Idempotence concerns repeated effects, not guaranteed execution.",
+          "explanation_ar": "يتعلق عدم تكرار الأثر بالنتائج المتكررة لا ضمان التنفيذ."
+        },
+        {
+          "id": "v17-devops-ansible-2",
+          "type": "single",
+          "question_en": "What must be verified before applying a playbook broadly?",
+          "question_ar": "ماذا يجب التحقق منه قبل تطبيق playbook على نطاق واسع؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Target scope, expected changes and tested recovery",
+              "ar": "نطاق الأهداف والتغييرات المتوقعة والتعافي المختبر"
+            },
+            {
+              "id": "b",
+              "en": "Only the file extension",
+              "ar": "امتداد الملف فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only the number of hosts",
+              "ar": "عدد المضيفين فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Automation can amplify mistakes when scope or recovery is unclear.",
+          "explanation_ar": "قد تضخم الأتمتة الأخطاء حين يغيب وضوح النطاق أو التعافي."
         }
       ]
     }

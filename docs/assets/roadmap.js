@@ -167,6 +167,7 @@ function renderTrackMap(){
   document.getElementById("trackCoverage").textContent=covered+" / "+nodes.length+" "+t("coverage");
   const arch=document.getElementById("trackArchitecture");arch.hidden=!["devops","backend","professional","fullstack","data"].includes(slug);arch.textContent=lang==="ar"?"استوديو المعمارية":"Architecture studio";
   const portfolio=document.getElementById("trackPortfolio");portfolio.textContent=lang==="ar"?"ملف الأعمال":"Portfolio studio";
+  const simulator=document.getElementById("trackSimulator");simulator.hidden=!["backend","devops","fullstack","professional","data"].includes(slug);simulator.textContent=lang==="ar"?"محاكي المشروعات":"Project simulator";
   const knowledge=document.getElementById("trackKnowledge");knowledge.hidden=!["backend","professional","devops","fullstack"].includes(slug);knowledge.textContent=lang==="ar"?"دروس هندسية تفاعلية":"Interactive engineering lessons";
   const assessment=document.getElementById("trackAssessment");assessment.href="./assessment.html?r="+encodeURIComponent(slug);assessment.textContent=lang==="ar"?"التقييم المعرفي":"Knowledge assessment";
   const missions=document.getElementById("trackMissions");const missionByTrack={frontend:"orders",backend:"access",fullstack:"orders",python:"orders",data:"orders","ai-engineer":"access",mobile:"sync",android:"sync",devops:"delivery",professional:"slo"};missions.href="./missions.html?m="+(missionByTrack[slug]||"access");missions.textContent=lang==="ar"?"التحديات الهندسية":"Engineering missions";

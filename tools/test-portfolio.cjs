@@ -21,7 +21,7 @@ test("bounded draft and safe URLs; standalone markup escapes all user text and h
  assert.equal(C.draft({version:9}),null);assert.equal(C.draft({...p,selected:[null]}),null);assert.equal(C.draft({...p,name:"a".repeat(150)}).name.length,100);
  const r=C.report(snap(state),{...p,name:"<script>alert(1)</script>",bio:'<img src=x onerror="alert(1)">'},"ar"),h=C.html(r);assert(h.includes('lang="ar" dir="rtl"'));assert(h.includes("&lt;script&gt;"));assert(h.includes("&lt;img"));assert(!h.includes("<script>"));assert(!h.includes("<img "));assert(h.includes("Content-Security-Policy"));assert(h.includes('rel="noopener noreferrer"'));assert(!h.includes("CODE_SENTINEL"));
 });
-test("shared tool directory is installed on 15 primary pages and every destination exists",()=>{
- const pages=["index","roadmap","learn","games","study","workspace","lab","missions","assessment","academy","studio","reliability","architecture","career","portfolio"];for(const p of pages){const h=fs.readFileSync(path.join(docs,p+".html"),"utf8");assert(h.includes("./assets/platform-nav.js"),p);assert(h.includes("./assets/platform-nav.css"),p);}
- const js=fs.readFileSync(path.join(docs,"assets/platform-nav.js"),"utf8");const links=[...js.matchAll(/\["([a-z-]+\.html)",/g)].map(x=>x[1]);assert.equal(links.length,14);assert.equal(new Set(links).size,14);for(const link of links)assert(fs.existsSync(path.join(docs,link)),link);
+test("shared tool directory is installed on 16 primary pages and every destination exists",()=>{
+ const pages=["index","roadmap","learn","games","study","workspace","lab","missions","assessment","academy","studio","reliability","architecture","career","portfolio","project"];for(const p of pages){const h=fs.readFileSync(path.join(docs,p+".html"),"utf8");assert(h.includes("./assets/platform-nav.js"),p);assert(h.includes("./assets/platform-nav.css"),p);}
+ const js=fs.readFileSync(path.join(docs,"assets/platform-nav.js"),"utf8");const links=[...js.matchAll(/\["([a-z-]+\.html)",/g)].map(x=>x[1]);assert.equal(links.length,15);assert.equal(new Set(links).size,15);for(const link of links)assert(fs.existsSync(path.join(docs,link)),link);
 });
