@@ -381,4 +381,11 @@ V12 adds 24 questions across 12 backend topics (36/82). V12 totals: 212/410 topi
 
 [Architecture Studio](https://majid-alsakani.github.io/developer-roadmap/architecture.html) explores a fixed configurable topology (traffic, app instances, cache, asynchronous queue, workers and database). The deterministic steady-rate model accounts for every offered request as completed, unserved, or queue growth; it distinguishes queued admission from modeled completion. Simulate one unavailable app instance or cache outage, compare a pinned baseline with the current scenario, and export both configurations and results as local JSON. It assumes one operation per request, equal app capacity, read-first database service, an initially empty unbounded queue, fixed rates and illustrative USD/hour unit costs over 720 hours. It does not predict real response latency, uptime, production throughput, durability, or actual provider pricing. No backend connection or deployment is performed.
 
-V13 adds 16 questions across eight DevOps topics (25/86). **220/410 topics (53.7%) · 440 questions · six fully covered tracks.**
+V13 adds 16 questions across eight DevOps topics (25/86). V13 totals: 220/410 topics (53.7%) · 440 questions · six fully covered tracks.
+
+
+### Developer Assessment Center V14 / مركز التقييم المعرفي
+
+[Developer Assessment Center](https://majid-alsakani.github.io/developer-roadmap/assessment.html) validates the existing bilingual topic question banks against their catalog and roadmap IDs. Choose one track (5, 10 or 20 distinct topics when available) or an equally distributed 10/20-question cross-track sample. Selection is reproducible from a random seed; options are shuffled and corrections appear after submission. The report distinguishes correct, incorrect and unanswered items, reports sample score and answered-item accuracy separately, shows denominators and links missed/unanswered items to original topics. Export includes the seed, bank version, exact sampled items and answer evidence. Unavailable banks disable the all-track assessment; valid individual tracks remain available. No assessment data is persisted or sent to a server, and existing topic quiz/progress data is untouched. Public question samples are not standardized proficiency or hiring assessments.
+
+V14 adds 16 bilingual questions and practice notes for eight Android topics (17/68). **228/410 topics (55.6%) · 456 questions · six fully covered tracks.**
