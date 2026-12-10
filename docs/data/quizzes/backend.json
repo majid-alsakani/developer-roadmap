@@ -4090,6 +4090,921 @@
           "explanation_ar": "تجعل النوافذ الصريحة النتائج قابلة للتكرار."
         }
       ]
+    },
+    "backend-soap": {
+      "topic_id": "backend-soap",
+      "questions": [
+        {
+          "id": "v19-backend-soap-1",
+          "type": "single",
+          "question_en": "Is any HTTP 200 response proof of successful business processing?",
+          "question_ar": "هل تثبت كل استجابة HTTP 200 نجاح معالجة العمل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes in every SOAP integration",
+              "ar": "نعم في كل تكامل SOAP"
+            },
+            {
+              "id": "b",
+              "en": "Only the envelope length matters",
+              "ar": "يهم طول الغلاف فقط"
+            },
+            {
+              "id": "c",
+              "en": "No, interpret the application contract too",
+              "ar": "لا، فسّر عقد التطبيق أيضًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Transport and business outcomes differ.",
+          "explanation_ar": "تختلف نتائج النقل والعمل."
+        },
+        {
+          "id": "v19-backend-soap-2",
+          "type": "single",
+          "question_en": "Why validate XML messages against the intended contract?",
+          "question_ar": "لماذا نتحقق من رسائل XML وفق العقد المقصود؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Detect unexpected structure before processing",
+              "ar": "لكشف البنية غير المتوقعة قبل المعالجة"
+            },
+            {
+              "id": "b",
+              "en": "Guarantee remote uptime",
+              "ar": "لضمان توفر الطرف البعيد"
+            },
+            {
+              "id": "c",
+              "en": "Replace every access check",
+              "ar": "لاستبدال كل فحص وصول"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Validation protects structural assumptions, not authorization.",
+          "explanation_ar": "يحمي التحقق افتراضات البنية لا التفويض."
+        }
+      ]
+    },
+    "backend-saml": {
+      "topic_id": "backend-saml",
+      "questions": [
+        {
+          "id": "v19-backend-saml-1",
+          "type": "single",
+          "question_en": "Does a signed assertion for another audience authorize this service?",
+          "question_ar": "هل يجيز تأكيد موقع لجمهور آخر الوصول لهذه الخدمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if the user has a name",
+              "ar": "نعم إذا كان للمستخدم اسم"
+            },
+            {
+              "id": "b",
+              "en": "No, verify the intended audience and other constraints",
+              "ar": "لا، تحقق من الجمهور والقيود الأخرى"
+            },
+            {
+              "id": "c",
+              "en": "Yes whenever it is signed",
+              "ar": "نعم متى كان موقعًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Signatures alone do not establish intended recipient or validity.",
+          "explanation_ar": "لا يثبت التوقيع وحده المستلم المقصود أو الصلاحية."
+        },
+        {
+          "id": "v19-backend-saml-2",
+          "type": "single",
+          "question_en": "What should map a validated assertion to permissions?",
+          "question_ar": "ماذا يحول التأكيد المتحقق منه إلى صلاحيات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Any requested role string",
+              "ar": "أي نص دور مطلوب"
+            },
+            {
+              "id": "b",
+              "en": "The browser's screen size",
+              "ar": "حجم شاشة المتصفح"
+            },
+            {
+              "id": "c",
+              "en": "Local authorization policy",
+              "ar": "سياسة التفويض المحلية"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Federated authentication and local authorization are distinct.",
+          "explanation_ar": "المصادقة الاتحادية والتفويض المحلي منفصلان."
+        }
+      ]
+    },
+    "backend-server-sec": {
+      "topic_id": "backend-server-sec",
+      "questions": [
+        {
+          "id": "v19-backend-server-sec-1",
+          "type": "single",
+          "question_en": "Should a web process have unrestricted administrator privileges by default?",
+          "question_ar": "هل ينبغي لعملية ويب امتلاك صلاحيات مدير غير محدودة افتراضيًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, grant only required permissions",
+              "ar": "لا، امنح الصلاحيات المطلوبة فقط"
+            },
+            {
+              "id": "b",
+              "en": "Yes, simplify every task",
+              "ar": "نعم لتبسيط كل مهمة"
+            },
+            {
+              "id": "c",
+              "en": "Yes if HTTPS is enabled",
+              "ar": "نعم إذا فُعّل HTTPS"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Least privilege limits impact of compromised components.",
+          "explanation_ar": "يحد أقل امتياز أثر المكونات المخترقة."
+        },
+        {
+          "id": "v19-backend-server-sec-2",
+          "type": "single",
+          "question_en": "Does a patched server prove every API route is authorized?",
+          "question_ar": "هل يثبت تحديث الخادم تفويض كل مسار API؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes with a firewall",
+              "ar": "نعم مع جدار حماية"
+            },
+            {
+              "id": "b",
+              "en": "No, verify application access controls separately",
+              "ar": "لا، تحقق من ضبط وصول التطبيق منفصلًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, patches cover all business rules",
+              "ar": "نعم التحديثات تغطي كل قواعد العمل"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Host and application security are complementary controls.",
+          "explanation_ar": "أمن المضيف والتطبيق ضوابط متكاملة."
+        }
+      ]
+    },
+    "backend-k8s": {
+      "topic_id": "backend-k8s",
+      "questions": [
+        {
+          "id": "v19-backend-k8s-1",
+          "type": "single",
+          "question_en": "Does a running pod prove readiness?",
+          "question_ar": "هل تثبت حاوية pod عاملة الجاهزية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, running implies healthy dependencies",
+              "ar": "نعم التشغيل يعني سلامة الاعتماديات"
+            },
+            {
+              "id": "b",
+              "en": "Yes if it has a label",
+              "ar": "نعم إذا كان لها وسم"
+            },
+            {
+              "id": "c",
+              "en": "No, evaluate readiness separately",
+              "ar": "لا، قيّم الجاهزية منفصلًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Running and ready are distinct observations.",
+          "explanation_ar": "التشغيل والجاهزية مشاهدتان منفصلتان."
+        },
+        {
+          "id": "v19-backend-k8s-2",
+          "type": "single",
+          "question_en": "Why declare resource requests and limits deliberately?",
+          "question_ar": "لماذا نحدد طلبات وحدود الموارد بعناية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Support scheduling and bounded resource use",
+              "ar": "لدعم الجدولة واستخدام موارد محدود"
+            },
+            {
+              "id": "b",
+              "en": "Guarantee every workload succeeds",
+              "ar": "لضمان نجاح كل حمل"
+            },
+            {
+              "id": "c",
+              "en": "Replace application testing",
+              "ar": "لاستبدال فحص التطبيق"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Resource configuration influences placement and contention.",
+          "explanation_ar": "يؤثر إعداد الموارد في التوزيع والتنافس."
+        }
+      ]
+    },
+    "backend-ops": {
+      "topic_id": "backend-ops",
+      "questions": [
+        {
+          "id": "v19-backend-ops-1",
+          "type": "single",
+          "question_en": "What establishes that a backup is usable?",
+          "question_ar": "ماذا يثبت صلاحية نسخة احتياطية للاستخدام؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Its existence without testing",
+              "ar": "وجودها دون فحص"
+            },
+            {
+              "id": "b",
+              "en": "A tested restore and validation of recovered data",
+              "ar": "استعادة مختبرة والتحقق من البيانات المستعادة"
+            },
+            {
+              "id": "c",
+              "en": "The backup filename alone",
+              "ar": "اسم ملف النسخة فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Recovery evidence requires observed restored outcomes.",
+          "explanation_ar": "يتطلب دليل التعافي نتائج استعادة مرصودة."
+        },
+        {
+          "id": "v19-backend-ops-2",
+          "type": "single",
+          "question_en": "How should missing monitoring data be interpreted?",
+          "question_ar": "كيف نفسر غياب بيانات المراقبة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "As guaranteed health",
+              "ar": "كصحة مضمونة"
+            },
+            {
+              "id": "b",
+              "en": "As zero failures automatically",
+              "ar": "كصفر إخفاق تلقائيًا"
+            },
+            {
+              "id": "c",
+              "en": "As unknown until evidence is available",
+              "ar": "كمجهول حتى توفر الدليل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Absence of measurement is not measured success.",
+          "explanation_ar": "غياب القياس ليس نجاحًا مقاسًا."
+        }
+      ]
+    },
+    "backend-monolith": {
+      "topic_id": "backend-monolith",
+      "questions": [
+        {
+          "id": "v19-backend-monolith-1",
+          "type": "single",
+          "question_en": "Does one deployable application require tangled modules?",
+          "question_ar": "هل يتطلب تطبيق واحد قابل للنشر وحدات متشابكة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, enforce modular boundaries internally",
+              "ar": "لا، افرض حدودًا معيارية داخليًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, every function must share global state",
+              "ar": "نعم كل دالة تشارك حالة عامة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, tests cannot cross modules",
+              "ar": "نعم لا تعبر الفحوص الوحدات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Deployment topology and code modularity differ.",
+          "explanation_ar": "تختلف طوبولوجيا النشر ومعيارية الكود."
+        },
+        {
+          "id": "v19-backend-monolith-2",
+          "type": "single",
+          "question_en": "When should decomposition be reconsidered?",
+          "question_ar": "متى نعيد تقييم التقسيم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Before knowing requirements",
+              "ar": "قبل معرفة المتطلبات"
+            },
+            {
+              "id": "b",
+              "en": "When workload or team constraints justify a separate boundary",
+              "ar": "حين تبرر قيود الحمل أو الفريق حدًا منفصلًا"
+            },
+            {
+              "id": "c",
+              "en": "After every new endpoint",
+              "ar": "بعد كل مسار جديد"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Architecture choices should address concrete constraints.",
+          "explanation_ar": "ينبغي للاختيارات المعمارية معالجة قيود محددة."
+        }
+      ]
+    },
+    "backend-microservices": {
+      "topic_id": "backend-microservices",
+      "questions": [
+        {
+          "id": "v19-backend-microservices-1",
+          "type": "single",
+          "question_en": "A remote write times out. What is the outcome?",
+          "question_ar": "تنتهي مهلة كتابة بعيدة. ما النتيجة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It definitely did not commit",
+              "ar": "لم تثبت قطعًا"
+            },
+            {
+              "id": "b",
+              "en": "It always committed",
+              "ar": "ثبتت دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "It may be uncertain; reconcile or use safe retries",
+              "ar": "قد تكون غير مؤكدة؛ طابق الحالة أو استخدم إعادة آمنة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A timeout alone does not establish committed state.",
+          "explanation_ar": "لا تثبت المهلة وحدها الحالة المثبتة."
+        },
+        {
+          "id": "v19-backend-microservices-2",
+          "type": "single",
+          "question_en": "What new concern follows splitting one database transaction across services?",
+          "question_ar": "أي اعتبار جديد ينتج عن تقسيم معاملة قاعدة عبر خدمات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Explicit consistency and recovery strategy",
+              "ar": "استراتيجية اتساق وتعافٍ صريحة"
+            },
+            {
+              "id": "b",
+              "en": "Automatic atomicity across services",
+              "ar": "ذرية تلقائية عبر الخدمات"
+            },
+            {
+              "id": "c",
+              "en": "Elimination of communication failures",
+              "ar": "إزالة إخفاقات الاتصال"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Independent boundaries require deliberate coordination.",
+          "explanation_ar": "تحتاج الحدود المستقلة تنسيقًا مقصودًا."
+        }
+      ]
+    },
+    "backend-soa": {
+      "topic_id": "backend-soa",
+      "questions": [
+        {
+          "id": "v19-backend-soa-1",
+          "type": "single",
+          "question_en": "Does service-to-service encryption establish user permission to read a record?",
+          "question_ar": "هل يثبت تشفير اتصال الخدمات إذن المستخدم بقراءة سجل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if traffic is internal",
+              "ar": "نعم إذا كان المرور داخليًا"
+            },
+            {
+              "id": "b",
+              "en": "No, resource authorization is still needed",
+              "ar": "لا، يظل تفويض المورد مطلوبًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, encryption grants all permissions",
+              "ar": "نعم التشفير يمنح كل الصلاحيات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Transport security does not define business policy.",
+          "explanation_ar": "لا يحدد أمن النقل سياسة العمل."
+        },
+        {
+          "id": "v19-backend-soa-2",
+          "type": "single",
+          "question_en": "Why assess mesh overhead and operational complexity?",
+          "question_ar": "لماذا نقيم كلفة شبكة الخدمات وتعقيدها التشغيلي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It removes every network failure",
+              "ar": "تزيل كل إخفاق شبكة"
+            },
+            {
+              "id": "b",
+              "en": "It guarantees zero latency",
+              "ar": "تضمن زمنًا صفريًا"
+            },
+            {
+              "id": "c",
+              "en": "Extra infrastructure introduces costs and failure modes",
+              "ar": "تضيف البنية الإضافية تكاليف وأنماط فشل"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A mesh adds capabilities and responsibilities.",
+          "explanation_ar": "تضيف الشبكة قدرات ومسؤوليات."
+        }
+      ]
+    },
+    "backend-serverless": {
+      "topic_id": "backend-serverless",
+      "questions": [
+        {
+          "id": "v19-backend-serverless-1",
+          "type": "single",
+          "question_en": "Can a function safely assume local temporary state persists across invocations?",
+          "question_ar": "هل تفترض الدالة بقاء الحالة المؤقتة المحلية عبر الاستدعاءات؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, durable state needs an appropriate external store",
+              "ar": "لا، تحتاج الحالة الدائمة مخزنًا خارجيًا مناسبًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes across every invocation",
+              "ar": "نعم عبر كل استدعاء"
+            },
+            {
+              "id": "c",
+              "en": "Yes if the function has a name",
+              "ar": "نعم إذا كان للدالة اسم"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Execution environments may be replaced or reused.",
+          "explanation_ar": "قد تستبدل بيئات التنفيذ أو يعاد استخدامها."
+        },
+        {
+          "id": "v19-backend-serverless-2",
+          "type": "single",
+          "question_en": "Does managed execution eliminate application authorization?",
+          "question_ar": "هل يلغي التنفيذ المدار تفويض التطبيق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes with automatic scaling",
+              "ar": "نعم مع التوسع الآلي"
+            },
+            {
+              "id": "b",
+              "en": "No, define permissions and validate each operation",
+              "ar": "لا، حدد الصلاحيات وتحقق من كل عملية"
+            },
+            {
+              "id": "c",
+              "en": "Yes, cloud execution authorizes every request",
+              "ar": "نعم التنفيذ السحابي يجيز كل طلب"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Infrastructure management and business access are distinct.",
+          "explanation_ar": "إدارة البنية والوصول للأعمال منفصلان."
+        }
+      ]
+    },
+    "backend-twelve": {
+      "topic_id": "backend-twelve",
+      "questions": [
+        {
+          "id": "v19-backend-twelve-1",
+          "type": "single",
+          "question_en": "Why separate configuration from code?",
+          "question_ar": "لماذا نفصل الإعداد عن الكود؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Commit all production credentials",
+              "ar": "لتثبيت كل اعتمادات الإنتاج"
+            },
+            {
+              "id": "b",
+              "en": "Avoid validating configuration",
+              "ar": "لتجنب فحص الإعداد"
+            },
+            {
+              "id": "c",
+              "en": "Reuse a build with environment-specific settings",
+              "ar": "لإعادة استخدام البناء بإعدادات خاصة بالبيئة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Explicit configuration supports reproducible deployment.",
+          "explanation_ar": "يدعم الإعداد الصريح نشرًا قابلًا للتكرار."
+        },
+        {
+          "id": "v19-backend-twelve-2",
+          "type": "single",
+          "question_en": "Should process-local memory hold the only copy of durable records?",
+          "question_ar": "هل تحفظ ذاكرة العملية النسخة الوحيدة لسجلات دائمة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, use durable storage",
+              "ar": "لا، استخدم تخزينًا دائمًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes, process restart preserves memory",
+              "ar": "نعم إعادة التشغيل تحفظ الذاكرة"
+            },
+            {
+              "id": "c",
+              "en": "Yes if logs are enabled",
+              "ar": "نعم إذا فعلت السجلات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Process lifetime is not data durability.",
+          "explanation_ar": "عمر العملية ليس ديمومة البيانات."
+        }
+      ]
+    },
+    "backend-nginx": {
+      "topic_id": "backend-nginx",
+      "questions": [
+        {
+          "id": "v19-backend-nginx-1",
+          "type": "single",
+          "question_en": "Does a proxy timeout prove an upstream write failed?",
+          "question_ar": "هل تثبت مهلة الوكيل فشل الكتابة الخلفية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes when HTTPS is used",
+              "ar": "نعم مع HTTPS"
+            },
+            {
+              "id": "b",
+              "en": "No, the outcome may be uncertain",
+              "ar": "لا، قد تكون النتيجة غير مؤكدة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, timeout always rolls back writes",
+              "ar": "نعم المهلة تتراجع دائمًا عن الكتابات"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Waiting failure and committed state differ.",
+          "explanation_ar": "يختلف إخفاق الانتظار عن الحالة المثبتة."
+        },
+        {
+          "id": "v19-backend-nginx-2",
+          "type": "single",
+          "question_en": "When trust forwarded identity headers?",
+          "question_ar": "متى نثق بترويسات الهوية الممررة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Always from any client",
+              "ar": "دائمًا من أي عميل"
+            },
+            {
+              "id": "b",
+              "en": "When the value is nonempty",
+              "ar": "حين لا تكون القيمة فارغة"
+            },
+            {
+              "id": "c",
+              "en": "Only under a configured trusted proxy boundary",
+              "ar": "فقط ضمن حد وكيل موثوق مضبوط"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Clients may supply untrusted headers.",
+          "explanation_ar": "قد يرسل العملاء ترويسات غير موثوقة."
+        }
+      ]
+    },
+    "backend-search": {
+      "topic_id": "backend-search",
+      "questions": [
+        {
+          "id": "v19-backend-search-1",
+          "type": "single",
+          "question_en": "Does a missing search result prove the source record was deleted?",
+          "question_ar": "هل يثبت غياب نتيجة بحث حذف سجل المصدر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, lag or query behavior can explain absence",
+              "ar": "لا، قد يفسر التأخر أو سلوك الاستعلام الغياب"
+            },
+            {
+              "id": "b",
+              "en": "Yes in every index",
+              "ar": "نعم في كل فهرس"
+            },
+            {
+              "id": "c",
+              "en": "Yes if the index is large",
+              "ar": "نعم إذا كان الفهرس كبيرًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Derived indexes can differ from authoritative state.",
+          "explanation_ar": "قد تختلف الفهارس المشتقة عن الحالة المرجعية."
+        },
+        {
+          "id": "v19-backend-search-2",
+          "type": "single",
+          "question_en": "Where should tenant visibility be enforced for search?",
+          "question_ar": "أين تفرض رؤية المستأجر في البحث؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only in result colors",
+              "ar": "فقط في ألوان النتائج"
+            },
+            {
+              "id": "b",
+              "en": "At an authorized query and data boundary",
+              "ar": "عند حد استعلام وبيانات مصرح به"
+            },
+            {
+              "id": "c",
+              "en": "Only by hiding UI rows",
+              "ar": "فقط بإخفاء صفوف الواجهة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Search must respect resource access rules.",
+          "explanation_ar": "يجب أن يحترم البحث قواعد وصول الموارد."
+        }
+      ]
+    },
+    "backend-llm-basics": {
+      "topic_id": "backend-llm-basics",
+      "questions": [
+        {
+          "id": "v19-backend-llm-basics-1",
+          "type": "single",
+          "question_en": "Does fluent language establish factual correctness?",
+          "question_ar": "هل تثبت اللغة السلسة الصحة الواقعية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, fluency proves truth",
+              "ar": "نعم السلاسة تثبت الحقيقة"
+            },
+            {
+              "id": "b",
+              "en": "Yes for long answers",
+              "ar": "نعم للإجابات الطويلة"
+            },
+            {
+              "id": "c",
+              "en": "No, verify relevant evidence",
+              "ar": "لا، تحقق من الدليل المعني"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Generation quality and factual support differ.",
+          "explanation_ar": "تختلف جودة التوليد عن الدعم الواقعي."
+        },
+        {
+          "id": "v19-backend-llm-basics-2",
+          "type": "single",
+          "question_en": "What is useful when evaluating a model feature?",
+          "question_ar": "ماذا يفيد عند تقييم ميزة نموذج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Representative examples and measurable expected behavior",
+              "ar": "أمثلة ممثلة وسلوك متوقع قابل للقياس"
+            },
+            {
+              "id": "b",
+              "en": "Only one favorable example",
+              "ar": "مثال إيجابي واحد فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only model name length",
+              "ar": "طول اسم النموذج فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Evaluation needs meaningful coverage of success and failure.",
+          "explanation_ar": "يحتاج التقييم تغطية ذات معنى للنجاح والفشل."
+        }
+      ]
+    },
+    "backend-copilot": {
+      "topic_id": "backend-copilot",
+      "questions": [
+        {
+          "id": "v19-backend-copilot-1",
+          "type": "single",
+          "question_en": "What justifies merging an assistant-generated patch?",
+          "question_ar": "ماذا يبرر دمج تصحيح مولد بمساعد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A large diff",
+              "ar": "فرق كبير"
+            },
+            {
+              "id": "b",
+              "en": "Reviewed behavior and relevant observed tests",
+              "ar": "سلوك مراجع وفحوص مرصودة معنية"
+            },
+            {
+              "id": "c",
+              "en": "A confident explanation alone",
+              "ar": "شرح واثق وحده"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Generated changes need normal engineering verification.",
+          "explanation_ar": "تحتاج التغييرات المولدة تحققًا هندسيًا عاديًا."
+        },
+        {
+          "id": "v19-backend-copilot-2",
+          "type": "single",
+          "question_en": "Should private credentials be copied into an unapproved tool?",
+          "question_ar": "هل تنسخ اعتمادات خاصة إلى أداة غير معتمدة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if encoded",
+              "ar": "نعم إن رُمزت"
+            },
+            {
+              "id": "b",
+              "en": "Yes whenever debugging",
+              "ar": "نعم عند التصحيح دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "No, use authorized handling and exclude secrets",
+              "ar": "لا، استخدم معالجة مصرحًا بها واستبعد الأسرار"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Encoding and convenience do not grant authorization.",
+          "explanation_ar": "لا يمنح الترميز والسهولة تفويضًا."
+        }
+      ]
+    },
+    "backend-ai-api": {
+      "topic_id": "backend-ai-api",
+      "questions": [
+        {
+          "id": "v19-backend-ai-api-1",
+          "type": "single",
+          "question_en": "Does schema-valid generated JSON prove its values are true?",
+          "question_ar": "هل يثبت JSON مولد مطابق للمخطط صحة قيمه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, validate semantics and supporting evidence",
+              "ar": "لا، تحقق من الدلالات والدليل"
+            },
+            {
+              "id": "b",
+              "en": "Yes, schema validation guarantees truth",
+              "ar": "نعم تحقق المخطط يضمن الحقيقة"
+            },
+            {
+              "id": "c",
+              "en": "Yes if all keys are present",
+              "ar": "نعم إذا وجدت كل المفاتيح"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Shape and factual correctness are separate.",
+          "explanation_ar": "الشكل والصحة الواقعية منفصلان."
+        },
+        {
+          "id": "v19-backend-ai-api-2",
+          "type": "single",
+          "question_en": "What should happen when the AI provider fails?",
+          "question_ar": "ماذا يحدث عند فشل مزود الذكاء الاصطناعي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Report success without data",
+              "ar": "أعلن النجاح دون بيانات"
+            },
+            {
+              "id": "b",
+              "en": "Return a defined error or safe fallback without inventing a result",
+              "ar": "أرجع خطأ معرفًا أو بديلًا آمنًا دون اختلاق نتيجة"
+            },
+            {
+              "id": "c",
+              "en": "Always fabricate plausible output",
+              "ar": "اختلق مخرجًا معقولًا دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Failure handling should preserve the API's honest contract.",
+          "explanation_ar": "تحفظ معالجة الفشل عقد API الصادق."
+        }
+      ]
     }
   }
 }
