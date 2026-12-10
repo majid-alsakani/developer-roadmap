@@ -45,9 +45,9 @@ async function main(){
   assert.equal(await ev("document.querySelectorAll('.day-card').length"),0);
   await ev("document.getElementById('track').value='frontend';document.getElementById('track').dispatchEvent(new Event('change'))");await until(()=>ev("document.querySelectorAll('.day-card').length===3"));
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
-  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"53.7%");
-  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/220 \/ 410/);
-  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/440/);
+  assert.equal(await ev("document.getElementById('curriculumPct').textContent"),"55.6%");
+  assert.match(await ev("document.getElementById('curriculumTopics').textContent"),/228 \/ 410/);
+  assert.match(await ev("document.getElementById('curriculumQuestions').textContent"),/456/);
   assert.match(await ev("document.getElementById('curriculumPython').textContent"),/19 \/ 19/);
   await call("Page.navigate",{url:base+"/roadmap.html?r=python"});await until(()=>ev("document.querySelectorAll('.node').length===19"));
   assert(await ev("document.getElementById('trackLab').href.endsWith('/python-lab.html')"));
@@ -111,7 +111,7 @@ async function main(){
   console.log("V9 browser checks passed: SLO boundaries, incident choices, permissions, RTL and mobile layout.");
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));
   assert.equal(await ev("document.querySelectorAll('.coverage-track').length"),10);assert.equal(await ev("document.querySelectorAll('.studio-destination').length"),4);
-  assert.equal(await ev("document.getElementById('completeTracks').textContent"),"6 / 10");assert.equal(await ev("document.getElementById('heroQuestions').textContent"),"440");assert.equal(await ev("document.getElementById('coverageBarData').value"),18);assert.equal(await ev("document.getElementById('coverageBarAndroid').value"),9);
+  assert.equal(await ev("document.getElementById('completeTracks').textContent"),"6 / 10");assert.equal(await ev("document.getElementById('heroQuestions').textContent"),"456");assert.equal(await ev("document.getElementById('coverageBarData').value"),18);assert.equal(await ev("document.getElementById('coverageBarAndroid').value"),17);
   assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"V10 home mobile overflow");
   await call("Page.navigate",{url:base+"/roadmap.html?r=android"});await until(()=>ev("document.querySelectorAll('.node').length===68"));assert(await ev("!document.getElementById('trackVisualStudio').hidden&&document.getElementById('trackVisualStudio').href.endsWith('studio.html#sync')"));
   await call("Page.navigate",{url:base+"/studio.html"});await until(()=>ev("document.querySelectorAll('#rowList tr').length===9"));await ev("if(document.documentElement.lang==='ar')document.getElementById('lang').click()");
@@ -137,7 +137,7 @@ async function main(){
   console.log("V10 visual studio checks passed: coverage, pipeline, idempotency, RTL, themes, responsive layout and screenshots.");
   await ev("for(const slug of ['professional','frontend','backend','ai-engineer','python','devops','fullstack','mobile','data','android'])for(const prefix of ['rm_progress_','rm_quiz_','rm_study_attempts_'])localStorage.removeItem(prefix+slug);localStorage.setItem('rm_progress_frontend',JSON.stringify({http:'done','html-basics':'learning',obsolete:'done'}));localStorage.setItem('rm_progress_python',JSON.stringify({syntax:'done'}));localStorage.setItem('rm_quiz_frontend',JSON.stringify({http:{bestScore:100}}));localStorage.setItem('rm_study_attempts_frontend',JSON.stringify({http:{score:50,at:new Date().toISOString()}}));localStorage.setItem('rm_lang','en');localStorage.setItem('rm_theme','light')");
   await call("Page.navigate",{url:base+"/workspace.html?path=web"});await until(()=>ev("document.getElementById('content')?.hidden===false&&document.querySelectorAll('.skill-node').length===6"));
-  assert.equal(await ev("document.getElementById('loadStatus').dataset.state"),"loaded");assert.equal(await ev("document.getElementById('doneCount').textContent"),"2 / 410");assert.equal(await ev("document.getElementById('progressPct').textContent"),"0.5%");assert.equal(await ev("document.getElementById('attemptedCount').textContent"),"1 / 220");assert.equal(await ev("document.getElementById('passingCount').textContent"),"0 / 1");assert.equal(await ev("document.getElementById('reviewTotal').textContent"),"2");
+  assert.equal(await ev("document.getElementById('loadStatus').dataset.state"),"loaded");assert.equal(await ev("document.getElementById('doneCount').textContent"),"2 / 410");assert.equal(await ev("document.getElementById('progressPct').textContent"),"0.5%");assert.equal(await ev("document.getElementById('attemptedCount').textContent"),"1 / 228");assert.equal(await ev("document.getElementById('passingCount').textContent"),"0 / 1");assert.equal(await ev("document.getElementById('reviewTotal').textContent"),"2");
   assert.match(await ev("document.querySelector('#priorityList .review-item').textContent"),/50%/);assert.equal(await ev("document.querySelectorAll('.topic-item').length"),24);assert.equal(await ev("document.querySelectorAll('.project-card').length"),6);
   await ev("document.getElementById('more').click()");assert.equal(await ev("document.querySelectorAll('.topic-item').length"),48);
   await ev("document.getElementById('query').value='HTTP';document.getElementById('query').dispatchEvent(new Event('input'));document.getElementById('trackFilter').value='frontend';document.getElementById('trackFilter').dispatchEvent(new Event('change'))");
@@ -204,6 +204,36 @@ async function main(){
   assert.equal(await ev("JSON.parse(localStorage.getItem('rm_progress_frontend')).obsolete"),"done");
   await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));assert.match(await ev("document.getElementById('archSpotLink').href"),/architecture.html$/);assert.equal(await ev("document.getElementById('coverageBarDevops').value"),25);
   console.log("V13 architecture checks passed: conservation, live inputs, failures, invalid state, baseline/export, locales and responsive screenshots.");
+  await ev("localStorage.setItem('rm_lang','en');localStorage.setItem('rm_theme','dark')");
+  await call("Page.navigate",{url:base+"/assessment.html?r=android"});await until(()=>ev("document.getElementById('loadStatus').dataset.state==='loaded'"));
+  assert.equal(await ev("document.getElementById('scope').value"),"android");assert.equal(await ev("document.getElementById('bankQuestions').textContent"),"456");assert.equal(await ev("document.getElementById('scopeTopics').textContent"),"17 / 68");
+  assert.deepEqual(await ev("Array.from(document.getElementById('count').options,o=>o.value)"),["5","10"]);
+  await ev("document.getElementById('scope').value='all';document.getElementById('scope').dispatchEvent(new Event('change'))");
+  assert.deepEqual(await ev("Array.from(document.getElementById('count').options,o=>o.value)"),["10","20"]);
+  const AC=require("../docs/assets/assessment-core.js"),readData=p=>JSON.parse(fs.readFileSync(path.join(root,"data",p),"utf8")),assessmentBanks=readData("roadmaps.json").roadmaps.map(i=>AC.bank(i,readData(i.slug+".json"),readData("quizzes/"+i.slug+".json"))),sample=AC.select(assessmentBanks,"all",10,42);
+  await ev("crypto.getRandomValues=a=>(a[0]=42,a);document.getElementById('begin').click()");
+  assert.equal(await ev("document.getElementById('attempt').hidden"),false);assert.equal(await ev("document.getElementById('questionText').textContent"),sample.items[0].question);assert.equal(await ev("document.getElementById('answerCount').textContent"),"0 / 10");
+  const choose=value=>ev("Array.from(document.querySelectorAll('#optionList input')).find(x=>x.value==="+JSON.stringify(value)+").click()");
+  await choose(sample.items[0].answer);assert.equal(await ev("document.getElementById('answerCount').textContent"),"1 / 10");
+  await ev("document.getElementById('next').click()");await choose(sample.items[1].options.find(o=>o.id!==sample.items[1].answer).id);
+  await ev("document.getElementById('clearAnswer').click()");assert.equal(await ev("document.getElementById('answerCount').textContent"),"1 / 10");await choose(sample.items[1].options.find(o=>o.id!==sample.items[1].answer).id);
+  await ev("document.getElementById('previous').click()");assert.equal(await ev("document.querySelector('#optionList input:checked').value"),sample.items[0].answer);assert.equal(await ev("document.getElementById('results').hidden"),true);
+  await call("Emulation.setDeviceMetricsOverride",{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await capture("assessment-attempt-desktop-en","document.getElementById('attempt').scrollIntoView({behavior:'instant'})");
+  await ev("document.getElementById('finish').click()");assert.equal(await ev("document.getElementById('score').textContent"),"10%");assert.equal(await ev("document.getElementById('correct').textContent"),"1");assert.equal(await ev("document.getElementById('incorrect').textContent"),"1");assert.equal(await ev("document.getElementById('unanswered').textContent"),"8");assert.equal(await ev("document.getElementById('accuracy').textContent"),"50%");
+  assert.equal(await ev("document.querySelectorAll('.track-row').length"),10);assert.equal(await ev("document.querySelectorAll('.recommendation').length"),9);
+  await ev("document.getElementById('reviewFilter').value='incorrect';document.getElementById('reviewFilter').dispatchEvent(new Event('change'))");assert.equal(await ev("document.querySelectorAll('.review-item').length"),1);
+  const assessmentReport=await ev("(async()=>{const orig=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;let blob;try{URL.createObjectURL=b=>(blob=b,'blob:assessment-report');HTMLAnchorElement.prototype.click=function(){};document.getElementById('export').click();return JSON.parse(await blob.text())}finally{URL.createObjectURL=orig;HTMLAnchorElement.prototype.click=click}})()");
+  assert.equal(assessmentReport.seed,42);assert.deepEqual(assessmentReport.overall,{total:10,correct:1,incorrect:1,unanswered:8,answered:2,score:10,accuracy:50});
+  assert.equal(assessmentReport.answers.length,10);assert.equal(assessmentReport.tracks.reduce((n,x)=>n+x.curriculumTotal,0),410);
+  await ev("document.getElementById('lang').click()");assert.equal(await ev("document.documentElement.dir"),"rtl");await capture("assessment-report-desktop-ar","document.getElementById('results').scrollIntoView({behavior:'instant'})");assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Assessment desktop overflow");
+  await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});await capture("assessment-report-mobile-ar","document.getElementById('results').scrollIntoView({behavior:'instant'})");assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Assessment mobile overflow");
+  await ev("document.getElementById('lang').click();document.getElementById('theme').click();document.getElementById('newAttempt').click()");
+  await call("Emulation.setDeviceMetricsOverride",{width:320,height:740,deviceScaleFactor:1,mobile:true});await delay(200);assert(await ev("document.documentElement.scrollWidth<=innerWidth+1"),"Assessment narrow overflow");assert.equal(await ev("document.getElementById('results').hidden"),true);
+  assert.equal(await ev("JSON.parse(localStorage.getItem('rm_progress_frontend')).obsolete"),"done");assert.equal(await ev("JSON.parse(localStorage.getItem('rm_study_attempts_frontend')).http.score"),50);
+  const fault=await call("Page.addScriptToEvaluateOnNewDocument",{source:"{const original=window.fetch;window.fetch=function(path,...args){if(String(path).includes('/quizzes/android.json'))return Promise.reject(new Error('synthetic unavailable bank'));return original.call(this,path,...args)}}");
+  await call("Page.navigate",{url:base+"/assessment.html"});await until(()=>ev("document.getElementById('loadStatus').dataset.state==='partial'"));assert.equal(await ev("document.getElementById('scope').options.length"),9);assert.equal(await ev("Array.from(document.getElementById('scope').options).some(x=>x.value==='all')"),false);assert.equal(await ev("document.getElementById('begin').disabled"),false);await call("Page.removeScriptToEvaluateOnNewDocument",{identifier:fault.identifier});
+  await call("Page.navigate",{url:base+"/index.html"});await until(()=>ev("document.querySelectorAll('#grid .hub-card-progress').length===10"));assert.match(await ev("document.getElementById('assessmentSpotLink').href"),/assessment.html$/);assert.equal(await ev("document.getElementById('coverageBarAndroid').value"),17);
+  console.log("V14 assessment checks passed: sample, choices, scoring, reports, partial bank, locales, responsive widths and prior progress.");
   console.log("Study browser smoke passed: priority review, stable per-track plan, real quiz attempt, topic deep link, mobile width and persistence.");
  }finally{if(ws)ws.close();child.kill();await delay(300);}
 }
