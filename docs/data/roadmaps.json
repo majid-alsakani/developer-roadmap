@@ -10,9 +10,9 @@
   "stats": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 228,
-    "quiz_question_count": 456,
-    "quiz_coverage_percent": 55.6
+    "quiz_topic_count": 236,
+    "quiz_question_count": 472,
+    "quiz_coverage_percent": 57.6
   },
   "roadmaps": [
     {
@@ -26,9 +26,9 @@
       "schema_version": "1.0.0",
       "topic_count": 45,
       "stage_count": 8,
-      "quiz_topic_count": 21,
-      "quiz_question_count": 42,
-      "quiz_coverage_percent": 46.7
+      "quiz_topic_count": 29,
+      "quiz_question_count": 58,
+      "quiz_coverage_percent": 64.4
     },
     {
       "slug": "frontend",
