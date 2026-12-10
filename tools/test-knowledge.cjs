@@ -15,8 +15,17 @@ test("version guard rejects stale write and bounded retry preserves both deltas"
  for(const initial of [0,10,100])for(const a of [-20,0,20])for(const b of [-20,0,20]){const x=C.run("version",{initial,a,b});assert.equal(x.retried,initial+a+b);assert.equal(x.naive,initial+b);assert.equal(x.delta,a);assert(x.conflict);}
 });
 test("all presets, bilingual fields, topic references and legacy lesson URLs resolve",()=>{
- const root=path.join(__dirname,"../docs"),d=JSON.parse(fs.readFileSync(path.join(root,"data/backend.json"),"utf8")),ids=new Set(d.groups.flatMap(g=>g.nodes.map(n=>n.id)));
- assert.equal(L.length,3);for(const l of L){assert(ids.has(l.topic));assert(l.name.length===2&&l.description.length===2&&l.concept.length===2&&l.limits.length===2&&l.question.length===2&&l.explanation.length===2);assert(l.options[l.answer]);assert.equal(l.presets.length,3);assert.equal(Object.keys(l.fields).length,3);for(const p of C.models[l.id].presets)assert(C.run(l.id,p));assert(C.run(l.id,C.models[l.id].defaults));}
+ const root=path.join(__dirname,"../docs");
+ assert.equal(L.length,4);for(const l of L){const d=JSON.parse(fs.readFileSync(path.join(root,"data",(l.track||"backend")+".json"),"utf8"));assert(d.groups.flatMap(g=>g.nodes).some(n=>n.id===l.topic));assert(l.name.length===2&&l.description.length===2&&l.concept.length===2&&l.limits.length===2&&l.question.length===2&&l.explanation.length===2);assert(l.options[l.answer]);assert.equal(l.presets.length,3);assert.equal(Object.keys(l.fields).length,3);for(const p of C.models[l.id].presets)assert(C.run(l.id,p));assert(C.run(l.id,C.models[l.id].defaults));}
  for(const p of ["ai-rag-agents","be-indexes","be-jwt","fe-browsers","fe-async","advanced-labs"]){assert(fs.existsSync(path.join(root,"learn",p+".html")));assert(fs.readFileSync(path.join(root,"learn.html"),"utf8").includes("./learn/"+p+".html"));}
 });
 test("invalid inputs do not yield results",()=>{assert.equal(C.run("unknown",{}),null);assert.equal(C.run("dns",{ttl:0,change:20,query:40}),null);assert.equal(C.run("dns",{ttl:60,change:20,query:"40"}),null);assert.equal(C.run("replay",{latest:31,retained:3,cursor:0}),null);assert.equal(C.run("version",{initial:10,a:1.5,b:2}),null);assert.equal(C.run("version",null),null);});
+
+test("canary decisions use exact count boundaries, insufficient data and unavailable rates",()=>{
+ const run=(control,candidate,sample)=>C.run("canary",{control,candidate,sample});
+ assert.deepEqual(run(10,40,1000),{baseline:1,rate:4,sample:1000,control:10,candidate:40,decision:"rollback"});
+ assert.equal(run(10,20,1000).decision,"advance");assert.equal(run(10,21,1000).decision,"rollback");assert.equal(run(50,50,1000).decision,"advance");assert.equal(run(51,51,1000).decision,"rollback");assert.equal(run(0,499,499).decision,"hold");assert.equal(run(0,5,500).decision,"advance");assert.equal(run(0,6,500).decision,"rollback");assert.deepEqual(run(0,0,0),{baseline:null,rate:null,sample:0,control:0,candidate:0,decision:"hold"});
+ for(const [a,b,n] of [[1,0,0],[0,501,500],[1001,0,2000],[-1,0,500],[0,0,10001],[0,1.5,500],["0",0,500]])assert.equal(run(a,b,n),null);
+ for(const id of ["constructor","__proto__","toString"])assert.equal(C.run(id,{}),null);
+ for(const n of [0,1,499,500,501,999,1000,10000])for(const a of [0,1,10,50,100,1000])for(const b of [0,1,10,50,100,1000]){const r=run(a,b,n);if(a>n||b>n){assert.equal(r,null);continue}assert.equal(r.decision,n<500?"hold":b/n>.05+1e-12||(b-a)/n>.01+1e-12?"rollback":"advance");if(n){assert(Math.abs(r.rate-b/n*100)<1e-10);}else assert.equal(r.rate,null);}
+});
