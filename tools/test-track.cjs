@@ -9,7 +9,7 @@ test("catalog and quiz manifest agree with real files",()=>{const fs=require("no
 
 test("V11 fully covered curricula and manifest match topic-level assessments",()=>{
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),catalog=read("roadmaps.json"),manifest=read("quiz_coverage.json");
- assert.deepEqual([catalog.stats.quiz_topic_count,catalog.stats.quiz_question_count,catalog.stats.quiz_coverage_percent],[220,440,53.7]);
+ assert.deepEqual([catalog.stats.quiz_topic_count,catalog.stats.quiz_question_count,catalog.stats.quiz_coverage_percent],[228,456,55.6]);
  for(const [slug,count] of [["ai-engineer",26],["python",19],["frontend",34],["fullstack",17],["data",18],["mobile",15]]){
   const road=read(slug+".json"),quiz=read("quizzes/"+slug+".json"),nodes=road.groups.flatMap(g=>g.nodes);
   assert.equal(nodes.length,count);assert.equal(Object.keys(quiz.topics).length,count);
@@ -43,7 +43,7 @@ test("V9 operations and professional assessments match real content and stable t
 
 test("V10 Android practice extends six stable topics without claiming full coverage",()=>{
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),d=read("android.json"),q=read("quizzes/android.json"),cat=read("roadmaps.json").roadmaps.find(r=>r.slug==="android");
- const nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n]));assert.equal(nodes.size,68);assert.equal(Object.keys(q.topics).length,9);assert.equal(cat.quiz_coverage_percent,13.2);
+ const nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n]));assert.equal(nodes.size,68);assert.equal(Object.keys(q.topics).length,17);assert.equal(cat.quiz_coverage_percent,25);
  const added=Object.entries(q.topics).filter(([id,e])=>e.questions.some(x=>x.id.startsWith("v10-")));assert.equal(added.length,6);
  for(const [id,e] of added){const n=nodes.get(id);assert(n.note_en.includes("Practice:")&&n.note_ar.includes("تطبيق:"));assert(n.resources.length);assert.equal(e.questions.length,2);}
 });
@@ -66,4 +66,10 @@ test("V13 eight DevOps topics have bilingual practice and valid assessments",()=
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),d=read("devops.json"),q=read("quizzes/devops.json");
  const nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n])),added=Object.entries(q.topics).filter(([id,e])=>e.questions.some(x=>x.id.startsWith("v13-")));assert.equal(added.length,8);
  for(const [id,e] of added){const n=nodes.get(id);assert(n.note_en.includes("Practice:")&&n.note_ar.includes("تطبيق:"));assert(n.resources.length);assert.equal(e.questions.length,2);for(const qq of e.questions){assert.equal(qq.options.length,3);assert.equal(new Set(qq.options.map(o=>o.en)).size,3);assert.equal(new Set(qq.options.map(o=>o.ar)).size,3);assert(qq.question_en&&qq.question_ar&&qq.explanation_en&&qq.explanation_ar);}}
+});
+
+test("V14 eight Android topics have bilingual practice and valid assessments",()=>{
+ const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../docs/data"),read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8")),d=read("android.json"),q=read("quizzes/android.json");
+ const nodes=new Map(d.groups.flatMap(g=>g.nodes).map(n=>[n.id,n])),added=Object.entries(q.topics).filter(([id,e])=>e.questions.some(x=>x.id.startsWith("v14-")));assert.equal(added.length,8);
+ for(const [id,e] of added){const n=nodes.get(id);assert(n.note_en.includes("Practice:")&&n.note_ar.includes("تطبيق:"));assert(n.resources.length);assert.equal(e.questions.length,2);}
 });

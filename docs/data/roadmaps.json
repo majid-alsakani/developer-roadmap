@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "kind": "roadmap_catalog",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "author": {
     "name_en": "Majid Al-Sakani",
     "name_ar": "ماجد السكني",
@@ -10,9 +10,9 @@
   "stats": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 220,
-    "quiz_question_count": 440,
-    "quiz_coverage_percent": 53.7
+    "quiz_topic_count": 228,
+    "quiz_question_count": 456,
+    "quiz_coverage_percent": 55.6
   },
   "roadmaps": [
     {
@@ -161,9 +161,9 @@
       "schema_version": "1.0.0",
       "topic_count": 68,
       "stage_count": 11,
-      "quiz_topic_count": 9,
-      "quiz_question_count": 18,
-      "quiz_coverage_percent": 13.2
+      "quiz_topic_count": 17,
+      "quiz_question_count": 34,
+      "quiz_coverage_percent": 25
     }
   ]
 }

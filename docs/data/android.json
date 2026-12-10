@@ -266,9 +266,14 @@
           "en": "Navigation components & NavHost",
           "ar": "مكوّنات التنقّل و NavHost",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Navigation separates destinations from the back stack. Keep route arguments minimal and validate them; load authoritative records by ID instead of copying sensitive or stale objects into routes.\n\nPractice: Design list and detail destinations, then test a missing ID, system back, and restoration after recreation.",
+          "note_ar": "يفصل التنقل الوجهات عن مكدس الرجوع. اجعل معاملات المسار محدودة وتحقق منها؛ حمّل السجل المرجعي بمعرفه بدل نسخ كائنات حساسة أو قديمة داخل المسار.\n\nتطبيق: صمم وجهتي قائمة وتفاصيل واختبر معرفًا مفقودًا والرجوع وإعادة الإنشاء.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/guide/navigation"
+            }
+          ]
         },
         {
           "id": "android-state",
@@ -322,9 +327,14 @@
           "en": "MVVM",
           "ar": "نمط MVVM",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Expose screen state and receive user events through a clear boundary. The UI renders state, while business and data logic live in appropriate layers; model loading, empty, error and success states.\n\nPractice: Implement a fake repository and test a ViewModel's state transitions for loading, success and failure.",
+          "note_ar": "اعرض حالة الشاشة واستقبل أحداث المستخدم عبر حد واضح. ترسم الواجهة الحالة وتعيش منطق الأعمال والبيانات في طبقات مناسبة؛ نمذج التحميل والفراغ والخطأ والنجاح.\n\nتطبيق: نفذ مستودعًا صوريًا واختبر انتقالات حالة ViewModel للتحميل والنجاح والفشل.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/topic/architecture"
+            }
+          ]
         },
         {
           "id": "android-mvi",
@@ -349,9 +359,14 @@
           "en": "Repository pattern",
           "ar": "نمط المستودع",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A repository exposes data operations and coordinates sources, freshness and errors. Define which source is authoritative and how cached or pending data is represented.\n\nPractice: Model an offline task list using local data and a remote synchronization adapter; expose pending and failed synchronization states.",
+          "note_ar": "يعرض المستودع عمليات البيانات وينسق المصادر والحداثة والأخطاء. حدد المصدر المرجعي وكيف تمثل البيانات المخزنة أو المعلقة.\n\nتطبيق: نمذج قائمة مهام دون اتصال ببيانات محلية وموائم مزامنة بعيد؛ واعرض حالات انتظار المزامنة وفشلها.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/topic/architecture/data-layer"
+            }
+          ]
         },
         {
           "id": "android-patterns",
@@ -367,9 +382,14 @@
           "en": "Dependency injection",
           "ar": "حقن التبعيات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Dependency injection supplies collaborators from outside the consuming class. Use appropriate lifetime scopes and explicit contracts to reduce tight coupling; do not store credentials in dependency graphs.\n\nPractice: Inject a repository and clock through a constructor, then replace both with controlled test implementations.",
+          "note_ar": "يوفر حقن الاعتماديات المتعاونين من خارج الفئة المستهلكة. استخدم نطاقات عمر مناسبة وعقودًا صريحة لتقليل الترابط؛ لا تخزن بيانات الاعتماد في رسوم الاعتماديات.\n\nتطبيق: احقن مستودعًا وساعة عبر المنشئ ثم استبدلهما بتنفيذين مضبوطين للاختبار.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/training/dependency-injection"
+            }
+          ]
         },
         {
           "id": "android-hilt",
@@ -385,9 +405,14 @@
           "en": "Kotlin Flow & LiveData",
           "ar": "Kotlin Flow و LiveData",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Flow represents asynchronous streams. Collect UI updates with lifecycle-aware APIs and distinguish state streams from one-off events; handle cancellation and errors deliberately.\n\nPractice: Test a flow of loading and data states with a controlled coroutine scheduler; stop collection when the relevant lifecycle stops.",
+          "note_ar": "يمثل Flow تدفقات غير متزامنة. اجمع تحديثات الواجهة بواجهات تراعي دورة الحياة وميز تدفقات الحالة عن الأحداث المفردة؛ عالج الإلغاء والأخطاء بوضوح.\n\nتطبيق: اختبر تدفق حالات تحميل وبيانات بجدولة coroutines مضبوطة؛ أوقف الجمع عندما تتوقف دورة الحياة المعنية.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/kotlin/flow"
+            }
+          ]
         },
         {
           "id": "android-rx",
@@ -418,9 +443,14 @@
           "en": "DataStore",
           "ar": "داتا ستور",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "DataStore supports asynchronous storage of small preference or typed data. Use a database for relational records and do not assume DataStore encrypts sensitive values by default.\n\nPractice: Persist theme preference in a test DataStore and verify defaults, updates and read failure handling.",
+          "note_ar": "يدعم DataStore التخزين غير المتزامن لتفضيلات صغيرة أو بيانات محددة النوع. استخدم قاعدة للبيانات العلائقية ولا تفترض تشفير القيم الحساسة افتراضيًا.\n\nتطبيق: احفظ تفضيل المظهر في DataStore اختباري وتحقق من القيم الافتراضية والتحديث ومعالجة فشل القراءة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/topic/libraries/architecture/datastore"
+            }
+          ]
         },
         {
           "id": "android-room",
@@ -456,9 +486,14 @@
           "en": "Retrofit",
           "ar": "ريترو فِت",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Typed HTTP clients map service contracts to request and response objects. Handle non-success statuses, malformed payloads, timeouts and cancellation; retry only according to safe operation semantics.\n\nPractice: Use a mock HTTP server to return valid JSON, HTTP 401, malformed JSON and a delayed response; verify explicit UI outcomes.",
+          "note_ar": "تربط عملاء HTTP محددة النوع عقود الخدمة بكائنات الطلب والاستجابة. عالج الحالات غير الناجحة والحمولات المشوهة والمهل والإلغاء؛ أعد المحاولة وفق دلالات العمليات الآمنة فقط.\n\nتطبيق: استخدم خادم HTTP صوريًا لإرجاع JSON صالح و401 وJSON مشوه واستجابة متأخرة؛ تحقق من نتائج واجهة صريحة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://square.github.io/retrofit/"
+            }
+          ]
         },
         {
           "id": "android-okhttp",
@@ -640,9 +675,14 @@
           "en": "Jetpack Benchmark",
           "ar": "قياس أداء Jetpack",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Measure performance with representative devices, workloads and repeatable conditions. Distinguish startup, frame rendering and operation timing; report variation rather than treating one run as proof.\n\nPractice: Define a reproducible startup benchmark for a test app, compare two changes under matched conditions and report the measurement scope.",
+          "note_ar": "قس الأداء بأجهزة وأحمال ممثلة وظروف قابلة للتكرار. ميز بدء التشغيل ورسم الإطارات وزمن العملية؛ أبلغ التباين بدل اعتبار تشغيل واحد دليلًا.\n\nتطبيق: حدد قياس بدء تشغيل قابلًا للتكرار لتطبيق اختباري وقارن تغييرين بظروف متطابقة وأبلغ نطاق القياس.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/topic/performance/benchmarking/benchmarking-overview"
+            }
+          ]
         },
         {
           "id": "android-junit",
