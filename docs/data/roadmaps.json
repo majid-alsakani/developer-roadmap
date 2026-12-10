@@ -10,9 +10,9 @@
   "stats": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 236,
-    "quiz_question_count": 472,
-    "quiz_coverage_percent": 57.6
+    "quiz_topic_count": 248,
+    "quiz_question_count": 496,
+    "quiz_coverage_percent": 60.5
   },
   "roadmaps": [
     {
@@ -56,9 +56,9 @@
       "schema_version": "1.0.0",
       "topic_count": 82,
       "stage_count": 10,
-      "quiz_topic_count": 36,
-      "quiz_question_count": 72,
-      "quiz_coverage_percent": 43.9
+      "quiz_topic_count": 48,
+      "quiz_question_count": 96,
+      "quiz_coverage_percent": 58.5
     },
     {
       "slug": "ai-engineer",

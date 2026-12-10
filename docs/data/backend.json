@@ -16,9 +16,14 @@
           "en": "How does the internet work?",
           "ar": "كيف يعمل الإنترنت؟",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "IP routes packets between networks; transport and application protocols provide different delivery semantics. Routing success does not establish application success.\n\nPractice: Trace a web request through name resolution, transport and application response. Identify which layer can fail independently.",
+          "note_ar": "يوجه IP الحزم بين الشبكات؛ وتقدم بروتوكولات النقل والتطبيق دلالات تسليم مختلفة. نجاح التوجيه لا يثبت نجاح التطبيق.\n\nتطبيق: تتبع طلب ويب عبر حل الاسم والنقل واستجابة التطبيق وحدد الطبقات التي قد تفشل مستقلًا.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+            }
+          ]
         },
         {
           "id": "backend-http",
@@ -39,45 +44,70 @@
           "en": "What is a domain name?",
           "ar": "ما هو اسم النطاق؟",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A domain name is a hierarchical identifier, not a server or a hosting subscription. Delegation and DNS records direct clients to services; registration and hosting are separate responsibilities.\n\nPractice: Draw a domain, its authoritative DNS service and two separate web and email service endpoints.",
+          "note_ar": "اسم النطاق معرّف هرمي وليس خادمًا أو اشتراك استضافة. يوجه التفويض وسجلات DNS العملاء إلى الخدمات؛ والتسجيل والاستضافة مسؤوليتان منفصلتان.\n\nتطبيق: ارسم نطاقًا وخدمة DNS المرجعية ووجهتين منفصلتين للويب والبريد.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.icann.org/resources/pages/what-2012-02-25-en"
+            }
+          ]
         },
         {
           "id": "backend-hosting",
           "en": "What is hosting?",
           "ar": "ما هي الاستضافة؟",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Hosting provides the resources and runtime needed to serve a site. Static assets, application execution and persistent state have different operational requirements. Validate deployment and recovery rather than assuming uptime.\n\nPractice: Choose a deployment boundary for a static UI, an API and a database, documenting who manages each component.",
+          "note_ar": "توفر الاستضافة الموارد وبيئة التشغيل لخدمة موقع. للأصول الثابتة وتنفيذ التطبيق والحالة الدائمة متطلبات تشغيل مختلفة. تحقق من النشر والاستعادة بدل افتراض التوفر.\n\nتطبيق: حدد حدود نشر لواجهة ثابتة وAPI وقاعدة بيانات ووثق مسؤول إدارة كل مكون.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server"
+            }
+          ]
         },
         {
           "id": "backend-dns",
           "en": "DNS and how it works",
           "ar": "نظام أسماء النطاقات وكيف يعمل",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Resolvers can cache DNS answers until their TTL expires. Changing an authoritative record does not instantly invalidate all cached answers. Actual resolvers may apply additional policies, and failures can be negatively cached.\n\nPractice: Use the DNS timeline in Deep Learning to compare cached answers before and after a record change and expiry.",
+          "note_ar": "قد تخزن المحللات أجوبة DNS حتى انتهاء TTL. تغيير السجل المرجعي لا يبطل فورًا كل الأجوبة المخزنة. قد تطبق المحللات الفعلية سياسات إضافية وقد تخزن الإخفاقات سلبًا.\n\nتطبيق: استخدم الخط الزمني لـDNS في التعلّم العميق لمقارنة الأجوبة قبل تغيير السجل وبعده وانتهاء الصلاحية.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.rfc-editor.org/rfc/rfc1034"
+            }
+          ]
         },
         {
           "id": "backend-browsers",
           "en": "Browsers and how they work",
           "ar": "المتصفحات وكيف تعمل",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A browser resolves resources, parses documents and renders a user interface. Network, script execution, layout and painting can contribute different delays; profile the relevant bottleneck.\n\nPractice: Inspect a page with a slow image and expensive script in developer tools, distinguishing network and main-thread work.",
+          "note_ar": "يحل المتصفح الموارد ويحلل المستندات ويرسم واجهة. قد تسهم الشبكة وتنفيذ السكربت والتخطيط والرسم في تأخيرات مختلفة؛ قس الاختناق المعني.\n\nتطبيق: افحص صفحة بصورة بطيئة وسكربت مكلف بأدوات المطور وميز عمل الشبكة والخيط الرئيسي.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work"
+            }
+          ]
         },
         {
           "id": "backend-frontend-basics",
           "en": "Frontend basics: HTML, CSS, JavaScript",
           "ar": "أساسيات الواجهة: HTML و CSS و JavaScript",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "HTML provides document semantics, CSS controls presentation, and JavaScript enables behavior. Client-side validation improves feedback but cannot replace server-side enforcement.\n\nPractice: Create a form with accessible labels, an error state and server-side validation of the same constraints.",
+          "note_ar": "يوفر HTML دلالات المستند وتتحكم CSS في العرض ويتيح JavaScript السلوك. يحسن التحقق على العميل الملاحظات لكنه لا يستبدل فرض القواعد على الخادم.\n\nتطبيق: أنشئ نموذجًا بتسميات قابلة للوصول وحالة خطأ وتحقق على الخادم من القيود نفسها.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+            }
+          ]
         }
       ]
     },
@@ -461,18 +491,28 @@
           "en": "GraphQL",
           "ar": "جراف كيو إل",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "GraphQL exposes a typed schema and client-selected fields. Resolver authorization, bounded query complexity, batching and error semantics still need explicit design.\n\nPractice: Sketch a customer-and-orders query; identify field-level access policy and a method to avoid per-record repeated database calls.",
+          "note_ar": "يعرض GraphQL مخططًا محدد النوع وحقولًا يختارها العميل. يظل تفويض المحللات وحد تعقيد الاستعلام والتجميع ودلالات الخطأ بحاجة إلى تصميم صريح.\n\nتطبيق: ارسم استعلام عميل وطلباته وحدد سياسة وصول للحقول وطريقة لتجنب تكرار استدعاء القاعدة لكل سجل.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://graphql.org/learn/"
+            }
+          ]
         },
         {
           "id": "backend-grpc",
           "en": "gRPC",
           "ar": "جي آر بي سي",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "gRPC defines typed remote calls and supports streaming. Set deadlines, handle status codes and design safe retry semantics; generated stubs do not guarantee successful execution.\n\nPractice: Define a simple service contract and test deadline exceeded, unavailable and successful responses.",
+          "note_ar": "يحدد gRPC استدعاءات بعيدة محددة النوع ويدعم التدفق. اضبط المهل وعالج رموز الحالة وصمم دلالات إعادة محاولة آمنة؛ لا تضمن الأدوات المولدة نجاح التنفيذ.\n\nتطبيق: حدد عقد خدمة بسيطًا واختبر تجاوز المهلة وعدم التوفر والاستجابة الناجحة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://grpc.io/docs/what-is-grpc/core-concepts/"
+            }
+          ]
         },
         {
           "id": "backend-soap",
@@ -672,18 +712,28 @@
           "en": "Memcached",
           "ar": "ممكاشد",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Memcached is an in-memory cache, not an authoritative durable store. Plan for misses, eviction and cache outages. Keys must preserve relevant identity and access boundaries.\n\nPractice: Design a cache-aside path that retrieves authoritative data on misses, including tenant-specific key scope.",
+          "note_ar": "Memcached ذاكرة مؤقتة في الذاكرة وليست مخزنًا مرجعيًا دائمًا. خطط للفقد والإخلاء والانقطاع. يجب أن تحفظ المفاتيح حدود الهوية والوصول المعنية.\n\nتطبيق: صمم مسار cache-aside يسترجع البيانات المرجعية عند الفقد ويشمل نطاق مفاتيح خاصًا بالمستأجر.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.memcached.org/"
+            }
+          ]
         },
         {
           "id": "backend-cdn",
           "en": "CDN caching",
           "ar": "كاش شبكات التوزيع",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Shared HTTP caches can reduce origin requests but must respect caching directives, representation variation and authorization rules. Personalized responses must not accidentally be reused across users.\n\nPractice: Compare caching a fingerprinted static asset with a private account response, including explicit cache directives.",
+          "note_ar": "قد تخفض مخازن HTTP المشتركة طلبات المصدر لكن يجب احترام توجيهات التخزين وتباين التمثيل وقواعد التفويض. يجب ألا يعاد استخدام الاستجابات الشخصية بين المستخدمين بالخطأ.\n\nتطبيق: قارن تخزين أصل ثابت ذي بصمة باستجابة حساب خاصة مع توجيهات تخزين صريحة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.rfc-editor.org/rfc/rfc9111"
+            }
+          ]
         },
         {
           "id": "backend-websockets",
@@ -704,18 +754,28 @@
           "en": "Server-Sent Events",
           "ar": "الأحداث المرسلة من الخادم",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Server-Sent Events deliver a one-way event stream from server to client over HTTP. Event IDs and reconnect behavior can support replay if the server retains history. A missing retained range requires explicit recovery.\n\nPractice: Use the event replay lesson to detect when a reconnect cursor is older than the retained event history.",
+          "note_ar": "تسلم SSE تدفق أحداث أحادي الاتجاه من الخادم للعميل عبر HTTP. قد تدعم معرفات الأحداث وإعادة الاتصال الاسترجاع إذا احتفظ الخادم بالسجل. يتطلب فقد نطاق محتفظ به تعافيًا صريحًا.\n\nتطبيق: استخدم درس استرجاع الأحداث لكشف مؤشر إعادة اتصال أقدم من سجل الأحداث المحتفظ به.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+            }
+          ]
         },
         {
           "id": "backend-polling",
           "en": "Long / short polling",
           "ar": "الاستطلاع الطويل والقصير",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Polling repeatedly requests state; short polling trades request volume against update delay, while long polling holds requests until data or timeout. Account for cancellation, retries, jitter and server limits.\n\nPractice: Compare 1200 clients polling every 5 and 30 seconds, ignoring retries, and discuss the update-delay trade-off.",
+          "note_ar": "يطلب الاستطلاع الحالة مرارًا؛ يوازن الاستطلاع القصير حجم الطلبات وزمن التحديث، ويحتفظ الطويل بالطلب حتى وصول بيانات أو مهلة. راع الإلغاء وإعادة المحاولة والتذبذب وحدود الخادم.\n\nتطبيق: قارن 1200 عميل يستطلعون كل 5 و30 ثانية دون إعادة محاولة وناقش مفاضلة تأخر التحديث.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
+            }
+          ]
         }
       ]
     },

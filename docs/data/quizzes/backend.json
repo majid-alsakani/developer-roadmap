@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "backend",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "topics": {
     "backend-http": {
       "topic_id": "backend-http",
@@ -2197,6 +2197,738 @@
           ],
           "explanation_en": "Process liveness and application readiness are distinct evidence.",
           "explanation_ar": "حيوية العملية وجاهزية التطبيق دليلان مختلفان."
+        }
+      ]
+    },
+    "backend-how-internet": {
+      "topic_id": "backend-how-internet",
+      "questions": [
+        {
+          "id": "v16-backend-how-internet-1",
+          "type": "single",
+          "question_en": "A host responds to an IP-level connectivity check. Does this prove its HTTPS API is healthy?",
+          "question_ar": "يستجيب مضيف لفحص اتصال على مستوى IP. هل يثبت ذلك صحة API عبر HTTPS؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; TLS and application behavior require separate checks",
+              "ar": "لا؛ يحتاج TLS وسلوك التطبيق فحوصًا مستقلة"
+            },
+            {
+              "id": "b",
+              "en": "Yes; reachability proves every application route works",
+              "ar": "نعم؛ إمكانية الوصول تثبت عمل كل مسار تطبيق"
+            },
+            {
+              "id": "c",
+              "en": "Only DNS needs checking after that",
+              "ar": "لا يحتاج الفحص بعد ذلك إلا DNS"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Network reachability and application health are distinct observations.",
+          "explanation_ar": "إمكانية الوصول الشبكي وصحة التطبيق مشاهدتان مختلفتان."
+        },
+        {
+          "id": "v16-backend-how-internet-2",
+          "type": "single",
+          "question_en": "Why can a request fail despite a correct DNS answer?",
+          "question_ar": "لماذا قد يفشل طلب رغم صحة جواب DNS؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A correct name answer guarantees sufficient capacity",
+              "ar": "يضمن جواب الاسم الصحيح سعة كافية"
+            },
+            {
+              "id": "b",
+              "en": "Transport, TLS or application handling can fail independently",
+              "ar": "قد يفشل النقل أو TLS أو معالجة التطبيق مستقلًا"
+            },
+            {
+              "id": "c",
+              "en": "DNS guarantees the server accepts each request",
+              "ar": "يضمن DNS قبول الخادم لكل طلب"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Name resolution identifies an endpoint; it does not validate later stages.",
+          "explanation_ar": "يحدد حل الاسم وجهة ولا يتحقق من المراحل اللاحقة."
+        }
+      ]
+    },
+    "backend-domain": {
+      "topic_id": "backend-domain",
+      "questions": [
+        {
+          "id": "v16-backend-domain-1",
+          "type": "single",
+          "question_en": "Can a domain remain registered while its website hosting changes?",
+          "question_ar": "هل يمكن أن يبقى النطاق مسجلًا بينما تتغير استضافة موقعه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, a domain is inseparable from one hosting server",
+              "ar": "لا، النطاق غير قابل للفصل عن خادم استضافة واحد"
+            },
+            {
+              "id": "b",
+              "en": "Only by changing the domain spelling",
+              "ar": "فقط بتغيير تهجئة النطاق"
+            },
+            {
+              "id": "c",
+              "en": "Yes, update the relevant DNS configuration",
+              "ar": "نعم، حدّث إعداد DNS المعني"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Domain registration and service hosting are separate.",
+          "explanation_ar": "تسجيل النطاق واستضافة الخدمة أمران منفصلان."
+        },
+        {
+          "id": "v16-backend-domain-2",
+          "type": "single",
+          "question_en": "Which statement about example.com and api.example.com is correct?",
+          "question_ar": "أي عبارة عن example.com وapi.example.com صحيحة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "They can resolve to different service endpoints",
+              "ar": "يمكن أن يحلا إلى وجهتي خدمة مختلفتين"
+            },
+            {
+              "id": "b",
+              "en": "They must always share one IP address",
+              "ar": "يجب أن يشتركا دائمًا في عنوان IP واحد"
+            },
+            {
+              "id": "c",
+              "en": "The subdomain is automatically a separate registered domain",
+              "ar": "النطاق الفرعي نطاق مسجل منفصل تلقائيًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Subdomains can have independent DNS records within delegated zones.",
+          "explanation_ar": "يمكن للنطاقات الفرعية امتلاك سجلات DNS مستقلة ضمن المناطق المفوضة."
+        }
+      ]
+    },
+    "backend-hosting": {
+      "topic_id": "backend-hosting",
+      "questions": [
+        {
+          "id": "v16-backend-hosting-1",
+          "type": "single",
+          "question_en": "Can static file hosting alone execute an arbitrary server-side database API?",
+          "question_ar": "هل تنفذ استضافة ملفات ثابتة وحدها API عشوائية لقاعدة بيانات على الخادم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, if the domain uses HTTPS",
+              "ar": "نعم إذا استخدم النطاق HTTPS"
+            },
+            {
+              "id": "b",
+              "en": "No; server-side execution needs a suitable runtime or service",
+              "ar": "لا؛ يحتاج التنفيذ على الخادم بيئة أو خدمة ملائمة"
+            },
+            {
+              "id": "c",
+              "en": "Yes; every HTML file can start a backend process",
+              "ar": "نعم؛ يمكن لكل ملف HTML بدء عملية خلفية"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Static asset delivery does not imply server-side compute.",
+          "explanation_ar": "لا يعني تسليم الأصول الثابتة وجود حوسبة خلفية."
+        },
+        {
+          "id": "v16-backend-hosting-2",
+          "type": "single",
+          "question_en": "What should be tested after a new deployment?",
+          "question_ar": "ماذا ينبغي اختباره بعد نشر جديد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the existence of a build artifact",
+              "ar": "وجود حزمة بناء فقط"
+            },
+            {
+              "id": "b",
+              "en": "Only whether the domain is registered",
+              "ar": "تسجيل النطاق فقط"
+            },
+            {
+              "id": "c",
+              "en": "Representative user journeys and dependency health",
+              "ar": "رحلات مستخدم ممثلة وصحة الاعتماديات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "A successful build does not demonstrate that the deployed application works.",
+          "explanation_ar": "لا يثبت نجاح البناء أن التطبيق المنشور يعمل."
+        }
+      ]
+    },
+    "backend-dns": {
+      "topic_id": "backend-dns",
+      "questions": [
+        {
+          "id": "v16-backend-dns-1",
+          "type": "single",
+          "question_en": "An answer cached at t=0 has TTL 60s. The authoritative value changes at t=20. In a simple TTL model, what is returned at t=40?",
+          "question_ar": "جواب مخزن عند t=0 وTTL 60 ثانية. تتغير القيمة المرجعية عند t=20. في نموذج TTL بسيط ماذا يرجع عند t=40؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The original cached answer",
+              "ar": "الجواب الأصلي المخزن"
+            },
+            {
+              "id": "b",
+              "en": "Always the new authoritative answer",
+              "ar": "دائمًا الجواب المرجعي الجديد"
+            },
+            {
+              "id": "c",
+              "en": "No answer until the domain is registered again",
+              "ar": "لا جواب حتى إعادة تسجيل النطاق"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "The cached answer remains fresh until its modeled expiry at 60 seconds.",
+          "explanation_ar": "يبقى الجواب المخزن صالحًا حتى انتهاء صلاحيته النموذجي عند 60 ثانية."
+        },
+        {
+          "id": "v16-backend-dns-2",
+          "type": "single",
+          "question_en": "Does lowering the authoritative TTL retroactively shorten all previously cached answers?",
+          "question_ar": "هل يخفض تقليل TTL المرجعي صلاحية كل الأجوبة المخزنة سابقًا بأثر رجعي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, but only for IPv4 records",
+              "ar": "نعم لكن لسجلات IPv4 فقط"
+            },
+            {
+              "id": "b",
+              "en": "No; previous cached answers can retain their original lifetime",
+              "ar": "لا؛ قد تحتفظ الأجوبة السابقة بعمرها الأصلي"
+            },
+            {
+              "id": "c",
+              "en": "Yes; caches must receive immediate invalidation",
+              "ar": "نعم؛ يجب أن تتلقى المخازن إبطالًا فوريًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "The TTL carried by a cached answer matters until expiry or other resolver policy.",
+          "explanation_ar": "تظل TTL المحمولة مع الجواب المخزن مهمة حتى الانتهاء أو تطبيق سياسة محلل أخرى."
+        }
+      ]
+    },
+    "backend-browsers": {
+      "topic_id": "backend-browsers",
+      "questions": [
+        {
+          "id": "v16-backend-browsers-1",
+          "type": "single",
+          "question_en": "The API responds quickly but the page remains unresponsive. What should you investigate?",
+          "question_ar": "تستجيب API بسرعة لكن الصفحة تبقى غير متجاوبة. ماذا تفحص؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the DNS TTL",
+              "ar": "TTL الخاصة بـDNS فقط"
+            },
+            {
+              "id": "b",
+              "en": "Only the domain registration period",
+              "ar": "مدة تسجيل النطاق فقط"
+            },
+            {
+              "id": "c",
+              "en": "Main-thread script and rendering work",
+              "ar": "السكربت والرسم على الخيط الرئيسي"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Fast network responses do not eliminate client-side work.",
+          "explanation_ar": "لا تلغي استجابات الشبكة السريعة العمل على العميل."
+        },
+        {
+          "id": "v16-backend-browsers-2",
+          "type": "single",
+          "question_en": "Which observation best supports a claim about a slow browser rendering step?",
+          "question_ar": "أي مشاهدة تدعم أفضل ادعاء عن خطوة رسم بطيئة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A representative browser performance trace",
+              "ar": "تتبع أداء متصفح ممثل"
+            },
+            {
+              "id": "b",
+              "en": "The number of API routes",
+              "ar": "عدد مسارات API"
+            },
+            {
+              "id": "c",
+              "en": "The length of a domain name",
+              "ar": "طول اسم النطاق"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A trace helps attribute work to the observed rendering pipeline.",
+          "explanation_ar": "يساعد التتبع في إسناد العمل إلى مسار الرسم المرصود."
+        }
+      ]
+    },
+    "backend-frontend-basics": {
+      "topic_id": "backend-frontend-basics",
+      "questions": [
+        {
+          "id": "v16-backend-frontend-basics-1",
+          "type": "single",
+          "question_en": "A browser form rejects a negative quantity. Where must the invariant also be enforced?",
+          "question_ar": "يرفض نموذج المتصفح كمية سالبة. أين يجب فرض القيد أيضًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only in the button label",
+              "ar": "في تسمية الزر فقط"
+            },
+            {
+              "id": "b",
+              "en": "At the server-side operation boundary",
+              "ar": "عند حد العملية على الخادم"
+            },
+            {
+              "id": "c",
+              "en": "Only in CSS",
+              "ar": "في CSS فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Requests may bypass client validation.",
+          "explanation_ar": "قد تتجاوز الطلبات التحقق على العميل."
+        },
+        {
+          "id": "v16-backend-frontend-basics-2",
+          "type": "single",
+          "question_en": "What is the purpose of an associated label for a form input?",
+          "question_ar": "ما غرض تسمية مرتبطة بحقل نموذج؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Encrypt its submitted value",
+              "ar": "تشفير قيمته المرسلة"
+            },
+            {
+              "id": "b",
+              "en": "Guarantee the server accepts it",
+              "ar": "ضمان قبول الخادم له"
+            },
+            {
+              "id": "c",
+              "en": "Provide an accessible name and usable interaction",
+              "ar": "توفير اسم قابل للوصول وتفاعل قابل للاستخدام"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Document semantics and data security serve different purposes.",
+          "explanation_ar": "تخدم دلالات المستند وأمن البيانات أغراضًا مختلفة."
+        }
+      ]
+    },
+    "backend-graphql": {
+      "topic_id": "backend-graphql",
+      "questions": [
+        {
+          "id": "v16-backend-graphql-1",
+          "type": "single",
+          "question_en": "Does hiding a sensitive field in the frontend prevent a GraphQL client from requesting it?",
+          "question_ar": "هل يمنع إخفاء حقل حساس في الواجهة عميل GraphQL من طلبه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No; enforce authorization in the service/resolver boundary",
+              "ar": "لا؛ افرض التفويض عند حد الخدمة أو المحلل"
+            },
+            {
+              "id": "b",
+              "en": "Yes; clients cannot issue their own queries",
+              "ar": "نعم؛ لا يستطيع العملاء إصدار استعلاماتهم"
+            },
+            {
+              "id": "c",
+              "en": "Yes, if the schema is typed",
+              "ar": "نعم إذا كان المخطط محدد النوع"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A typed schema is not an authorization policy.",
+          "explanation_ar": "المخطط محدد النوع ليس سياسة تفويض."
+        },
+        {
+          "id": "v16-backend-graphql-2",
+          "type": "single",
+          "question_en": "Why bound nested query depth or complexity?",
+          "question_ar": "لماذا نحد عمق الاستعلام المتداخل أو تعقيده؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To remove all API error handling",
+              "ar": "لإزالة كل معالجة أخطاء API"
+            },
+            {
+              "id": "b",
+              "en": "To limit potentially expensive resolver work",
+              "ar": "للحد من عمل المحللات المكلف المحتمل"
+            },
+            {
+              "id": "c",
+              "en": "To make all queries use one database index",
+              "ar": "لجعل كل الاستعلامات تستخدم فهرسًا واحدًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Query flexibility can produce expensive work without suitable limits.",
+          "explanation_ar": "قد تولد مرونة الاستعلام عملًا مكلفًا دون حدود ملائمة."
+        }
+      ]
+    },
+    "backend-grpc": {
+      "topic_id": "backend-grpc",
+      "questions": [
+        {
+          "id": "v16-backend-grpc-1",
+          "type": "single",
+          "question_en": "A write RPC exceeds the client deadline. What is known about its server-side effect?",
+          "question_ar": "يتجاوز RPC للكتابة مهلة العميل. ماذا نعرف عن أثره على الخادم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It definitely did not occur",
+              "ar": "لم يحدث قطعًا"
+            },
+            {
+              "id": "b",
+              "en": "It definitely completed successfully",
+              "ar": "اكتمل بنجاح قطعًا"
+            },
+            {
+              "id": "c",
+              "en": "It may have occurred; reconcile or use safe retry semantics",
+              "ar": "ربما حدث؛ طابق الحالة أو استخدم دلالات إعادة آمنة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Client deadline expiry does not establish the committed outcome.",
+          "explanation_ar": "لا يثبت انتهاء مهلة العميل النتيجة المثبتة."
+        },
+        {
+          "id": "v16-backend-grpc-2",
+          "type": "single",
+          "question_en": "Why specify a deadline for a remote call?",
+          "question_ar": "لماذا نحدد مهلة لاستدعاء بعيد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Bound the time the caller is willing to wait",
+              "ar": "لتحديد مدة انتظار المستدعي"
+            },
+            {
+              "id": "b",
+              "en": "Guarantee the remote service will complete before it",
+              "ar": "لضمان إتمام الخدمة البعيدة قبلها"
+            },
+            {
+              "id": "c",
+              "en": "Replace service authorization",
+              "ar": "لاستبدال تفويض الخدمة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Deadlines express timing constraints, not a guarantee of success.",
+          "explanation_ar": "تعبر المهل عن قيود زمنية لا ضمان النجاح."
+        }
+      ]
+    },
+    "backend-sse": {
+      "topic_id": "backend-sse",
+      "questions": [
+        {
+          "id": "v16-backend-sse-1",
+          "type": "single",
+          "question_en": "A client last saw event 3; retained events are 5, 6 and 7. What is the risk of simply replaying those events?",
+          "question_ar": "آخر حدث رآه العميل 3؛ الأحداث المحتفظ بها 5 و6 و7. ما خطر إعادة هذه الأحداث فقط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "There is no gap because the latest event is 7",
+              "ar": "لا فجوة لأن أحدث حدث هو 7"
+            },
+            {
+              "id": "b",
+              "en": "Event 4 is missing; state may need resynchronization",
+              "ar": "الحدث 4 مفقود؛ قد تحتاج الحالة إعادة مزامنة"
+            },
+            {
+              "id": "c",
+              "en": "The client will automatically reconstruct event 4",
+              "ar": "سيعيد العميل بناء الحدث 4 تلقائيًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Replay is incomplete when the retained history has a gap after the cursor.",
+          "explanation_ar": "يكون الاسترجاع ناقصًا عند وجود فجوة في السجل بعد المؤشر."
+        },
+        {
+          "id": "v16-backend-sse-2",
+          "type": "single",
+          "question_en": "Does SSE itself provide arbitrary client-to-server messages on the same event stream?",
+          "question_ar": "هل توفر SSE بذاتها رسائل عشوائية من العميل للخادم على التدفق نفسه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes; every SSE stream is full duplex",
+              "ar": "نعم؛ كل تدفق SSE ثنائي الاتجاه"
+            },
+            {
+              "id": "b",
+              "en": "Yes, if every event has an ID",
+              "ar": "نعم إذا كان لكل حدث معرف"
+            },
+            {
+              "id": "c",
+              "en": "No; use separate requests or a suitable bidirectional protocol",
+              "ar": "لا؛ استخدم طلبات منفصلة أو بروتوكولًا ثنائي الاتجاه ملائمًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "SSE is designed for server-to-client event delivery.",
+          "explanation_ar": "صممت SSE لتسليم الأحداث من الخادم للعميل."
+        }
+      ]
+    },
+    "backend-polling": {
+      "topic_id": "backend-polling",
+      "questions": [
+        {
+          "id": "v16-backend-polling-1",
+          "type": "single",
+          "question_en": "1200 clients each poll once every 5 seconds. What is the idealized average request rate?",
+          "question_ar": "1200 عميل يستطلعون مرة كل 5 ثوانٍ. ما معدل الطلب المثالي المتوسط؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "240 requests per second",
+              "ar": "240 طلبًا في الثانية"
+            },
+            {
+              "id": "b",
+              "en": "6000 requests per second",
+              "ar": "6000 طلب في الثانية"
+            },
+            {
+              "id": "c",
+              "en": "1200 requests per second",
+              "ar": "1200 طلب في الثانية"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Divide clients by the polling interval in seconds.",
+          "explanation_ar": "اقسم عدد العملاء على فترة الاستطلاع بالثواني."
+        },
+        {
+          "id": "v16-backend-polling-2",
+          "type": "single",
+          "question_en": "What trade-off usually follows increasing a short-poll interval?",
+          "question_ar": "ما المفاضلة المعتادة عند زيادة فترة الاستطلاع القصير؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Guaranteed elimination of every failure",
+              "ar": "ضمان إزالة كل فشل"
+            },
+            {
+              "id": "b",
+              "en": "Fewer requests but potentially slower update detection",
+              "ar": "طلبات أقل لكن اكتشاف تحديث أبطأ محتملًا"
+            },
+            {
+              "id": "c",
+              "en": "More requests and always faster detection",
+              "ar": "طلبات أكثر واكتشاف أسرع دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Longer intervals reduce nominal request rate and increase potential wait.",
+          "explanation_ar": "تخفض الفترات الأطول المعدل الاسمي وتزيد الانتظار المحتمل."
+        }
+      ]
+    },
+    "backend-memcached": {
+      "topic_id": "backend-memcached",
+      "questions": [
+        {
+          "id": "v16-backend-memcached-1",
+          "type": "single",
+          "question_en": "A cached value is evicted. What is a typical cache-aside response?",
+          "question_ar": "تُخلى قيمة مخزنة. ما الاستجابة المعتادة لنمط cache-aside؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Treat eviction as proof the business record was deleted",
+              "ar": "اعتبر الإخلاء دليل حذف سجل العمل"
+            },
+            {
+              "id": "b",
+              "en": "Recreate the record with invented data",
+              "ar": "أعد إنشاء السجل ببيانات مختلقة"
+            },
+            {
+              "id": "c",
+              "en": "Read from the authoritative store, subject to policy",
+              "ar": "اقرأ من المخزن المرجعي وفق السياسة"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Cache presence and authoritative data existence are separate.",
+          "explanation_ar": "وجود الكاش ووجود البيانات المرجعية أمران منفصلان."
+        },
+        {
+          "id": "v16-backend-memcached-2",
+          "type": "single",
+          "question_en": "Why include relevant tenant scope in cache keys?",
+          "question_ar": "لماذا نضم نطاق المستأجر المعني في مفاتيح الكاش؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To avoid mixing records across authorization boundaries",
+              "ar": "لتجنب خلط السجلات عبر حدود التفويض"
+            },
+            {
+              "id": "b",
+              "en": "To replace all server-side authorization checks",
+              "ar": "لاستبدال كل فحوص التفويض على الخادم"
+            },
+            {
+              "id": "c",
+              "en": "To prevent all cache evictions",
+              "ar": "لمنع كل عمليات إخلاء الكاش"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Key isolation complements but does not replace authorization.",
+          "explanation_ar": "يكمل عزل المفاتيح التفويض ولا يستبدله."
+        }
+      ]
+    },
+    "backend-cdn": {
+      "topic_id": "backend-cdn",
+      "questions": [
+        {
+          "id": "v16-backend-cdn-1",
+          "type": "single",
+          "question_en": "Which directive prevents a shared cache from storing a response under normal HTTP cache rules?",
+          "question_ar": "أي توجيه يمنع مخزنًا مشتركًا من تخزين استجابة وفق قواعد HTTP المعتادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Cache-Control: max-age=3600",
+              "ar": "Cache-Control: max-age=3600"
+            },
+            {
+              "id": "b",
+              "en": "Cache-Control: private",
+              "ar": "Cache-Control: private"
+            },
+            {
+              "id": "c",
+              "en": "Cache-Control: public",
+              "ar": "Cache-Control: public"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Private restricts storage by shared caches; it is not a substitute for access control.",
+          "explanation_ar": "يقيّد private التخزين لدى المخازن المشتركة ولا يستبدل ضبط الوصول."
+        },
+        {
+          "id": "v16-backend-cdn-2",
+          "type": "single",
+          "question_en": "Why use content-fingerprinted URLs for immutable static assets?",
+          "question_ar": "لماذا نستخدم روابط ببصمة المحتوى للأصول الثابتة غير القابلة للتغيير؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It makes personalized data safe to cache publicly",
+              "ar": "يجعل البيانات الشخصية آمنة للتخزين العام"
+            },
+            {
+              "id": "b",
+              "en": "It guarantees the CDN has no outages",
+              "ar": "يضمن عدم انقطاع CDN"
+            },
+            {
+              "id": "c",
+              "en": "A content change produces a new URL and avoids reusing the old asset",
+              "ar": "ينتج تغيير المحتوى رابطًا جديدًا ويتجنب إعادة استخدام الأصل القديم"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Versioned asset identity supports long cache lifetimes for unchanged content.",
+          "explanation_ar": "تدعم هوية الأصل المصدرة أعمار تخزين طويلة للمحتوى غير المتغير."
         }
       ]
     }

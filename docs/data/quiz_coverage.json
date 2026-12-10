@@ -9,9 +9,9 @@
   "totals": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 236,
-    "quiz_question_count": 472,
-    "coverage_percent": 57.6
+    "quiz_topic_count": 248,
+    "quiz_question_count": 496,
+    "coverage_percent": 60.5
   },
   "roadmaps": [
     {
@@ -33,9 +33,9 @@
     {
       "slug": "backend",
       "topic_count": 82,
-      "quiz_topic_count": 36,
-      "quiz_question_count": 72,
-      "coverage_percent": 43.9,
+      "quiz_topic_count": 48,
+      "quiz_question_count": 96,
+      "coverage_percent": 58.5,
       "invalid_or_empty_entries": []
     },
     {

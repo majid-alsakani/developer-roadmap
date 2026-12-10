@@ -1,8 +1,8 @@
 /* Shared tool directory; no remote calls, storage writes or changes to page navigation. */
 (function(){
-"use strict";const header=document.querySelector("body > header");if(!header||document.querySelector(".platform-nav"))return;
+"use strict";const header=document.querySelector("body > header, body > .w > header");if(!header||document.querySelector(".platform-nav"))return;
 const groups=[
- {title:["تعلّم","Learn"],items:[["index.html","المسارات","Roadmaps"],["learn.html","الدروس المتعمقة","In-depth lessons"],["study.html","الخطة التعليمية","Study plan"],["workspace.html","مساحة التعلّم","Learning workspace"]]},
+ {title:["تعلّم","Learn"],items:[["index.html","المسارات","Roadmaps"],["learn.html","أكاديمية المعرفة","Knowledge academy"],["study.html","الخطة التعليمية","Study plan"],["workspace.html","مساحة التعلّم","Learning workspace"]]},
  {title:["طبّق","Practice"],items:[["lab.html","مختبر البرمجة","Coding lab"],["games.html","الألعاب التعليمية","Learning games"],["missions.html","التحديات الهندسية","Engineering missions"],["assessment.html","التقييم المعرفي","Knowledge assessment"]]},
  {title:["صمّم","Design"],items:[["academy.html","أكاديمية الهندسة","Engineering academy"],["studio.html","مختبرات البيانات والجوال","Data & mobile labs"],["reliability.html","مختبر الموثوقية","Reliability lab"],["architecture.html","استوديو المعمارية","Architecture studio"]]},
  {title:["وثّق","Show your work"],items:[["career.html","المشروعات والمقابلات","Projects & interviews"],["portfolio.html","استوديو ملف الأعمال","Portfolio studio"]]}
