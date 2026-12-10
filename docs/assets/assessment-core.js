@@ -37,7 +37,7 @@
   if(!session||!Array.isArray(session.items)||session.items.length!==session.count||!obj(answers))return null;
   const rows=session.items.map(q=>{const selected=Object.hasOwn(answers,q.key)&&q.options.some(o=>o.id===answers[q.key])?answers[q.key]:null;return {...q,selected,state:selected===null?"unanswered":selected===q.answer?"correct":"incorrect"}});
   const counts=list=>{const total=list.length,correct=list.filter(q=>q.state==="correct").length,incorrect=list.filter(q=>q.state==="incorrect").length,unanswered=total-correct-incorrect,answered=total-unanswered;return {total,correct,incorrect,unanswered,answered,score:total?100*correct/total:null,accuracy:answered?100*correct/answered:null}};
-  const overall=counts(rows),tracks=session.banks.map(b=>({...b,...counts(rows.filter(q=>q.slug===b.slug))}));
+  const overall=counts(rows),tracks=session.banks.map(b=>({...b,curriculumTotal:b.total,...counts(rows.filter(q=>q.slug===b.slug))}));
   return {overall,tracks,rows};
  }
  return {allowed,bank,select,evaluate};
