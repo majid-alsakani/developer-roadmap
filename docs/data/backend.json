@@ -614,9 +614,14 @@
           "en": "SOAP",
           "ar": "صابون SOAP",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "SOAP defines an XML messaging envelope and fault semantics. Validate contracts and configure XML parsers defensively.\n\nPractice: Validate a sample envelope and handle a fault response separately from success.",
+          "note_ar": "يحدد SOAP غلاف رسائل XML ودلالات الأخطاء. تحقق من العقود واضبط محللات XML دفاعيًا.\n\nتطبيق: تحقق من غلاف عينة وعالج استجابة الخطأ منفصلة عن النجاح.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.w3.org/TR/soap12-part1/"
+            }
+          ]
         },
         {
           "id": "backend-api-sec",
@@ -699,9 +704,14 @@
           "en": "SAML",
           "ar": "ساml",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "SAML assertions require validation of trusted issuer, signature, intended audience, time constraints and replay policy according to the integration profile.\n\nPractice: Use a test identity provider and verify rejection of an assertion intended for another service.",
+          "note_ar": "تتطلب تأكيدات SAML التحقق من المصدر الموثوق والتوقيع والجمهور المقصود والقيود الزمنية وسياسة التكرار وفق ملف التكامل.\n\nتطبيق: استخدم مزود هوية اختباريًا وتحقق من رفض تأكيد مخصص لخدمة أخرى.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.oasis-open.org/security/saml/v2.0/"
+            }
+          ]
         },
         {
           "id": "backend-hashing",
@@ -764,9 +774,14 @@
           "en": "Server hardening",
           "ar": "تحصين الخوادم",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Reduce unnecessary exposure, use least-privilege service accounts, maintain patches and test recovery. Hardening complements application security.\n\nPractice: Document a staging service's required ports, permissions and recovery checks.",
+          "note_ar": "قلل التعرض غير الضروري واستخدم حسابات خدمة بأقل صلاحية وحافظ على التحديثات واختبر التعافي. يكمل التحصين أمن التطبيق.\n\nتطبيق: وثق منافذ وصلاحيات خدمة تجريبية وفحوص تعافيها.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://cheatsheetseries.owasp.org/"
+            }
+          ]
         }
       ]
     },
@@ -953,18 +968,28 @@
           "en": "Kubernetes",
           "ar": "كوبرنيتيس",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Separate desired workload state, readiness, liveness, resource limits and rollout behavior. A running pod may not be ready to serve.\n\nPractice: Run a test workload with readiness failure and observe service routing.",
+          "note_ar": "افصل الحالة المطلوبة والجاهزية والحياة وحدود الموارد وسلوك النشر. قد تكون الحاوية العاملة غير جاهزة للخدمة.\n\nتطبيق: شغّل حملًا اختباريًا بفشل الجاهزية وراقب توجيه الخدمة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://kubernetes.io/docs/concepts/"
+            }
+          ]
         },
         {
           "id": "backend-ops",
           "en": "Basic operations skills",
           "ar": "مهارات التشغيل الأساسية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Operate services with scoped health checks, logs, capacity observations, backups and documented recovery. A backup is not evidence of a successful restore.\n\nPractice: Rehearse a restore on synthetic data and compare record counts and invariants.",
+          "note_ar": "شغّل الخدمات بفحوص صحة محددة وسجلات ومشاهدات سعة ونسخ احتياطية وتعافٍ موثق. النسخة الاحتياطية ليست دليل استعادة ناجحة.\n\nتطبيق: تدرب على الاستعادة ببيانات اصطناعية وقارن عدد السجلات والقيود.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://sre.google/sre-book/table-of-contents/"
+            }
+          ]
         }
       ]
     },
@@ -977,45 +1002,70 @@
           "en": "Monolith first",
           "ar": "ابدأ بالمعمارية الأحادية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A modular monolith can preserve clear boundaries without network coordination between modules. Split when actual constraints justify extra complexity.\n\nPractice: Define order, inventory and notification modules with clear contracts in one deployable application.",
+          "note_ar": "يحفظ التطبيق الأحادي المعياري حدودًا واضحة دون تنسيق شبكي بين الوحدات. قسّم حين تبرر القيود الفعلية التعقيد الإضافي.\n\nتطبيق: حدد وحدات الطلب والمخزون والإشعارات بعقود واضحة في تطبيق واحد قابل للنشر.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://martinfowler.com/bliki/MonolithFirst.html"
+            }
+          ]
         },
         {
           "id": "backend-microservices",
           "en": "Microservices",
           "ar": "الخدمات المصغّرة",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Independent deployment introduces remote failure, contract evolution and consistency tradeoffs. Define ownership and safe retry semantics.\n\nPractice: Compare a local transaction with a workflow across two services under partial failure.",
+          "note_ar": "يضيف النشر المستقل فشلًا بعيدًا وتطور العقود ومفاضلات الاتساق. حدد الملكية ودلالات إعادة المحاولة الآمنة.\n\nتطبيق: قارن معاملة محلية بمسار عبر خدمتين تحت فشل جزئي.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://martinfowler.com/articles/microservices.html"
+            }
+          ]
         },
         {
           "id": "backend-soa",
           "en": "SOA & service mesh",
           "ar": "SOA وشبكة الخدمات",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A service mesh can manage aspects of service communication, identity and telemetry, but application contracts and business authorization remain separate.\n\nPractice: Draw service-to-service communication and specify which controls belong to the mesh and application.",
+          "note_ar": "قد تدير شبكة الخدمات جوانب الاتصال والهوية والرصد لكن عقود التطبيق وتفويض العمل تظل منفصلة.\n\nتطبيق: ارسم اتصال الخدمات وحدد ضوابط الشبكة والتطبيق.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://istio.io/latest/docs/concepts/what-is-istio/"
+            }
+          ]
         },
         {
           "id": "backend-serverless",
           "en": "Serverless",
           "ar": "بدون خوادم",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Managed function execution shifts some infrastructure operations but retains application duties: timeouts, concurrency, durable state, permissions and retry behavior.\n\nPractice: Test a synthetic event handler for duplicate delivery and timeout behavior.",
+          "note_ar": "ينقل تنفيذ الدوال المدار بعض عمليات البنية لكنه يبقي مسؤوليات التطبيق: المهل والتزامن والحالة الدائمة والصلاحيات والإعادة.\n\nتطبيق: اختبر معالج أحداث اصطناعيًا للتسليم المكرر والمهلة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+            }
+          ]
         },
         {
           "id": "backend-twelve",
           "en": "Twelve-factor apps",
           "ar": "تطبيقات الاثني عشر عاملاً",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Separate deploy configuration from source, declare dependencies, and design processes with explicit state and logs. Keep secrets out of source control.\n\nPractice: Run the same build with two nonsecret environment configurations.",
+          "note_ar": "افصل إعداد النشر عن المصدر وأعلن الاعتماديات وصمم العمليات بحالة وسجلات صريحة. أبق الأسرار خارج التحكم بالمصدر.\n\nتطبيق: شغّل البناء نفسه بإعدادين بيئيين غير سريين.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://12factor.net/"
+            }
+          ]
         },
         {
           "id": "backend-kafka",
@@ -1036,18 +1086,28 @@
           "en": "Nginx / Caddy / Apache",
           "ar": "Nginx و Caddy و Apache",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Reverse proxies route traffic and manage connection behavior. Set timeouts and define trusted forwarded headers; a proxy error does not prove upstream rollback.\n\nPractice: Test a slow and unavailable upstream in a local staging setup.",
+          "note_ar": "توجه الوكلاء العكسية المرور وتدير الاتصال. اضبط المهل وحدد الترويسات الممررة الموثوقة؛ لا يثبت خطأ الوكيل تراجع الخادم الخلفي.\n\nتطبيق: اختبر وجهة بطيئة وغير متاحة بإعداد تجريبي محلي.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+            }
+          ]
         },
         {
           "id": "backend-search",
           "en": "Elasticsearch / Solr",
           "ar": "محركات البحث Elasticsearch و Solr",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Search indexes are derived representations with relevance and freshness behavior. Enforce visibility and verify indexing lag against the authoritative store.\n\nPractice: Index synthetic records, update one and compare search freshness and source state.",
+          "note_ar": "فهارس البحث تمثيلات مشتقة بسلوك صلة وحداثة. افرض الرؤية وتحقق من تأخر الفهرسة مقابل المخزن المرجعي.\n\nتطبيق: فهرس سجلات اصطناعية وحدّث واحدًا وقارن حداثة البحث بحالة المصدر.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html"
+            }
+          ]
         },
         {
           "id": "backend-degradation",
@@ -1116,27 +1176,42 @@
           "en": "How LLMs work",
           "ar": "كيف تعمل النماذج اللغوية",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Language models predict tokens from context; fluent outputs may contain unsupported claims. Evaluate on representative tasks and explicit failure cases.\n\nPractice: Compare supported and unsupported responses on a small synthetic document set.",
+          "note_ar": "تتنبأ النماذج اللغوية بالرموز من السياق؛ قد تتضمن المخرجات السلسة ادعاءات غير مدعومة. قيّم بمهام ممثلة وحالات فشل صريحة.\n\nتطبيق: قارن استجابات مدعومة وغير مدعومة بمجموعة مستندات اصطناعية صغيرة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+            }
+          ]
         },
         {
           "id": "backend-copilot",
           "en": "Copilot / Cursor / Claude Code",
           "ar": "Copilot و Cursor و Claude Code",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Treat generated patches as proposals. Verify changed behavior, dependency implications, privacy and test outcomes before release.\n\nPractice: Review a generated patch against an explicit requirement and run a failing-path test.",
+          "note_ar": "عامل التصحيحات المولدة كمقترحات. تحقق من السلوك المتغير والاعتماديات والخصوصية والاختبارات قبل الإصدار.\n\nتطبيق: راجع تصحيحًا مولدًا وفق مطلب صريح وشغّل فحص مسار فشل.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html"
+            }
+          ]
         },
         {
           "id": "backend-ai-api",
           "en": "Serving AI features from your API",
           "ar": "تقديم مزايا الذكاء الاصطناعي عبر الـAPI",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "AI API features need bounded inputs, schema validation, authorization, timeout handling, cost controls and honest fallback. A valid schema is not factual verification.\n\nPractice: Design a synthetic extraction endpoint and test missing evidence, malformed outputs and provider failure.",
+          "note_ar": "تحتاج ميزات AI API مدخلات محدودة وتحقق مخطط وتفويضًا ومهلًا وضبط تكلفة وبديلًا صادقًا. المخطط الصالح ليس تحققًا واقعيًا.\n\nتطبيق: صمم مسار استخراج اصطناعيًا واختبر نقص الدليل والمخرجات التالفة وفشل المزود.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://platform.openai.com/docs/guides/structured-outputs"
+            }
+          ]
         }
       ]
     }
