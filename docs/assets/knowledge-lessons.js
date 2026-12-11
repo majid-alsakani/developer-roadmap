@@ -348,5 +348,197 @@
     "The rate rose from 1% to 4%, a 3-percentage-point increase beyond the 1-point limit."
   ],
   "reference": "https://sre.google/workbook/canarying-releases/"
+},
+{
+  "id": "lifecycle",
+  "topic": "android-activity",
+  "track": "android",
+  "number": "05",
+  "name": [
+    "دورة حياة الشاشة واستعادة الحالة",
+    "Screen lifecycle & state restoration"
+  ],
+  "tag": [
+    "Android / إدارة الحالة",
+    "Android / state"
+  ],
+  "minutes": 16,
+  "description": [
+    "قارن مصير قيمة مؤقتة ومسودة محفوظة عند إعادة إنشاء الشاشة أو إنهاء العملية.",
+    "Compare temporary state and a durable draft across screen recreation and process loss."
+  ],
+  "concept": [
+    "تبقى حالة ViewModel في الذاكرة عند تغيير الإعدادات المعتاد، لكنها لا تبقى بعد إنهاء العملية. تساعد الحالة الصغيرة المحفوظة في الاستعادة عند إعادة الإنشاء، بينما يحتاج المحتوى الدائم إلى تخزين مستمر.",
+    "An in-memory ViewModel survives ordinary configuration changes, not process death. Small saved state can support recreation; durable content needs persistent storage."
+  ],
+  "task": [
+    "غيّر القيمة الحالية والمثبتة، ثم بدّل الحدث بين الدوران وإنهاء العملية مع استعادة المهمة وإغلاق الشاشة نهائيًا.",
+    "Change the current and committed values, then switch between rotation, process death with task restoration, and complete dismissal."
+  ],
+  "limits": [
+    "نفترض إعادة إنشاء عادية، وأن قيمة الحالة الصغيرة حُفظت بنجاح قبل الحدث عند الحاجة، وأن الكتابة الدائمة اكتملت. الشرطات تعني أن طبقة التخزين وحدها لا تستعيد القيمة السابقة، لا أن القيمة تصبح صفرًا. لا يحاكي النموذج كل إصدارات Android أو سلوك التنقل أو توقيت حفظ الحالة.",
+    "Assumes ordinary recreation, successful checkpointing of the small saved value before the event when needed, and a committed persistent write. A dash means the layer alone cannot restore its prior value, not a reset to zero. This does not emulate all Android versions, navigation behavior or checkpoint timing."
+  ],
+  "fields": {
+    "current": [
+      "القيمة الحالية",
+      "Current UI value"
+    ],
+    "durable": [
+      "آخر قيمة مثبتة",
+      "Last committed value"
+    ],
+    "event": [
+      "حدث دورة الحياة",
+      "Lifecycle event"
+    ]
+  },
+  "choices": {
+    "event": [
+      [
+        "تغيير الإعدادات / الدوران",
+        "Configuration change / rotation"
+      ],
+      [
+        "إنهاء العملية واستعادة المهمة",
+        "Process death & task restore"
+      ],
+      [
+        "إغلاق نهائي ثم فتح جديد",
+        "Complete dismissal & new launch"
+      ]
+    ]
+  },
+  "presets": [
+    [
+      "دوران الشاشة",
+      "Rotation"
+    ],
+    [
+      "استعادة المهمة",
+      "Task restoration"
+    ],
+    [
+      "فتح جديد",
+      "New launch"
+    ]
+  ],
+  "code": "// Small UI state, not a durable business record\nvar selectedId by rememberSaveable { mutableStateOf(0) }\n// A ViewModel can own screen logic across recreation.\n// Persist durable changes in a repository / database.",
+  "codeNote": [
+    "مقتطف توضيحي من Compose، وليس تطبيق Android قابلًا للبناء.",
+    "Illustrative Compose snippet, not a buildable Android app."
+  ],
+  "question": [
+    "أي طبقة تحفظ القيمة المثبتة بعد إغلاق الشاشة نهائيًا ثم فتح جديد؟",
+    "Which layer retains the committed value after complete dismissal and a new launch?"
+  ],
+  "options": [
+    [
+      "remember فقط",
+      "remember alone"
+    ],
+    [
+      "ViewModel في الذاكرة فقط",
+      "In-memory ViewModel alone"
+    ],
+    [
+      "التخزين الدائم الذي اكتملت كتابته",
+      "Committed persistent storage"
+    ]
+  ],
+  "answer": 2,
+  "explanation": [
+    "يجب حفظ بيانات الأعمال التي يلزم بقاؤها في تخزين دائم؛ لا تعتمد على حامل حالة الشاشة وحده.",
+    "Business data that must survive dismissal belongs in persistent storage, not solely in a screen state holder."
+  ],
+  "reference": "https://developer.android.com/topic/libraries/architecture/saving-states"
+},
+{
+  "id": "frame",
+  "topic": "android-animations",
+  "track": "android",
+  "number": "06",
+  "name": [
+    "ميزانية الإطار وأداء الحركة",
+    "Frame budget & animation performance"
+  ],
+  "tag": [
+    "Android / الأداء",
+    "Android / performance"
+  ],
+  "minutes": 14,
+  "description": [
+    "اكتشف لماذا يمكن لنفس مقدار العمل أن يتجاوز فترة الإطار عند رفع معدل التحديث.",
+    "Explore why the same work can exceed a nominal frame period at a higher refresh rate."
+  ],
+  "concept": [
+    "فترة العرض الاسمية تساوي 1000 ÷ معدل التحديث بالهرتز. في نموذج متسلسل مبسط نجمع زمن عمل الواجهة وزمن الرسم ونقارنهما بهذه الفترة.",
+    "The nominal display period is 1000 divided by refresh rate in hertz. A simplified serial model adds UI and rendering work and compares the sum with that period."
+  ],
+  "task": [
+    "جرّب 60 و120 هرتز مع العمل نفسه، ثم خفّض أحد الزمنين. لاحظ الهامش المتبقي أو التجاوز.",
+    "Compare 60 and 120 Hz with the same work, then reduce one duration. Observe remaining margin or overrun."
+  ],
+  "limits": [
+    "هذه ميزانية تعليمية لفترة عرض واحدة وعمل متسلسل مفترض. الرسم الحقيقي قد يتداخل عبر مراحل وخيوط وتوجد قيود جدولة وتزامن؛ لا نستنتج FPS فعليًا أو عدد الإطارات المفقودة أو جودة جهاز من هذه الحسابات.",
+    "This is a nominal single display period with assumed serial work. Real rendering can overlap across stages and threads, with scheduling and synchronization constraints. No actual FPS, dropped-frame count or device quality is inferred."
+  ],
+  "fields": {
+    "hz": [
+      "معدل التحديث (Hz)",
+      "Refresh rate (Hz)"
+    ],
+    "main": [
+      "عمل الواجهة (ms)",
+      "UI work (ms)"
+    ],
+    "render": [
+      "عمل الرسم (ms)",
+      "Rendering work (ms)"
+    ]
+  },
+  "presets": [
+    [
+      "60 Hz · ضمن الفترة",
+      "60 Hz · within period"
+    ],
+    [
+      "120 Hz · تجاوز",
+      "120 Hz · overrun"
+    ],
+    [
+      "120 Hz · عمل أقل",
+      "120 Hz · reduced work"
+    ]
+  ],
+  "code": "val periodMs = 1000.0 / refreshHz\nval serialWorkMs = uiMs + renderMs\nval fitsModel = serialWorkMs * refreshHz <= 1000\n// Measure actual frame timing on real devices.",
+  "codeNote": [
+    "حساب Kotlin تصوري بافتراض مدخلات صحيحة محدودة؛ ليس قياسًا لإطار فعلي.",
+    "Illustrative Kotlin calculation with bounded valid inputs, not a measured frame."
+  ],
+  "question": [
+    "عمل متسلسل يستغرق 12 مللي ثانية. عند 120 هرتز، هل يقع ضمن فترة العرض الاسمية؟",
+    "Serial work takes 12 ms. At 120 Hz, does it fit the nominal display period?"
+  ],
+  "options": [
+    [
+      "نعم، الفترة 120 مللي ثانية",
+      "Yes, the period is 120 ms"
+    ],
+    [
+      "لا، الفترة نحو 8.33 مللي ثانية",
+      "No, the period is about 8.33 ms"
+    ],
+    [
+      "لا يمكن حساب فترة العرض من الهرتز",
+      "Refresh rate cannot determine a display period"
+    ]
+  ],
+  "answer": 1,
+  "explanation": [
+    "1000 ÷ 120 ≈ 8.33 مللي ثانية؛ يتجاوز العمل المتسلسل المفترض هذه الفترة. يلزم قياس حقيقي لتقييم التقطّع.",
+    "1000 / 120 is about 8.33 ms; the assumed serial work exceeds it. Actual jank requires measurement."
+  ],
+  "reference": "https://developer.android.com/topic/performance/issues/render"
 }
 ];if(typeof module==='object'&&module.exports)module.exports=lessons;else root.RoadmapKnowledgeLessons=lessons;})(typeof globalThis==='object'?globalThis:this);
