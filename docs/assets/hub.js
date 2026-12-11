@@ -84,7 +84,9 @@ Object.assign(L.ar,{atlasSpotTitle:"استكشف المنهج بأطلس بصر�
 Object.assign(L.en,{atlasSpotTitle:"Explore the curriculum in a visual atlas.",atlasSpotDesc:"Stage and topic maps, curated learning relationships, quiz coverage and browser-local progress.",atlasSpotLink:"Open Knowledge Atlas ↗"});
 Object.assign(L.ar,{"atlasSpotTitle":"أطلس المعرفة","atlasSpotDesc":"استكشف المراحل وعلاقات الموضوعات.","projectSpotTitle":"محاكي المشروعات","projectSpotDesc":"اختر التصميم وراجع التنفيذ وشغّل شروط القبول.","portfolioSpotTitle":"استوديو ملف الأعمال","portfolioSpotDesc":"اختر أدلتك وصدّر ملف أعمال مستقلًا.","assessmentSpotTitle":"التقييم المعرفي","assessmentSpotDesc":"اختبر عينة من المنهج وراجع فجوات المعرفة.","archSpotTitle":"استوديو المعمارية","archSpotDesc":"قارن السعة والتكلفة في نماذج الأنظمة.","missionSpotTitle":"التحديات الهندسية","missionSpotDesc":"راجع بدائل الكود ونتائج الفحوص.","dashLink":"مساحة التعلّم","dashLinkDesc":"تقدمك ومراجعاتك ومساراتك المترابطة.","studioShowcaseKicker":"TOOL DIRECTORY / V19","studioShowcaseTitle":"أدوات هندسية لكل مرحلة","studioShowcaseDesc":"كل الأدوات في مكان واحد. اختر ما تحتاجه بسهولة.","toolNav":"الأدوات","heroStudioLink":"افتح مساحة التعلّم ↗","primary":"استكشف المسارات →","secondary":"خطط لتعلّمك →","learnTools":"التعلّم والتخطيط","practiceTools":"التطبيق والتقييم","designTools":"تصميم الأنظمة","careerTools":"المشروعات والتوثيق"});
 Object.assign(L.en,{"atlasSpotTitle":"Knowledge atlas","atlasSpotDesc":"Explore stages and topic relationships.","projectSpotTitle":"Project simulator","projectSpotDesc":"Choose designs, review implementation and run acceptance gates.","portfolioSpotTitle":"Portfolio studio","portfolioSpotDesc":"Curate evidence and export a standalone portfolio.","assessmentSpotTitle":"Knowledge assessment","assessmentSpotDesc":"Sample the curriculum and review knowledge gaps.","archSpotTitle":"Architecture studio","archSpotDesc":"Compare modeled system capacity and cost.","missionSpotTitle":"Engineering missions","missionSpotDesc":"Review code candidates and test evidence.","dashLink":"Learning workspace","dashLinkDesc":"Progress, review priorities and connected paths.","studioShowcaseKicker":"TOOL DIRECTORY / V19","studioShowcaseTitle":"Engineering tools for each stage","studioShowcaseDesc":"All tools in one place. Choose what you need.","toolNav":"Tools","heroStudioLink":"Open learning workspace ↗","primary":"Explore roadmaps →","secondary":"Plan your learning →","learnTools":"Learn & plan","practiceTools":"Practice & assess","designTools":"Design systems","careerTools":"Career & evidence"});
-const keys=["atlasSpotTitle","atlasSpotDesc","projectSpotTitle","projectSpotDesc","portfolioSpotTitle","portfolioSpotDesc","assessmentSpotTitle","assessmentSpotDesc","archSpotTitle","archSpotDesc","missionSpotTitle","missionSpotDesc","visualStudioTitle","visualStudioDesc","studioShowcaseKicker","studioShowcaseTitle","studioShowcaseDesc","consoleLabel","heroCoverageLabel","heroQuestionsLabel","heroStudioLink","coverageRingLabel","completeLabel","reliabilityTitle","reliabilityDesc","professionalTitle","academyTitle","academyDesc","curriculumKicker","curriculumTitle","curriculumDesc","pythonLabTitle","pythonLabDesc","studyTitle","studyDesc","careerTitle","careerDesc","labTitle","labDesc","navPaths","navAbout","navLearn","skipLink","learnTitle","learnDesc","gamesTitle","gamesDesc","dashLink","dashLinkDesc","dashKicker","dashTitle","dashDesc","dashAction","doneLabel","learningLabel","startedLabel","overallLabel","planKicker","planTitle","planDesc","goalLabel","levelLabel","searchLabel","difficultyLabel","sortLabel","howEyebrow","howTitle","howText","aboutEyebrow","aboutTitle","aboutText","toolNav","learnTools","practiceTools","designTools","careerTools"];
+Object.assign(L.ar,{primary:"حدد مستواك وابدأ",secondary:"تصفّح المسارات",lead:"تعلّم البرمجة بالعربية، من أول سطر إلى الهندسة المتقدمة. اختر مستواك وهدفك، وتدرّب بمسارات واضحة ومختبرات وتقييمات.",notStarted:"بداية مقترحة"});
+Object.assign(L.en,{primary:"Choose your level and start",secondary:"Browse roadmaps",lead:"Learn programming from your first line of code to advanced engineering. Choose your level and goal, and practice with clear paths, labs and assessments.",notStarted:"Suggested starting point"});
+const keys=["atlasSpotTitle","atlasSpotDesc","projectSpotTitle","projectSpotDesc","portfolioSpotTitle","portfolioSpotDesc","assessmentSpotTitle","assessmentSpotDesc","archSpotTitle","archSpotDesc","missionSpotTitle","missionSpotDesc","visualStudioTitle","visualStudioDesc","studioShowcaseKicker","studioShowcaseTitle","studioShowcaseDesc","consoleLabel","heroCoverageLabel","heroQuestionsLabel","heroStudioLink","coverageRingLabel","completeLabel","reliabilityTitle","reliabilityDesc","professionalTitle","academyTitle","academyDesc","curriculumKicker","curriculumTitle","curriculumDesc","pythonLabTitle","pythonLabDesc","studyTitle","studyDesc","careerTitle","careerDesc","labTitle","labDesc","navPaths","navAbout","navLearn","skipLink","learnTitle","learnDesc","gamesTitle","gamesDesc","dashLink","dashLinkDesc","dashKicker","dashTitle","dashDesc","dashAction","doneLabel","learningLabel","startedLabel","overallLabel","searchLabel","difficultyLabel","sortLabel","howEyebrow","howTitle","howText","aboutEyebrow","aboutTitle","aboutText","toolNav","learnTools","practiceTools","designTools","careerTools"];
 const t=k=>L[lang][k],title=i=>i[lang],url=i=>"./roadmap.html?r="+encodeURIComponent(i.slug);
 const pr=i=>C.progress(i,json("rm_progress_"+i.slug,{}));
 function optionLabels(el,labels){Array.from(el.options).forEach((o,i)=>o.textContent=labels[i])}
@@ -101,9 +103,9 @@ function shell(){
  const labels={"":"all",frontend:"frontend",backend:"backend",ai:"ai",devops:"devops",data:"data",mobile:"mobile",advanced:"advancedCategory"};
  document.querySelectorAll("#filters button").forEach(b=>{const on=b.dataset.filter===activeCategory;b.textContent=t(labels[b.dataset.filter]);b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
  optionLabels($("difficultySelect"),[t("allLevels"),t("beginner"),t("medium"),t("advanced")]);
- optionLabels($("levelSelect"),[t("beginner"),t("medium"),t("advanced")]);
+
  optionLabels($("sortSelect"),[t("defaultSort"),t("progressSort"),t("nameSort")]);
- if(loaded){const value=$("goalSelect").value;$("goalSelect").replaceChildren(...items.map(i=>{const o=document.createElement("option");o.value=i.slug;o.textContent=title(i);return o}));$("goalSelect").value=items.some(i=>i.slug===value)?value:"python";}
+
  if(!loaded)$("resultCount").textContent=t(failed?"error":"loading");
 }
 function renderProgress(){
@@ -119,15 +121,10 @@ function renderProgress(){
  for(const [suffix,slug] of [["Frontend","frontend"],["Fullstack","fullstack"],["AI","ai-engineer"],["Python","python"],["Data","data"],["Mobile","mobile"],["Professional","professional"],["Backend","backend"],["Devops","devops"],["Android","android"]]){const i=items.find(x=>x.slug===slug),bar=$("coverageBar"+suffix),name=$(suffix==="Professional"?"professionalTitle":"coverageName"+suffix);$("curriculum"+suffix).textContent=i?covered(i)+" / "+C.count(i):"—";if(i){name.textContent=title(i);bar.max=Math.max(1,C.count(i));bar.value=covered(i);bar.setAttribute("aria-label",title(i)+" · "+t("curriculumCoverageLabel"));}}
  $("statRoadmaps").textContent=items.length;$("pillCount").textContent=items.length;$("statTopics").textContent=total;
  $("doneCount").textContent=done;$("learningCount").textContent=learning;$("startedCount").textContent=started+" / "+items.length;$("overallPct").textContent=pct+"%";$("overallBar").value=pct;
- const recent=C.resume(candidates,json("rm_activity",[])), hero=recent||candidates.find(x=>x.item.slug==="ai-engineer")||candidates[0];
+ const recent=C.resume(candidates,json("rm_activity",[])), hero=recent||candidates.find(x=>x.item.slug==="python")||candidates[0];
  $("continuePanel").classList.toggle("on",Boolean(recent));
  if(recent){$("continueText").textContent=title(recent.item)+" · "+recent.p.pct+"% — "+t("continueSaved");$("continueBar").style.width=recent.p.pct+"%";$("continueBtn").href=url(recent.item);}
  if(hero){$("routePanelLabel").textContent=t(recent?"routeLabel":"notStarted");$("routePanelTitle").textContent=title(hero.item);$("routePanelMeta").textContent=C.count(hero.item)+" "+t("topics")+" · "+C.stages(hero.item)+" "+t("stages");$("routePanelPct").textContent=hero.p.pct+"%";$("heroProgressBar").style.width=hero.p.pct+"%";}
-}
-function renderPlanner(){
- if(!loaded)return;
- const seq=C.recommend($("goalSelect").value,$("levelSelect").value).map(s=>items.find(i=>i.slug===s)).filter(Boolean);
- $("plannerResult").innerHTML='<strong>'+esc(t("suggested"))+'</strong><div class="planner-steps">'+seq.map((i,n)=>'<a href="'+url(i)+'"><span class="step-no">'+(n+1)+'</span><span>'+esc(title(i))+'</span><span aria-hidden="true">↗</span></a>').join("")+'</div><small>'+esc(t("planNote"))+'</small>';
 }
 function draw(){
  if(!loaded)return;
@@ -142,12 +139,12 @@ function draw(){
  }).join("")||'<div class="empty-state"><p>'+esc(t("empty"))+'</p><button class="btn" type="button" id="clearFilters">'+esc(t("clear"))+'</button></div>';
  if($("clearFilters"))$("clearFilters").addEventListener("click",()=>{activeCategory="";$("search").value="";$("difficultySelect").value="";shell();draw();$("search").focus()});
 }
-function refresh(){renderProgress();draw();renderPlanner()}
+function refresh(){renderProgress();draw()}
 $("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";set("rm_lang",lang);window.dispatchEvent(new CustomEvent("rm:language-changed",{detail:{lang}}));shell();refresh()});
 $("themeBtn").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";set("rm_theme",theme);shell()});
 $("search").addEventListener("input",draw);$("difficultySelect").addEventListener("change",draw);$("sortSelect").addEventListener("change",draw);
 document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.filter;shell();draw()}));
-$("goalSelect").addEventListener("change",renderPlanner);$("levelSelect").addEventListener("change",renderPlanner);
+
 for(const event of ["rm:sync-applied","pageshow","storage"])window.addEventListener(event,()=>{if(loaded)refresh()});
 async function load(){
  try{
