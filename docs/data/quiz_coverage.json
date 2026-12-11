@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "kind": "quiz_coverage",
-  "generated_at": "2026-12-10",
+  "generated_at": "2026-12-11",
   "policy": {
     "target_questions_per_topic": 2,
     "coverage_claim_allowed_at_percent": 100
@@ -9,9 +9,9 @@
   "totals": {
     "roadmap_count": 10,
     "topic_count": 410,
-    "quiz_topic_count": 322,
-    "quiz_question_count": 644,
-    "coverage_percent": 78.5
+    "quiz_topic_count": 338,
+    "quiz_question_count": 676,
+    "coverage_percent": 82.4
   },
   "roadmaps": [
     {
@@ -25,9 +25,9 @@
     {
       "slug": "android",
       "topic_count": 68,
-      "quiz_topic_count": 17,
-      "quiz_question_count": 34,
-      "coverage_percent": 25,
+      "quiz_topic_count": 33,
+      "quiz_question_count": 66,
+      "coverage_percent": 48.5,
       "invalid_or_empty_entries": []
     },
     {
