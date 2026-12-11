@@ -133,9 +133,14 @@
           "en": "Activity",
           "ar": "النشاط Activity",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "An Activity may be recreated after configuration changes or system process death. Keep screen state in an appropriate state holder, save minimal restoration data, and persist business data separately.\n\nPractice: Use the Academy state-restoration experiment, then test rotation and system-initiated recreation in an emulator.",
+          "note_ar": "قد يُعاد إنشاء Activity بعد تغيير الإعدادات أو إنهاء النظام للعملية. احتفظ بحالة الشاشة في حامل حالة مناسب واحفظ بيانات استعادة صغيرة وثبّت بيانات الأعمال منفصلة.\n\nتطبيق: جرّب مختبر استعادة الحالة في الأكاديمية، ثم اختبر الدوران وإعادة الإنشاء بواسطة النظام في المحاكي.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/guide/components/activities/activity-lifecycle"
+            }
+          ]
         },
         {
           "id": "android-lifecycle",
@@ -156,54 +161,84 @@
           "en": "Intent (implicit & explicit)",
           "ar": "النوايا الصريحة والضمنية",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Explicit intents identify a component; implicit intents describe an action and data for resolution. Validate inbound data at the receiver and handle cases with no suitable handler.\n\nPractice: Design an internal details intent and an external share intent; test malformed input and no matching external handler.",
+          "note_ar": "تحدد النوايا الصريحة مكونًا؛ وتصف الضمنية إجراء وبيانات للحل. تحقق من البيانات الواردة لدى المستقبِل وعالج غياب معالج مناسب.\n\nتطبيق: صمم نية تفاصيل داخلية ونية مشاركة خارجية واختبر مدخلات تالفة وغياب معالج خارجي.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/guide/components/intents-filters"
+            }
+          ]
         },
         {
           "id": "android-filters",
           "en": "Intent filters",
           "ar": "مرشّحات النوايا",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Intent filters describe supported actions, categories and data for intent resolution. They are not an authorization boundary; exported entry points need explicit validation and access policy.\n\nPractice: Create a link filter and test matching/nonmatching paths and an unauthorized user.",
+          "note_ar": "تصف مرشحات النوايا الإجراءات والفئات والبيانات المدعومة لحل النية. ليست حد تفويض؛ تحتاج نقاط الدخول المصدرة تحققًا وسياسة وصول.\n\nتطبيق: أنشئ مرشح روابط واختبر مسارات مطابقة وغير مطابقة ومستخدمًا غير مصرح.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/guide/components/intents-filters"
+            }
+          ]
         },
         {
           "id": "android-backstack",
           "en": "Tasks & back stack",
           "ar": "المهام ومكدّس الرجوع",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Tasks and back stacks model navigation history. Launch behavior and deep links can change which entries exist. Verify Back behavior rather than assuming every screen has the same parent.\n\nPractice: Compare Home → List → Detail with direct entry to Detail; document Back behavior in both cases.",
+          "note_ar": "تمثل المهام ومكدسات الرجوع تاريخ التنقل. قد يغير سلوك الإطلاق والروابط العميقة المدخلات الموجودة. تحقق من الرجوع بدل افتراض أب واحد لكل شاشة.\n\nتطبيق: قارن الرئيسية ثم القائمة ثم التفاصيل بالدخول المباشر للتفاصيل ووثق الرجوع في الحالتين.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/guide/components/activities/tasks-and-back-stack"
+            }
+          ]
         },
         {
           "id": "android-services",
           "en": "Services",
           "ar": "الخدمات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A Service is an Android component, not automatically a background thread. Choose the appropriate background-work API, respect lifecycle and execution restrictions, and make long-running work observable and cancellable.\n\nPractice: Compare deferrable upload work with user-visible ongoing playback; document execution and cancellation requirements.",
+          "note_ar": "Service مكون Android وليس خيطًا خلفيًا تلقائيًا. اختر API العمل الخلفي الملائمة وراع دورة الحياة وقيود التنفيذ واجعل العمل الطويل قابلًا للرصد والإلغاء.\n\nتطبيق: قارن رفعًا قابلًا للتأجيل بتشغيل وسائط مستمر ظاهر للمستخدم ووثق متطلبات التنفيذ والإلغاء.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/develop/background-work/services"
+            }
+          ]
         },
         {
           "id": "android-receiver",
           "en": "Broadcast receiver",
           "ar": "مستقبل البث",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Broadcast receivers react to messages under platform delivery rules. Keep receiver work bounded, validate external inputs, and delegate longer durable work to an appropriate scheduler.\n\nPractice: Design a receiver that records a small event and schedules durable follow-up; test duplicate delivery.",
+          "note_ar": "تستجيب مستقبلات البث للرسائل وفق قواعد التسليم. حدّ عمل المستقبل وتحقق من المدخلات الخارجية وفوّض العمل الدائم الأطول لمجدول ملائم.\n\nتطبيق: صمم مستقبلًا يسجل حدثًا صغيرًا ويجدول متابعة دائمة واختبر التسليم المتكرر.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/develop/background-work/background-tasks/broadcasts"
+            }
+          ]
         },
         {
           "id": "android-provider",
           "en": "Content provider",
           "ar": "مزوّد المحتوى",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Content providers expose structured data through URI-based operations. Scope permissions and validate paths and arguments; grant only the URI access needed for sharing.\n\nPractice: Design a shareable document URI and test permitted access to that document and denial for unrelated records.",
+          "note_ar": "تعرض مزودات المحتوى بيانات منظمة عبر عمليات URI. قيد الصلاحيات وتحقق من المسارات والمعاملات وامنح فقط وصول الرابط اللازم للمشاركة.\n\nتطبيق: صمم رابط مستند قابل للمشاركة واختبر الوصول المسموح إليه ورفض السجلات غير المرتبطة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/guide/topics/providers/content-providers"
+            }
+          ]
         }
       ]
     },
@@ -230,36 +265,56 @@
           "en": "Box, Column / Row, Scaffold, Constraint",
           "ar": "التخطيطات: Box و Column/Row و Scaffold",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Compose layout containers measure and place content using constraints. Design for text scaling, different widths and RTL rather than hardcoding a single device geometry.\n\nPractice: Build an adaptive list/detail header and inspect it at narrow and wide widths, with long Arabic text and larger fonts.",
+          "note_ar": "تقيس حاويات Compose المحتوى وتضعه وفق القيود. صمم لتكبير النص وعروض مختلفة واتجاه RTL بدل تثبيت هندسة جهاز واحد.\n\nتطبيق: ابن ترويسة قائمة وتفاصيل متكيفة وافحصها بعرض ضيق وواسع ونص عربي طويل وخط أكبر.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/develop/ui/compose/layouts/basics"
+            }
+          ]
         },
         {
           "id": "android-lazy",
           "en": "Lazy Column / Row",
           "ar": "القوائم الكسولة Lazy Column/Row",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Lazy lists compose content as needed rather than eagerly creating every item. Stable unique keys associate item identity with state across insertions and reordering.\n\nPractice: Build a reorderable list with stable IDs and verify that each item's expanded state follows the item, not its index.",
+          "note_ar": "تركب القوائم الكسولة المحتوى عند الحاجة بدل إنشاء كل العناصر مسبقًا. تربط المفاتيح الفريدة المستقرة هوية العنصر بحالته عبر الإضافة وإعادة الترتيب.\n\nتطبيق: ابن قائمة قابلة لإعادة الترتيب بمعرفات مستقرة وتحقق من أن حالة التوسيع تتبع العنصر لا فهرسه.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/develop/ui/compose/lists"
+            }
+          ]
         },
         {
           "id": "android-elements",
           "en": "Text, TextField, Button, Image, Icon, Card",
           "ar": "العناصر: النص والحقول والأزرار والصور والبطاقات",
           "type": "primary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Interactive elements need meaningful semantics, labels and states. Keep input state explicit and validate at the appropriate domain or service boundary; decorative images need no redundant spoken label.\n\nPractice: Build a form with field labels, actionable errors, disabled-submit state and a labeled icon-only action; test screen-reader navigation.",
+          "note_ar": "تحتاج العناصر التفاعلية دلالات وتسميات وحالات مفيدة. اجعل حالة المدخل صريحة وتحقق عند حد المجال أو الخدمة الملائم؛ لا تحتاج الصور الزخرفية تسمية منطوقة مكررة.\n\nتطبيق: ابن نموذجًا بتسميات وأخطاء قابلة للإصلاح وحالة إرسال معطلة وزر أيقونة مسمى واختبر قارئ الشاشة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/develop/ui/compose/accessibility"
+            }
+          ]
         },
         {
           "id": "android-dialogs",
           "en": "Dialog, BottomSheet, TabRow, Drawer",
           "ar": "الحوارات والأوراق السفلية والتبويبات والقائمة الجانبية",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Dialogs and sheets interrupt or extend the current task; give them clear actions, dismiss behavior and accessible focus. Keep important input when dismissal should not discard it.\n\nPractice: Test a destructive-confirmation dialog with confirm, cancel and Back; ensure cancellation performs no write.",
+          "note_ar": "تقاطع الحوارات والأوراق المهمة الحالية أو توسعها؛ امنحها إجراءات واضحة وسلوك إغلاق وتركيزًا قابلًا للوصول. احفظ المدخلات المهمة حين لا يفترض أن يهدرها الإغلاق.\n\nتطبيق: اختبر حوار تأكيد إجراء مدمر مع التأكيد والإلغاء والرجوع وتأكد أن الإلغاء لا يكتب شيئًا.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/develop/ui/compose/components/dialog"
+            }
+          ]
         },
         {
           "id": "android-nav",
@@ -294,9 +349,14 @@
           "en": "Animations",
           "ar": "الحركات والانتقالات",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Animation communicates state changes, not business correctness. Respect user motion preferences and measure frame timing; nominal frame periods are not guaranteed application CPU budgets.\n\nPractice: Use the Academy frame-budget experiment and profile a real transition with representative device and refresh settings.",
+          "note_ar": "توضح الحركة تغير الحالة لا صحة الأعمال. راع تفضيلات الحركة وقس توقيت الإطارات؛ فترات الإطار الاسمية ليست ميزانية CPU مضمونة للتطبيق.\n\nتطبيق: استخدم مختبر ميزانية الإطار ثم حلل انتقالًا حقيقيًا على جهاز وإعداد تحديث ممثلين.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/develop/ui/compose/animation/introduction"
+            }
+          ]
         },
         {
           "id": "android-shortcuts",
@@ -341,18 +401,28 @@
           "en": "MVI",
           "ar": "نمط MVI",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "Unidirectional data flow represents UI as state derived from events and effects. Keep state transitions testable and distinguish ongoing state from one-time actions.\n\nPractice: Model loading, success and error for a search screen and ignore stale results when a newer request is active.",
+          "note_ar": "يمثل تدفق البيانات أحادي الاتجاه الواجهة كحالة مشتقة من الأحداث والآثار. اجعل الانتقالات قابلة للاختبار وميز الحالة المستمرة عن الإجراءات لمرة واحدة.\n\nتطبيق: نمذج التحميل والنجاح والخطأ لشاشة بحث وتجاهل النتائج القديمة عند وجود طلب أحدث.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/topic/architecture/ui-layer"
+            }
+          ]
         },
         {
           "id": "android-mvp",
           "en": "MVP / MVC",
           "ar": "نمط MVP و MVC",
           "type": "optional",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "MVC and MVP are families of separation-of-concerns patterns, not universal rules. Keep rendering, user events and business decisions at boundaries that can be tested and evolved.\n\nPractice: Extract a validation decision from a legacy Activity and test it without rendering a screen.",
+          "note_ar": "MVC وMVP عائلتان من أنماط فصل المسؤوليات لا قواعد عالمية. افصل الرسم وأحداث المستخدم وقرارات الأعمال بحدود قابلة للاختبار والتطوير.\n\nتطبيق: استخرج قرار تحقق من Activity قديم واختبره دون رسم شاشة.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/topic/architecture"
+            }
+          ]
         },
         {
           "id": "android-repo",
@@ -532,9 +602,14 @@
           "en": "Threads",
           "ar": "الخيوط",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "The main thread handles UI interaction and drawing-related work. Move blocking I/O and expensive computations to suitable execution contexts, with lifecycle-aware cancellation and safe state updates.\n\nPractice: Profile a synthetic slow operation on the main thread, move it to a suitable worker, and test cancellation before publishing results.",
+          "note_ar": "يعالج الخيط الرئيسي تفاعل الواجهة والعمل المتعلق بالرسم. انقل الإدخال والإخراج الحاجب والحساب المكلف لسياقات مناسبة مع إلغاء يراعي دورة الحياة وتحديث آمن للحالة.\n\nتطبيق: حلل عملية بطيئة اصطناعية على الخيط الرئيسي وانقلها لعامل مناسب واختبر الإلغاء قبل نشر النتائج.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://developer.android.com/guide/components/processes-and-threads"
+            }
+          ]
         },
         {
           "id": "android-workmanager",
@@ -657,9 +732,14 @@
           "en": "LeakCanary",
           "ar": "ليك كناري",
           "type": "secondary",
-          "note_en": "",
-          "note_ar": "",
-          "resources": []
+          "note_en": "A memory leak occurs when references retain objects beyond their intended lifetime. Heap analysis can identify retention paths; investigate and fix ownership instead of treating every memory increase as a leak.\n\nPractice: Recreate a test screen repeatedly, inspect retention paths after destruction, and verify a fix with repeated measurement.",
+          "note_ar": "يحدث تسرب ذاكرة حين تحتفظ مراجع بكائنات بعد عمرها المقصود. يكشف تحليل الكومة مسارات الاحتفاظ؛ افحص الملكية وأصلحها بدل اعتبار كل زيادة ذاكرة تسربًا.\n\nتطبيق: أعد إنشاء شاشة اختبار مرارًا وافحص مسارات الاحتفاظ بعد التدمير وتحقق من الإصلاح بقياس متكرر.",
+          "resources": [
+            {
+              "title": "Technical reference / مرجع تقني",
+              "url": "https://square.github.io/leakcanary/"
+            }
+          ]
         },
         {
           "id": "android-chucker",

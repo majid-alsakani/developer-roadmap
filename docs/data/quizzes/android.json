@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kind": "roadmap_quizzes",
   "roadmap_slug": "android",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-11",
   "topics": {
     "android-kotlin": {
       "topic_id": "android-kotlin",
@@ -1038,6 +1038,982 @@
           ],
           "explanation_en": "Different performance goals require relevant measurements.",
           "explanation_ar": "تحتاج أهداف الأداء المختلفة قياسات ملائمة."
+        }
+      ]
+    },
+    "android-activity": {
+      "topic_id": "android-activity",
+      "questions": [
+        {
+          "id": "v21-android-activity-1",
+          "type": "single",
+          "question_en": "Which state holder survives an ordinary configuration change but not system process death by itself?",
+          "question_ar": "أي حامل حالة يتجاوز تغيير الإعدادات المعتاد لكنه لا يتجاوز إنهاء العملية بمفرده؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "ViewModel in memory",
+              "ar": "ViewModel في الذاكرة"
+            },
+            {
+              "id": "b",
+              "en": "An ordinary Activity field",
+              "ar": "حقل Activity عادي"
+            },
+            {
+              "id": "c",
+              "en": "A committed database record",
+              "ar": "سجل قاعدة بيانات مثبت"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "ViewModel is retained across configuration changes, not process destruction.",
+          "explanation_ar": "يبقى ViewModel عبر تغيير الإعدادات لا إنهاء العملية."
+        },
+        {
+          "id": "v21-android-activity-2",
+          "type": "single",
+          "question_en": "What should saved instance state normally contain?",
+          "question_ar": "ماذا تحتوي حالة النسخة المحفوظة عادة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The entire application database",
+              "ar": "قاعدة بيانات التطبيق كاملة"
+            },
+            {
+              "id": "b",
+              "en": "Small restoration inputs, such as a selected ID",
+              "ar": "مدخلات استعادة صغيرة مثل معرف العنصر المختار"
+            },
+            {
+              "id": "c",
+              "en": "Every downloaded bitmap",
+              "ar": "كل صورة نقطية محمّلة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Restore large or durable data from an appropriate persistent source.",
+          "explanation_ar": "استرجع البيانات الكبيرة أو الدائمة من مصدر تخزين ملائم."
+        }
+      ]
+    },
+    "android-intent": {
+      "topic_id": "android-intent",
+      "questions": [
+        {
+          "id": "v21-android-intent-1",
+          "type": "single",
+          "question_en": "A private details screen should open a known component inside your app. Which choice fits?",
+          "question_ar": "تحتاج شاشة تفاصيل داخلية فتح مكون معروف في تطبيقك. أي اختيار يلائم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A public content URI as the only identifier",
+              "ar": "رابط محتوى عام كمعرف وحيد"
+            },
+            {
+              "id": "b",
+              "en": "An explicit intent",
+              "ar": "نية صريحة"
+            },
+            {
+              "id": "c",
+              "en": "An unrestricted implicit broadcast",
+              "ar": "بث ضمني غير مقيد"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Explicit targeting selects the intended component; access checks still matter.",
+          "explanation_ar": "يحدد الاستهداف الصريح المكون المقصود وتظل فحوص الوصول مهمة."
+        },
+        {
+          "id": "v21-android-intent-2",
+          "type": "single",
+          "question_en": "An exported activity receives an item ID in an intent. What must it do?",
+          "question_ar": "يستقبل نشاط مصدّر معرف عنصر في نية. ماذا يجب عليه فعله؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Trust the ID because Android delivered it",
+              "ar": "الثقة بالمعرف لأن Android سلمه"
+            },
+            {
+              "id": "b",
+              "en": "Treat any incoming ID as a logged-in identity",
+              "ar": "اعتبار أي معرف وارد هوية دخول"
+            },
+            {
+              "id": "c",
+              "en": "Validate the ID and enforce access before loading data",
+              "ar": "التحقق من المعرف وفرض الوصول قبل تحميل البيانات"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Receiving an intent does not establish authorization to its data.",
+          "explanation_ar": "لا يثبت استلام النية تفويض الوصول لبياناتها."
+        }
+      ]
+    },
+    "android-filters": {
+      "topic_id": "android-filters",
+      "questions": [
+        {
+          "id": "v21-android-filters-1",
+          "type": "single",
+          "question_en": "Does a matching intent filter prove that a caller may view a private record?",
+          "question_ar": "هل يثبت تطابق مرشح النية أن للمستدعي حق رؤية سجل خاص؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if the category matches",
+              "ar": "نعم إذا تطابقت الفئة"
+            },
+            {
+              "id": "b",
+              "en": "Yes if the URI uses HTTPS",
+              "ar": "نعم إذا استخدم الرابط HTTPS"
+            },
+            {
+              "id": "c",
+              "en": "No, enforce the record's authorization separately",
+              "ar": "لا، افرض تفويض السجل مستقلًا"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Resolution and authorization answer different questions.",
+          "explanation_ar": "حل الوجهة والتفويض يجيبان عن سؤالين مختلفين."
+        },
+        {
+          "id": "v21-android-filters-2",
+          "type": "single",
+          "question_en": "Why test nonmatching URI paths as well as matching ones?",
+          "question_ar": "لماذا نختبر مسارات URI غير المطابقة إلى جانب المطابقة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To verify the intended routing boundary",
+              "ar": "للتحقق من حدود التوجيه المقصودة"
+            },
+            {
+              "id": "b",
+              "en": "To guarantee the database has no bugs",
+              "ar": "لضمان خلو القاعدة من العيوب"
+            },
+            {
+              "id": "c",
+              "en": "To avoid testing authentication",
+              "ar": "لتجنب اختبار المصادقة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Negative routing tests expose overly broad or incorrect matching.",
+          "explanation_ar": "تكشف اختبارات التوجيه السلبية المطابقة الواسعة أو الخاطئة."
+        }
+      ]
+    },
+    "android-backstack": {
+      "topic_id": "android-backstack",
+      "questions": [
+        {
+          "id": "v21-android-backstack-1",
+          "type": "single",
+          "question_en": "What should a deep-link navigation test verify?",
+          "question_ar": "ماذا ينبغي أن يتحقق اختبار تنقل رابط عميق؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The actual destination, authorization and subsequent Back behavior",
+              "ar": "الوجهة الفعلية والتفويض وسلوك الرجوع اللاحق"
+            },
+            {
+              "id": "b",
+              "en": "Only the destination title",
+              "ar": "عنوان الوجهة فقط"
+            },
+            {
+              "id": "c",
+              "en": "That every link creates an identical task",
+              "ar": "أن كل رابط ينشئ مهمة متطابقة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Deep links can enter different navigation histories.",
+          "explanation_ar": "قد تدخل الروابط العميقة تواريخ تنقل مختلفة."
+        },
+        {
+          "id": "v21-android-backstack-2",
+          "type": "single",
+          "question_en": "In ordinary stack navigation A→B→C, what normally becomes visible after popping C?",
+          "question_ar": "في تنقل مكدس عادي A ثم B ثم C ماذا يظهر عادة بعد إزالة C؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A new unrelated task",
+              "ar": "مهمة جديدة غير مرتبطة"
+            },
+            {
+              "id": "b",
+              "en": "B",
+              "ar": "B"
+            },
+            {
+              "id": "c",
+              "en": "A without regard to B",
+              "ar": "A دون اعتبار B"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A standard stack exposes the preceding entry when the top is popped.",
+          "explanation_ar": "يكشف المكدس المعتاد المدخل السابق عند إزالة أعلاه."
+        }
+      ]
+    },
+    "android-services": {
+      "topic_id": "android-services",
+      "questions": [
+        {
+          "id": "v21-android-services-1",
+          "type": "single",
+          "question_en": "Does creating a Service automatically move blocking work off the main thread?",
+          "question_ar": "هل ينقل إنشاء Service العمل الحاجب تلقائيًا خارج الخيط الرئيسي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes whenever a service is started",
+              "ar": "نعم متى بدأت الخدمة"
+            },
+            {
+              "id": "b",
+              "en": "No, choose appropriate asynchronous execution",
+              "ar": "لا، اختر تنفيذًا غير متزامن مناسبًا"
+            },
+            {
+              "id": "c",
+              "en": "Yes, all service code gets a separate thread",
+              "ar": "نعم كل كود الخدمة في خيط منفصل"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "A component lifecycle and a thread execution model are separate.",
+          "explanation_ar": "دورة حياة المكون ونموذج الخيوط منفصلان."
+        },
+        {
+          "id": "v21-android-services-2",
+          "type": "single",
+          "question_en": "What should guide a background work API choice?",
+          "question_ar": "ما الذي يوجه اختيار API العمل الخلفي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the component's class name",
+              "ar": "اسم صنف المكون فقط"
+            },
+            {
+              "id": "b",
+              "en": "The desire to keep every process alive forever",
+              "ar": "الرغبة بإبقاء كل عملية حية للأبد"
+            },
+            {
+              "id": "c",
+              "en": "Timing, persistence, visibility and cancellation requirements",
+              "ar": "متطلبات التوقيت والاستمرارية والظهور والإلغاء"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Different APIs support different work semantics and platform constraints.",
+          "explanation_ar": "تدعم APIs مختلفة دلالات عمل وقيود منصة مختلفة."
+        }
+      ]
+    },
+    "android-receiver": {
+      "topic_id": "android-receiver",
+      "questions": [
+        {
+          "id": "v21-android-receiver-1",
+          "type": "single",
+          "question_en": "Why keep a broadcast callback short?",
+          "question_ar": "لماذا نبقي دالة استقبال البث قصيرة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A receiver guarantees unlimited execution",
+              "ar": "يضمن المستقبل تنفيذًا غير محدود"
+            },
+            {
+              "id": "b",
+              "en": "Every receiver runs in an independent permanent process",
+              "ar": "يعمل كل مستقبل في عملية دائمة مستقلة"
+            },
+            {
+              "id": "c",
+              "en": "Receiver execution has lifecycle and timing constraints",
+              "ar": "لتنفيذ المستقبل قيود دورة حياة وتوقيت"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Long work needs an execution mechanism suited to its requirements.",
+          "explanation_ar": "يحتاج العمل الطويل آلية تنفيذ تناسب متطلباته."
+        },
+        {
+          "id": "v21-android-receiver-2",
+          "type": "single",
+          "question_en": "A broadcast can be delivered twice. What should a side-effecting handler consider?",
+          "question_ar": "قد يسلم بث مرتين. ماذا يراعي معالج ذو أثر جانبي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Idempotency or explicit duplicate handling",
+              "ar": "عدم تكرار الأثر أو معالجة التكرار صراحة"
+            },
+            {
+              "id": "b",
+              "en": "Always perform the same charge again",
+              "ar": "تنفيذ الرسوم نفسها مجددًا دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Assume duplicate delivery is impossible",
+              "ar": "افتراض استحالة التسليم المتكرر"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Repeated events must not create unintended repeated effects.",
+          "explanation_ar": "يجب ألا تنشئ الأحداث المتكررة آثارًا متكررة غير مقصودة."
+        }
+      ]
+    },
+    "android-provider": {
+      "topic_id": "android-provider",
+      "questions": [
+        {
+          "id": "v21-android-provider-1",
+          "type": "single",
+          "question_en": "Why prefer a narrowly scoped URI grant for sharing one file?",
+          "question_ar": "لماذا نفضل منح وصول URI محدودًا لمشاركة ملف واحد؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "It restricts access to the needed resource",
+              "ar": "يقيد الوصول بالمورد المطلوب"
+            },
+            {
+              "id": "b",
+              "en": "It grants unrestricted storage access",
+              "ar": "يمنح وصول تخزين غير مقيد"
+            },
+            {
+              "id": "c",
+              "en": "It removes the need for permissions",
+              "ar": "يلغي الحاجة للصلاحيات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A scoped grant helps preserve least privilege.",
+          "explanation_ar": "يساعد المنح المحدد في حفظ أقل صلاحية."
+        },
+        {
+          "id": "v21-android-provider-2",
+          "type": "single",
+          "question_en": "Should a provider trust arbitrary selection arguments from a caller?",
+          "question_ar": "هل يثق مزود المحتوى بمعاملات اختيار عشوائية من المستدعي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if the caller knows the URI",
+              "ar": "نعم إذا عرف المستدعي الرابط"
+            },
+            {
+              "id": "b",
+              "en": "No, validate inputs and bind values appropriately",
+              "ar": "لا، تحقق من المدخلات واربط القيم بطريقة مناسبة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, provider queries always contain safe inputs",
+              "ar": "نعم استعلامات المزود آمنة دائمًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "URI knowledge is not proof of safe input or authorization.",
+          "explanation_ar": "معرفة الرابط لا تثبت سلامة المدخل أو التفويض."
+        }
+      ]
+    },
+    "android-layouts": {
+      "topic_id": "android-layouts",
+      "questions": [
+        {
+          "id": "v21-android-layouts-1",
+          "type": "single",
+          "question_en": "A row overflows with long translated text. What is a better response?",
+          "question_ar": "يتجاوز صف العرض مع ترجمة طويلة. ما الاستجابة الأفضل؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Disable localization",
+              "ar": "عطّل الترجمة"
+            },
+            {
+              "id": "b",
+              "en": "Adapt constraints and wrapping, then test text scaling",
+              "ar": "كيّف القيود والالتفاف ثم اختبر تكبير النص"
+            },
+            {
+              "id": "c",
+              "en": "Force every label to a tiny fixed font",
+              "ar": "أجبر كل تسمية على خط ثابت صغير جدًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Responsive layout should accommodate real content and accessibility needs.",
+          "explanation_ar": "ينبغي أن يستوعب التخطيط المتكيف المحتوى الحقيقي واحتياجات الوصول."
+        },
+        {
+          "id": "v21-android-layouts-2",
+          "type": "single",
+          "question_en": "When is Scaffold useful?",
+          "question_ar": "متى يفيد Scaffold؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "When replacing all data persistence",
+              "ar": "عند استبدال كل تخزين البيانات"
+            },
+            {
+              "id": "b",
+              "en": "When guaranteeing no recomposition",
+              "ar": "عند ضمان عدم إعادة التركيب"
+            },
+            {
+              "id": "c",
+              "en": "When organizing common screen regions such as app bars and content",
+              "ar": "عند تنظيم مناطق شاشة شائعة مثل الأشرطة والمحتوى"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Scaffold provides screen structure, not data or performance guarantees.",
+          "explanation_ar": "يوفر Scaffold بنية شاشة لا ضمانات بيانات أو أداء."
+        }
+      ]
+    },
+    "android-lazy": {
+      "topic_id": "android-lazy",
+      "questions": [
+        {
+          "id": "v21-android-lazy-1",
+          "type": "single",
+          "question_en": "Which key is suitable for a reorderable list of records?",
+          "question_ar": "أي مفتاح يلائم قائمة سجلات قابلة لإعادة الترتيب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "The current list index regardless of item identity",
+              "ar": "الفهرس الحالي دون اعتبار الهوية"
+            },
+            {
+              "id": "b",
+              "en": "A new random key on every render",
+              "ar": "مفتاح عشوائي جديد عند كل رسم"
+            },
+            {
+              "id": "c",
+              "en": "A stable unique record ID",
+              "ar": "معرف سجل فريد مستقر"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Stable keys help maintain the identity of reordered items.",
+          "explanation_ar": "تساعد المفاتيح المستقرة في حفظ هوية العناصر المعاد ترتيبها."
+        },
+        {
+          "id": "v21-android-lazy-2",
+          "type": "single",
+          "question_en": "Does LazyColumn guarantee smooth rendering for arbitrary expensive item work?",
+          "question_ar": "هل تضمن LazyColumn رسمًا سلسًا لأي عمل مكلف داخل العنصر؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, item composition and rendering still need measurement",
+              "ar": "لا، يظل تركيب ورسم العنصر بحاجة للقياس"
+            },
+            {
+              "id": "b",
+              "en": "Yes for all item code",
+              "ar": "نعم لكل كود العناصر"
+            },
+            {
+              "id": "c",
+              "en": "Yes as long as the list is vertically scrollable",
+              "ar": "نعم ما دامت القائمة قابلة للتمرير رأسيًا"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Lazy composition reduces unnecessary work but does not eliminate expensive visible work.",
+          "explanation_ar": "يقلل التركيب الكسول العمل غير اللازم لكنه لا يلغي العمل المرئي المكلف."
+        }
+      ]
+    },
+    "android-elements": {
+      "topic_id": "android-elements",
+      "questions": [
+        {
+          "id": "v21-android-elements-1",
+          "type": "single",
+          "question_en": "What is essential for an icon-only button that deletes an item?",
+          "question_ar": "ما الضروري لزر أيقونة فقط يحذف عنصرًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "A meaningful accessible action label",
+              "ar": "تسمية وصول واضحة للإجراء"
+            },
+            {
+              "id": "b",
+              "en": "Only a decorative icon color",
+              "ar": "لون أيقونة زخرفي فقط"
+            },
+            {
+              "id": "c",
+              "en": "An unlabeled tap target",
+              "ar": "هدف لمس بلا تسمية"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Assistive technologies need a meaningful description of the action.",
+          "explanation_ar": "تحتاج التقنيات المساعدة وصفًا مفيدًا للإجراء."
+        },
+        {
+          "id": "v21-android-elements-2",
+          "type": "single",
+          "question_en": "A client TextField validates quantity. Where else should a remote write be validated?",
+          "question_ar": "يتحقق TextField من الكمية. أين يجب التحقق من كتابة بعيدة أيضًا؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only in the preview",
+              "ar": "في المعاينة فقط"
+            },
+            {
+              "id": "b",
+              "en": "At the authoritative service boundary",
+              "ar": "عند حد الخدمة المرجعية"
+            },
+            {
+              "id": "c",
+              "en": "Only in the text color",
+              "ar": "في لون النص فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Client-side validation is not a substitute for authoritative rules.",
+          "explanation_ar": "لا يستبدل تحقق العميل القواعد المرجعية."
+        }
+      ]
+    },
+    "android-dialogs": {
+      "topic_id": "android-dialogs",
+      "questions": [
+        {
+          "id": "v21-android-dialogs-1",
+          "type": "single",
+          "question_en": "What should Cancel do in a deletion confirmation dialog?",
+          "question_ar": "ماذا يفعل الإلغاء في حوار تأكيد الحذف؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Submit a different destructive operation",
+              "ar": "يرسل عملية مدمرة أخرى"
+            },
+            {
+              "id": "b",
+              "en": "Dismiss without performing the deletion",
+              "ar": "يغلق دون تنفيذ الحذف"
+            },
+            {
+              "id": "c",
+              "en": "Delete first and then show a warning",
+              "ar": "يحذف أولًا ثم يعرض تحذيرًا"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Cancellation should preserve the expected no-action contract.",
+          "explanation_ar": "يحفظ الإلغاء عقد عدم التنفيذ المتوقع."
+        },
+        {
+          "id": "v21-android-dialogs-2",
+          "type": "single",
+          "question_en": "Why test keyboard and accessibility focus when opening a dialog?",
+          "question_ar": "لماذا نختبر تركيز لوحة المفاتيح والوصول عند فتح حوار؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Focus only affects decorative colors",
+              "ar": "يؤثر التركيز في الألوان الزخرفية فقط"
+            },
+            {
+              "id": "b",
+              "en": "Dialogs make assistive technologies unnecessary",
+              "ar": "تجعل الحوارات التقنيات المساعدة غير ضرورية"
+            },
+            {
+              "id": "c",
+              "en": "Users must be able to discover and operate the active controls",
+              "ar": "يجب أن يستطيع المستخدم اكتشاف الضوابط النشطة وتشغيلها"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Modal interactions need an understandable focus flow.",
+          "explanation_ar": "تحتاج التفاعلات المشروطة مسار تركيز مفهومًا."
+        }
+      ]
+    },
+    "android-animations": {
+      "topic_id": "android-animations",
+      "questions": [
+        {
+          "id": "v21-android-animations-1",
+          "type": "single",
+          "question_en": "At 120 Hz, what is the approximate display period?",
+          "question_ar": "عند 120 Hz ما فترة العرض التقريبية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "16.67 milliseconds",
+              "ar": "16.67 مللي ثانية"
+            },
+            {
+              "id": "b",
+              "en": "120 milliseconds",
+              "ar": "120 مللي ثانية"
+            },
+            {
+              "id": "c",
+              "en": "8.33 milliseconds",
+              "ar": "8.33 مللي ثانية"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "The nominal period is 1000 / refresh rate in milliseconds.",
+          "explanation_ar": "الفترة الاسمية 1000 مقسومة على معدل التحديث بالمللي ثانية."
+        },
+        {
+          "id": "v21-android-animations-2",
+          "type": "single",
+          "question_en": "Does staying below a simplified frame period prove a real animation has no jank?",
+          "question_ar": "هل يثبت البقاء تحت فترة إطار مبسطة انعدام التقطّع في حركة فعلية؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "No, measure real frame timing and pipeline behavior",
+              "ar": "لا، قس توقيت الإطارات الحقيقي وسلوك المسار"
+            },
+            {
+              "id": "b",
+              "en": "Yes, all device scheduling is identical",
+              "ar": "نعم كل جدولة الأجهزة متطابقة"
+            },
+            {
+              "id": "c",
+              "en": "Yes if no network requests run",
+              "ar": "نعم إذا لم تعمل طلبات الشبكة"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Real rendering involves scheduling and overlapping pipeline stages.",
+          "explanation_ar": "يتضمن الرسم الحقيقي جدولة ومراحل متداخلة."
+        }
+      ]
+    },
+    "android-mvi": {
+      "topic_id": "android-mvi",
+      "questions": [
+        {
+          "id": "v21-android-mvi-1",
+          "type": "single",
+          "question_en": "A slow response arrives after a newer search response. What should a latest-query UI do?",
+          "question_ar": "تصل استجابة بطيئة بعد نتيجة بحث أحدث. ماذا تفعل واجهة أحدث استعلام؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Reject the stale result using request identity or cancellation policy",
+              "ar": "ترفض النتيجة القديمة بهوية الطلب أو سياسة الإلغاء"
+            },
+            {
+              "id": "b",
+              "en": "Always replace the newer state",
+              "ar": "تستبدل الحالة الأحدث دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Render both as the same query without a marker",
+              "ar": "تعرضهما كاستعلام واحد دون تمييز"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "State updates must respect the intended event ordering.",
+          "explanation_ar": "يجب أن تحترم تحديثات الحالة ترتيب الأحداث المقصود."
+        },
+        {
+          "id": "v21-android-mvi-2",
+          "type": "single",
+          "question_en": "What helps test state transitions independently of rendering?",
+          "question_ar": "ما الذي يساعد على اختبار انتقالات الحالة مستقلًا عن الرسم؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Unrecorded random state changes",
+              "ar": "تغييرات حالة عشوائية غير مسجلة"
+            },
+            {
+              "id": "b",
+              "en": "Explicit inputs, state and transition rules",
+              "ar": "مدخلات وحالة وقواعد انتقال صريحة"
+            },
+            {
+              "id": "c",
+              "en": "Business logic hidden in visual modifiers only",
+              "ar": "منطق أعمال مخفي في المعدلات البصرية فقط"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Explicit transitions make expected results reproducible.",
+          "explanation_ar": "تجعل الانتقالات الصريحة النتائج المتوقعة قابلة للتكرار."
+        }
+      ]
+    },
+    "android-mvp": {
+      "topic_id": "android-mvp",
+      "questions": [
+        {
+          "id": "v21-android-mvp-1",
+          "type": "single",
+          "question_en": "Why separate a business rule from a view implementation?",
+          "question_ar": "لماذا نفصل قاعدة أعمال عن تنفيذ الواجهة؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "To guarantee a single architecture suits every app",
+              "ar": "لضمان ملاءمة معمارية واحدة لكل تطبيق"
+            },
+            {
+              "id": "b",
+              "en": "To test and reuse the rule independently of UI details",
+              "ar": "لاختبار القاعدة وإعادة استخدامها مستقلًا عن تفاصيل الواجهة"
+            },
+            {
+              "id": "c",
+              "en": "To eliminate all need for UI tests",
+              "ar": "لإلغاء كل اختبارات الواجهة"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Independent rules can be tested while UI integration still needs verification.",
+          "explanation_ar": "تختبر القواعد المستقلة بينما يظل دمج الواجهة بحاجة للتحقق."
+        },
+        {
+          "id": "v21-android-mvp-2",
+          "type": "single",
+          "question_en": "What matters when choosing between presentation patterns?",
+          "question_ar": "ما المهم عند الاختيار بين أنماط العرض؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Only the pattern acronym",
+              "ar": "اختصار النمط فقط"
+            },
+            {
+              "id": "b",
+              "en": "The number of layers regardless of purpose",
+              "ar": "عدد الطبقات دون اعتبار الغرض"
+            },
+            {
+              "id": "c",
+              "en": "Lifecycle, dependencies, state ownership and testability",
+              "ar": "دورة الحياة والاعتماديات وملكية الحالة وقابلية الاختبار"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Architectural choices should solve the actual constraints.",
+          "explanation_ar": "ينبغي للخيارات المعمارية حل القيود الفعلية."
+        }
+      ]
+    },
+    "android-threads": {
+      "topic_id": "android-threads",
+      "questions": [
+        {
+          "id": "v21-android-threads-1",
+          "type": "single",
+          "question_en": "Does marking a Kotlin function suspend automatically move blocking I/O off the main thread?",
+          "question_ar": "هل يؤدي وسم دالة Kotlin بـ suspend تلقائيًا لنقل I/O الحاجب خارج الخيط الرئيسي؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes, every suspend function uses a worker",
+              "ar": "نعم كل دالة suspend تستخدم عاملًا"
+            },
+            {
+              "id": "b",
+              "en": "Yes when the function returns a string",
+              "ar": "نعم حين ترجع الدالة نصًا"
+            },
+            {
+              "id": "c",
+              "en": "No, use a suitable nonblocking API or execution dispatcher",
+              "ar": "لا، استخدم API غير حاجبة أو موزع تنفيذ مناسب"
+            }
+          ],
+          "answer": [
+            "c"
+          ],
+          "explanation_en": "Suspension and dispatch to another thread are different concerns.",
+          "explanation_ar": "التعليق والتوزيع إلى خيط آخر اعتباران مختلفان."
+        },
+        {
+          "id": "v21-android-threads-2",
+          "type": "single",
+          "question_en": "A screen closes while a request is running. What should its state update policy consider?",
+          "question_ar": "تغلق شاشة أثناء عمل طلب. ماذا تراعي سياسة تحديث حالتها؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Cancellation or ignoring results for the ended owner",
+              "ar": "الإلغاء أو تجاهل نتائج المالك المنتهي"
+            },
+            {
+              "id": "b",
+              "en": "Always write to the destroyed view",
+              "ar": "الكتابة للواجهة المدمرة دائمًا"
+            },
+            {
+              "id": "c",
+              "en": "Keep every screen alive until all requests finish",
+              "ar": "إبقاء كل شاشة حية حتى انتهاء كل الطلبات"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "Work and result delivery should follow ownership and lifecycle.",
+          "explanation_ar": "ينبغي للعمل وتسليم النتائج اتباع الملكية ودورة الحياة."
+        }
+      ]
+    },
+    "android-leakcanary": {
+      "topic_id": "android-leakcanary",
+      "questions": [
+        {
+          "id": "v21-android-leakcanary-1",
+          "type": "single",
+          "question_en": "A destroyed Activity is retained by a long-lived listener. What should be investigated?",
+          "question_ar": "تحتفظ مستمعة طويلة العمر بـ Activity مدمرة. ماذا ينبغي فحصه؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Listener registration, ownership and cleanup",
+              "ar": "تسجيل المستمعة وملكيتها وتنظيفها"
+            },
+            {
+              "id": "b",
+              "en": "Only the Activity title",
+              "ar": "عنوان Activity فقط"
+            },
+            {
+              "id": "c",
+              "en": "Only the application icon",
+              "ar": "أيقونة التطبيق فقط"
+            }
+          ],
+          "answer": [
+            "a"
+          ],
+          "explanation_en": "A long-lived reference can prevent collection of an ended UI owner.",
+          "explanation_ar": "قد تمنع مرجعية طويلة العمر جمع مالك واجهة منتهي."
+        },
+        {
+          "id": "v21-android-leakcanary-2",
+          "type": "single",
+          "question_en": "Does a single increase in heap size prove a leak?",
+          "question_ar": "هل تثبت زيادة واحدة في حجم الكومة وجود تسرب؟",
+          "options": [
+            {
+              "id": "a",
+              "en": "Yes if it happens during scrolling",
+              "ar": "نعم إذا حدث أثناء التمرير"
+            },
+            {
+              "id": "b",
+              "en": "No, examine retained objects and their lifetime across repeated scenarios",
+              "ar": "لا، افحص الكائنات المحتفظ بها وعمرها عبر سيناريوهات متكررة"
+            },
+            {
+              "id": "c",
+              "en": "Yes, all allocation is a leak",
+              "ar": "نعم كل تخصيص تسرب"
+            }
+          ],
+          "answer": [
+            "b"
+          ],
+          "explanation_en": "Allocation, cache growth and unintended retention differ.",
+          "explanation_ar": "يختلف التخصيص ونمو الكاش والاحتفاظ غير المقصود."
         }
       ]
     }
