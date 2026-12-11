@@ -41,7 +41,189 @@
  {id:"condition",title:["الشرط: اتخذ قرارًا","Condition: make a decision"],explain:["if تعني نفّذ هذا الجزء إذا كان الشرط صحيحًا. else تُستخدم إذا لم يتحقق الشرط.","if runs its block when a condition is true. else runs when it is false."],code:'score = 70\nif score >= 60:\n    print("Pass")\nelse:\n    print("Try again")',question:["ماذا يظهر عندما تكون الدرجة 70؟","What appears when the score is 70?"],options:["Try again","60","Pass"],answer:2,feedback:["70 أكبر من أو يساوي 60، لذلك ينفذ الجزء الأول ويطبع Pass.","70 is greater than or equal to 60, so the first block prints Pass."]},
  {id:"loop",title:["التكرار: نفّذ العمل أكثر من مرة","Loop: repeat work"],explain:["for تمر على عناصر المجموعة واحدًا واحدًا. هنا تضيف كل قيمة إلى total.","for visits collection items one by one. Here each value is added to total."],code:"total = 0\nfor n in [2, 4, 6]:\n    total = total + n\nprint(total)",question:["ما الناتج بعد المرور على القيم الثلاث؟","What is the result after visiting all three values?"],options:["12","6","0"],answer:0,feedback:["يصبح المجموع 2 ثم 6 ثم 12. البرنامج يعرض المجموع الأخير.","The total becomes 2, then 6, then 12. The program prints the final sum."]}
  ];
- function topic(ref){return {kind:"topic",ref:ref.slice(),href:"./roadmap.html?r="+encodeURIComponent(ref[0])+"&topic="+encodeURIComponent(ref[1])}}
+ const topicNames={
+  "python/syntax": [
+    "الصياغة والأنواع",
+    "Syntax, types, control flow"
+  ],
+  "python/collections": [
+    "المجموعات والاختصارات",
+    "Collections & comprehensions"
+  ],
+  "python/functions": [
+    "الدوال والإغلاقات",
+    "Functions, args, closures"
+  ],
+  "python/errors": [
+    "الاستثناءات ومديري السياق",
+    "Exceptions & context managers"
+  ],
+  "python/perf": [
+    "قياس الأداء",
+    "Profiling & performance"
+  ],
+  "python/pytest": [
+    "الاختبارات",
+    "pytest & coverage"
+  ],
+  "professional/problem-solving": [
+    "حل المشكلات وتفكيكها",
+    "Problem Solving & Decomposition"
+  ],
+  "professional/clean-code": [
+    "الكود النظيف والتسمية",
+    "Clean Code & Naming"
+  ],
+  "professional/code-review": [
+    "آداب مراجعة الكود",
+    "Code Review Etiquette"
+  ],
+  "professional/system-design": [
+    "تصميم الأنظمة",
+    "System Design"
+  ],
+  "frontend/html-basics": [
+    "HTML الدلالية",
+    "Semantic HTML"
+  ],
+  "frontend/css-basics": [
+    "المحددات ونموذج الصندوق",
+    "Selectors, box model"
+  ],
+  "frontend/js-syntax": [
+    "الصياغة وأنواع البيانات",
+    "Syntax & data types"
+  ],
+  "frontend/dom": [
+    "التعامل مع DOM",
+    "DOM manipulation"
+  ],
+  "frontend/testing": [
+    "الاختبارات",
+    "Testing (Vitest, Playwright)"
+  ],
+  "frontend/perf": [
+    "الأداء ومؤشرات الويب",
+    "Web performance & Core Web Vitals"
+  ],
+  "backend/backend-http": [
+    "ما هو HTTP؟",
+    "What is HTTP?"
+  ],
+  "backend/backend-rest": [
+    "REST",
+    "REST"
+  ],
+  "backend/backend-api-sec": [
+    "أفضل ممارسات أمن الـAPI",
+    "API security best practices"
+  ],
+  "backend/backend-system-design": [
+    "تصميم الأنظمة",
+    "System design"
+  ],
+  "fullstack/html-fs": [
+    "الأساسيات الثلاثة",
+    "HTML, CSS, JS"
+  ],
+  "fullstack/api-fs": [
+    "الواجهات ودوال الخادم",
+    "REST APIs & server functions"
+  ],
+  "fullstack/test-fs": [
+    "هرم الاختبارات",
+    "Testing pyramid"
+  ],
+  "fullstack/scale-fs": [
+    "الكاش والأداء",
+    "Caching & performance"
+  ],
+  "ai-engineer/api-basics": [
+    "التعامل مع الواجهات",
+    "Working with APIs"
+  ],
+  "ai-engineer/structured": [
+    "المخرجات المهيكلة",
+    "Structured output & JSON mode"
+  ],
+  "ai-engineer/eval": [
+    "التقييم وحواجز الأمان",
+    "Evaluations & guardrails"
+  ],
+  "ai-engineer/safety": [
+    "العزل والصلاحيات",
+    "Sandboxing & permissions"
+  ],
+  "mobile/mobile-ux": [
+    "أنماط تجربة الجوال",
+    "Mobile UX patterns"
+  ],
+  "mobile/state-mob": [
+    "الحالة وجلب البيانات",
+    "State & data fetching"
+  ],
+  "mobile/storage-mob": [
+    "التخزين والعمل دون اتصال",
+    "Local storage & offline"
+  ],
+  "mobile/crash": [
+    "مراقبة الأعطال",
+    "Crash & performance monitoring"
+  ],
+  "android/android-kotlin": [
+    "كوتلن (موصى بها)",
+    "Kotlin (recommended)"
+  ],
+  "android/android-kotlin-basics": [
+    "أساسيات كوتلن",
+    "Basics of Kotlin"
+  ],
+  "android/android-lifecycle": [
+    "دورة حياة النشاط وتغيّر الحالة",
+    "Activity lifecycle & state changes"
+  ],
+  "android/android-compose": [
+    "جِت باك كومبوز",
+    "Jetpack Compose"
+  ],
+  "android/android-benchmark": [
+    "قياس أداء Jetpack",
+    "Jetpack Benchmark"
+  ],
+  "data/sql-de": [
+    "SQL متقدم",
+    "Advanced SQL"
+  ],
+  "data/etl": [
+    "ETL مقابل ELT",
+    "ETL vs ELT"
+  ],
+  "data/quality": [
+    "جودة البيانات",
+    "Data quality & contracts"
+  ],
+  "data/gov": [
+    "الحوكمة والخصوصية",
+    "Governance & privacy"
+  ],
+  "devops/devops-os-concepts": [
+    "العمليات والذاكرة وأنظمة الملفات والصلاحيات",
+    "Processes, memory, filesystems, permissions"
+  ],
+  "devops/devops-docker": [
+    "دوكر",
+    "Docker"
+  ],
+  "devops/devops-slo": [
+    "مؤشرات وأهداف الخدمة وميزانية الأخطاء",
+    "SLI / SLO / error budgets"
+  ],
+  "devops/devops-incident": [
+    "الاستجابة للحوادث والتحليل اللاحق",
+    "Incident response & postmortems"
+  ]
+};
+ function topic(ref){return {kind:"topic",ref:ref.slice(),label:topicNames[ref.join("/")].slice(),href:"./roadmap.html?r="+encodeURIComponent(ref[0])+"&topic="+encodeURIComponent(ref[1])}}
  function plan(goal,level){const g=goals.find(x=>x.id===goal),l=levels.find(x=>x.id===level);if(!g||!l)return null;
  const tool=id=>({kind:"practice",...practice[id]}),study={kind:"study",href:"./study.html?r="+encodeURIComponent(g.track)},assessment={kind:"assessment",href:"./assessment.html?r="+encodeURIComponent(g.track)},portfolio={kind:"portfolio",href:"./portfolio.html"};
  const steps=level==="beginner"?[topic(g.base),topic(g.entry),study]:level==="medium"?[topic(g.mid),tool(g.practice),study]:level==="advanced"?[topic(g.advanced),tool(g.practice),assessment]:[topic(g.specialist),tool(g.deep),portfolio];
